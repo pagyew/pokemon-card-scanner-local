@@ -51,6 +51,7 @@ const leafeonPrintings = [
 ];
 const scenarios = [
   ["saved", "Добавление"],
+  ["art", "Только иллюстрация"],
   ["candidate", "Выбор иллюстрации"],
   ["edition", "Выбор издания"],
   ["duplicate", "Повтор"],
@@ -63,6 +64,7 @@ const exampleDevices = [
 ];
 const prompts = {
   saved: "Можно поднести следующую карту",
+  art: "Для уточнения издания покажи номер на карте",
   candidate: "Покажи карту чётче или выбери вариант",
   edition: "Выбери издание",
   duplicate: "Реши, добавлять ли повтор",
@@ -113,7 +115,7 @@ export function ScanGuide() {
     const copy = sampleCopy(`guide-${serial.current++}`, card, artOnly);
     setOwned((current) => [...current, copy]);
     setLastCopy(copy);
-    show("saved");
+    show(artOnly ? "art" : "saved");
     setMessage(artOnly ? "Иллюстрация добавлена." : "Экземпляр добавлен.");
   }
   const candidates =
@@ -139,7 +141,7 @@ export function ScanGuide() {
       scenario === "duplicate"
         ? { card: leafeon, result: { duplicate_count: duplicateCount, match: "printing" } }
         : null,
-    quickCopy: overlay && scenario === "saved" ? lastCopy : null,
+    quickCopy: overlay && ["saved", "art"].includes(scenario) ? lastCopy : null,
   };
   const session = {
     current: {
@@ -185,7 +187,7 @@ export function ScanGuide() {
         const updated = { ...copy, printing_id: card.printing_id, card };
         setLastCopy(updated);
         setOwned((current) => current.map((item) => (item.id === copy.id ? updated : item)));
-        option("editId", null);
+        show("saved");
         setMessage("Издание уточнено.");
         focusScenario();
       },
@@ -220,9 +222,10 @@ export function ScanGuide() {
             key={key}
             aria-pressed={key === scenario}
             onClick={() => {
-              if (key === "saved" && !lastCopy) {
-                setLastCopy(exampleCopy);
-                setOwned([exampleCopy]);
+              if (key === "saved" || key === "art") {
+                const sample = sampleCopy(exampleCopy.id, leafeon, key === "art");
+                setLastCopy(sample);
+                setOwned((current) => [...current.filter((item) => item.id !== sample.id), sample]);
               }
               if (key === "duplicate" && !duplicateCount) {
                 setOwned((current) => [...current, exampleCopy]);
@@ -230,6 +233,7 @@ export function ScanGuide() {
               if (key === "candidate" || key === "edition") option("language", "");
               show(key);
               if (key === "saved") setMessage("Экземпляр добавлен.");
+              if (key === "art") setMessage("Иллюстрация добавлена.");
             }}
           >
             {label}

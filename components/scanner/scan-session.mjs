@@ -322,8 +322,14 @@ export function createScanSession(
                 { id: copyId, printing_id: identity.printing },
                 (copy) => {
                   if (copy?.id) updateCopy(copy);
-                  if (holding?.copyId === copyId && copy?.printing_id === identity.printing)
+                  if (holding?.copyId === copyId && copy?.printing_id === identity.printing) {
                     holding = { ...identity, copyId };
+                    if (camera.current(generation))
+                      update({
+                        message: "Издание уточнено",
+                        prompt: "Можно поднести следующую карту",
+                      });
+                  }
                 },
               );
               if (!current()) return;
@@ -340,8 +346,12 @@ export function createScanSession(
               onSettled: (result) => {
                 if (pending === operation) pending = null;
                 holding = identity;
-                if (result === "added" && camera.phase === "live")
-                  update({ prompt: "Можно поднести следующую карту" });
+                if (result === "added" && camera.current(generation))
+                  update({
+                    prompt: identity.printing
+                      ? "Можно поднести следующую карту"
+                      : "Для уточнения издания покажи номер на карте",
+                  });
               },
             });
             if (!camera.current(generation)) return;

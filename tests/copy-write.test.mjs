@@ -234,6 +234,24 @@ test("an artwork resolution can lose its response without becoming a new copy", 
   assert.deepEqual(h.writes[2].body, h.writes[3].body);
 });
 
+test("the camera asks for the printed number until this artwork's edition is saved", async (t) => {
+  const h = await harness(t);
+  const observed = { ...scan(first, "art"), print_evidence: first.printing_id };
+  h.frames.push(observed);
+  h.session.toggleCamera();
+  await until(() => h.view.lastCopy, "artwork saved");
+  assert.equal(h.view.prompt, "Для уточнения издания покажи номер на карте");
+  assert.equal(h.view.message, "Иллюстрация добавлена");
+  assert.equal(h.view.lastCopy.printing_id, null);
+  const id = h.view.lastCopy.id;
+  h.frames.push(observed);
+  await until(() => h.view.lastCopy.printing_id, "printing corroborated on the next frame");
+  assert.equal(h.view.lastCopy.id, id);
+  assert.equal(h.view.owned.length, 1);
+  assert.equal(h.view.message, "Издание уточнено");
+  assert.equal(h.view.prompt, "Можно поднести следующую карту");
+});
+
 test("after a real blank, another physically identical card is not collapsed with a completed operation", async (t) => {
   const h = await harness(t);
   h.frames.push(scan(first), blank, blank, scan(first));

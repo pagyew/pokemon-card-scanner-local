@@ -1,6 +1,7 @@
 import sqlite3
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from uuid import uuid4
 
@@ -45,3 +46,77 @@ class CollectionTest(unittest.TestCase):
         self.store.remove(c["id"])
         self.store.restore(backup)
         self.assertEqual(self.store.backup(), backup)
+
+    def test_ask_confirmation_uses_the_original_request_and_respects_undo(self):
+        first = self.store.add(print_card(), False, str(uuid4()), check_duplicates=True)
+        self.store.preferences({"duplicate_policy": "ask"})
+        request = str(uuid4())
+        pending = self.store.add(print_card(), False, request, check_duplicates=True)
+        self.assertEqual({"disposition": "confirm_duplicate", "duplicate_count": 1,
+                          "match": "printing", "existing": first}, pending)
+        self.assertEqual(pending, self.store.add(print_card(), False, request, check_duplicates=True))
+        self.assertEqual(1, len(self.store.all()))
+
+        confirmed = self.store.add(print_card(), False, request, check_duplicates=True, allow_duplicate=True)
+        self.assertNotEqual(first["id"], confirmed["id"])
+        self.assertEqual(confirmed, self.store.add(print_card(), False, request, check_duplicates=True))
+        self.assertEqual(2, len(self.store.all()))
+        self.store.remove(confirmed["id"])
+        self.assertIsNone(self.store.add(print_card(), False, request, allow_duplicate=True))
+
+    def test_art_duplicates_preserve_different_resolved_printings(self):
+        self.store.preferences({"duplicate_policy": "skip"})
+        loose = self.store.add(print_card(), True, str(uuid4()), check_duplicates=True)
+        self.store.change(loose["id"], group="manual:somewhere")
+        for printing, language in (("ja/one", "ja"), ("en/two", "en")):
+            result = self.store.add(print_card(printing, language), False, str(uuid4()), check_duplicates=True)
+            self.assertEqual(printing, result["printing_id"])
+        skipped = self.store.add(print_card(), True, str(uuid4()), check_duplicates=True)
+        self.assertEqual(("skipped", 3, "art"), (skipped["disposition"], skipped["duplicate_count"], skipped["match"]))
+        self.assertEqual(3, len(self.store.all()))
+
+    def test_skipped_request_stays_skipped_after_reopen_and_other_copy_removal(self):
+        first = self.store.add(print_card(), False, str(uuid4()))
+        self.store.preferences({"duplicate_policy": "skip", "scan_language": "ja"})
+        request = str(uuid4())
+        skipped = self.store.add(print_card(), False, request, check_duplicates=True)
+        reopened = Store(self.store.path.parent)
+        reopened.remove(first["id"])
+        self.assertEqual(skipped, reopened.add(print_card(), False, request, check_duplicates=True))
+        self.assertEqual([], reopened.all())
+        backup = reopened.backup()
+        reopened.preferences({"duplicate_policy": "ask"})
+        reopened.restore(backup)
+        self.assertEqual("skip", reopened.preferences()["duplicate_policy"])
+        self.assertEqual("ja", reopened.preferences()["scan_language"])
+
+    def test_skip_serializes_simultaneous_new_requests_and_old_clients_still_add(self):
+        self.store.preferences({"duplicate_policy": "skip"})
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            results = list(pool.map(
+                lambda request: self.store.add(print_card(), False, request, check_duplicates=True),
+                [str(uuid4()), str(uuid4())],
+            ))
+        self.assertEqual([None, "skipped"], sorted(
+            (result.get("disposition") for result in results), key=lambda value: value or "",
+        ))
+        self.assertEqual(1, len(self.store.all()))
+        self.store.add(print_card(), False, str(uuid4()))
+        self.assertEqual(2, len(self.store.all()))
+
+    def test_explicit_duplicate_inherits_the_source_stack_and_status(self):
+        original = self.store.add(print_card(), True, str(uuid4()))
+        source_id = original["id"]
+        self.store.change(source_id, group="manual:split")
+        with self.assertRaises(ValueError):
+            self.store.add(print_card("en/two"), True, str(uuid4()), allow_duplicate=True, duplicate_of=source_id)
+        with self.assertRaises(ValueError):
+            self.store.add(print_card(), False, str(uuid4()), allow_duplicate=True, duplicate_of=source_id)
+        request = str(uuid4())
+        second = self.store.add(print_card(), True, request, allow_duplicate=True, duplicate_of=source_id)
+        self.assertEqual(second["painting_id"], "manual:split")
+        self.assertIsNone(second["printing_id"])
+        self.assertNotEqual(second["id"], source_id)
+        self.store.remove(source_id)
+        self.assertEqual(second, self.store.add(print_card(), True, request,
+                                                allow_duplicate=True, duplicate_of=source_id))

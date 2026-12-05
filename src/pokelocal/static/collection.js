@@ -142,23 +142,117 @@ export async function renderCollection(main) {
     copies = await api("/api/copies");
     draw();
   }
-  const add = () =>
-    showDialog(
-      "Найти карту",
-      searchBox(async (c) => {
-        await post("/api/copies", {
-          printing_id: c.printing_id,
-          request_id: crypto.randomUUID(),
+  function recordCopy(copy) {
+    copies = [copy, ...copies.filter((previous) => previous.id !== copy.id)];
+    draw();
+  }
+  function add() {
+    const requests = new Map();
+    let saving = false;
+    let dialog, content;
+    const active = () => dialog.open && content.isConnected;
+    const skip = () => {
+      if (active()) dialog.close();
+      notify("Дубликат пропущен.");
+    };
+    async function save(card, confirmed = false) {
+      if (saving) return;
+      saving = true;
+      const requestId = requests.get(card.printing_id) || crypto.randomUUID();
+      requests.set(card.printing_id, requestId);
+      try {
+        const response = await post("/api/copies", {
+          printing_id: card.printing_id,
+          request_id: requestId,
+          check_duplicates: true,
+          ...(confirmed ? { allow_duplicate: true } : {}),
         });
-        document.querySelector("#modal").close();
-        await refresh();
-      }),
-    );
-  function inspect(items) {
-    const stack = el("div", { class: "stack" }),
+        if (response?.disposition === "confirm_duplicate") {
+          if (!active()) return;
+          const dismiss = action("Пропустить", skip, "ghost");
+          const confirm = action("Добавить экземпляр", async () => {
+            dismiss.disabled = true;
+            try {
+              await save(card, true);
+            } finally {
+              dismiss.disabled = false;
+            }
+          }, "primary");
+          content = el(
+            "div", { class: "stack" },
+            el("p", {}, `В коллекции уже есть ${card.name} · ${card.set_name} ${card.number}.`),
+            el("div", { class: "btns" }, confirm, dismiss),
+          );
+          showDialog("Добавить ещё один экземпляр?", content);
+          return;
+        }
+        requests.delete(card.printing_id);
+        if (response?.disposition === "skipped") {
+          skip();
+          return;
+        }
+        if (active()) dialog.close();
+        if (!response?.id) {
+          notify("Этот экземпляр уже удалён.");
+          return;
+        }
+        recordCopy(response);
+        notify("Экземпляр добавлен.");
+      } finally {
+        saving = false;
+      }
+    }
+    content = searchBox(save);
+    dialog = showDialog("Найти карту", content);
+  }
+  function inspect(items, addedPrinting) {
+    const stack = el(
+        "div", { class: "stack" },
+        el(
+          "p", { class: "muted", role: "status" },
+          `${addedPrinting ? "Экземпляр добавлен. " : ""}В стопке ${items.length} экз.`,
+        ),
+      ),
       current = items[0];
     const dialog = showDialog(current.card.name, stack);
+    const shownPrintings = new Set();
     for (const c of items) {
+      const printingId = c.printing_id || c.card.printing_id;
+      const printingKey = c.printing_id || `art:${c.card.painting_id || printingId}`;
+      let plusOne = null;
+      if (printingId && !shownPrintings.has(printingKey)) {
+        shownPrintings.add(printingKey);
+        let requestId;
+        plusOne = action("+1 экземпляр", async () => {
+          requestId ||= crypto.randomUUID();
+          const response = await post("/api/copies", {
+            printing_id: printingId,
+            art_only: !c.printing_id,
+            request_id: requestId,
+            duplicate_of: c.id,
+            check_duplicates: true,
+            allow_duplicate: true,
+          });
+          requestId = undefined;
+          if (!response?.id) {
+            notify(response?.disposition === "skipped" ? "Дубликат пропущен." : "Экземпляр не добавлен.");
+            return;
+          }
+          recordCopy(response);
+          if (dialog.open && stack.isConnected) {
+            const updated = copies.filter((copy) => copy.painting_id === current.painting_id &&
+              (!split || copy.language === current.language));
+            if (updated.length) {
+              inspect(updated, printingKey);
+              return;
+            }
+          }
+          notify("Экземпляр добавлен.");
+        }, "ghost");
+        if (printingKey === addedPrinting) {
+          queueMicrotask(() => plusOne.focus());
+        }
+      }
       async function fixPrinting(card) {
         await post("/api/copies/edit", {
           id: c.id,
@@ -258,6 +352,7 @@ export async function renderCollection(main) {
           el(
             "div",
             { class: "btns" },
+            plusOne,
             action("Уточнить", fix, "ghost"),
             action("Изменить стопку", regroup, "ghost"),
           ),
@@ -267,20 +362,22 @@ export async function renderCollection(main) {
   }
   function draw() {
     const arts = new Set(copies.map((c) => c.painting_id));
+    const plural = new Intl.PluralRules("ru");
+    const forms = (count, one, few, many) => ({ one, few, many })[plural.select(count)] || many;
     counts.replaceChildren(
       el(
         "div",
         {},
         el("b", {}, String(copies.length)),
         " ",
-        el("span", {}, "экземпляров"),
+        el("span", {}, forms(copies.length, "экземпляр", "экземпляра", "экземпляров")),
       ),
       el(
         "div",
         {},
         el("b", {}, String(arts.size)),
         " ",
-        el("span", {}, "иллюстраций"),
+        el("span", {}, forms(arts.size, "иллюстрация", "иллюстрации", "иллюстраций")),
       ),
     );
     const q = filter.value.toLowerCase().trim(),

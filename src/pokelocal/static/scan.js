@@ -20,6 +20,14 @@ const reasons = {
   no_confident_match: "Арт пока не узнан. Попробуй убрать блик.",
 };
 const copiesURL = "/api/copies";
+const scanIdentity = (card, artOnly) => ({
+  artwork: card.painting_id || card.printing_id,
+  printing: artOnly ? null : card.printing_id,
+});
+const sameScan = (previous, next) =>
+  previous && previous.artwork === next.artwork &&
+  (!previous.printing || !next.printing || previous.printing === next.printing);
+
 export function renderScanner(main, status, owned) {
   let stream = null,
     active = true,
@@ -33,6 +41,7 @@ export function renderScanner(main, status, owned) {
     review = false,
     reviewedData = null,
     reviewSaving = false,
+    duplicatePrompt = null,
     openEditions = null,
     lastBits = null;
   const video = el("video", {
@@ -66,6 +75,11 @@ export function renderScanner(main, status, owned) {
     hidden: true,
     "aria-live": "polite",
   });
+  const duplicatePanel = el("section", {
+    class: "panel stack",
+    hidden: true,
+    "aria-live": "polite",
+  });
   const history = el("div", { class: "panel panel-header" });
   const lang = el(
     "select",
@@ -77,6 +91,33 @@ export function renderScanner(main, status, owned) {
       ["zh-Hans", "Китайский (упр.)"],
     ].map(([value, label]) => el("option", { value }, label)),
   );
+  const duplicateSelect = el(
+    "select",
+    {},
+    el("option", { value: "all" }, "Добавлять каждый экземпляр"),
+    el("option", { value: "ask" }, "Спрашивать перед добавлением"),
+    el("option", { value: "skip" }, "Пропускать повторы"),
+  );
+  duplicateSelect.value = status.duplicate_policy || "all";
+  duplicateSelect.addEventListener("change", async () => {
+    const previous = status.duplicate_policy || "all";
+    const chosen = duplicateSelect.value;
+    duplicateSelect.disabled = true;
+    try {
+      await post("/api/preferences", { duplicate_policy: chosen });
+      status.duplicate_policy = chosen;
+    } catch (error) {
+      duplicateSelect.value = previous;
+      notify(error.message);
+    } finally {
+      duplicateSelect.disabled = false;
+    }
+  });
+  const quickAdd = action("+1", () => {
+    const current = copyForQuickAdd();
+    if (current) return addOne(current);
+  }, "scan-quick-add ghost");
+  quickAdd.hidden = true;
   const frame = el(
     "div",
     { class: "scan-frame" },
@@ -85,7 +126,33 @@ export function renderScanner(main, status, owned) {
     sample,
     lamp,
     el("div", { class: "frame-bottom" }, prompt),
+    quickAdd,
   );
+  function copyForQuickAdd() {
+    if (!stream || review || duplicatePrompt || !lastCopy || !holding) return null;
+    const current = scanIdentity(lastCopy.card, !lastCopy.printing_id);
+    if (current.artwork !== holding.artwork ||
+        (current.printing && current.printing !== holding.printing)) return null;
+    return lastCopy;
+  }
+  function updateQuickAdd() {
+    const current = copyForQuickAdd();
+    quickAdd.hidden = !current;
+    frame.classList.toggle("has-quick-add", Boolean(current));
+    if (current) {
+      const { name, number } = current.card;
+      quickAdd.setAttribute(
+        "aria-label",
+        `Добавить ещё один экземпляр: ${name} · ${current.printing_id ? number : "иллюстрация"}`,
+      );
+    }
+  }
+  function addOne(current) {
+    return add(current.card, !current.printing_id, {
+      allowDuplicate: true,
+      duplicateOf: current.id,
+    });
+  }
   function stop() {
     ++cameraEpoch;
     clearTimeout(frameTimer);
@@ -96,9 +163,11 @@ export function renderScanner(main, status, owned) {
     sample.hidden = false;
     lamp.textContent = "Камера выключена";
     camera.textContent = "Включить камеру";
+    updateQuickAdd();
   }
   function showLatest() {
     last.replaceChildren(el("h2", {}, "Последняя карта"));
+    updateQuickAdd();
     if (!lastCopy) {
       last.append(
         el(
@@ -111,6 +180,10 @@ export function renderScanner(main, status, owned) {
     }
     const current = lastCopy,
       card = current.card;
+    const copiesOfCard = owned.filter((copy) => current.printing_id
+      ? copy.printing_id === current.printing_id
+      : !copy.printing_id &&
+        scanIdentity(copy.card, true).artwork === scanIdentity(card, true).artwork).length;
     last.append(
       el(
         "div",
@@ -126,6 +199,13 @@ export function renderScanner(main, status, owned) {
             current.printing_id
               ? langName(current.language) + " · " + card.number
               : "Иллюстрация · выпуск уточняется",
+          ),
+          el(
+            "small",
+            { class: "mini" },
+            current.printing_id
+              ? `${copiesOfCard} экз. этого издания`
+              : `${copiesOfCard} экз. без уточнённого издания`,
           ),
         ),
       ),
@@ -166,7 +246,11 @@ export function renderScanner(main, status, owned) {
         card.painting_id && current.printing_id
           ? action("Уточнить издание", showEditions, "ghost")
           : null,
-        action("Ещё одна", () => add(card, !current.printing_id), "ghost"),
+        action(
+          "Ещё одна · +1",
+          () => addOne(current),
+          "ghost",
+        ),
         action(
           "Отменить",
           async () => {
@@ -211,13 +295,72 @@ export function renderScanner(main, status, owned) {
       el("a", { href: "#collection" }, "Открыть коллекцию →"),
     );
   }
-  async function add(card, artOnly, requestId = crypto.randomUUID()) {
+  function duplicateMessage(result) {
+    const what = result.match === "art" ? "этой иллюстрации" : "этого издания";
+    return `Уже есть ${result.duplicate_count} экз. ${what}.`;
+  }
+  function showDuplicate(card, artOnly, requestId, result) {
+    const question = { requestId };
+    duplicatePrompt = question;
+    updateQuickAdd();
+    duplicatePanel.hidden = false;
+    function finish(message) {
+      if (duplicatePrompt !== question) return;
+      duplicatePrompt = null;
+      duplicatePanel.hidden = true;
+      duplicatePanel.replaceChildren();
+      holding = scanIdentity(card, artOnly);
+      prompt.textContent = message;
+      updateQuickAdd();
+    }
+    const skip = action("Пропустить", () => {
+      finish("Повтор пропущен");
+      notify(`Повтор пропущен. ${duplicateMessage(result)}`);
+    }, "ghost");
+    const confirm = action("Добавить экземпляр", async () => {
+      if (duplicatePrompt !== question) return;
+      skip.disabled = true;
+      try {
+        await add(card, artOnly, { requestId, allowDuplicate: true });
+        finish("Можно поднести следующую карту");
+      } finally {
+        skip.disabled = false;
+      }
+    }, "primary");
+    duplicatePanel.replaceChildren(
+      el("h2", {}, "Добавить повтор?"),
+      el("p", {}, card.name, " · ", duplicateMessage(result)),
+      el("div", { class: "btns" }, confirm, skip),
+    );
+    prompt.textContent = "Реши, добавлять ли повтор";
+  }
+  async function add(card, artOnly, {
+    requestId = crypto.randomUUID(),
+    allowDuplicate = false,
+    duplicateOf,
+  } = {}) {
+    if (duplicatePrompt && duplicatePrompt.requestId !== requestId) {
+      notify("Сначала реши, добавлять ли повтор.");
+      return;
+    }
     const item = await post(copiesURL, {
       printing_id: card.printing_id,
       art_only: artOnly,
       request_id: requestId,
+      check_duplicates: true,
+      ...(allowDuplicate ? { allow_duplicate: true } : {}),
+      ...(duplicateOf ? { duplicate_of: duplicateOf } : {}),
     });
     if (!item || !active) return;
+    if (item.disposition === "confirm_duplicate") {
+      showDuplicate(card, artOnly, requestId, item);
+      return item.disposition;
+    }
+    if (item.disposition === "skipped") {
+      prompt.textContent = "Повтор пропущен";
+      notify(`Повтор пропущен. ${duplicateMessage(item)}`);
+      return item.disposition;
+    }
     if (!owned.some((c) => c.id === item.id)) owned = [item, ...owned];
     lastCopy = item;
     showLatest();
@@ -227,17 +370,19 @@ export function renderScanner(main, status, owned) {
         ? "Иллюстрация добавлена. Выпуск можно уточнить позже."
         : "Карта добавлена.",
     );
+    return "added";
   }
   function candidates(data) {
     review = true;
     reviewedData = data;
+    updateQuickAdd();
     choices.hidden = false;
     const dismiss = () => {
       review = false;
       reviewedData = null;
       choices.hidden = true;
       choices.replaceChildren();
-      prompt.textContent = "Покажи карту ещё раз";
+      updateQuickAdd();
     };
     const best = data.candidates[0];
     const plausible = data.candidates.filter((card) =>
@@ -252,9 +397,10 @@ export function renderScanner(main, status, owned) {
       if (reviewSaving || reviewedData !== data) return;
       reviewSaving = true;
       try {
-        await add(card, artOnly);
-        holding = card.painting_id || card.printing_id;
+        const outcome = await add(card, artOnly);
+        holding = scanIdentity(card, artOnly);
         dismiss();
+        if (outcome === "added") prompt.textContent = "Можно поднести следующую карту";
       } finally {
         reviewSaving = false;
       }
@@ -272,7 +418,7 @@ export function renderScanner(main, status, owned) {
           "div",
           { class: "btns" },
           action("Сохранить только иллюстрацию", () => choose(best, true), "ghost"),
-          action("Переснять", dismiss, "ghost"),
+          action("Переснять", retake, "ghost"),
         ),
       );
       return;
@@ -316,7 +462,7 @@ export function renderScanner(main, status, owned) {
       el(
         "div",
         { class: "btns" },
-        action("Переснять", dismiss, "ghost"),
+        action("Переснять", retake, "ghost"),
         action(
           "Поиск",
           () => {
@@ -327,6 +473,10 @@ export function renderScanner(main, status, owned) {
         ),
       ),
     );
+    function retake() {
+      dismiss();
+      prompt.textContent = "Покажи карту ещё раз";
+    }
   }
   lang.value = status.scan_language || "";
   lang.addEventListener("change", () => {
@@ -335,18 +485,26 @@ export function renderScanner(main, status, owned) {
     if (reviewedData) candidates(reviewedData);
   });
   function manual() {
+    if (duplicatePrompt) {
+      notify("Сначала реши, добавлять ли повтор.");
+      return;
+    }
     review = true;
     reviewedData = null;
+    updateQuickAdd();
     choices.hidden = true;
     const dialog = showDialog(
       "Добавить из каталога",
       searchBox(async (c) => {
         await add(c, false);
-        holding = c.painting_id || c.printing_id;
+        holding = scanIdentity(c, false);
         document.querySelector("#modal").close();
       }),
     );
-    dialog.addEventListener("close", () => { review = false; }, { once: true });
+    dialog.addEventListener("close", () => {
+      review = false;
+      updateQuickAdd();
+    }, { once: true });
   }
   const camera = action(
     "Включить камеру",
@@ -387,6 +545,7 @@ export function renderScanner(main, status, owned) {
         holding = null;
         blanks = 0;
         pending = null;
+        updateQuickAdd();
         loop(generation);
       } catch (error) {
         stop();
@@ -417,7 +576,7 @@ export function renderScanner(main, status, owned) {
   async function loop(gen) {
     if (!active || !stream || gen !== cameraEpoch) return;
     try {
-      if (!review && !busy && video.readyState >= 2 && stable()) {
+      if (!review && !duplicatePrompt && !busy && video.readyState >= 2 && stable()) {
         busy = true;
         const ratio = Math.min(
           1,
@@ -442,7 +601,7 @@ export function renderScanner(main, status, owned) {
             headers: { "Content-Type": "image/jpeg" },
           },
         );
-        if (!active || gen !== cameraEpoch || review) return;
+        if (!active || gen !== cameraEpoch || review || duplicatePrompt) return;
         const elapsed = new Intl.NumberFormat("ru", { maximumFractionDigits: 1 }).format((performance.now() - scanStart) / 1000);
         status.model_state = "ready";
         const card = data.candidates[0];
@@ -457,16 +616,17 @@ export function renderScanner(main, status, owned) {
             reasons[data.reason] || "Попробуй снова или найди карту по номеру.";
         } else {
           blanks = 0;
-          const key = card.painting_id || card.printing_id;
-          if (holding === key) {
-            prompt.textContent = "Можно поднести следующую карту";
+          const identity = scanIdentity(card, data.status !== "exact");
+          if (sameScan(holding, identity)) {
+            if (!holding.printing && identity.printing) holding = identity;
           } else if (data.status === "exact" || data.status === "art") {
+            const key = identity.printing || identity.artwork;
             if (!pending || pending.key !== key)
               pending = { key, id: crypto.randomUUID() };
-            await add(card, data.status === "art", pending.id);
-            holding = key;
+            const outcome = await add(card, data.status === "art", { requestId: pending.id });
+            holding = identity;
             pending = null;
-            prompt.textContent = "Можно поднести следующую карту";
+            if (outcome === "added") prompt.textContent = "Можно поднести следующую карту";
           } else {
             prompt.textContent = "Уточни карту ниже";
             candidates(data);
@@ -482,6 +642,7 @@ export function renderScanner(main, status, owned) {
       }
     } finally {
       busy = false;
+      updateQuickAdd();
       if (active && stream && gen === cameraEpoch)
         frameTimer = setTimeout(() => loop(gen), 230);
     }
@@ -503,7 +664,19 @@ export function renderScanner(main, status, owned) {
       el(
         "section",
         { class: "stack" },
-        el("div", {}, frame, controls),
+        el(
+          "div",
+          {},
+          frame,
+          controls,
+          el(
+            "label",
+            { class: "scan-duplicates" },
+            el("span", {}, "Повторные карты"),
+            duplicateSelect,
+          ),
+        ),
+        duplicatePanel,
         choices,
       ),
       el("aside", { class: "aside" }, last, history,

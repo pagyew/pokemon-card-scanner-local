@@ -16,7 +16,7 @@ from urllib.parse import parse_qs, urlsplit
 import qrcode
 import qrcode.image.svg
 
-from .store import Store
+from .store import DUPLICATE_POLICIES, Store
 
 STATIC = Path(__file__).parent / "static"
 MAX_FRAME = 8 * 1024 * 1024
@@ -62,8 +62,9 @@ class Application:
             self.images.submit(self.catalog.image, card["printing_id"], allow_download=True)
 
     def state(self):
+        preferences = self.store.preferences()
         return {"catalog": bool(self.catalog.ready), "scanner": bool(self.scanner.ready), "model_state": self.model_state,
-                "scan_language": self.store.option("scan_language", ""),
+                "scan_language": preferences["scan_language"], "duplicate_policy": preferences["duplicate_policy"],
                 "features": {"pokedex": (STATIC / "pokedex.js").exists(),
                              "binder": (STATIC / "binder.js").exists()}}
 
@@ -128,12 +129,23 @@ class Application:
         if path == "/api/copies":
             if body is None:
                 return address_copies(self, db.all())
-            card = self.card(body.get("printing_id"))
             if not isinstance(body.get("request_id"), str):
                 raise ValueError("Для добавления нужен идентификатор сканирования.")
-            copy = db.add(card, bool(body.get("art_only")), body["request_id"])
+            duplicate_of = body.get("duplicate_of")
+            if duplicate_of is not None and not isinstance(duplicate_of, str):
+                raise ValueError("Для повторного добавления нужен идентификатор экземпляра.")
+            printing = body.get("printing_id")
+            if not isinstance(printing, str) or not printing:
+                raise ValueError("Выбери карту.")
+            card = self.card(printing) if duplicate_of is None else {"printing_id": printing}
+            copy = db.add(card, bool(body.get("art_only")), body["request_id"],
+                          check_duplicates=body.get("check_duplicates") is True,
+                          allow_duplicate=body.get("allow_duplicate") is True,
+                          duplicate_of=duplicate_of)
+            if copy and "disposition" in copy:
+                return copy
             if copy:
-                self.cache_reference(card)
+                self.cache_reference(copy["card"])
             return address_copies(self, [copy])[0] if copy else None
         if path == "/api/copies/remove" and body is not None:
             return {"removed": bool(db.remove(body.get("id")))}
@@ -154,14 +166,13 @@ class Application:
             return {"restored": True}
         if path == "/api/preferences":
             if body is None:
-                return {**db.option("preferences", {}), "scan_language": db.option("scan_language", "")}
-            if "scan_language" in body:
-                if body["scan_language"] not in ("", "en", "ja", "zh-Hans"):
-                    raise ValueError("Выбери язык стопки.")
-                db.put("scan_language", body["scan_language"])
-            if "split_languages" in body:
-                db.put("preferences", {"split_languages": bool(body["split_languages"])})
-            return {**db.option("preferences", {}), "scan_language": db.option("scan_language", "")}
+                return db.preferences()
+            if "scan_language" in body and body["scan_language"] not in ("", "en", "ja", "zh-Hans"):
+                raise ValueError("Выбери язык стопки.")
+            if "duplicate_policy" in body and body["duplicate_policy"] not in DUPLICATE_POLICIES:
+                raise ValueError("Выбери правило добавления дубликатов.")
+            changes = {key: body[key] for key in ("scan_language", "split_languages", "duplicate_policy") if key in body}
+            return db.preferences(changes)
         return self.feature(path, body)
 
 

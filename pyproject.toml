@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pokemon-card-scanner-local"
-version = "0.3.1"
+version = "0.4.0"
 description = "Private Pokémon TCG scanner, artwork catalog and binder planner"
 readme = "README.md"
 requires-python = ">=3.11"

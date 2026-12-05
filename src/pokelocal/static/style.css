@@ -356,11 +356,42 @@ main {
   padding: 0.35rem 0.65rem;
   border-radius: 3px;
 }
+.scan-frame.has-quick-add .frame-bottom {
+  right: 68px;
+}
+.scan-quick-add {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  z-index: 1;
+  color: #fff;
+  background: #243027;
+  border: 1px solid #fff;
+}
+.scan-frame .scan-quick-add:hover,
+.scan-frame .scan-quick-add:focus-visible {
+  color: #17241b;
+  background: #f5f2e7;
+}
 .scan-controls {
   margin-top: 12px;
 }
 .scan-controls .primary {
   padding: 0.75rem 1.25rem;
+}
+.scan-duplicates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+  margin-top: 0.65rem;
+  font-size: 0.9rem;
+}
+.scan-duplicates select {
+  max-width: 100%;
 }
 .latest {
   display: grid;

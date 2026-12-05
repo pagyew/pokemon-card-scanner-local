@@ -1,0 +1,502 @@
+{
+  "en-double-crisis": [
+    {
+      "row": "en-double-crisis-write-01",
+      "strict_sample": "en-double-crisis-01",
+      "reviewed_sample": null,
+      "outcome": "art_only",
+      "source_s": 71.06840100000001,
+      "frame_sha256": "08cc9d19f06a7805698b9c2594b6d79f448096317fbfb0441fac1f182b3b0a83",
+      "printing_id": null,
+      "painting_id": "team-aqua-s-seviper-6nia",
+      "late_mutation": false,
+      "events": [
+        {
+          "kind": "write",
+          "at_ms": 3816,
+          "response_ms": 3821,
+          "source_s": 71.06840100000001,
+          "printing_id": null,
+          "painting_id": "team-aqua-s-seviper-6nia"
+        }
+      ]
+    },
+    {
+      "row": "en-double-crisis-write-02",
+      "strict_sample": null,
+      "reviewed_sample": "en-double-crisis-02",
+      "outcome": "art_only",
+      "source_s": 73.343084,
+      "frame_sha256": "23c84f616ba6dacdada29c9183480e19719368213be3e5042ae893e2e9636c6c",
+      "printing_id": null,
+      "painting_id": "team-magma-s-numel-v9pd",
+      "late_mutation": false,
+      "events": [
+        {
+          "kind": "write",
+          "at_ms": 6012,
+          "response_ms": 6016,
+          "source_s": 73.343084,
+          "printing_id": null,
+          "painting_id": "team-magma-s-numel-v9pd"
+        }
+      ]
+    },
+    {
+      "row": "en-double-crisis-write-03",
+      "strict_sample": "en-double-crisis-03",
+      "reviewed_sample": null,
+      "outcome": "art_only",
+      "source_s": 75.104414,
+      "frame_sha256": "fb2d20ee05f20b6a9aa18db277ce292cde825ec486f33800209c9c6de7902ff5",
+      "printing_id": null,
+      "painting_id": "team-aqua-s-mightyena-h04x",
+      "late_mutation": false,
+      "events": [
+        {
+          "kind": "write",
+          "at_ms": 8006,
+          "response_ms": 8011,
+          "source_s": 75.104414,
+          "printing_id": null,
+          "painting_id": "team-aqua-s-mightyena-h04x"
+        }
+      ]
+    },
+    {
+      "row": "en-double-crisis-write-04",
+      "strict_sample": null,
+      "reviewed_sample": "en-double-crisis-04",
+      "outcome": "art_only",
+      "source_s": 76.150971,
+      "frame_sha256": "224e6e9cd7f8d210d0293af207d119c9861590c7babcf8729a7e88055985b78d",
+      "printing_id": null,
+      "painting_id": "double-magma-energy-hy3v",
+      "late_mutation": false,
+      "events": [
+        {
+          "kind": "write",
+          "at_ms": 8914,
+          "response_ms": 8918,
+          "source_s": 76.150971,
+          "printing_id": null,
+          "painting_id": "double-magma-energy-hy3v"
+        }
+      ]
+    },
+    {
+      "row": "en-double-crisis-write-05",
+      "strict_sample": "en-double-crisis-05",
+      "reviewed_sample": null,
+      "outcome": "art_only",
+      "source_s": 79.329345,
+      "frame_sha256": "56bf1302b532267095eceb32f0a52dd37576ab64ca44f7591516ca0a8f8e327c",
+      "printing_id": null,
+      "painting_id": "team-magma-s-great-ball-fc97",
+      "late_mutation": false,
+      "events": [
+        {
+          "kind": "write",
+          "at_ms": 11898,
+          "response_ms": 11901,
+          "source_s": 79.329345,
+          "printing_id": null,
+          "painting_id": "team-magma-s-great-ball-fc97"
+        }
+      ]
+    },
+    {
+      "row": "en-double-crisis-write-06",
+      "strict_sample": null,
+      "reviewed_sample": "en-double-crisis-09",
+      "outcome": "art_only",
+      "source_s": 96.68542,
+      "frame_sha256": "04a568aedc39e65db92977fe26de7de6bd1db744ee53ae7b0d083b4e0cd74d6d",
+      "printing_id": null,
+      "painting_id": "team-magma-s-numel-v9pd",
+      "late_mutation": false,
+      "events": [
+        {
+          "kind": "write",
+          "at_ms": 29731,
+          "response_ms": 29737,
+          "source_s": 96.68542,
+          "printing_id": null,
+          "painting_id": "team-magma-s-numel-v9pd"
+        }
+      ]
+    },
+    {
+      "row": "en-double-crisis-write-07",
+      "strict_sample": "en-double-crisis-10",
+      "reviewed_sample": null,
+      "outcome": "art_only",
+      "source_s": 98.943473,
+      "frame_sha256": "1a6c8257874fa9f9ba2a06220a1dec18114cbcb6e67013cc77781e4a3ce27438",
+      "printing_id": null,
+      "painting_id": "team-aqua-s-spheal-6cex",
+      "late_mutation": false,
+      "events": [
+        {
+          "kind": "write",
+          "at_ms": 31584,
+          "response_ms": 31586,
+          "source_s": 98.943473,
+          "printing_id": null,
+          "painting_id": "team-aqua-s-spheal-6cex"
+        }
+      ]
+    },
+    {
+      "row": "en-double-crisis-write-08",
+      "strict_sample": "en-double-crisis-11",
+      "reviewed_sample": null,
+      "outcome": "art_only",
+      "source_s": 100.532368,
+      "frame_sha256": "946cc16ed5109c2510f4e47c86158425fd0ecfc6524538583f6133d546ac58e2",
+      "printing_id": null,
+      "painting_id": "double-magma-energy-hy3v",
+      "late_mutation": false,
+      "events": [
+        {
+          "kind": "write",
+          "at_ms": 33619,
+          "response_ms": 33624,
+          "source_s": 100.532368,
+          "printing_id": null,
+          "painting_id": "double-magma-energy-hy3v"
+        }
+      ]
+    },
+    {
+      "row": "en-double-crisis-write-09",
+      "strict_sample": "en-double-crisis-12",
+      "reviewed_sample": null,
+      "outcome": "art_only",
+      "source_s": 103.645925,
+      "frame_sha256": "bbd0d036cc34964843425e816527d7464300cb853da7c269af9b2b0b4447a60e",
+      "printing_id": null,
+      "painting_id": "team-aqua-grunt-e7dp",
+      "late_mutation": false,
+      "events": [
+        {
+          "kind": "write",
+          "at_ms": 36301,
+          "response_ms": 36303,
+          "source_s": 103.645925,
+          "printing_id": null,
+          "painting_id": "team-aqua-grunt-e7dp"
+        }
+      ]
+    }
+  ],
+  "ja-heat-wave-arena": [
+    {
+      "row": "ja-heat-wave-arena-write-01",
+      "strict_sample": "ja-heat-wave-arena-03",
+      "reviewed_sample": null,
+      "outcome": "exact",
+      "source_s": 42.955664,
+      "frame_sha256": "4802778288fefdbfb3e29e9a326f8d6f09d84c989c6b95f284bc9b331d862ff0",
+      "printing_id": "japanese/hot-wind-arena/039",
+      "painting_id": "rotom-neph",
+      "late_mutation": false,
+      "events": [
+        {
+          "kind": "write",
+          "at_ms": 8679,
+          "response_ms": 8686,
+          "source_s": 42.955664,
+          "printing_id": "japanese/hot-wind-arena/039",
+          "painting_id": "rotom-neph"
+        }
+      ]
+    },
+    {
+      "row": "ja-heat-wave-arena-write-02",
+      "strict_sample": "ja-heat-wave-arena-04",
+      "reviewed_sample": null,
+      "outcome": "exact",
+      "source_s": 44.909354,
+      "frame_sha256": "337923697a1c2c790402804847e98a276da504ea907d6b2442f63621ca4281a0",
+      "printing_id": "japanese/hot-wind-arena/054",
+      "painting_id": "arven-s-skwovet-mlpj",
+      "late_mutation": false,
+      "events": [
+        {
+          "kind": "write",
+          "at_ms": 10872,
+          "response_ms": 10874,
+          "source_s": 44.909354,
+          "printing_id": "japanese/hot-wind-arena/054",
+          "painting_id": "arven-s-skwovet-mlpj"
+        }
+      ]
+    },
+    {
+      "row": "ja-heat-wave-arena-write-03",
+      "strict_sample": "ja-heat-wave-arena-05",
+      "reviewed_sample": null,
+      "outcome": "exact",
+      "source_s": 50.176162000000005,
+      "frame_sha256": "d769eeeaa345b6aa7a5f1eae4d118d4f61165172be376934713ffd61d75b28c4",
+      "printing_id": "japanese/hot-wind-arena/056",
+      "painting_id": "sacred-ash-bfn7",
+      "late_mutation": false,
+      "events": [
+        {
+          "kind": "write",
+          "at_ms": 16088,
+          "response_ms": 16091,
+          "source_s": 50.176162000000005,
+          "printing_id": "japanese/hot-wind-arena/056",
+          "painting_id": "sacred-ash-bfn7"
+        }
+      ]
+    },
+    {
+      "row": "ja-heat-wave-arena-write-04",
+      "strict_sample": "ja-heat-wave-arena-06",
+      "reviewed_sample": null,
+      "outcome": "exact",
+      "source_s": 65.505685,
+      "frame_sha256": "23759fb7439004470f5579f23e16424a10148862d43c0a99f276d98302e9c7a3",
+      "printing_id": "japanese/hot-wind-arena/049",
+      "painting_id": "cornerstone-mask-ogerpon-zsds",
+      "late_mutation": false,
+      "events": [
+        {
+          "kind": "write",
+          "at_ms": 32543,
+          "response_ms": 32546,
+          "source_s": 65.505685,
+          "printing_id": null,
+          "painting_id": "cornerstone-mask-ogerpon-zsds"
+        },
+        {
+          "kind": "update",
+          "at_ms": 34650,
+          "response_ms": 34653,
+          "source_s": 68.898231,
+          "printing_id": "japanese/hot-wind-arena/049",
+          "painting_id": "cornerstone-mask-ogerpon-zsds"
+        }
+      ]
+    },
+    {
+      "row": "ja-heat-wave-arena-write-05",
+      "strict_sample": "ja-heat-wave-arena-07",
+      "reviewed_sample": null,
+      "outcome": "exact",
+      "source_s": 71.951269,
+      "frame_sha256": "ccde55a71bb2b97b1a04244a0679e8d998f8aece2039d198288613ddd7cb7e09",
+      "printing_id": "japanese/hot-wind-arena/003",
+      "painting_id": "yanmega-ex-oi8v",
+      "late_mutation": false,
+      "events": [
+        {
+          "kind": "write",
+          "at_ms": 37958,
+          "response_ms": 37962,
+          "source_s": 71.951269,
+          "printing_id": "japanese/hot-wind-arena/003",
+          "painting_id": "yanmega-ex-oi8v"
+        }
+      ]
+    },
+    {
+      "row": "ja-heat-wave-arena-write-06",
+      "strict_sample": "ja-heat-wave-arena-08",
+      "reviewed_sample": null,
+      "outcome": "art_only",
+      "source_s": 79.821405,
+      "frame_sha256": "76dc23937df477dbbdd79bbd8931086112d5112223d9d3dc23f468367ed787dc",
+      "printing_id": null,
+      "painting_id": "ethan-s-cyndaquil-k1ei",
+      "late_mutation": false,
+      "events": [
+        {
+          "kind": "write",
+          "at_ms": 45815,
+          "response_ms": 45819,
+          "source_s": 79.821405,
+          "printing_id": null,
+          "painting_id": "ethan-s-cyndaquil-k1ei"
+        }
+      ]
+    }
+  ],
+  "zh-brave-stars-deck": [
+    {
+      "row": "zh-brave-stars-deck-write-01",
+      "strict_sample": null,
+      "reviewed_sample": "zh-brave-stars-deck-01",
+      "outcome": "art_only",
+      "source_s": 287.332919,
+      "frame_sha256": "cb2da6cf70262e512cbff83f27465b4d846fff5a530d6caf0fc447831094f8ff",
+      "printing_id": null,
+      "painting_id": "shellos-mzd6",
+      "late_mutation": false,
+      "events": [
+        {
+          "kind": "write",
+          "at_ms": 6320,
+          "response_ms": 6326,
+          "source_s": 287.332919,
+          "printing_id": null,
+          "painting_id": "shellos-mzd6"
+        }
+      ]
+    },
+    {
+      "row": "zh-brave-stars-deck-write-02",
+      "strict_sample": null,
+      "reviewed_sample": "zh-brave-stars-deck-02",
+      "outcome": "exact",
+      "source_s": 290.973033,
+      "frame_sha256": "0f707b4f229e299626f8d12917538bc2443cf4925794edd1736d6b3bbb9e1557",
+      "printing_id": "zh-hans/brave-stars-v-starter-deck/060",
+      "painting_id": "machamp-v-ojok",
+      "late_mutation": false,
+      "events": [
+        {
+          "kind": "write",
+          "at_ms": 8892,
+          "response_ms": 8895,
+          "source_s": 290.973033,
+          "printing_id": null,
+          "painting_id": "machamp-v-ojok"
+        },
+        {
+          "kind": "update",
+          "at_ms": 9841,
+          "response_ms": 9845,
+          "source_s": 292.23905199999996,
+          "printing_id": "zh-hans/brave-stars-v-starter-deck/060",
+          "painting_id": "machamp-v-ojok"
+        }
+      ]
+    },
+    {
+      "row": "zh-brave-stars-deck-write-03",
+      "strict_sample": "zh-brave-stars-deck-04",
+      "reviewed_sample": null,
+      "outcome": "art_only",
+      "source_s": 299.18402899999995,
+      "frame_sha256": "0dde264cc72151d019c9caf3afb2331214454180f3f2294876f8f6dca3601681",
+      "printing_id": null,
+      "painting_id": "gastrodon-0wd8",
+      "late_mutation": false,
+      "events": [
+        {
+          "kind": "write",
+          "at_ms": 17547,
+          "response_ms": 17551,
+          "source_s": 299.18402899999995,
+          "printing_id": null,
+          "painting_id": "gastrodon-0wd8"
+        }
+      ]
+    },
+    {
+      "row": "zh-brave-stars-deck-write-04",
+      "strict_sample": "zh-brave-stars-deck-07",
+      "reviewed_sample": null,
+      "outcome": "exact",
+      "source_s": 309.23923099999996,
+      "frame_sha256": "5e2ba2d239087944bdb254524d21e7008e539a2db33e7e8e1b288a4e6200844e",
+      "printing_id": "zh-hans/brave-stars-v-starter-deck/072",
+      "painting_id": "rolycoly-x8gp",
+      "late_mutation": false,
+      "events": [
+        {
+          "kind": "write",
+          "at_ms": 26900,
+          "response_ms": 26903,
+          "source_s": 309.23923099999996,
+          "printing_id": "zh-hans/brave-stars-v-starter-deck/072",
+          "painting_id": "rolycoly-x8gp"
+        }
+      ]
+    },
+    {
+      "row": "zh-brave-stars-deck-write-05",
+      "strict_sample": "zh-brave-stars-deck-08",
+      "reviewed_sample": null,
+      "outcome": "art_only",
+      "source_s": 311.99407099999996,
+      "frame_sha256": "2e663d8c77743df4bec4f7c5eb4050553717842410016754f2bb75fca92fd10c",
+      "printing_id": "zh-hans/brave-stars-v-starter-deck/073",
+      "painting_id": "carkol-0lt2",
+      "late_mutation": true,
+      "events": [
+        {
+          "kind": "write",
+          "at_ms": 30618,
+          "response_ms": 30622,
+          "source_s": 311.99407099999996,
+          "printing_id": null,
+          "painting_id": "carkol-0lt2"
+        },
+        {
+          "kind": "update",
+          "at_ms": 31547,
+          "response_ms": 31551,
+          "source_s": 313.884187,
+          "printing_id": "zh-hans/brave-stars-v-starter-deck/073",
+          "painting_id": "carkol-0lt2"
+        }
+      ]
+    },
+    {
+      "row": "zh-brave-stars-deck-write-06",
+      "strict_sample": "zh-brave-stars-deck-11",
+      "reviewed_sample": null,
+      "outcome": "exact",
+      "source_s": 323.038902,
+      "frame_sha256": "bcd9557042ecadde280bb946f818fd9155d89d45fd4cfc6d8e4b45e928d636ee",
+      "printing_id": "zh-hans/brave-stars-v-starter-deck/074",
+      "painting_id": "coalossal-bf4q",
+      "late_mutation": false,
+      "events": [
+        {
+          "kind": "write",
+          "at_ms": 40860,
+          "response_ms": 40864,
+          "source_s": 323.038902,
+          "printing_id": null,
+          "painting_id": "coalossal-bf4q"
+        },
+        {
+          "kind": "update",
+          "at_ms": 45904,
+          "response_ms": 45908,
+          "source_s": 328.294016,
+          "printing_id": "zh-hans/brave-stars-v-starter-deck/074",
+          "painting_id": "coalossal-bf4q"
+        }
+      ]
+    },
+    {
+      "row": "zh-brave-stars-deck-write-07",
+      "strict_sample": "zh-brave-stars-deck-12",
+      "reviewed_sample": null,
+      "outcome": "exact",
+      "source_s": 339.56737699999996,
+      "frame_sha256": "5dcca88c05318fb26d93284cee31f933d589a317b487a10d99cdedc01d8bca2d",
+      "printing_id": "zh-hans/brave-stars-v-starter-deck/110",
+      "painting_id": "indeedee-aq3x",
+      "late_mutation": false,
+      "events": [
+        {
+          "kind": "write",
+          "at_ms": 57185,
+          "response_ms": 57187,
+          "source_s": 339.56737699999996,
+          "printing_id": "zh-hans/brave-stars-v-starter-deck/110",
+          "painting_id": "indeedee-aq3x"
+        }
+      ]
+    }
+  ]
+}

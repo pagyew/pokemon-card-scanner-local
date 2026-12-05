@@ -1,0 +1,146 @@
+[
+  {
+    "sample": "en-double-crisis-01",
+    "printing": "english/double-crisis/9",
+    "english_editions_of_art": 1,
+    "moves_in_english_record": 2,
+    "missing_title_or_moves_field": [
+      "portuguese/double-crisis/9"
+    ],
+    "missing_languages": [
+      "pt"
+    ]
+  },
+  {
+    "sample": "en-double-crisis-02",
+    "printing": "english/double-crisis/1",
+    "english_editions_of_art": 1,
+    "moves_in_english_record": 1,
+    "missing_title_or_moves_field": [
+      "portuguese/double-crisis/1"
+    ],
+    "missing_languages": [
+      "pt"
+    ]
+  },
+  {
+    "sample": "en-double-crisis-03",
+    "printing": "english/double-crisis/18",
+    "english_editions_of_art": 1,
+    "moves_in_english_record": 2,
+    "missing_title_or_moves_field": [
+      "portuguese/double-crisis/18"
+    ],
+    "missing_languages": [
+      "pt"
+    ]
+  },
+  {
+    "sample": "en-double-crisis-04",
+    "printing": "english/double-crisis/34",
+    "english_editions_of_art": 1,
+    "moves_in_english_record": 0,
+    "missing_title_or_moves_field": [
+      "portuguese/double-crisis/34"
+    ],
+    "missing_languages": [
+      "pt"
+    ]
+  },
+  {
+    "sample": "en-double-crisis-05",
+    "printing": "english/double-crisis/31",
+    "english_editions_of_art": 1,
+    "moves_in_english_record": 0,
+    "missing_title_or_moves_field": [
+      "portuguese/double-crisis/31"
+    ],
+    "missing_languages": [
+      "pt"
+    ]
+  },
+  {
+    "sample": "en-double-crisis-06",
+    "printing": "english/double-crisis/12",
+    "english_editions_of_art": 1,
+    "moves_in_english_record": 1,
+    "missing_title_or_moves_field": [
+      "portuguese/double-crisis/12"
+    ],
+    "missing_languages": [
+      "pt"
+    ]
+  },
+  {
+    "sample": "en-double-crisis-07",
+    "printing": "english/double-crisis/11",
+    "english_editions_of_art": 1,
+    "moves_in_english_record": 2,
+    "missing_title_or_moves_field": [
+      "portuguese/double-crisis/11"
+    ],
+    "missing_languages": [
+      "pt"
+    ]
+  },
+  {
+    "sample": "en-double-crisis-08",
+    "printing": "english/double-crisis/16",
+    "english_editions_of_art": 1,
+    "moves_in_english_record": 2,
+    "missing_title_or_moves_field": [
+      "portuguese/double-crisis/16"
+    ],
+    "missing_languages": [
+      "pt"
+    ]
+  },
+  {
+    "sample": "en-double-crisis-09",
+    "printing": "english/double-crisis/1",
+    "english_editions_of_art": 1,
+    "moves_in_english_record": 1,
+    "missing_title_or_moves_field": [
+      "portuguese/double-crisis/1"
+    ],
+    "missing_languages": [
+      "pt"
+    ]
+  },
+  {
+    "sample": "en-double-crisis-10",
+    "printing": "english/double-crisis/3",
+    "english_editions_of_art": 1,
+    "moves_in_english_record": 1,
+    "missing_title_or_moves_field": [
+      "portuguese/double-crisis/3"
+    ],
+    "missing_languages": [
+      "pt"
+    ]
+  },
+  {
+    "sample": "en-double-crisis-11",
+    "printing": "english/double-crisis/34",
+    "english_editions_of_art": 1,
+    "moves_in_english_record": 0,
+    "missing_title_or_moves_field": [
+      "portuguese/double-crisis/34"
+    ],
+    "missing_languages": [
+      "pt"
+    ]
+  },
+  {
+    "sample": "en-double-crisis-12",
+    "printing": "english/double-crisis/26",
+    "english_editions_of_art": 1,
+    "moves_in_english_record": 0,
+    "missing_title_or_moves_field": [
+      "portuguese/double-crisis/26"
+    ],
+    "missing_languages": [
+      "pt"
+    ]
+  }
+]

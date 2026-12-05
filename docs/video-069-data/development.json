@@ -1,0 +1,377 @@
+{
+  "A": "de6845294e2fe818673055c1e6d2c85ec71ab114",
+  "B": "832825a2c817197e7ed9acc416f84cdb6cc84a80",
+  "C": "f29bab30c873278dc783dfb2381431cec3ee449f",
+  "known_frames_comparing_A_B": [
+    {
+      "public_clip": "en-battle-styles",
+      "sha256": "03bd9acf58507676ea0d12476973fce023a01fbe54773eb0d3896c2e4b0fe1b1",
+      "A": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "evidence": "english/battle-styles/064",
+        "first_printing": "english/battle-styles/064"
+      },
+      "B": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "evidence": "english/battle-styles/064",
+        "first_printing": "english/battle-styles/064"
+      }
+    },
+    {
+      "public_clip": "en-battle-styles",
+      "sha256": "ef694f2b4e01a70f94d42e926cca92726b0d4cf30e82c8507f73ab2cb6f7ff09",
+      "A": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "evidence": null,
+        "first_printing": "english/battle-styles/120"
+      },
+      "B": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "evidence": null,
+        "first_printing": "english/battle-styles/120"
+      }
+    },
+    {
+      "public_clip": "en-battle-styles",
+      "sha256": "3f56d6d1b86968d6c50937a8c73627c960491b2dd5bfaa2cf6c51e35ede9e1ce",
+      "A": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "evidence": "english/battle-styles/076",
+        "first_printing": "english/battle-styles/076"
+      },
+      "B": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "evidence": "english/battle-styles/076",
+        "first_printing": "english/battle-styles/076"
+      }
+    },
+    {
+      "public_clip": "en-battle-styles",
+      "sha256": "549d73c7f70fcab4249a9a9c9cb7c0fa792e4ede5f3e8e1aa82f778132c439e1",
+      "A": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "evidence": "english/battle-styles/070",
+        "first_printing": "english/battle-styles/070"
+      },
+      "B": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "evidence": "english/battle-styles/070",
+        "first_printing": "english/battle-styles/070"
+      }
+    },
+    {
+      "public_clip": "en-battle-styles",
+      "sha256": "8435d332862c17ef78b499dc78d6a2ef45cc6ef7ea583611c9b2a19c57f605c1",
+      "A": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "evidence": "english/battle-styles/070",
+        "first_printing": "english/battle-styles/070"
+      },
+      "B": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "evidence": "english/battle-styles/070",
+        "first_printing": "english/battle-styles/070"
+      }
+    },
+    {
+      "public_clip": "en-battle-styles",
+      "sha256": "bc505f756cd136478f374bd0c353171ea3c110a3e2f6d49330091b6d916f97f0",
+      "A": {
+        "status": "exact",
+        "reason": null,
+        "evidence": null,
+        "first_printing": "english/battle-styles/070"
+      },
+      "B": {
+        "status": "exact",
+        "reason": null,
+        "evidence": null,
+        "first_printing": "english/battle-styles/070"
+      }
+    },
+    {
+      "public_clip": "en-battle-styles",
+      "sha256": "a0e370daaea65cf96205d52c3a79b9c5b451211b4c941a3d7ee8a76cda2e36da",
+      "A": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "evidence": null,
+        "first_printing": "english/battle-styles/070"
+      },
+      "B": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "evidence": null,
+        "first_printing": "english/battle-styles/070"
+      }
+    },
+    {
+      "public_clip": "ja-explosive-walker",
+      "sha256": "ed29f7837525aee737764e0f75c164cb2b6e152b1d27aa65328c03149705668c",
+      "A": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "evidence": null,
+        "first_printing": "japanese/explosive-flame-walker/010"
+      },
+      "B": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "evidence": null,
+        "first_printing": "japanese/explosive-flame-walker/010"
+      }
+    },
+    {
+      "public_clip": "ja-explosive-walker",
+      "sha256": "3e489b8c95ddbfd122c787f57db5dcea6a297614eb7d0aeb138283922d290fb9",
+      "A": {
+        "status": "unknown",
+        "reason": "no_card",
+        "evidence": null,
+        "first_printing": null
+      },
+      "B": {
+        "status": "unknown",
+        "reason": "no_card",
+        "evidence": null,
+        "first_printing": null
+      }
+    },
+    {
+      "public_clip": "zh-black-bolt-later",
+      "sha256": "182f212653a832c3f5242b3dfa191971380eef1e3c8dfaa70ae72dd7b9de7734",
+      "A": {
+        "status": "unknown",
+        "reason": "multiple_cards",
+        "evidence": null,
+        "first_printing": null
+      },
+      "B": {
+        "status": "unknown",
+        "reason": "multiple_cards",
+        "evidence": null,
+        "first_printing": null
+      }
+    },
+    {
+      "public_clip": "zh-black-bolt-later",
+      "sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+      "A": {
+        "status": "unknown",
+        "reason": "no_card",
+        "evidence": null,
+        "first_printing": null
+      },
+      "B": {
+        "status": "unknown",
+        "reason": "no_card",
+        "evidence": null,
+        "first_printing": null
+      }
+    },
+    {
+      "public_clip": "zh-gem3-cake-pack-a",
+      "sha256": "0f59e8d4f6c9d08350f1a0ff0421bd8db41333a828976c8df995a696d5cdac76",
+      "A": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "evidence": null,
+        "first_printing": "zh-hans/gem-pack-volume-3/0905"
+      },
+      "B": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "evidence": null,
+        "first_printing": "zh-hans/gem-pack-volume-3/0905"
+      }
+    },
+    {
+      "public_clip": "zh-gem3-cake-pack-a",
+      "sha256": "b5a60eb099d3e043d5b9c8a3ed0ec730554e8acd5d5933462c71121f9c54b48a",
+      "A": {
+        "status": "unknown",
+        "reason": "no_card",
+        "evidence": null,
+        "first_printing": null
+      },
+      "B": {
+        "status": "unknown",
+        "reason": "no_card",
+        "evidence": null,
+        "first_printing": null
+      }
+    },
+    {
+      "public_clip": "zh-gem3-cake-pack-a",
+      "sha256": "3a62a49945f7a1ff23b07e16fadaa101fadad1134fa16c70d7b9662a400d43b9",
+      "A": {
+        "status": "ambiguous",
+        "reason": "choose_printing",
+        "evidence": null,
+        "first_printing": "zh-hans/gem-pack-volume-3/0904"
+      },
+      "B": {
+        "status": "exact",
+        "reason": null,
+        "evidence": null,
+        "first_printing": "zh-hans/gem-pack-volume-3/0904"
+      }
+    },
+    {
+      "public_clip": "zh-gem3-cake-pack-a",
+      "sha256": "577332acc64da775e3bbcbd1117f356539923fdca14a81032ddee468b5601bc5",
+      "A": {
+        "status": "ambiguous",
+        "reason": "choose_printing",
+        "evidence": null,
+        "first_printing": "zh-hans/gem-pack-volume-3/0904"
+      },
+      "B": {
+        "status": "exact",
+        "reason": null,
+        "evidence": null,
+        "first_printing": "zh-hans/gem-pack-volume-3/0904"
+      }
+    },
+    {
+      "public_clip": "ace-native",
+      "sha256": "6d5accd1445cfd081d5a40c9f37b659cd484d8b0b3f9faebdcd96497fce0070f",
+      "A": {
+        "status": "unknown",
+        "reason": "no_confident_match",
+        "evidence": null,
+        "first_printing": null
+      },
+      "B": {
+        "status": "unknown",
+        "reason": "no_confident_match",
+        "evidence": null,
+        "first_printing": null
+      }
+    },
+    {
+      "public_clip": "back-native",
+      "sha256": "684f7eb09401029ec0ed5d0fd76b423f067aa565d2fc728d222c2dbca5137819",
+      "A": {
+        "status": "unknown",
+        "reason": "no_card",
+        "evidence": null,
+        "first_printing": null
+      },
+      "B": {
+        "status": "unknown",
+        "reason": "no_card",
+        "evidence": null,
+        "first_printing": null
+      }
+    },
+    {
+      "public_clip": "multiple-small",
+      "sha256": "5abd77724417cfdb798a2e6d46bbb50e39340bf8b3fee2ee41711cf07d3236a2",
+      "A": {
+        "status": "unknown",
+        "reason": "multiple_cards",
+        "evidence": null,
+        "first_printing": null
+      },
+      "B": {
+        "status": "unknown",
+        "reason": "multiple_cards",
+        "evidence": null,
+        "first_printing": null
+      }
+    },
+    {
+      "public_clip": "charmeleon-pt",
+      "sha256": "86d4ab81530fb7dcb840e6e6337d04e6b0542b474953202221925b083db765a7",
+      "A": {
+        "status": "art",
+        "reason": "check_language",
+        "evidence": null,
+        "first_printing": "english/pokemon-go/009"
+      },
+      "B": {
+        "status": "art",
+        "reason": "check_language",
+        "evidence": null,
+        "first_printing": "english/pokemon-go/009"
+      }
+    }
+  ],
+  "known_frames_comparing_B_C": [
+    {
+      "public_clip": "en-battle-styles",
+      "sha256": "03bd9acf58507676ea0d12476973fce023a01fbe54773eb0d3896c2e4b0fe1b1",
+      "B": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "evidence": "english/battle-styles/064",
+        "first_printing": "english/battle-styles/064"
+      },
+      "C": {
+        "status": "exact",
+        "reason": null,
+        "evidence": null,
+        "first_printing": "english/battle-styles/064"
+      }
+    },
+    {
+      "public_clip": "en-battle-styles",
+      "sha256": "ef694f2b4e01a70f94d42e926cca92726b0d4cf30e82c8507f73ab2cb6f7ff09",
+      "B": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "evidence": null,
+        "first_printing": "english/battle-styles/120"
+      },
+      "C": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "evidence": null,
+        "first_printing": "english/battle-styles/120"
+      }
+    },
+    {
+      "public_clip": "en-battle-styles",
+      "sha256": "3f56d6d1b86968d6c50937a8c73627c960491b2dd5bfaa2cf6c51e35ede9e1ce",
+      "B": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "evidence": "english/battle-styles/076",
+        "first_printing": "english/battle-styles/076"
+      },
+      "C": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "evidence": "english/battle-styles/076",
+        "first_printing": "english/battle-styles/076"
+      }
+    },
+    {
+      "public_clip": "en-battle-styles",
+      "sha256": "a0e370daaea65cf96205d52c3a79b9c5b451211b4c941a3d7ee8a76cda2e36da",
+      "B": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "evidence": null,
+        "first_printing": "english/battle-styles/070"
+      },
+      "C": {
+        "status": "exact",
+        "reason": null,
+        "evidence": null,
+        "first_printing": "english/battle-styles/070"
+      }
+    }
+  ]
+}

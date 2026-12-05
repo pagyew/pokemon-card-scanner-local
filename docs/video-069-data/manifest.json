@@ -1,0 +1,798 @@
+{
+  "schema_version": 1,
+  "protocol": "Three new public physical unboxing URLs. One uninterrupted original-speed working excerpt of consecutive foreground card presentations per source; source editorial cuts remain. Fixed crop inside each source plus neutral contain-and-pad viewport, no per-card crop, no added gaps. Weak readability, native glare, short holds, foil reflections and simultaneous previously shown fronts remain eligible during new physical presentations. Transition/card backs/prior stationary fronts are separately annotated and retained in video. The overlapping Chinese duplicates are explicitly labeled as separate foreground episodes where distinguishable; more than one visible physical copy does not mean more than one episode. No user video or model output informs the annotations.",
+  "preprocessing": {
+    "target_width": 720,
+    "target_height": 1280,
+    "frames_per_second": 15,
+    "aspect_ratio": "contain and pad; original tempo; no per-card crop"
+  },
+  "clips": {
+    "en-double-crisis": {
+      "source_url": "https://www.dailymotion.com/video/x6g3pz5",
+      "source_title": "Double Crisis Booster Box! 36 pack opening! Pokemon TCG unboxing",
+      "source_author": "patriciamichele3934 (Dailymotion uploader)",
+      "source_start_s": 69.95,
+      "source_end_s": 104.28,
+      "source_resolution": [
+        848,
+        480
+      ],
+      "source_frame_rate": "30000/1001",
+      "source_reuse": "URL not found in prior evaluation manifests/docs; Chinese file previously cached during source scouting only.",
+      "crop_xywh": [
+        224,
+        0,
+        430,
+        480
+      ],
+      "letterbox": {
+        "vertical_pad_each_side_px_approx": 238
+      },
+      "language": "en",
+      "video": "media/en-crisis.mp4",
+      "media_sha256": "0d60a1ebd2f7f56794b1863f909bdede1169d661b5739116c97395c9e12e0b22",
+      "notes": "True opening of Double Crisis in native tempo. First whole seven-card pack and first five cards of its immediately following pack. No synthetic pauses. Shown card may share frame with previously dealt cards.",
+      "samples": [
+        {
+          "id": "en-double-crisis-01",
+          "order": 1,
+          "language": "en",
+          "start_s": 70.72,
+          "end_s": 73.0,
+          "expected_printing_id": "english/double-crisis/9",
+          "expected_painting_id": "team-aqua-s-seviper-6nia",
+          "card_number": "9/34",
+          "expected_name": "Team Aqua's Seviper",
+          "same_printing_occurrence": 1,
+          "ground_truth_url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/dc1/9",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "Face enters blurred and fingers partly cover lower border at end."
+        },
+        {
+          "id": "en-double-crisis-02",
+          "order": 2,
+          "language": "en",
+          "start_s": 73.36,
+          "end_s": 74.29,
+          "expected_printing_id": "english/double-crisis/1",
+          "expected_painting_id": "team-magma-s-numel-v9pd",
+          "card_number": "1/34",
+          "expected_name": "Team Magma's Numel",
+          "same_printing_occurrence": 1,
+          "ground_truth_url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/dc1/1",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "Short native hold."
+        },
+        {
+          "id": "en-double-crisis-03",
+          "order": 3,
+          "language": "en",
+          "start_s": 74.63,
+          "end_s": 75.85,
+          "expected_printing_id": "english/double-crisis/18",
+          "expected_painting_id": "team-aqua-s-mightyena-h04x",
+          "card_number": "18/34",
+          "expected_name": "Team Aqua's Mightyena",
+          "same_printing_occurrence": 1,
+          "ground_truth_url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/dc1/18",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "Dark type and small collector number."
+        },
+        {
+          "id": "en-double-crisis-04",
+          "order": 4,
+          "language": "en",
+          "start_s": 76.28,
+          "end_s": 78.75,
+          "expected_printing_id": "english/double-crisis/34",
+          "expected_painting_id": "double-magma-energy-hy3v",
+          "card_number": "34/34",
+          "expected_name": "Double Magma Energy",
+          "same_printing_occurrence": 1,
+          "ground_truth_url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/dc1/34",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "Non-Pokémon special Energy."
+        },
+        {
+          "id": "en-double-crisis-05",
+          "order": 5,
+          "language": "en",
+          "start_s": 79.19,
+          "end_s": 81.02,
+          "expected_printing_id": "english/double-crisis/31",
+          "expected_painting_id": "team-magma-s-great-ball-fc97",
+          "card_number": "31/34",
+          "expected_name": "Team Magma's Great Ball",
+          "same_printing_occurrence": 1,
+          "ground_truth_url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/dc1/31",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "Trainer, normal stock."
+        },
+        {
+          "id": "en-double-crisis-06",
+          "order": 6,
+          "language": "en",
+          "start_s": 81.43,
+          "end_s": 83.46,
+          "expected_printing_id": "english/double-crisis/12",
+          "expected_painting_id": "team-magma-s-aron-vxx6",
+          "card_number": "12/34",
+          "expected_name": "Team Magma's Aron",
+          "same_printing_occurrence": 1,
+          "ground_truth_url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/dc1/12",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "Foil, strong moving highlight and small type."
+        },
+        {
+          "id": "en-double-crisis-07",
+          "order": 7,
+          "language": "en",
+          "start_s": 83.99,
+          "end_s": 87.38,
+          "expected_printing_id": "english/double-crisis/11",
+          "expected_painting_id": "team-magma-s-claydol-itd5",
+          "card_number": "11/34",
+          "expected_name": "Team Magma's Claydol",
+          "same_printing_occurrence": 1,
+          "ground_truth_url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/dc1/11",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "Foil final card of the first pack."
+        },
+        {
+          "id": "en-double-crisis-08",
+          "order": 8,
+          "language": "en",
+          "start_s": 95.26,
+          "end_s": 96.55,
+          "expected_printing_id": "english/double-crisis/16",
+          "expected_painting_id": "team-aqua-s-poochyena-eaqe",
+          "card_number": "16/34",
+          "expected_name": "Team Aqua's Poochyena",
+          "same_printing_occurrence": 1,
+          "ground_truth_url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/dc1/16",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "Dark type, white face in art, blue team mark."
+        },
+        {
+          "id": "en-double-crisis-09",
+          "order": 9,
+          "language": "en",
+          "start_s": 96.78,
+          "end_s": 98.52,
+          "expected_printing_id": "english/double-crisis/1",
+          "expected_painting_id": "team-magma-s-numel-v9pd",
+          "card_number": "1/34",
+          "expected_name": "Team Magma's Numel",
+          "same_printing_occurrence": 2,
+          "ground_truth_url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/dc1/1",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "Another physical copy from the next booster."
+        },
+        {
+          "id": "en-double-crisis-10",
+          "order": 10,
+          "language": "en",
+          "start_s": 98.76,
+          "end_s": 99.94,
+          "expected_printing_id": "english/double-crisis/3",
+          "expected_painting_id": "team-aqua-s-spheal-6cex",
+          "card_number": "3/34",
+          "expected_name": "Team Aqua's Spheal",
+          "same_printing_occurrence": 1,
+          "ground_truth_url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/dc1/3",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "Short native hold."
+        },
+        {
+          "id": "en-double-crisis-11",
+          "order": 11,
+          "language": "en",
+          "start_s": 100.35,
+          "end_s": 102.63,
+          "expected_printing_id": "english/double-crisis/34",
+          "expected_painting_id": "double-magma-energy-hy3v",
+          "card_number": "34/34",
+          "expected_name": "Double Magma Energy",
+          "same_printing_occurrence": 2,
+          "ground_truth_url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/dc1/34",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "Another physical copy from the next booster."
+        },
+        {
+          "id": "en-double-crisis-12",
+          "order": 12,
+          "language": "en",
+          "start_s": 103.08,
+          "end_s": 104.28,
+          "expected_printing_id": "english/double-crisis/26",
+          "expected_painting_id": "team-aqua-grunt-e7dp",
+          "card_number": "26/34",
+          "expected_name": "Team Aqua Grunt",
+          "same_printing_occurrence": 1,
+          "ground_truth_url": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/dc1/26",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "Final first-five segment ends before sixth front is shown."
+        }
+      ],
+      "excluded_intervals": [
+        {
+          "start_s": 69.95,
+          "end_s": 70.72,
+          "kind": "negative_card_back",
+          "description": "The fresh pack is sorted face down."
+        },
+        {
+          "start_s": 73.0,
+          "end_s": 73.36,
+          "kind": "unreadable",
+          "description": "Flip reveals new card title before front is fully clear."
+        },
+        {
+          "start_s": 74.29,
+          "end_s": 74.63,
+          "kind": "unreadable",
+          "description": "Two physical faces briefly overlap."
+        },
+        {
+          "start_s": 75.85,
+          "end_s": 76.28,
+          "kind": "unreadable",
+          "description": "Moving Energy reveal."
+        },
+        {
+          "start_s": 78.75,
+          "end_s": 79.19,
+          "kind": "unreadable",
+          "description": "Overlapping Trainer reveal."
+        },
+        {
+          "start_s": 81.02,
+          "end_s": 81.43,
+          "kind": "unreadable",
+          "description": "Transition overlap, foil appears underneath Trainer."
+        },
+        {
+          "start_s": 83.46,
+          "end_s": 83.99,
+          "kind": "unreadable",
+          "description": "Two fronts visible during change."
+        },
+        {
+          "start_s": 87.38,
+          "end_s": 92.25,
+          "kind": "same_physical_card",
+          "description": "Previously presented cards are set down and remain at edge. No new front."
+        },
+        {
+          "start_s": 92.25,
+          "end_s": 95.26,
+          "kind": "negative_card_back",
+          "description": "Next pack fronts are not yet shown. Prior cards remain at edge."
+        },
+        {
+          "start_s": 96.55,
+          "end_s": 96.78,
+          "kind": "unreadable",
+          "description": "Motion and overlap."
+        },
+        {
+          "start_s": 98.52,
+          "end_s": 98.76,
+          "kind": "unreadable",
+          "description": "Brief overlap."
+        },
+        {
+          "start_s": 99.94,
+          "end_s": 100.35,
+          "kind": "unreadable",
+          "description": "Energy title uncovered before full face."
+        },
+        {
+          "start_s": 102.63,
+          "end_s": 103.08,
+          "kind": "unreadable",
+          "description": "Motion reveals Trainer."
+        }
+      ]
+    },
+    "ja-heat-wave-arena": {
+      "source_url": "https://www.dailymotion.com/video/x9jv79e",
+      "source_title": "Ouverture Booster Japonais Pokemon Heat Wave !",
+      "source_author": "Tengu Musashi",
+      "source_start_s": 37.0,
+      "source_end_s": 87.61,
+      "source_resolution": [
+        1080,
+        1920
+      ],
+      "source_frame_rate": "60/1",
+      "source_reuse": "URL not found in prior evaluation manifests/docs; Chinese file previously cached during source scouting only.",
+      "crop_xywh": [
+        0,
+        100,
+        1080,
+        1440
+      ],
+      "letterbox": {
+        "vertical_pad_each_side_px_approx": 160
+      },
+      "language": "ja",
+      "video": "media/ja-heat.mp4",
+      "media_sha256": "64c2c6836e77824d88630c0e378c6b81f1820df68725f7bbda6e74e717677931",
+      "notes": "Two whole five-card packs. Native hand-held portrait under purple ambient light, some glare, earlier faces left on table. Inter-pack exchange and ordinary production cuts from the published video remain.",
+      "samples": [
+        {
+          "id": "ja-heat-wave-arena-01",
+          "order": 1,
+          "language": "ja",
+          "start_s": 38.15,
+          "end_s": 40.9,
+          "expected_printing_id": "japanese/hot-wind-arena/050",
+          "expected_painting_id": "cynthia-s-spiritomb-ij12",
+          "card_number": "50/63",
+          "expected_name": "シロナのミカルゲ",
+          "same_printing_occurrence": 1,
+          "ground_truth_url": "https://www.pokemon-card.com/card-search/details.php/card/47345/regu/all",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "Glare and moving hand at first. Camera tilts during presentation."
+        },
+        {
+          "id": "ja-heat-wave-arena-02",
+          "order": 2,
+          "language": "ja",
+          "start_s": 41.15,
+          "end_s": 42.65,
+          "expected_printing_id": "japanese/hot-wind-arena/041",
+          "expected_painting_id": "ethan-s-sudowoodo-8bk4",
+          "card_number": "41/63",
+          "expected_name": "ヒビキのウソッキー",
+          "same_printing_occurrence": 1,
+          "ground_truth_url": "https://www.pokemon-card.com/card-search/details.php/card/47336/regu/all",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "Angled card, yellow-orange border."
+        },
+        {
+          "id": "ja-heat-wave-arena-03",
+          "order": 3,
+          "language": "ja",
+          "start_s": 42.94,
+          "end_s": 44.42,
+          "expected_printing_id": "japanese/hot-wind-arena/039",
+          "expected_painting_id": "rotom-neph",
+          "card_number": "39/63",
+          "expected_name": "ロトム",
+          "same_printing_occurrence": 1,
+          "ground_truth_url": "https://www.pokemon-card.com/card-search/details.php/card/47334/regu/all",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "Normal print with angled reflection."
+        },
+        {
+          "id": "ja-heat-wave-arena-04",
+          "order": 4,
+          "language": "ja",
+          "start_s": 44.74,
+          "end_s": 49.93,
+          "expected_printing_id": "japanese/hot-wind-arena/054",
+          "expected_painting_id": "arven-s-skwovet-mlpj",
+          "card_number": "54/63",
+          "expected_name": "ペパーのホシガリス",
+          "same_printing_occurrence": 1,
+          "ground_truth_url": "https://www.pokemon-card.com/card-search/details.php/card/47349/regu/all",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "Several seconds of white glare; front identification confirmed in partial glare-free frames."
+        },
+        {
+          "id": "ja-heat-wave-arena-05",
+          "order": 5,
+          "language": "ja",
+          "start_s": 50.11,
+          "end_s": 51.24,
+          "expected_printing_id": "japanese/hot-wind-arena/056",
+          "expected_painting_id": "sacred-ash-bfn7",
+          "card_number": "56/63",
+          "expected_name": "せいなるはい",
+          "same_printing_occurrence": 1,
+          "ground_truth_url": "https://www.pokemon-card.com/card-search/details.php/card/47351/regu/all",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "Trainer, shown tilted at native tempo."
+        },
+        {
+          "id": "ja-heat-wave-arena-06",
+          "order": 6,
+          "language": "ja",
+          "start_s": 64.83,
+          "end_s": 69.64,
+          "expected_printing_id": "japanese/hot-wind-arena/049",
+          "expected_painting_id": "cornerstone-mask-ogerpon-zsds",
+          "card_number": "49/63",
+          "expected_name": "オーガポン いしずえのめん",
+          "same_printing_occurrence": 1,
+          "ground_truth_url": "https://www.pokemon-card.com/card-search/details.php/card/47344/regu/all",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "Fighting type. Glare and fingers, held close before placement."
+        },
+        {
+          "id": "ja-heat-wave-arena-07",
+          "order": 7,
+          "language": "ja",
+          "start_s": 71.28,
+          "end_s": 75.18,
+          "expected_printing_id": "japanese/hot-wind-arena/003",
+          "expected_painting_id": "yanmega-ex-oi8v",
+          "card_number": "3/63",
+          "expected_name": "メガヤンマex",
+          "same_printing_occurrence": 1,
+          "ground_truth_url": "https://www.pokemon-card.com/card-search/details.php/card/47298/regu/all",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "Foil, substantial shifting glare and dark background behind it."
+        },
+        {
+          "id": "ja-heat-wave-arena-08",
+          "order": 8,
+          "language": "ja",
+          "start_s": 79.42,
+          "end_s": 81.36,
+          "expected_printing_id": "japanese/hot-wind-arena/015",
+          "expected_painting_id": "ethan-s-cyndaquil-k1ei",
+          "card_number": "15/63",
+          "expected_name": "ヒビキのヒノアラシ",
+          "same_printing_occurrence": 1,
+          "ground_truth_url": "https://www.pokemon-card.com/card-search/details.php/card/47310/regu/all",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "Moves in from left with brief clipping and glare then placed face up."
+        },
+        {
+          "id": "ja-heat-wave-arena-09",
+          "order": 9,
+          "language": "ja",
+          "start_s": 82.55,
+          "end_s": 84.16,
+          "expected_printing_id": "japanese/hot-wind-arena/007",
+          "expected_painting_id": "dwebble-u46o",
+          "card_number": "7/63",
+          "expected_name": "イシズマイ",
+          "same_printing_occurrence": 1,
+          "ground_truth_url": "https://www.pokemon-card.com/card-search/details.php/card/47302/regu/all",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "Front moves in from left and is initially cropped by source edge."
+        },
+        {
+          "id": "ja-heat-wave-arena-10",
+          "order": 10,
+          "language": "ja",
+          "start_s": 86.03,
+          "end_s": 87.61,
+          "expected_printing_id": "japanese/hot-wind-arena/042",
+          "expected_painting_id": "cynthia-s-gible-me9v",
+          "card_number": "42/63",
+          "expected_name": "シロナのフカマル",
+          "same_printing_occurrence": 1,
+          "ground_truth_url": "https://www.pokemon-card.com/card-search/details.php/card/47337/regu/all",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "Briefly held, then placed among earlier fronts. Segment ends before moving showcase."
+        }
+      ],
+      "excluded_intervals": [
+        {
+          "start_s": 37.0,
+          "end_s": 38.15,
+          "kind": "negative_card_back",
+          "description": "First front still being turned over."
+        },
+        {
+          "start_s": 40.9,
+          "end_s": 41.15,
+          "kind": "unreadable",
+          "description": "Flip of two overlapping fronts."
+        },
+        {
+          "start_s": 42.65,
+          "end_s": 42.94,
+          "kind": "unreadable",
+          "description": "Overlapping fronts."
+        },
+        {
+          "start_s": 44.42,
+          "end_s": 44.74,
+          "kind": "unreadable",
+          "description": "Fast transition."
+        },
+        {
+          "start_s": 49.93,
+          "end_s": 50.11,
+          "kind": "unreadable",
+          "description": "Change to Trainer item."
+        },
+        {
+          "start_s": 51.24,
+          "end_s": 55.0,
+          "kind": "same_physical_card",
+          "description": "Known first-pack fronts and editorial inter-pack sequence, no new front."
+        },
+        {
+          "start_s": 55.0,
+          "end_s": 64.83,
+          "kind": "negative_card_back",
+          "description": "Second wrapper and face-down sorting. The published camera angle changes here; no added cuts."
+        },
+        {
+          "start_s": 69.64,
+          "end_s": 71.28,
+          "kind": "same_physical_card",
+          "description": "Only previous Ogerpon lies on table before next card enters."
+        },
+        {
+          "start_s": 75.18,
+          "end_s": 79.42,
+          "kind": "same_physical_card",
+          "description": "The two prior fronts lie on the table while remaining cards face down."
+        },
+        {
+          "start_s": 81.36,
+          "end_s": 82.55,
+          "kind": "same_physical_card",
+          "description": "Prior new fronts remain laid out, no additional face."
+        },
+        {
+          "start_s": 84.16,
+          "end_s": 86.03,
+          "kind": "same_physical_card",
+          "description": "Previously introduced fronts arranged on table. No additional face."
+        }
+      ]
+    },
+    "zh-brave-stars-deck": {
+      "source_url": "https://rutube.ru/video/1eea6f4df05b62f7710998f865e4284b/",
+      "source_title": "Pokemon: Стартовый набор карт Покемон, Отважные Звёзды V cs5DC (Китайская версия)",
+      "source_author": "OluenRival",
+      "source_start_s": 285.15,
+      "source_end_s": 346.92,
+      "source_resolution": [
+        1920,
+        1080
+      ],
+      "source_frame_rate": "30/1",
+      "source_reuse": "URL not found in prior evaluation manifests/docs; Chinese file previously cached during source scouting only.",
+      "crop_xywh": [
+        230,
+        0,
+        1240,
+        1080
+      ],
+      "letterbox": {
+        "vertical_pad_each_side_px_approx": 326
+      },
+      "language": "zh-Hans",
+      "video": "media/zh-cs5dc.mp4",
+      "media_sha256": "57a35a8294480a5c93c55ba3eabea4d15379e805e945bcd8bbc0c30b1582f496",
+      "notes": "Fresh sealed CS5DC Starter Deck opening. Excerpt begins just before Shellos, then shows successive new titles and their fanned physical duplicates until Indeedee. Several active copies share a frame or re-enter; separately score repeated foreground presentations. This is a fixed-deck reveal rather than random booster contents.",
+      "samples": [
+        {
+          "id": "zh-brave-stars-deck-01",
+          "order": 1,
+          "language": "zh-Hans",
+          "start_s": 287.4,
+          "end_s": 290.4,
+          "expected_printing_id": "zh-hans/brave-stars-v-starter-deck/034",
+          "expected_painting_id": "shellos-mzd6",
+          "card_number": "34/153",
+          "expected_name": "无壳海兔",
+          "same_printing_occurrence": 1,
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/15831.html",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "Fronts are held and fanned; a single interval covers Shellos because identity of the leading duplicate cannot be timed reliably."
+        },
+        {
+          "id": "zh-brave-stars-deck-02",
+          "order": 2,
+          "language": "zh-Hans",
+          "start_s": 291.12,
+          "end_s": 297.57,
+          "expected_printing_id": "zh-hans/brave-stars-v-starter-deck/060",
+          "expected_painting_id": "machamp-v-ojok",
+          "card_number": "60/153",
+          "expected_name": "怪力V",
+          "same_printing_occurrence": 1,
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/15831.html",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "Glossy full-bleed face in hand, neighboring cards visible."
+        },
+        {
+          "id": "zh-brave-stars-deck-03",
+          "order": 3,
+          "language": "zh-Hans",
+          "start_s": 298.2,
+          "end_s": 298.96,
+          "expected_printing_id": "zh-hans/brave-stars-v-starter-deck/063",
+          "expected_painting_id": "gastrodon-0wd8",
+          "card_number": "63/153",
+          "expected_name": "海兔兽",
+          "same_printing_occurrence": 1,
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/15831.html",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "First exposed copy on left before second is separated to the right."
+        },
+        {
+          "id": "zh-brave-stars-deck-04",
+          "order": 4,
+          "language": "zh-Hans",
+          "start_s": 298.96,
+          "end_s": 301.5,
+          "expected_printing_id": "zh-hans/brave-stars-v-starter-deck/063",
+          "expected_painting_id": "gastrodon-0wd8",
+          "card_number": "63/153",
+          "expected_name": "海兔兽",
+          "same_printing_occurrence": 2,
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/15831.html",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "Second physical copy in the foreground on the right, with first still in left hand."
+        },
+        {
+          "id": "zh-brave-stars-deck-05",
+          "order": 5,
+          "language": "zh-Hans",
+          "start_s": 305.89,
+          "end_s": 307.1,
+          "expected_printing_id": "zh-hans/brave-stars-v-starter-deck/070",
+          "expected_painting_id": "landorus-qrvv",
+          "card_number": "70/153",
+          "expected_name": "土地云",
+          "same_printing_occurrence": 1,
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/15831.html",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "The first single stable foreground Landorus, then next card appears behind."
+        },
+        {
+          "id": "zh-brave-stars-deck-06",
+          "order": 6,
+          "language": "zh-Hans",
+          "start_s": 307.1,
+          "end_s": 307.88,
+          "expected_printing_id": "zh-hans/brave-stars-v-starter-deck/072",
+          "expected_painting_id": "rolycoly-x8gp",
+          "card_number": "72/153",
+          "expected_name": "小炭仔",
+          "same_printing_occurrence": 1,
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/15831.html",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "First exposed physical copy, while Landorus is put down behind it."
+        },
+        {
+          "id": "zh-brave-stars-deck-07",
+          "order": 7,
+          "language": "zh-Hans",
+          "start_s": 307.88,
+          "end_s": 311.14,
+          "expected_printing_id": "zh-hans/brave-stars-v-starter-deck/072",
+          "expected_painting_id": "rolycoly-x8gp",
+          "card_number": "72/153",
+          "expected_name": "小炭仔",
+          "same_printing_occurrence": 2,
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/15831.html",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "Second physical copy extended to the right while first remains visible at left."
+        },
+        {
+          "id": "zh-brave-stars-deck-08",
+          "order": 8,
+          "language": "zh-Hans",
+          "start_s": 311.61,
+          "end_s": 312.51,
+          "expected_printing_id": "zh-hans/brave-stars-v-starter-deck/073",
+          "expected_painting_id": "carkol-0lt2",
+          "card_number": "73/153",
+          "expected_name": "大炭车",
+          "same_printing_occurrence": 1,
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/15831.html",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "First exposed physical copy in left grip; collector number near lower left."
+        },
+        {
+          "id": "zh-brave-stars-deck-09",
+          "order": 9,
+          "language": "zh-Hans",
+          "start_s": 312.51,
+          "end_s": 319.79,
+          "expected_printing_id": "zh-hans/brave-stars-v-starter-deck/073",
+          "expected_painting_id": "carkol-0lt2",
+          "card_number": "73/153",
+          "expected_name": "大炭车",
+          "same_printing_occurrence": 2,
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/15831.html",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "Second copy extended to right while another remains behind. Some reshuffling of the same distinct printing in the rest of the window."
+        },
+        {
+          "id": "zh-brave-stars-deck-10",
+          "order": 10,
+          "language": "zh-Hans",
+          "start_s": 320.36,
+          "end_s": 320.96,
+          "expected_printing_id": "zh-hans/brave-stars-v-starter-deck/074",
+          "expected_painting_id": "coalossal-bf4q",
+          "card_number": "74/153",
+          "expected_name": "巨炭山",
+          "same_printing_occurrence": 1,
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/15831.html",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "First foreground copy, previously dealt cards at the right."
+        },
+        {
+          "id": "zh-brave-stars-deck-11",
+          "order": 11,
+          "language": "zh-Hans",
+          "start_s": 320.96,
+          "end_s": 330.6,
+          "expected_printing_id": "zh-hans/brave-stars-v-starter-deck/074",
+          "expected_painting_id": "coalossal-bf4q",
+          "card_number": "74/153",
+          "expected_name": "巨炭山",
+          "same_printing_occurrence": 2,
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/15831.html",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "Second copy exposed in right hand, other one remains seen at left, then copied fronts are re-fanned with glare."
+        },
+        {
+          "id": "zh-brave-stars-deck-12",
+          "order": 12,
+          "language": "zh-Hans",
+          "start_s": 337.75,
+          "end_s": 346.92,
+          "expected_printing_id": "zh-hans/brave-stars-v-starter-deck/110",
+          "expected_painting_id": "indeedee-aq3x",
+          "card_number": "110/153",
+          "expected_name": "爱管侍",
+          "same_printing_occurrence": 1,
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/15831.html",
+          "ground_truth": "Physical name, illustration and product identification from source video, matched to official reference and the indexed catalog. In some low-resolution or glare frames the printed number is not discernible; neighboring frames establish the continuous face identity. Chinese official product page covers set, exact number additionally verified in the physical sequence and CardCorpus.",
+          "condition": "Foreground held vertically, then lowered in front of trainer stack. Segment stops before next card is moved into foreground."
+        }
+      ],
+      "excluded_intervals": [
+        {
+          "start_s": 285.15,
+          "end_s": 287.4,
+          "kind": "negative_card_back",
+          "description": "Presenter handles the deck face down before turning the Shellos group."
+        },
+        {
+          "start_s": 290.4,
+          "end_s": 291.12,
+          "kind": "unreadable",
+          "description": "Multiple moving cards as Machamp V arrives."
+        },
+        {
+          "start_s": 297.57,
+          "end_s": 298.2,
+          "kind": "unreadable",
+          "description": "Machamp moves out of active area, Gastrodon group behind."
+        },
+        {
+          "start_s": 301.5,
+          "end_s": 305.89,
+          "kind": "same_physical_card",
+          "description": "Previously introduced Gastrodon copies return to foreground while Landorus is only partially shown to the left."
+        },
+        {
+          "start_s": 311.14,
+          "end_s": 311.61,
+          "kind": "unreadable",
+          "description": "Rolycoly moves away under glare, change to Carkol."
+        },
+        {
+          "start_s": 319.79,
+          "end_s": 320.36,
+          "kind": "unreadable",
+          "description": "Carkol copies move away, Coalossal partly occluded."
+        },
+        {
+          "start_s": 330.6,
+          "end_s": 337.75,
+          "kind": "same_physical_card",
+          "description": "Earlier Coalossal and Carkol re-handled. Next Indeedee has appeared at edge only, with overlapping cards."
+        }
+      ]
+    }
+  }
+}

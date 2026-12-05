@@ -1,0 +1,930 @@
+{
+  "manifest_sha256": "1ba170cdeb674d7f27dec0430c280fa8d99b28f59d89f5049292dd9d706d8694",
+  "physical_presentations": 34,
+  "trials": {
+    "A1": {
+      "languages": {
+        "en": {
+          "presentations": 12,
+          "unique_printings": 10,
+          "strict": {
+            "art_only": 8,
+            "no_add": 4
+          },
+          "reviewed": {
+            "art_only": 9,
+            "no_add": 3
+          },
+          "windows_without_request": 0,
+          "sqlite_writes": 9,
+          "wrong_writes": 0,
+          "unassigned_writes": 0,
+          "visually_verified_outside_manifest": 0,
+          "background_writes": 0,
+          "late_mutations": 0,
+          "strict_wrong_writes": 0,
+          "strict_duplicates_in_windows": 0,
+          "reviewed_duplicates_in_windows": 0,
+          "strict_exact_save_ms": null,
+          "http_in_window_ms": {
+            "n": 25,
+            "p50": 886,
+            "p95": 1232
+          }
+        },
+        "ja": {
+          "presentations": 10,
+          "unique_printings": 10,
+          "strict": {
+            "no_add": 3,
+            "exact": 3,
+            "art_only": 4
+          },
+          "reviewed": {
+            "no_add": 2,
+            "exact": 4,
+            "art_only": 4
+          },
+          "windows_without_request": 0,
+          "sqlite_writes": 8,
+          "wrong_writes": 0,
+          "unassigned_writes": 0,
+          "visually_verified_outside_manifest": 0,
+          "background_writes": 0,
+          "late_mutations": 0,
+          "strict_wrong_writes": 0,
+          "strict_duplicates_in_windows": 0,
+          "reviewed_duplicates_in_windows": 0,
+          "strict_exact_save_ms": {
+            "n": 3,
+            "p50": 1745,
+            "p95": 1846
+          },
+          "http_in_window_ms": {
+            "n": 29,
+            "p50": 902,
+            "p95": 2127
+          }
+        },
+        "zh-Hans": {
+          "presentations": 12,
+          "unique_printings": 8,
+          "strict": {
+            "art_only": 5,
+            "no_add": 5,
+            "exact": 2
+          },
+          "reviewed": {
+            "art_only": 5,
+            "exact": 3,
+            "no_add": 4
+          },
+          "windows_without_request": 0,
+          "sqlite_writes": 8,
+          "wrong_writes": 0,
+          "unassigned_writes": 0,
+          "visually_verified_outside_manifest": 0,
+          "background_writes": 0,
+          "late_mutations": 2,
+          "strict_wrong_writes": 0,
+          "strict_duplicates_in_windows": 0,
+          "reviewed_duplicates_in_windows": 0,
+          "strict_exact_save_ms": {
+            "n": 2,
+            "p50": 1902.5,
+            "p95": 2367
+          },
+          "http_in_window_ms": {
+            "n": 45,
+            "p50": 994,
+            "p95": 1849
+          }
+        }
+      },
+      "total": {
+        "presentations": 34,
+        "unique_printings": 28,
+        "strict": {
+          "art_only": 17,
+          "no_add": 12,
+          "exact": 5
+        },
+        "reviewed": {
+          "art_only": 18,
+          "no_add": 9,
+          "exact": 7
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 25,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "background_writes": 0,
+        "late_mutations": 2,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_exact_save_ms": {
+          "n": 5,
+          "p50": 1745,
+          "p95": 2367
+        },
+        "http_in_window_ms": {
+          "n": 99,
+          "p50": 931,
+          "p95": 1849
+        }
+      },
+      "diagnosis": {
+        "en": {
+          "edition_unconfirmed": 9,
+          "correct_first_candidate_no_copy": 3
+        },
+        "ja": {
+          "no_identified_candidate": 1,
+          "edition_recorded": 4,
+          "edition_unconfirmed": 4,
+          "multiple_cards_in_view": 1
+        },
+        "zh-Hans": {
+          "edition_unconfirmed": 5,
+          "edition_recorded": 3,
+          "other_first_candidate": 1,
+          "multiple_cards_in_view": 1,
+          "correct_reply_no_separate_copy": 1,
+          "correct_first_candidate_no_copy": 1
+        }
+      }
+    },
+    "B1": {
+      "languages": {
+        "en": {
+          "presentations": 12,
+          "unique_printings": 10,
+          "strict": {
+            "art_only": 6,
+            "no_add": 6
+          },
+          "reviewed": {
+            "art_only": 9,
+            "no_add": 3
+          },
+          "windows_without_request": 0,
+          "sqlite_writes": 9,
+          "wrong_writes": 0,
+          "unassigned_writes": 0,
+          "visually_verified_outside_manifest": 0,
+          "background_writes": 0,
+          "late_mutations": 0,
+          "strict_wrong_writes": 0,
+          "strict_duplicates_in_windows": 0,
+          "reviewed_duplicates_in_windows": 0,
+          "strict_exact_save_ms": null,
+          "http_in_window_ms": {
+            "n": 22,
+            "p50": 894.0,
+            "p95": 1371
+          }
+        },
+        "ja": {
+          "presentations": 10,
+          "unique_printings": 10,
+          "strict": {
+            "no_add": 4,
+            "exact": 5,
+            "art_only": 1
+          },
+          "reviewed": {
+            "no_add": 4,
+            "exact": 5,
+            "art_only": 1
+          },
+          "windows_without_request": 0,
+          "sqlite_writes": 6,
+          "wrong_writes": 0,
+          "unassigned_writes": 0,
+          "visually_verified_outside_manifest": 0,
+          "background_writes": 0,
+          "late_mutations": 0,
+          "strict_wrong_writes": 0,
+          "strict_duplicates_in_windows": 0,
+          "reviewed_duplicates_in_windows": 0,
+          "strict_exact_save_ms": {
+            "n": 5,
+            "p50": 1429,
+            "p95": 5120
+          },
+          "http_in_window_ms": {
+            "n": 26,
+            "p50": 1028.0,
+            "p95": 2102
+          }
+        },
+        "zh-Hans": {
+          "presentations": 12,
+          "unique_printings": 8,
+          "strict": {
+            "no_add": 7,
+            "art_only": 2,
+            "exact": 3
+          },
+          "reviewed": {
+            "art_only": 3,
+            "exact": 4,
+            "no_add": 5
+          },
+          "windows_without_request": 1,
+          "sqlite_writes": 7,
+          "wrong_writes": 0,
+          "unassigned_writes": 0,
+          "visually_verified_outside_manifest": 0,
+          "background_writes": 0,
+          "late_mutations": 1,
+          "strict_wrong_writes": 0,
+          "strict_duplicates_in_windows": 0,
+          "reviewed_duplicates_in_windows": 0,
+          "strict_exact_save_ms": {
+            "n": 3,
+            "p50": 2882,
+            "p95": 8393
+          },
+          "http_in_window_ms": {
+            "n": 49,
+            "p50": 906,
+            "p95": 1517
+          }
+        }
+      },
+      "total": {
+        "presentations": 34,
+        "unique_printings": 28,
+        "strict": {
+          "art_only": 9,
+          "no_add": 17,
+          "exact": 8
+        },
+        "reviewed": {
+          "art_only": 13,
+          "no_add": 12,
+          "exact": 9
+        },
+        "windows_without_request": 1,
+        "sqlite_writes": 22,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "background_writes": 0,
+        "late_mutations": 1,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_exact_save_ms": {
+          "n": 8,
+          "p50": 2224.5,
+          "p95": 8393
+        },
+        "http_in_window_ms": {
+          "n": 97,
+          "p50": 923,
+          "p95": 1517
+        }
+      },
+      "diagnosis": {
+        "en": {
+          "edition_unconfirmed": 9,
+          "correct_first_candidate_no_copy": 3
+        },
+        "ja": {
+          "correct_first_candidate_no_copy": 2,
+          "edition_recorded": 5,
+          "edition_unconfirmed": 1,
+          "other_first_candidate": 1,
+          "multiple_cards_in_view": 1
+        },
+        "zh-Hans": {
+          "edition_unconfirmed": 3,
+          "edition_recorded": 4,
+          "no_request_in_window": 1,
+          "multiple_cards_in_view": 3,
+          "correct_reply_no_separate_copy": 1
+        }
+      }
+    },
+    "B2": {
+      "languages": {
+        "en": {
+          "presentations": 12,
+          "unique_printings": 10,
+          "strict": {
+            "art_only": 9,
+            "no_add": 3
+          },
+          "reviewed": {
+            "art_only": 9,
+            "no_add": 3
+          },
+          "windows_without_request": 0,
+          "sqlite_writes": 9,
+          "wrong_writes": 0,
+          "unassigned_writes": 0,
+          "visually_verified_outside_manifest": 0,
+          "background_writes": 0,
+          "late_mutations": 0,
+          "strict_wrong_writes": 0,
+          "strict_duplicates_in_windows": 0,
+          "reviewed_duplicates_in_windows": 0,
+          "strict_exact_save_ms": null,
+          "http_in_window_ms": {
+            "n": 27,
+            "p50": 891,
+            "p95": 1101
+          }
+        },
+        "ja": {
+          "presentations": 10,
+          "unique_printings": 10,
+          "strict": {
+            "no_add": 3,
+            "exact": 5,
+            "art_only": 2
+          },
+          "reviewed": {
+            "no_add": 3,
+            "exact": 5,
+            "art_only": 2
+          },
+          "windows_without_request": 0,
+          "sqlite_writes": 7,
+          "wrong_writes": 0,
+          "unassigned_writes": 0,
+          "visually_verified_outside_manifest": 0,
+          "background_writes": 0,
+          "late_mutations": 0,
+          "strict_wrong_writes": 0,
+          "strict_duplicates_in_windows": 0,
+          "reviewed_duplicates_in_windows": 0,
+          "strict_exact_save_ms": {
+            "n": 5,
+            "p50": 1249,
+            "p95": 1747
+          },
+          "http_in_window_ms": {
+            "n": 29,
+            "p50": 920,
+            "p95": 1857
+          }
+        },
+        "zh-Hans": {
+          "presentations": 12,
+          "unique_printings": 8,
+          "strict": {
+            "exact": 4,
+            "no_add": 5,
+            "art_only": 3
+          },
+          "reviewed": {
+            "exact": 4,
+            "no_add": 5,
+            "art_only": 3
+          },
+          "windows_without_request": 1,
+          "sqlite_writes": 7,
+          "wrong_writes": 0,
+          "unassigned_writes": 0,
+          "visually_verified_outside_manifest": 0,
+          "background_writes": 0,
+          "late_mutations": 1,
+          "strict_wrong_writes": 0,
+          "strict_duplicates_in_windows": 0,
+          "reviewed_duplicates_in_windows": 0,
+          "strict_exact_save_ms": {
+            "n": 4,
+            "p50": 2749.0,
+            "p95": 4108
+          },
+          "http_in_window_ms": {
+            "n": 50,
+            "p50": 912.0,
+            "p95": 1675
+          }
+        }
+      },
+      "total": {
+        "presentations": 34,
+        "unique_printings": 28,
+        "strict": {
+          "art_only": 14,
+          "no_add": 11,
+          "exact": 9
+        },
+        "reviewed": {
+          "art_only": 14,
+          "no_add": 11,
+          "exact": 9
+        },
+        "windows_without_request": 1,
+        "sqlite_writes": 23,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "background_writes": 0,
+        "late_mutations": 1,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_exact_save_ms": {
+          "n": 9,
+          "p50": 1525,
+          "p95": 4108
+        },
+        "http_in_window_ms": {
+          "n": 106,
+          "p50": 903.5,
+          "p95": 1659
+        }
+      },
+      "diagnosis": {
+        "en": {
+          "edition_unconfirmed": 9,
+          "correct_first_candidate_no_copy": 3
+        },
+        "ja": {
+          "correct_first_candidate_no_copy": 1,
+          "edition_recorded": 5,
+          "edition_unconfirmed": 2,
+          "other_first_candidate": 1,
+          "multiple_cards_in_view": 1
+        },
+        "zh-Hans": {
+          "edition_recorded": 4,
+          "other_first_candidate": 1,
+          "edition_unconfirmed": 3,
+          "no_request_in_window": 1,
+          "multiple_cards_in_view": 2,
+          "correct_reply_no_separate_copy": 1
+        }
+      }
+    },
+    "A2": {
+      "languages": {
+        "en": {
+          "presentations": 12,
+          "unique_printings": 10,
+          "strict": {
+            "art_only": 9,
+            "no_add": 3
+          },
+          "reviewed": {
+            "art_only": 9,
+            "no_add": 3
+          },
+          "windows_without_request": 0,
+          "sqlite_writes": 9,
+          "wrong_writes": 0,
+          "unassigned_writes": 0,
+          "visually_verified_outside_manifest": 0,
+          "background_writes": 0,
+          "late_mutations": 0,
+          "strict_wrong_writes": 0,
+          "strict_duplicates_in_windows": 0,
+          "reviewed_duplicates_in_windows": 0,
+          "strict_exact_save_ms": null,
+          "http_in_window_ms": {
+            "n": 27,
+            "p50": 920,
+            "p95": 1221
+          }
+        },
+        "ja": {
+          "presentations": 10,
+          "unique_printings": 10,
+          "strict": {
+            "art_only": 4,
+            "no_add": 3,
+            "exact": 3
+          },
+          "reviewed": {
+            "art_only": 4,
+            "no_add": 3,
+            "exact": 3
+          },
+          "windows_without_request": 0,
+          "sqlite_writes": 8,
+          "wrong_writes": 0,
+          "unassigned_writes": 0,
+          "visually_verified_outside_manifest": 0,
+          "background_writes": 0,
+          "late_mutations": 0,
+          "strict_wrong_writes": 0,
+          "strict_duplicates_in_windows": 0,
+          "reviewed_duplicates_in_windows": 1,
+          "strict_exact_save_ms": {
+            "n": 3,
+            "p50": 1198,
+            "p95": 1686
+          },
+          "http_in_window_ms": {
+            "n": 28,
+            "p50": 984.5,
+            "p95": 2118
+          }
+        },
+        "zh-Hans": {
+          "presentations": 12,
+          "unique_printings": 8,
+          "strict": {
+            "no_add": 7,
+            "art_only": 1,
+            "exact": 4
+          },
+          "reviewed": {
+            "exact": 6,
+            "no_add": 5,
+            "art_only": 1
+          },
+          "windows_without_request": 3,
+          "sqlite_writes": 7,
+          "wrong_writes": 0,
+          "unassigned_writes": 0,
+          "visually_verified_outside_manifest": 0,
+          "background_writes": 0,
+          "late_mutations": 0,
+          "strict_wrong_writes": 0,
+          "strict_duplicates_in_windows": 0,
+          "reviewed_duplicates_in_windows": 0,
+          "strict_exact_save_ms": {
+            "n": 4,
+            "p50": 3776.5,
+            "p95": 8476
+          },
+          "http_in_window_ms": {
+            "n": 47,
+            "p50": 888,
+            "p95": 1420
+          }
+        }
+      },
+      "total": {
+        "presentations": 34,
+        "unique_printings": 28,
+        "strict": {
+          "art_only": 14,
+          "no_add": 13,
+          "exact": 7
+        },
+        "reviewed": {
+          "art_only": 14,
+          "no_add": 11,
+          "exact": 9
+        },
+        "windows_without_request": 3,
+        "sqlite_writes": 24,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "background_writes": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 1,
+        "strict_exact_save_ms": {
+          "n": 7,
+          "p50": 1686,
+          "p95": 8476
+        },
+        "http_in_window_ms": {
+          "n": 102,
+          "p50": 901.5,
+          "p95": 1434
+        }
+      },
+      "diagnosis": {
+        "en": {
+          "edition_unconfirmed": 9,
+          "correct_first_candidate_no_copy": 3
+        },
+        "ja": {
+          "edition_unconfirmed": 4,
+          "correct_first_candidate_no_copy": 2,
+          "edition_recorded": 3,
+          "other_first_candidate": 1
+        },
+        "zh-Hans": {
+          "edition_recorded": 6,
+          "no_request_in_window": 3,
+          "edition_unconfirmed": 1,
+          "multiple_cards_in_view": 2
+        }
+      }
+    },
+    "C1": {
+      "languages": {
+        "en": {
+          "presentations": 12,
+          "unique_printings": 10,
+          "strict": {
+            "art_only": 9,
+            "no_add": 3
+          },
+          "reviewed": {
+            "art_only": 9,
+            "no_add": 3
+          },
+          "windows_without_request": 1,
+          "sqlite_writes": 9,
+          "wrong_writes": 0,
+          "unassigned_writes": 0,
+          "visually_verified_outside_manifest": 0,
+          "background_writes": 0,
+          "late_mutations": 0,
+          "strict_wrong_writes": 0,
+          "strict_duplicates_in_windows": 0,
+          "reviewed_duplicates_in_windows": 0,
+          "strict_exact_save_ms": null,
+          "http_in_window_ms": {
+            "n": 19,
+            "p50": 962,
+            "p95": 1496
+          }
+        },
+        "ja": {
+          "presentations": 10,
+          "unique_printings": 10,
+          "strict": {
+            "no_add": 3,
+            "exact": 5,
+            "art_only": 2
+          },
+          "reviewed": {
+            "no_add": 3,
+            "exact": 5,
+            "art_only": 2
+          },
+          "windows_without_request": 0,
+          "sqlite_writes": 7,
+          "wrong_writes": 0,
+          "unassigned_writes": 0,
+          "visually_verified_outside_manifest": 0,
+          "background_writes": 0,
+          "late_mutations": 0,
+          "strict_wrong_writes": 0,
+          "strict_duplicates_in_windows": 0,
+          "reviewed_duplicates_in_windows": 0,
+          "strict_exact_save_ms": {
+            "n": 5,
+            "p50": 1168,
+            "p95": 3029
+          },
+          "http_in_window_ms": {
+            "n": 34,
+            "p50": 784.0,
+            "p95": 1604
+          }
+        },
+        "zh-Hans": {
+          "presentations": 12,
+          "unique_printings": 8,
+          "strict": {
+            "art_only": 2,
+            "no_add": 8,
+            "exact": 2
+          },
+          "reviewed": {
+            "art_only": 3,
+            "exact": 3,
+            "no_add": 6
+          },
+          "windows_without_request": 1,
+          "sqlite_writes": 8,
+          "wrong_writes": 0,
+          "unassigned_writes": 0,
+          "visually_verified_outside_manifest": 1,
+          "background_writes": 1,
+          "late_mutations": 1,
+          "strict_wrong_writes": 0,
+          "strict_duplicates_in_windows": 0,
+          "reviewed_duplicates_in_windows": 0,
+          "strict_exact_save_ms": {
+            "n": 2,
+            "p50": 1939.5,
+            "p95": 2444
+          },
+          "http_in_window_ms": {
+            "n": 49,
+            "p50": 908,
+            "p95": 1547
+          }
+        }
+      },
+      "total": {
+        "presentations": 34,
+        "unique_printings": 28,
+        "strict": {
+          "art_only": 13,
+          "no_add": 14,
+          "exact": 7
+        },
+        "reviewed": {
+          "art_only": 14,
+          "no_add": 12,
+          "exact": 8
+        },
+        "windows_without_request": 2,
+        "sqlite_writes": 24,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 1,
+        "background_writes": 1,
+        "late_mutations": 1,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_exact_save_ms": {
+          "n": 7,
+          "p50": 1435,
+          "p95": 3029
+        },
+        "http_in_window_ms": {
+          "n": 102,
+          "p50": 925.0,
+          "p95": 1522
+        }
+      },
+      "diagnosis": {
+        "en": {
+          "edition_unconfirmed": 9,
+          "no_request_in_window": 1,
+          "correct_first_candidate_no_copy": 2
+        },
+        "ja": {
+          "correct_first_candidate_no_copy": 1,
+          "edition_recorded": 5,
+          "edition_unconfirmed": 2,
+          "other_first_candidate": 1,
+          "multiple_cards_in_view": 1
+        },
+        "zh-Hans": {
+          "edition_unconfirmed": 3,
+          "edition_recorded": 3,
+          "other_first_candidate": 2,
+          "multiple_cards_in_view": 2,
+          "correct_reply_no_separate_copy": 1,
+          "correct_first_candidate_no_copy": 1
+        }
+      }
+    },
+    "C2": {
+      "languages": {
+        "en": {
+          "presentations": 12,
+          "unique_printings": 10,
+          "strict": {
+            "art_only": 9,
+            "no_add": 3
+          },
+          "reviewed": {
+            "art_only": 10,
+            "no_add": 2
+          },
+          "windows_without_request": 0,
+          "sqlite_writes": 10,
+          "wrong_writes": 0,
+          "unassigned_writes": 0,
+          "visually_verified_outside_manifest": 0,
+          "background_writes": 0,
+          "late_mutations": 0,
+          "strict_wrong_writes": 0,
+          "strict_duplicates_in_windows": 0,
+          "reviewed_duplicates_in_windows": 0,
+          "strict_exact_save_ms": null,
+          "http_in_window_ms": {
+            "n": 27,
+            "p50": 904,
+            "p95": 1038
+          }
+        },
+        "ja": {
+          "presentations": 10,
+          "unique_printings": 10,
+          "strict": {
+            "no_add": 3,
+            "exact": 6,
+            "art_only": 1
+          },
+          "reviewed": {
+            "no_add": 3,
+            "exact": 6,
+            "art_only": 1
+          },
+          "windows_without_request": 0,
+          "sqlite_writes": 8,
+          "wrong_writes": 0,
+          "unassigned_writes": 0,
+          "visually_verified_outside_manifest": 0,
+          "background_writes": 0,
+          "late_mutations": 0,
+          "strict_wrong_writes": 0,
+          "strict_duplicates_in_windows": 0,
+          "reviewed_duplicates_in_windows": 1,
+          "strict_exact_save_ms": {
+            "n": 6,
+            "p50": 1414.5,
+            "p95": 4859
+          },
+          "http_in_window_ms": {
+            "n": 27,
+            "p50": 974,
+            "p95": 1190
+          }
+        },
+        "zh-Hans": {
+          "presentations": 12,
+          "unique_printings": 8,
+          "strict": {
+            "art_only": 4,
+            "exact": 3,
+            "no_add": 5
+          },
+          "reviewed": {
+            "art_only": 4,
+            "exact": 3,
+            "no_add": 5
+          },
+          "windows_without_request": 1,
+          "sqlite_writes": 7,
+          "wrong_writes": 0,
+          "unassigned_writes": 0,
+          "visually_verified_outside_manifest": 0,
+          "background_writes": 0,
+          "late_mutations": 1,
+          "strict_wrong_writes": 0,
+          "strict_duplicates_in_windows": 0,
+          "reviewed_duplicates_in_windows": 0,
+          "strict_exact_save_ms": {
+            "n": 3,
+            "p50": 2345,
+            "p95": 2436
+          },
+          "http_in_window_ms": {
+            "n": 49,
+            "p50": 781,
+            "p95": 1492
+          }
+        }
+      },
+      "total": {
+        "presentations": 34,
+        "unique_printings": 28,
+        "strict": {
+          "art_only": 14,
+          "no_add": 11,
+          "exact": 9
+        },
+        "reviewed": {
+          "art_only": 15,
+          "no_add": 10,
+          "exact": 9
+        },
+        "windows_without_request": 1,
+        "sqlite_writes": 25,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "background_writes": 0,
+        "late_mutations": 1,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 1,
+        "strict_exact_save_ms": {
+          "n": 9,
+          "p50": 1433,
+          "p95": 4859
+        },
+        "http_in_window_ms": {
+          "n": 103,
+          "p50": 904,
+          "p95": 1440
+        }
+      },
+      "diagnosis": {
+        "en": {
+          "edition_unconfirmed": 10,
+          "correct_first_candidate_no_copy": 2
+        },
+        "ja": {
+          "correct_first_candidate_no_copy": 1,
+          "edition_recorded": 6,
+          "edition_unconfirmed": 1,
+          "multiple_cards_in_view": 2
+        },
+        "zh-Hans": {
+          "edition_unconfirmed": 4,
+          "edition_recorded": 3,
+          "no_request_in_window": 1,
+          "multiple_cards_in_view": 3,
+          "correct_reply_no_separate_copy": 1
+        }
+      }
+    }
+  }
+}

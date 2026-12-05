@@ -4,7 +4,7 @@ import { Camera, Download, ScanLine } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { api } from "@/lib/client.mjs";
 import { createCamera } from "./camera.mjs";
-import { CardThumb, SearchDialog, langName, languages } from "./CardPicker.jsx";
+import { CardDescription, CardThumb, SearchDialog, languages } from "../CardPicker.jsx";
 import "./scanner.css";
 
 const supported = new Set(languages.map(([code]) => code));
@@ -330,12 +330,7 @@ export default function Measure() {
               {card && (
                 <div className="scanner-latest-card">
                   <CardThumb card={card} key={card.printing_id} />
-                  <div>
-                    <strong>{card.name}</strong>
-                    <small>
-                      {langName(card.language)} · {card.set_name} {card.number}
-                    </small>
-                  </div>
+                  <CardDescription card={card} />
                 </div>
               )}
               <p className="scanner-small">

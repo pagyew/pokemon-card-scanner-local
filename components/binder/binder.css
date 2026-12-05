@@ -1,0 +1,299 @@
+.binder-workspace {
+  container: binder / inline-size;
+  gap: var(--k-space-6);
+}
+
+.binder-workspace .binder-notice:empty {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.binder-settings {
+  min-width: 0;
+  border: 1px solid var(--k-line);
+  border-radius: 12px;
+  background: var(--k-paper);
+}
+
+.binder-settings > summary {
+  display: flex;
+  min-block-size: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--k-space-4);
+  padding: var(--k-space-3) var(--k-space-4);
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+}
+
+.binder-settings > summary::-webkit-details-marker {
+  display: none;
+}
+
+.binder-settings > summary svg {
+  flex: 0 0 auto;
+}
+
+.binder-settings[open] > summary svg {
+  transform: rotate(180deg);
+}
+
+.binder-editor {
+  display: grid;
+  gap: var(--k-space-6);
+  padding: 0 var(--k-space-4) var(--k-space-4);
+}
+
+.binder-order {
+  width: min(100%, 24rem);
+}
+
+.binder-order-help {
+  margin-block-start: var(--k-space-2);
+  color: var(--k-muted);
+  font-size: 0.875rem;
+}
+
+.binder-configs {
+  display: grid;
+  gap: var(--k-space-6);
+}
+
+.binder-config {
+  padding: 0;
+  border: 0;
+}
+
+.binder-workspace .binder-config > legend {
+  margin-block-end: var(--k-space-2);
+  padding: 0;
+  font-size: 1.12rem;
+  font-weight: 680;
+}
+
+.binder-config-body {
+  display: grid;
+  gap: var(--k-space-4);
+  min-width: 0;
+  padding: var(--k-space-4);
+  border-radius: var(--k-radius);
+  background: var(--k-soft);
+}
+
+.binder-config-body > .binder-field {
+  width: min(100%, 32rem);
+}
+
+.binder-workspace .binder-field {
+  display: grid;
+  gap: var(--k-space-2);
+  min-width: 0;
+  margin: 0;
+  grid-template-rows: 1fr auto;
+}
+
+.binder-workspace .binder-field .label {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.binder-workspace .binder-editor :is(input, select) {
+  font-size: 1rem;
+  background: var(--k-paper);
+}
+
+.binder-dimensions,
+.binder-paired-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--k-space-4);
+}
+
+.binder-dimensions {
+  gap: var(--k-space-6);
+}
+
+.binder-workspace .binder-dimensions legend {
+  margin-block-end: var(--k-space-2);
+  padding: 0;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.binder-paired-fields > .card-desk-field {
+  grid-template-rows: 1fr auto;
+  gap: var(--k-space-2);
+}
+
+.binder-config-footer,
+.binder-editor-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--k-space-3);
+}
+
+.binder-config-footer p {
+  color: var(--k-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.binder-config-footer p strong {
+  margin-inline-start: var(--k-space-1);
+  color: var(--k-ink);
+}
+
+.binder-editor :is(.button, .select),
+.binder-workspace .album-toolbar :is(.button, .select) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.binder-editor .button,
+.binder-workspace .album-toolbar .button {
+  gap: var(--k-space-2);
+  height: auto;
+  white-space: normal;
+  text-align: center;
+}
+
+.binder-editor .button svg {
+  flex: 0 0 auto;
+}
+
+.binder-workspace .album-pocket-art {
+  position: relative;
+  place-items: center;
+}
+
+.binder-pocket-placeholder {
+  position: absolute;
+  color: var(--k-muted);
+}
+
+.binder-workspace .album-pocket-art img {
+  position: relative;
+  background: var(--k-soft);
+}
+
+.binder-workspace .album-pocket button {
+  min-block-size: 44px;
+  text-align: start;
+}
+
+.binder-workspace .album-pocket-reserved button {
+  background: var(--k-soft);
+  border-style: solid;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.binder-workspace .album-overflow li + li {
+  margin-block-start: var(--k-space-2);
+}
+
+.binder-workspace .album-overflow small {
+  display: block;
+  color: var(--k-muted);
+}
+
+@container binder (max-width: 47rem) {
+  .binder-workspace .album-toolbar {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+  }
+
+  .binder-workspace .album-book-heading {
+    grid-column: 1 / -1;
+  }
+}
+
+@container binder (max-width: 37rem) {
+  .binder-dimensions {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--k-space-4);
+  }
+
+  .binder-workspace .album-facing {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .binder-workspace .album-facing .album-pocket-label {
+    display: none;
+  }
+  .binder-workspace .album-facing .album-page header {
+    padding: 2px;
+    gap: 0;
+  }
+  .binder-workspace .album-facing .album-page header span {
+    display: none;
+  }
+  .binder-workspace .album-facing .album-page header h2 {
+    max-inline-size: 100%;
+    font-size: min(var(--k-caption, 0.75rem), 7cqi);
+    overflow-wrap: anywhere;
+  }
+  .binder-workspace .album-facing .album-pocket-empty button {
+    font-size: 0.72rem;
+    overflow-wrap: anywhere;
+    line-height: 1.13;
+  }
+  .binder-workspace .album-facing .album-pockets {
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  }
+  .binder-workspace .album-facing .album-page {
+    padding: 0.2rem;
+  }
+  .binder-workspace .album-facing .album-pocket-scroll {
+    overflow: visible;
+  }
+}
+
+@container binder (max-width: 22rem) {
+  .binder-workspace .album-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .binder-editor-actions .button,
+  .binder-workspace .album-toolbar .button {
+    width: 100%;
+  }
+
+  .binder-paired-fields {
+    gap: var(--k-space-3);
+  }
+}
+
+.binder-spread-scroll {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  padding-block: 4px 14px;
+}
+.binder-spread-scroll .album-spread {
+  min-width: 0;
+}
+.binder-spread-scroll[role="region"] .album-spread {
+  min-width: calc(var(--spread-columns) * 2.45rem + 0.8rem);
+}
+.binder-workspace .album-book {
+  grid-template-columns: minmax(0, 1fr);
+}
+.binder-workspace .album-book :is(.button, summary) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.binder-workspace .album-book :is(.album-turnbar > *, .select, select) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.binder-workspace .album-book-heading h2 {
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}

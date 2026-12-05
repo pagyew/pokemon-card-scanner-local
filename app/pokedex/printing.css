@@ -1,0 +1,26 @@
+.dex-printing-picker {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.dex-printing-picker > .buttons {
+  margin-bottom: 0;
+}
+
+.dex-printing-picker > .buttons .button[aria-pressed="true"] {
+  font-weight: 600;
+  color: var(--k-ink);
+  border-color: currentColor;
+}
+
+.dex-printing-actions {
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+}
+
+.dex-preferred-print {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.55rem;
+}

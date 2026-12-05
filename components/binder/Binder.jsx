@@ -1,0 +1,650 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown, Layers, Plus, Trash2 } from "lucide-react";
+import { Button } from "../ui.jsx";
+import {
+  CardArt,
+  DeskDialog,
+  SelectField,
+  dexApi,
+  dexNumber,
+  numberFormat,
+  printingLabel,
+  statusLabels,
+  targetPrinting,
+} from "../../lib/dex/client.jsx";
+import "../../app/pocket-workspace.css";
+import "./binder.css";
+
+const modes = {
+  family: "По эволюциям",
+  dex: "По номеру Покедекса",
+  thematic: "По тематическим группам",
+};
+const states = { ...statusLabels, uncollected: "Зарезервировано" };
+const overflowReasons = {
+  line_geometry: "Группа не помещается ни в один ряд или столбец.",
+  line_space: "Не осталось достаточно соседних карманов на одной линии.",
+  dex_order_conflict:
+    "Номера этой линии перемежаются с другими видами. Выбери порядок по эволюциям, чтобы поставить их рядом.",
+  capacity: "Не осталось свободных карманов.",
+};
+const defaults = { sheet_count: 20, sides: 2, rows: 3, cols: 3 };
+const format = (count) => numberFormat.format(count);
+const targetName = (target) =>
+  [target.name, target.form_name || target.form].filter(Boolean).join(" · ");
+const targetState = (target) =>
+  states[target.status]
+    ? target.status
+    : target.collected
+      ? "collected"
+      : target.known_card === false
+        ? "unconfirmed"
+        : target.favorite
+          ? "wanted"
+          : "uncollected";
+const spreadName = (spread) =>
+  spread.pages.length === 1 ? `Страница ${spread.pages[0]}` : `Страницы ${spread.pages.join("–")}`;
+
+export function BinderNumberField({ title, name, value, max, change, disabled }) {
+  return (
+    <label className="field binder-field">
+      <span className="label">{title}</span>
+      <span className="control">
+        <input
+          className="input"
+          type="number"
+          inputMode="numeric"
+          value={value}
+          name={name}
+          min={1}
+          max={max}
+          required
+          disabled={disabled}
+          onChange={(event) => change(name, event.target.value)}
+        />
+      </span>
+    </label>
+  );
+}
+
+function AlbumEditor({ albums, mode, onChange, onMode, onAdd, onRemove, apply, busy, form }) {
+  return (
+    <form
+      className="binder-editor"
+      ref={form}
+      aria-busy={busy}
+      onSubmit={(event) => {
+        event.preventDefault();
+        apply(false);
+      }}
+    >
+      <div className="binder-order">
+        <SelectField title="Порядок карточек" value={mode} disabled={busy} onChange={onMode}>
+          {Object.entries(modes).map(([id, label]) => (
+            <option value={id} key={id}>
+              {label}
+            </option>
+          ))}
+        </SelectField>
+        {mode === "dex" && (
+          <p className="help binder-order-help">
+            Карты идут по номеру Покедекса. Эволюции с соседними номерами занимают одну линию. Если
+            между их номерами есть другие виды, такая цепочка остаётся в списке без кармана.
+          </p>
+        )}
+      </div>
+      <div className="binder-configs">
+        {albums.map((album, index) => {
+          const field = (name, value) => onChange(album.id, name, value);
+          const title = `Альбом ${index + 1}`;
+          const capacity =
+            Number(album.sheet_count) *
+            Number(album.sides) *
+            Number(album.rows) *
+            Number(album.cols);
+          return (
+            <fieldset className="binder-config" key={album.id}>
+              <legend>{title}</legend>
+              <div className="binder-config-body">
+                <label className="field binder-field">
+                  <span className="label">Название альбома</span>
+                  <span className="control">
+                    <input
+                      className="input"
+                      type="text"
+                      name="name"
+                      data-album-name
+                      disabled={busy}
+                      value={album.name}
+                      maxLength={100}
+                      onChange={(event) => field("name", event.target.value)}
+                    />
+                  </span>
+                </label>
+                <div className="binder-dimensions">
+                  <fieldset>
+                    <legend>Листы</legend>
+                    <div className="binder-paired-fields">
+                      <BinderNumberField
+                        title="Количество листов"
+                        name="sheet_count"
+                        value={album.sheet_count}
+                        max={200}
+                        disabled={busy}
+                        change={field}
+                      />
+                      <SelectField
+                        title="Сторон листа"
+                        value={album.sides}
+                        disabled={busy}
+                        onChange={(value) => field("sides", value)}
+                      >
+                        <option value={2}>Две</option>
+                        <option value={1}>Одна</option>
+                      </SelectField>
+                    </div>
+                  </fieldset>
+                  <fieldset>
+                    <legend>Карманы на странице</legend>
+                    <div className="binder-paired-fields">
+                      <BinderNumberField
+                        title="Рядов"
+                        name="rows"
+                        value={album.rows}
+                        max={10}
+                        disabled={busy}
+                        change={field}
+                      />
+                      <BinderNumberField
+                        title="Колонок"
+                        name="cols"
+                        value={album.cols}
+                        max={10}
+                        disabled={busy}
+                        change={field}
+                      />
+                    </div>
+                  </fieldset>
+                </div>
+                <div className="binder-config-footer">
+                  <p>
+                    Карманов в альбоме <strong>{capacity > 0 ? format(capacity) : "—"}</strong>
+                  </p>
+                  <Button
+                    variant="danger"
+                    disabled={busy}
+                    aria-label={`Убрать из раскладки ${album.name || title}`}
+                    onClick={() => onRemove(album.id, index)}
+                  >
+                    <Trash2 size={16} aria-hidden="true" />
+                    Убрать из раскладки
+                  </Button>
+                </div>
+              </div>
+            </fieldset>
+          );
+        })}
+      </div>
+      <div className="binder-editor-actions">
+        <Button data-add-album variant="secondary" onClick={onAdd} disabled={busy}>
+          <Plus size={18} aria-hidden="true" />
+          Добавить альбом
+        </Button>
+        <Button type="submit" variant="primary" disabled={busy || !albums.length}>
+          Открыть предпросмотр
+        </Button>
+      </div>
+    </form>
+  );
+}
+
+function FirstAlbum({ configure, action }) {
+  return (
+    <section className="album-welcome">
+      <div>
+        <h2 className="title is-4">Первый альбом</h2>
+        <p>Укажи число листов, рядов и колонок. Покедекс распределит карты по карманам.</p>
+        <Button variant="primary" ref={action} onClick={configure}>
+          Задать размеры альбома
+        </Button>
+      </div>
+      <figure className="album-sample">
+        <div className="album-sample-sheet" aria-hidden="true">
+          {Array.from({ length: 9 }, (_, index) => (
+            <span key={index}>{index === 4 ? "2, 2" : null}</span>
+          ))}
+        </div>
+        <figcaption>Страница 3 × 3. В центре ряд 2, карман 2.</figcaption>
+      </figure>
+    </section>
+  );
+}
+
+export function BinderPocket({ slot, open }) {
+  const target = slot.target;
+  const label = `Ряд ${slot.row}, карман ${slot.col}`;
+  if (!target) {
+    const state = slot.reserved ? "Зарезервировано" : "Свободно";
+    return (
+      <li
+        className={`album-pocket album-pocket-empty${slot.reserved ? " album-pocket-reserved" : ""}`}
+      >
+        <button type="button" aria-label={`${label}, ${state.toLowerCase()}`} onClick={open}>
+          {state}
+        </button>
+      </li>
+    );
+  }
+  const state = targetState(target);
+  const name = targetName(target);
+  return (
+    <li className={"album-pocket album-pocket-" + state}>
+      <button
+        type="button"
+        title={name}
+        aria-label={[label, name, states[state]].join(", ")}
+        onClick={open}
+      >
+        <span className="album-pocket-art">
+          <Layers className="binder-pocket-placeholder" size={17} aria-hidden="true" />
+          <CardArt target={target} />
+        </span>
+        <span className="album-pocket-label">
+          <small>№ {dexNumber(target)}</small>
+          <strong>{name}</strong>
+          <small>{states[state]}</small>
+        </span>
+      </button>
+    </li>
+  );
+}
+
+export function BinderAlbumPage({ album, page, inspect }) {
+  return (
+    <section className="album-page" aria-label={`Страница ${page.number}`}>
+      <header>
+        <h2>Страница {page.number}</h2>
+        <span>Лист {page.sheet}</span>
+      </header>
+      <div
+        className="album-pocket-scroll"
+        tabIndex={page.cols > 4 ? 0 : undefined}
+        role={page.cols > 4 ? "region" : undefined}
+        aria-label={
+          page.cols > 4 ? `Карманов в ряду: ${page.cols}. Область можно прокрутить.` : undefined
+        }
+      >
+        <ol className="album-pockets" role="list" style={{ "--columns": page.cols }}>
+          {page.slots.map((slot) => (
+            <BinderPocket
+              key={`${slot.row}-${slot.col}`}
+              slot={slot}
+              open={() => inspect({ album, page, slot })}
+            />
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+function PocketDetails({ pocket, onClose }) {
+  const target = pocket.slot.target;
+  const id = targetPrinting(target);
+  const [printing, setPrinting] = useState(null);
+  useEffect(() => {
+    if (!id) return;
+    const request = new AbortController();
+    dexApi("/api/catalog?q=" + encodeURIComponent(id) + "&limit=1", undefined, request.signal)
+      .then((cards) => setPrinting(cards.find((card) => card.printing_id === id) || null))
+      .catch(() => {});
+    return () => request.abort();
+  }, [id]);
+  return (
+    <DeskDialog
+      title={
+        target
+          ? targetName(target)
+          : pocket.slot.reserved
+            ? "Зарезервированный карман"
+            : "Свободный карман"
+      }
+      onClose={onClose}
+    >
+      <p className="card-desk-muted">
+        {pocket.album.name} · страница {pocket.page.number} · ряд {pocket.slot.row}, карман{" "}
+        {pocket.slot.col}
+      </p>
+      {pocket.slot.reserved && <p>Карман оставлен свободным для ряда с эволюциями.</p>}
+      {target && (
+        <>
+          <CardArt target={target} className="album-dialog-art" />
+          {printing && <p className="album-print-name">{printingLabel(printing)}</p>}
+          <p>{states[targetState(target)]}</p>
+        </>
+      )}
+    </DeskDialog>
+  );
+}
+
+function Book({ layout, preview, heading, save, canSave }) {
+  const [selectedAlbum, setSelectedAlbum] = useState(0);
+  const [selectedSpread, setSelectedSpread] = useState(0);
+  const [zoom, setZoom] = useState(null);
+  const [pocket, inspect] = useState(null);
+  const selectRef = useRef(null);
+  const album = layout.albums[selectedAlbum] || layout.albums[0];
+  const spread = album.spreads[selectedSpread] || album.spreads[0];
+  const displayed = zoom == null ? spread.pages : [zoom];
+  function go(value, button) {
+    setSelectedSpread(value);
+    setZoom(null);
+    if (button && (value === 0 || value === album.spreads.length - 1)) selectRef.current.focus();
+  }
+  return (
+    <div className="album-book">
+      <div className="album-toolbar">
+        <div className="album-book-heading">
+          <h2 tabIndex={-1} ref={heading}>
+            {preview ? "Предпросмотр" : "Сохранённая раскладка"}
+          </h2>
+          <p>
+            {format(layout.counts.placed)} из {format(layout.counts.targets)} целей ·{" "}
+            {format(layout.counts.capacity)} карманов
+            {layout.reserved > 0 && ` · ${format(layout.reserved)} зарезервировано`}
+          </p>
+        </div>
+        <SelectField
+          title="Альбом"
+          value={selectedAlbum}
+          onChange={(value) => {
+            setSelectedAlbum(Number(value));
+            go(0);
+          }}
+        >
+          {layout.albums.map((item, index) => (
+            <option key={item.id} value={index}>
+              {item.name}
+            </option>
+          ))}
+        </SelectField>
+        {preview && (
+          <Button variant="primary" disabled={!canSave} onClick={save}>
+            Сохранить раскладку
+          </Button>
+        )}
+      </div>
+      <div className="album-turnbar">
+        <nav className="card-desk-pagination" aria-label="Страницы альбома">
+          <Button
+            compact
+            disabled={selectedSpread === 0}
+            onClick={() => go(selectedSpread - 1, true)}
+          >
+            Назад
+          </Button>
+          <div className="select is-small">
+            <select
+              ref={selectRef}
+              value={selectedSpread}
+              aria-label="Открытые страницы"
+              onChange={(event) => go(Number(event.target.value))}
+            >
+              {album.spreads.map((item, index) => (
+                <option value={index} key={index}>
+                  {spreadName(item)}
+                </option>
+              ))}
+            </select>
+          </div>
+          <Button
+            compact
+            disabled={selectedSpread === album.spreads.length - 1}
+            onClick={() => go(selectedSpread + 1, true)}
+          >
+            Дальше
+          </Button>
+        </nav>
+        {spread.pages.length === 2 && (
+          <div className="buttons" role="group" aria-label="Вид альбома">
+            {[null, ...spread.pages].map((number) => (
+              <Button
+                key={number ?? "overview"}
+                compact
+                variant={zoom === number ? "soft" : "secondary"}
+                aria-pressed={zoom === number}
+                onClick={() => setZoom(number)}
+              >
+                {number ? `Стр. ${number}` : "Разворот"}
+              </Button>
+            ))}
+          </div>
+        )}
+      </div>
+      <div
+        className="binder-spread-scroll"
+        role={album.cols > 4 ? "region" : undefined}
+        aria-label={album.cols > 4 ? "Разворот альбома с горизонтальной прокруткой" : undefined}
+        tabIndex={album.cols > 4 ? 0 : undefined}
+      >
+        <div
+          style={{ "--spread-columns": album.cols * displayed.length }}
+          className={"album-spread" + (displayed.length === 2 ? " album-facing" : "")}
+        >
+          {displayed.map((number) => (
+            <BinderAlbumPage
+              page={album.pages[number - 1]}
+              album={album}
+              inspect={inspect}
+              key={number}
+            />
+          ))}
+        </div>
+      </div>
+      {layout.theme_warnings?.length > 0 && (
+        <details className="card-desk-panel">
+          <summary>
+            Темы, разделённые по семействам · {format(layout.theme_warnings.length)}
+          </summary>
+          <ul className="card-desk-panel-body album-overflow">
+            {layout.theme_warnings.map((warning) => (
+              <li key={warning.group_ids.join("|")}>
+                {warning.group_names.join(", ")} · {format(warning.target_count)}
+                <small>Тема не помещается на одной линии. Семейства размещены целиком.</small>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+      {layout.overflow.length > 0 && (
+        <details className="card-desk-panel">
+          <summary>Не поместилось · {format(layout.overflow.length)}</summary>
+          <ul className="card-desk-panel-body album-overflow">
+            {layout.overflow.map((target) => (
+              <li key={target.id}>
+                № {dexNumber(target)} · {targetName(target)}
+                {overflowReasons[target.overflow_reason] && (
+                  <small>{overflowReasons[target.overflow_reason]}</small>
+                )}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+      {pocket && <PocketDetails pocket={pocket} onClose={() => inspect(null)} />}
+    </div>
+  );
+}
+
+export default function BinderPage() {
+  const [loaded, setLoaded] = useState(false);
+  const [attempt, retry] = useState(0);
+  const [albums, setAlbums] = useState([]);
+  const [mode, setMode] = useState("family");
+  const [result, setResult] = useState(null);
+  const [previewKey, setPreviewKey] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const details = useRef(null);
+  const form = useRef(null);
+  const bookHeading = useRef(null);
+  const configureAction = useRef(null);
+  const nextId = useRef(1);
+  const layoutId = useRef(0);
+  useEffect(() => {
+    const controller = new AbortController();
+    dexApi("/api/album", undefined, controller.signal)
+      .then((saved) => {
+        if (controller.signal.aborted) return;
+        setAlbums(saved.albums);
+        setMode(saved.mode);
+        if (saved.layout)
+          setResult({ layout: saved.layout, id: ++layoutId.current, preview: false });
+        setLoaded(true);
+      })
+      .catch((error) => {
+        if (!controller.signal.aborted) setError(error.message);
+      });
+    return () => controller.abort();
+  }, [attempt]);
+  function dirty() {
+    setPreviewKey(null);
+    setError("");
+    if (result?.preview)
+      setNotice("Параметры изменились. Открой новый предпросмотр перед сохранением.");
+  }
+  function addAlbum() {
+    dirty();
+    let id;
+    do {
+      id = `album-${nextId.current++}`;
+    } while (albums.some((album) => album.id === id));
+    setAlbums([...albums, { ...defaults, id, name: `Альбом ${albums.length + 1}` }]);
+    requestAnimationFrame(() =>
+      Array.from(form.current?.querySelectorAll("[data-album-name]") ?? [])
+        .at(-1)
+        ?.focus(),
+    );
+  }
+  async function apply(keep) {
+    if (busy || (keep && !previewKey)) return;
+    const configs = albums.map((item) => ({
+      ...item,
+      sheet_count: Number(item.sheet_count),
+      sides: Number(item.sides),
+      rows: Number(item.rows),
+      cols: Number(item.cols),
+    }));
+    setBusy(true);
+    setError("");
+    setNotice(keep ? "Сохраняем раскладку…" : "Считаем раскладку…");
+    if (!keep) setPreviewKey(null);
+    try {
+      const generated = await dexApi("/api/album/" + (keep ? "save" : "preview"), {
+        albums: configs,
+        mode,
+        ...(keep ? { preview_key: previewKey } : {}),
+      });
+      setResult({ layout: generated.layout, id: ++layoutId.current, preview: !keep });
+      setPreviewKey(keep ? null : generated.preview_key);
+      setNotice("");
+      if (details.current) details.current.open = false;
+      requestAnimationFrame(() => bookHeading.current?.focus());
+    } catch (error) {
+      if (error.status === 409) setPreviewKey(null);
+      setError(error.message);
+      setNotice("");
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <section className="card-desk binder-workspace">
+      <header className="card-desk-heading">
+        <h1 className="page-title">Альбомы</h1>
+      </header>
+      {error && (
+        <p role="alert" className="has-text-danger">
+          {error}
+        </p>
+      )}
+      <p className="binder-notice" role="status">
+        {notice}
+      </p>
+      {!loaded ? (
+        error ? (
+          <Button
+            onClick={() => {
+              setError("");
+              retry(attempt + 1);
+            }}
+          >
+            Повторить
+          </Button>
+        ) : (
+          <p role="status">Открываем альбомы…</p>
+        )
+      ) : (
+        <>
+          {(albums.length > 0 || result) && (
+            <details ref={details} className="binder-settings" open={!result}>
+              <summary>
+                <span>Настройки раскладки</span>
+                <ChevronDown size={18} aria-hidden="true" />
+              </summary>
+              <AlbumEditor
+                albums={albums}
+                mode={mode}
+                busy={busy}
+                apply={apply}
+                form={form}
+                onMode={(value) => {
+                  dirty();
+                  setMode(value);
+                }}
+                onAdd={addAlbum}
+                onChange={(id, name, value) => {
+                  dirty();
+                  setAlbums(
+                    albums.map((album) => (album.id === id ? { ...album, [name]: value } : album)),
+                  );
+                }}
+                onRemove={(id, index) => {
+                  dirty();
+                  setAlbums(albums.filter((album) => album.id !== id));
+                  requestAnimationFrame(() => {
+                    if (!result && albums.length === 1) {
+                      configureAction.current?.focus();
+                      return;
+                    }
+                    const fields = form.current?.querySelectorAll("[data-album-name]");
+                    const target =
+                      fields?.[index] ||
+                      fields?.[index - 1] ||
+                      form.current?.querySelector("[data-add-album]");
+                    target?.focus();
+                  });
+                }}
+              />
+            </details>
+          )}
+          {result ? (
+            <Book
+              key={result.id}
+              layout={result.layout}
+              preview={result.preview}
+              heading={bookHeading}
+              save={() => apply(true)}
+              canSave={Boolean(previewKey) && !busy}
+            />
+          ) : (
+            !albums.length && <FirstAlbum configure={addAlbum} action={configureAction} />
+          )}
+        </>
+      )}
+    </section>
+  );
+}

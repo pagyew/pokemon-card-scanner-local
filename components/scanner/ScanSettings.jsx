@@ -1,0 +1,67 @@
+"use client";
+import { languages } from "../CardPicker.jsx";
+import "./scanner.css";
+export function ScanSettings({ view, changeDevice, changeLanguage, changeDuplicates }) {
+  return (
+    <div className="scanner-settings" id="scanner-settings" hidden={!view.settings}>
+      {view.devices.length > 0 && (
+        <div className="field">
+          <label className="label" htmlFor="scanner-device">
+            Камера
+          </label>
+          <span className="select is-fullwidth">
+            <select
+              id="scanner-device"
+              value={view.device}
+              disabled={view.phase === "opening"}
+              onChange={(event) => changeDevice(event.target.value)}
+            >
+              <option value="">Автовыбор</option>
+              {view.devices.map((device, index) => (
+                <option value={device.deviceId} key={device.deviceId}>
+                  {device.label || `Камера ${index + 1}`}
+                </option>
+              ))}
+            </select>
+          </span>
+        </div>
+      )}
+      <div className="field">
+        <label className="label" htmlFor="scanner-language">
+          Язык сканирования
+        </label>
+        <span className="select is-fullwidth">
+          <select
+            id="scanner-language"
+            value={view.language}
+            onChange={(event) => changeLanguage(event.target.value)}
+          >
+            <option value="">Все три языка</option>
+            {languages.map(([code, label]) => (
+              <option value={code} key={code}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </span>
+      </div>
+      <div className="field">
+        <label className="label" htmlFor="scanner-duplicates">
+          Повторные карты
+        </label>
+        <span className="select is-fullwidth">
+          <select
+            id="scanner-duplicates"
+            value={view.duplicatePolicy}
+            disabled={view.policySaving}
+            onChange={(event) => changeDuplicates(event.target.value)}
+          >
+            <option value="all">Добавлять каждый экземпляр</option>
+            <option value="ask">Спрашивать перед добавлением</option>
+            <option value="skip">Пропускать повторы</option>
+          </select>
+        </span>
+      </div>
+    </div>
+  );
+}

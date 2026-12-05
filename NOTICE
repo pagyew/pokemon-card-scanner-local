@@ -9,3 +9,4 @@ Species and evolution data: PokéAPI (https://github.com/PokeAPI/pokeapi).
 Inter by the Inter Project Authors (https://rsms.me/inter/), distributed under the SIL Open Font License 1.1. See public/fonts/OFL.txt.
 
 PP-OCRv5 recognizer and detector weights from PaddleOCR, converted by RapidAI, use Apache-2.0. These models are downloaded separately. Pinned sources and checksums: lib/preparation/data-node-v1.json.
+Source Sans 3 by Adobe, distributed under the SIL Open Font License 1.1. See public/fonts/SourceSans-LICENSE.md.

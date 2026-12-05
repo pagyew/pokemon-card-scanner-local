@@ -89,7 +89,34 @@ test("straight evolution fits vertically at the edge and fills holes with future
   assert.deepEqual(numbers(targets(layout).slice(0, 9)), [1, 2, 5, 6, 3, null, null, 4, null]);
 });
 
-test("a horizontal evolution crosses the interior gutter in the same row", () => {
+const rowAcross = (layout, pages = [2, 3], row = 1) =>
+  [...slots(layout)]
+    .filter(({ page, slot }) => pages.includes(page.number) && slot.row === row)
+    .map(({ slot }) => slot);
+
+const regionalFoxes = () => [
+  target(37, { name: "Vulpix", form_id: "base", form_category: "base", order: 2 }),
+  target(37, { name: "Vulpix", form_id: "alola", form_category: "regional", order: 1 }),
+  target(38, {
+    name: "Ninetales",
+    family: 37,
+    stage: 1,
+    parent: 37,
+    form_id: "base",
+    form_category: "base",
+  }),
+  target(38, {
+    name: "Ninetales",
+    family: 37,
+    stage: 1,
+    parent: 37,
+    form_id: "alola",
+    form_category: "regional",
+    order: 1,
+  }),
+];
+
+test("a short chain stays in a column at the gutter instead of sharing somebody else's row", () => {
   const sources = [
     ...sequence(1, 11).map((number) => target(number)),
     target(12),
@@ -104,10 +131,99 @@ test("a horizontal evolution crosses the interior gutter in the same row", () =>
     placement.map(({ page, slot }) => [slot.target.species_id, page.number, slot.row, slot.col]),
     [
       [12, 2, 1, 3],
-      [13, 3, 1, 1],
-      [14, 3, 1, 2],
+      [13, 2, 2, 3],
+      [14, 2, 3, 3],
     ],
   );
+  assert.equal(layout.reserved, 0);
+});
+
+test("Vulpix and Ninetales keep ordinary and Alolan forms adjacent on one reserved spread row", () => {
+  const sources = [...regionalFoxes(), ...[39, 40, 41, 42].map((number) => target(number))];
+  const layout = generateLayout(sources.reverse(), [album()]);
+  const row = rowAcross(layout);
+  assert.deepEqual(
+    row.map((slot) => slot.target?.id ?? null),
+    ["37:base", "37:alola", "38:base", "38:alola", null, null],
+  );
+  assert.deepEqual(
+    row.map((slot) => Boolean(slot.reserved)),
+    [false, false, false, false, true, true],
+  );
+  assert.equal(layout.reserved, 2);
+  assert.equal(layout.counts.capacity, 36);
+  assert.equal(layout.counts.placed, 8);
+  assert.deepEqual(layout.overflow, []);
+});
+
+test("a chain stays whole when physically impossible or when its only line is occupied", () => {
+  const narrow = [album("narrow", { sides: 1, rows: 1, cols: 2 })];
+  const sources = [...regionalFoxes(), target(39)];
+  const tooShort = generateLayout(sources, narrow);
+  assert.deepEqual(placedIds(tooShort), ["39:base"]);
+  assert.deepEqual(
+    tooShort.overflow.map((item) => item.id),
+    ["37:base", "37:alola", "38:base", "38:alola"],
+  );
+  assert.ok(
+    tooShort.overflow.every(
+      (item) => item.overflow_reason === "line_geometry" && item.overflow_group_size === 4,
+    ),
+  );
+
+  const occupied = generateLayout(
+    [target(1), ...sources],
+    [album("one-row", { sides: 1, sheet_count: 1, rows: 1, cols: 4 })],
+  );
+  assert.deepEqual(placedIds(occupied), ["1:base", "39:base"]);
+  assert.ok(occupied.overflow.every((item) => item.overflow_reason === "line_space"));
+});
+
+test("a tall album leaves the facing page free when the same four cards fit one column", () => {
+  const sources = [...sequence(1, 8).map((number) => target(number)), ...regionalFoxes()];
+  const layout = generateLayout(sources, [album("tall", { rows: 4, cols: 2 })]);
+  const line = [...slots(layout)].filter(({ slot }) => [37, 38].includes(slot.target?.species_id));
+  assert.deepEqual(
+    line.map(({ page, slot }) => [slot.target.id, page.number, slot.row, slot.col]),
+    [
+      ["37:base", 2, 1, 1],
+      ["37:alola", 2, 2, 1],
+      ["38:base", 2, 3, 1],
+      ["38:alola", 2, 4, 1],
+    ],
+  );
+  assert.equal(layout.reserved, 0);
+});
+
+test("ordinary and regional forms stay in one stage block even in a real branch", () => {
+  const sources = [
+    target(52, { form_id: "base", form_category: "base" }),
+    target(52, { form_id: "alola", form_category: "regional", order: 2 }),
+    target(52, { form_id: "galar", form_category: "regional", order: 3 }),
+    target(52, { form_id: "gmax", form_category: "gigantamax", order: 1 }),
+    target(53, { family: 52, stage: 1, parent: 52, form_id: "base", form_category: "base" }),
+    target(53, {
+      family: 52,
+      stage: 1,
+      parent: 52,
+      form_id: "alola",
+      form_category: "regional",
+      order: 2,
+    }),
+    target(863, { family: 52, stage: 1, parent: 52 }),
+  ];
+  const layout = generateLayout(sources, [album()]);
+  assert.deepEqual(
+    rowAcross(layout).map((slot) => slot.target?.id),
+    ["52:base", "52:alola", "52:galar", "52:gmax", undefined, undefined],
+  );
+  assert.deepEqual(
+    rowAcross(layout, [2, 3], 2)
+      .slice(0, 3)
+      .map((slot) => slot.target?.id),
+    ["53:base", "53:alola", "863:base"],
+  );
+  assert.deepEqual(layout.overflow, []);
 });
 
 test("a filtered evolution species does not fill earlier holes as a singleton", () => {
@@ -165,9 +281,15 @@ test("thematic families remain distinct and deterministic", () => {
     "961:base",
   ]);
   const layout = generateLayout(sources, books, "thematic");
-  const firstPage = numbers(targets(layout).slice(0, 9));
-  assert.deepEqual(firstPage.slice(0, 3), [50, 51, 960]);
-  assert.equal(firstPage[5], 961);
+  assert.deepEqual(numbers(rowAcross(layout).map((slot) => slot.target)), [
+    50,
+    51,
+    960,
+    961,
+    null,
+    null,
+  ]);
+  assert.equal(layout.reserved, 2);
   assert.deepEqual(generateLayout(sources.reverse(), books, "thematic"), layout);
 });
 
@@ -184,8 +306,35 @@ test("overlapping user themes keep all linked families together", () => {
   assert.deepEqual(evolutionFamilies(sources, "thematic").map(numbers), expected);
   assert.deepEqual(evolutionFamilies([...sources].reverse(), "thematic").map(numbers), expected);
   const albumLayout = generateLayout(sources, [album()], "thematic");
-  assert.deepEqual(numbers(targets(albumLayout).slice(0, 3)), [50, 51, 151]);
+  assert.deepEqual(numbers(rowAcross(albumLayout).map((slot) => slot.target)), [
+    50,
+    51,
+    151,
+    960,
+    961,
+    null,
+  ]);
+  assert.equal(albumLayout.reserved, 1);
   assert.deepEqual(albumLayout.overflow, []);
+});
+
+test("an overlong thematic group reports the physical limit and keeps its families whole", () => {
+  const sources = [
+    target(50, { group_id: "eels" }),
+    target(51, { family: 50, stage: 1, parent: 50 }),
+    target(960, { group_id: "eels" }),
+    target(961, { family: 960, stage: 1, parent: 960 }),
+  ];
+  const layout = generateLayout(
+    sources,
+    [album("small", { sides: 1, rows: 1, cols: 2 })],
+    "thematic",
+  );
+  assert.deepEqual(numbers(targets(layout)), [50, 51, 960, 961]);
+  assert.deepEqual(layout.theme_warnings, [
+    { group_ids: ["eels"], target_count: 4, reason: "line_geometry" },
+  ]);
+  assert.deepEqual(layout.overflow, []);
 });
 
 test("three 360-pocket albums leave 180 contiguous free pockets after 900 targets", () => {
@@ -339,4 +488,92 @@ test("a saved address stays fixed after settings change and fills only for the p
   const copies = addressCopies(ctx, store.all());
   assert.equal(copies.find((copy) => copy.id === translated.id).address, address);
   assert.equal(copies.find((copy) => copy.id === other.id).address, undefined);
+});
+
+test("links, reserve and geometry reasons persist when the Pokédex profile is edited", async (t) => {
+  const dataDir = mkdtempSync(join(tmpdir(), "kartoteka-binder-geometry-"));
+  const store = new Store(dataDir);
+  t.after(() => {
+    store.db.close();
+    rmSync(dataDir, { recursive: true, force: true });
+  });
+  const foxes = [
+    { species_id: 37, name: "Vulpix", family: 37, stage: 0, parent: null },
+    { species_id: 38, name: "Ninetales", family: 37, stage: 1, parent: 37 },
+  ].map((species) => ({
+    ...species,
+    dex_number: species.species_id,
+    card_ids: [],
+    forms: [
+      { id: "base", name: species.name, order: 1, category: "base" },
+      { id: "alola", name: `${species.name} (Alola)`, order: 2, category: "regional" },
+    ],
+    form_cards: {},
+  }));
+  const starter = [
+    { species_id: 1, name: "Bulbasaur", stage: 0, parent: null },
+    { species_id: 2, name: "Ivysaur", stage: 1, parent: 1 },
+    { species_id: 3, name: "Venusaur", stage: 2, parent: 2 },
+  ].map((species) => ({
+    ...species,
+    dex_number: species.species_id,
+    family: 1,
+    card_ids: [],
+    forms: [],
+    form_cards: {},
+  }));
+  writeFileSync(join(dataDir, "dex.json"), JSON.stringify({ species: [...starter, ...foxes] }));
+  const ctx = { dataDir, store, copies: () => store.all(), card: () => null };
+  const settings = { known_cards_only: false, form_mode: "forms", excluded_species: [2] };
+  await handleDex("/api/pokedex", { settings }, ctx);
+
+  const first = { albums: [album("narrow", { sides: 1, rows: 1, cols: 2 })] };
+  const preview = await handleDex("/api/binder/preview", first, ctx);
+  assert.deepEqual(placedIds(preview.layout), ["species:1", "species:3"]);
+  assert.ok(preview.layout.overflow.every((target) => target.overflow_reason === "line_geometry"));
+  await handleDex("/api/binder/save", { ...first, preview_key: preview.preview_key }, ctx);
+  const savedNarrow = await handleDex("/api/binder", null, ctx);
+  assert.deepEqual(savedNarrow.layout.overflow, preview.layout.overflow);
+
+  const wide = { albums: [album()] };
+  const second = await handleDex("/api/binder/preview", wide, ctx);
+  await handleDex("/api/binder/save", { ...wide, preview_key: second.preview_key }, ctx);
+  await handleDex("/api/pokedex", { settings: { ...settings, excluded_species: [2, 37] } }, ctx);
+  const saved = await handleDex("/api/binder", null, ctx);
+  assert.deepEqual(
+    rowAcross(saved.layout).map((slot) => slot.target?.id ?? null),
+    ["form:37:base", "form:37:alola", "form:38:base", "form:38:alola", null, null],
+  );
+  assert.equal(saved.layout.reserved, 2);
+  assert.deepEqual(
+    rowAcross(saved.layout)
+      .slice(-2)
+      .map((slot) => slot.reserved),
+    [true, true],
+  );
+});
+
+test("National order moves the entire line to the next row and keeps numbers increasing", () => {
+  const rows = [
+    target(1),
+    target(2),
+    target(3),
+    target(4, { family: 3, stage: 1, parent: 3 }),
+    target(5, { family: 3, stage: 2, parent: 4 }),
+    target(6),
+  ];
+  const layout = generateLayout(rows, [album()], "dex");
+  assert.deepEqual(numbers(targets(layout).slice(0, 7)), [1, 2, null, 3, 4, 5, 6]);
+});
+test("National order explains incompatible interleaved relatives and still places unrelated species", () => {
+  const rows = [
+    target(41),
+    target(42, { family: 41, stage: 1, parent: 41 }),
+    target(43),
+    target(169, { family: 41, stage: 2, parent: 42 }),
+  ];
+  const layout = generateLayout(rows, [album()], "dex");
+  assert.deepEqual(placedIds(layout), ["43:base"]);
+  assert.deepEqual(numbers(layout.overflow), [41, 42, 169]);
+  assert.ok(layout.overflow.every((row) => row.overflow_reason === "dex_order_conflict"));
 });

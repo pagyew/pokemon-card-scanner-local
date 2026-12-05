@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { CardPicker, CardThumb, CardDescription } from "@/components/CardPicker.jsx";
+import "./printing.css";
 import {
   CardArt,
   CheckField,
@@ -9,10 +11,9 @@ import {
   dexApi,
   dexNumber,
   numberFormat,
-  printingLabel,
   statusLabels,
 } from "../../lib/dex/client.jsx";
-import "../pocket-workspace.css";
+import { DexFilters, DexTile } from "@/components/pokedex/DexVisuals.jsx";
 
 const categories = {
   base: "Основная форма",
@@ -52,9 +53,7 @@ const types = {
 };
 const times = { day: "днём", night: "ночью", dusk: "в сумерках" };
 const pageSize = 24;
-const printingPageSize = 40;
 const emptyGroup = { name: "", species_ids: [] };
-const labels = Object.entries(statusLabels).filter(([id]) => id !== "catalog_unavailable");
 const matchesQuery = (species, query) => {
   if (!query) return true;
   const digits = query.replace(/^#|^№\s*/u, "");
@@ -259,110 +258,86 @@ function Rules({ dex, byId, save, busy }) {
 }
 
 function PrintingSearch({ target, onPick, onBack, busy }) {
-  const [query, setQuery] = useState("");
-  const [offset, setOffset] = useState(0);
-  const [result, setResult] = useState(null);
-  useEffect(() => {
-    const controller = new AbortController();
-    const timer = setTimeout(
-      async () => {
-        try {
-          const params = new URLSearchParams({
-            target: target.id,
-            q: query.trim(),
-            offset: String(offset),
-          });
-          const cards = await dexApi(
-            "/api/pokedex/printings?" + params,
-            undefined,
-            controller.signal,
-          );
-          if (!controller.signal.aborted) setResult({ cards });
-        } catch (error) {
-          if (!controller.signal.aborted) setResult({ error: error.message });
-        }
-      },
-      query ? 200 : 0,
-    );
-    return () => {
-      clearTimeout(timer);
-      controller.abort();
-    };
-  }, [query, offset, target.id]);
-  function move(value) {
-    setResult(null);
-    setOffset(value);
-  }
+  const [inventory, setInventory] = useState(false);
+  const owned = target.owned_prints || [];
+  const ownedIds = new Set(owned.map((card) => card.printing_id));
+  const options = {
+    selected: target.preferred_print_id,
+    disabled: busy,
+    onPick: (card) => onPick(card.printing_id),
+  };
   return (
-    <div className="card-desk-panel-body">
-      <label className="card-desk-field">
-        <span>Имя, номер или выпуск</span>
-        <input
-          className="input"
-          type="search"
-          value={query}
-          onChange={(event) => {
-            setResult(null);
-            setQuery(event.target.value);
-            setOffset(0);
-          }}
+    <div className="card-desk-panel-body dex-printing-picker">
+      {!!owned.length && (
+        <div className="buttons" role="group" aria-label="Источник карты">
+          <button
+            type="button"
+            className="button"
+            aria-pressed={!inventory}
+            onClick={() => setInventory(false)}
+          >
+            Весь каталог
+          </button>
+          <button
+            type="button"
+            className="button"
+            aria-pressed={inventory}
+            onClick={() => setInventory(true)}
+          >
+            Из коллекции
+          </button>
+        </div>
+      )}
+      {inventory ? (
+        <CardPicker choices={owned} {...options} />
+      ) : (
+        <CardPicker
+          target={target.id}
+          label="Имя, номер или выпуск"
+          autoFocus
+          detailFor={(card) => (ownedIds.has(card.printing_id) ? "В коллекции" : null)}
+          {...options}
         />
-      </label>
-      <div aria-live="polite">
-        {!result ? (
-          <p>Ищем карты…</p>
-        ) : result.error ? (
-          <p role="alert">{result.error}</p>
-        ) : !result.cards.length ? (
-          <p>Совпадений нет.</p>
-        ) : (
-          <ul className="card-desk-print-list">
-            {result.cards.map((card) => (
-              <li key={card.printing_id}>
-                <button
-                  type="button"
-                  className="button is-fullwidth"
-                  disabled={busy}
-                  onClick={() => onPick(card.printing_id)}
-                >
-                  {printingLabel(card)}
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
+      )}
       <div className="buttons">
-        <button type="button" className="button is-small" onClick={onBack}>
+        <button type="button" className="button" onClick={onBack}>
           Назад к виду
         </button>
-        {offset > 0 && (
-          <button
-            type="button"
-            className="button is-small"
-            onClick={() => move(offset - printingPageSize)}
-          >
-            Назад
-          </button>
-        )}
-        {result?.cards?.length === printingPageSize && (
-          <button
-            type="button"
-            className="button is-small"
-            onClick={() => move(offset + printingPageSize)}
-          >
-            Дальше
-          </button>
-        )}
       </div>
     </div>
   );
 }
 
+function PreferredPrinting({ printingId, owned }) {
+  const [lookup, setLookup] = useState(null);
+  useEffect(() => {
+    if (!printingId || owned) return;
+    const controller = new AbortController();
+    const params = new URLSearchParams({ q: printingId, limit: "1" });
+    dexApi("/api/catalog?" + params, undefined, controller.signal)
+      .then(([card]) => {
+        if (!controller.signal.aborted && card?.printing_id === printingId) setLookup(card);
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, [printingId, owned]);
+  const card = owned || (lookup?.printing_id === printingId ? lookup : null);
+  if (!printingId) return null;
+  return (
+    <div className="dex-preferred-print">
+      <CardThumb card={card || { printing_id: printingId }} />
+      {card ? (
+        <CardDescription card={card} detail="Выбрана для альбома" />
+      ) : (
+        <small>Выбрана для альбома</small>
+      )}
+    </div>
+  );
+}
+
 function TargetChoices({ target, save, busy, showPrintings }) {
-  const prints = target.owned_prints || [];
   const picked = target.preferred_print_id;
-  const outOfInventory = picked && !prints.some((card) => card.printing_id === picked);
+  const preferred = target.preferred_print;
   const targetName = [target.name, target.form].filter(Boolean).join(" · ");
   return (
     <div className="card-desk-target">
@@ -387,37 +362,33 @@ function TargetChoices({ target, save, busy, showPrintings }) {
             }
           />
         )}
-        {(prints.length > 0 || outOfInventory) && (
-          <SelectField
-            title="Карта для альбома"
-            value={picked || ""}
-            disabled={busy}
-            onChange={(value) =>
-              save((draft) => {
-                if (value) draft.preferred_prints[target.id] = value;
-                else delete draft.preferred_prints[target.id];
-              })
-            }
-          >
-            <option value="">Выбрать автоматически</option>
-            {outOfInventory && <option value={picked}>Выбрана из каталога</option>}
-            {prints.map((card) => (
-              <option value={card.printing_id} key={card.printing_id}>
-                {printingLabel(card)}
-              </option>
-            ))}
-          </SelectField>
-        )}
+        {picked && <PreferredPrinting printingId={picked} owned={preferred} />}
         {target.known_card && (
-          <button
-            type="button"
-            className="button is-small"
-            disabled={busy}
-            aria-label={`Выбрать из каталога: ${targetName}`}
-            onClick={() => showPrintings(target.id)}
-          >
-            Выбрать из каталога
-          </button>
+          <div className="buttons dex-printing-actions">
+            <button
+              type="button"
+              className="button"
+              disabled={busy}
+              aria-label={`Выбрать карту для альбома: ${targetName}`}
+              onClick={() => showPrintings(target.id)}
+            >
+              Выбрать карту для альбома
+            </button>
+            {picked && (
+              <button
+                type="button"
+                className="button"
+                disabled={busy}
+                onClick={() =>
+                  save((draft) => {
+                    delete draft.preferred_prints[target.id];
+                  })
+                }
+              >
+                Выбирать автоматически
+              </button>
+            )}
+          </div>
         )}
       </div>
     </div>
@@ -664,65 +635,28 @@ export default function PokedexPage() {
             </dl>
           </section>
           <Rules dex={dex} byId={byId} save={save} busy={busy} />
-          <div className="card-desk-search">
-            <input
-              className="input"
-              type="search"
-              placeholder="Имя или номер"
-              aria-label="Найти покемона"
-              value={query}
-              onChange={(event) => {
-                setQuery(event.target.value);
-                setPage(0);
-              }}
-            />
-            <div className="select">
-              <select
-                aria-label="Статус коллекции"
-                value={status}
-                onChange={(event) => {
-                  setStatus(event.target.value);
-                  setPage(0);
-                }}
-              >
-                <option value="">Все виды</option>
-                {labels.map(([id, label]) => (
-                  <option value={id} key={id}>
-                    {label}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
+          <DexFilters
+            query={query}
+            setQuery={(value) => {
+              setQuery(value);
+              setPage(0);
+            }}
+            status={status}
+            setStatus={(value) => {
+              setStatus(value);
+              setPage(0);
+            }}
+          />
           {shown.length ? (
             <div className="card-desk-grid">
-              {shown.map((species) => {
-                const items = targets.get(species.species_id) || [];
-                const representative =
-                  items.find((target) => target.preferred_print_id) ||
-                  items.find((target) => target.collected) ||
-                  items.find((target) => target.known_card);
-                return (
-                  <button
-                    type="button"
-                    className="card-desk-tile"
-                    key={species.species_id}
-                    onClick={() => setSpeciesId(species.species_id)}
-                  >
-                    <span className="card-desk-tile-art">
-                      <span aria-hidden="true">{dexNumber(species)}</span>
-                      <CardArt target={representative} />
-                    </span>
-                    <strong>{species.name}</strong>
-                    <small>№ {dexNumber(species)}</small>
-                    <small>
-                      {items.length
-                        ? `${items.filter((target) => target.collected).length} из ${items.length} в коллекции`
-                        : "Цели выключены"}
-                    </small>
-                  </button>
-                );
-              })}
+              {shown.map((species) => (
+                <DexTile
+                  key={species.species_id}
+                  species={species}
+                  targets={targets.get(species.species_id)}
+                  onOpen={() => setSpeciesId(species.species_id)}
+                />
+              ))}
             </div>
           ) : (
             <p role="status">Виды не найдены.</p>
@@ -767,6 +701,7 @@ export default function PokedexPage() {
           )}
           {searchTarget ? (
             <PrintingSearch
+              key={searchTarget.id}
               target={searchTarget}
               onBack={() => setPrintingTarget(null)}
               busy={busy}

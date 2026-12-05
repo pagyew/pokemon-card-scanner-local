@@ -63,11 +63,11 @@
 .card-desk-field > span:first-child,
 .card-desk legend {
   font-weight: 600;
-  font-size: 0.88rem;
+  font-size: var(--k-small);
 }
 .card-desk :is(.input, .select select),
 .card-desk-dialog :is(.input, .select select) {
-  font-size: 0.93rem;
+  font-size: var(--k-control);
 }
 .card-desk legend {
   padding: 0.1rem 0 0.45rem;
@@ -81,8 +81,10 @@
   gap: 0.6rem 1rem;
 }
 .card-desk-check {
-  display: block;
-  min-height: 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
 }
 .card-desk-theme,
 .card-desk-profile,
@@ -115,7 +117,7 @@
 .card-desk-progress-total small,
 .card-desk-progress-stats dt {
   color: var(--k-muted);
-  font-size: 0.86rem;
+  font-size: var(--k-small);
   font-weight: 500;
 }
 .card-desk-progress-total > strong {
@@ -186,7 +188,7 @@
 }
 .card-desk-tile small {
   color: var(--k-muted);
-  font-size: 0.75rem;
+  font-size: var(--k-caption);
 }
 .card-desk-tile-art {
   position: relative;
@@ -211,34 +213,6 @@
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-}
-.card-desk-dialog {
-  background: white;
-  color: var(--k-ink);
-  border: 1px solid var(--k-line);
-  border-radius: 0.65rem;
-  margin: auto;
-  padding: 1.15rem;
-  width: min(91vw, 39rem);
-  max-height: 88dvh;
-  overflow-y: auto;
-}
-.card-desk-dialog::backdrop {
-  background: #2727225c;
-}
-.card-desk-dialog-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: start;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
-.card-desk-dialog-heading .title,
-.card-desk-profile .title {
-  margin: 0;
-}
-.card-desk-dialog .card-desk-panel-body {
-  padding: 0;
 }
 .card-desk-target {
   display: grid;
@@ -313,7 +287,7 @@
 }
 .album-welcome .title {
   margin: 0 0 var(--k-space-2);
-  font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+  font-size: var(--k-h2);
 }
 .album-welcome p {
   max-width: 35ch;
@@ -321,9 +295,13 @@
 }
 .album-welcome .button {
   margin-top: var(--k-space-6);
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .album-sample {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--k-space-3);
   width: min(100%, 14.5rem);
   justify-self: center;
@@ -331,9 +309,9 @@
 }
 .album-sample-sheet {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--k-space-2);
-  padding: var(--k-space-3);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: min(var(--k-space-2), 5%);
+  padding: min(var(--k-space-3), 7%);
   border: 1px solid var(--k-line);
   border-radius: var(--k-radius);
   background: var(--k-paper);
@@ -369,9 +347,9 @@
   align-items: end;
 }
 .album-book-heading h2 {
-  font-size: clamp(1.45rem, 2.7vw, 2rem);
+  font-size: var(--k-h2);
   font-weight: 680;
-  letter-spacing: -0.035em;
+  letter-spacing: normal;
 }
 .album-book-heading p {
   font-variant-numeric: tabular-nums;
@@ -478,7 +456,7 @@
 }
 .album-pocket-uncollected .album-pocket-art,
 .album-pocket-wanted .album-pocket-art {
-  opacity: 0.63;
+  opacity: 0.88;
 }
 .album-pocket-label {
   display: grid;
@@ -488,11 +466,11 @@
 }
 .album-pocket-label > * {
   overflow-wrap: anywhere;
-  font-size: 0.75rem;
+  font-size: var(--k-caption);
 }
 .album-pocket-label small {
   color: var(--k-muted);
-  font-size: 0.66rem;
+  font-size: var(--k-caption);
 }
 .album-pocket-empty button {
   aspect-ratio: 63 / 88;
@@ -500,7 +478,7 @@
   border-style: dashed;
   place-items: center;
   min-height: 4.25rem;
-  font-size: 0.72rem;
+  font-size: var(--k-caption);
 }
 .album-dialog-art {
   display: block;

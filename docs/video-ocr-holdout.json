@@ -1,0 +1,1702 @@
+{
+  "sources": {
+    "en": {
+      "page": "https://rutube.ru/video/210bed111267c40118068eb0645038b4/",
+      "title": "We Found EVOLVING SKIES In These Tins?!",
+      "publisher": "Forest Feast (Rutube uploader), description credits Pikachingus",
+      "catalog": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh8_web_cardlist_en.pdf",
+      "crop_xywh": [
+        355,
+        0,
+        480,
+        480
+      ],
+      "media_sha256": "3ff6e3d272dccb91ec182737a6c33d6a577f5a958eaa53cfae154a49ad5ff298"
+    },
+    "ja": {
+      "page": "https://www.dailymotion.com/video/x9qqiwc",
+      "title": "Ouverture Booster Pokémon 151 ! #31 #Pokemon #Booster #TCG",
+      "publisher": "EQ_Valou",
+      "catalog": "https://www.pokemon-card.com/ex/sv2a/",
+      "crop_xywh": [
+        0,
+        0,
+        720,
+        1280
+      ],
+      "media_sha256": "99401d0b9fc7118280f93679f3a5d7eab288e107b07884c3655bb25ec58ef852"
+    },
+    "kcs-zh": {
+      "page": "https://www.hkkcs.com/en/videos",
+      "public_mp4": "https://api.hkkcs.com/img/products/videos/202610/1792755383874-pkm17.mp4",
+      "title": "Pokémon TCG Terastal Festival Booster Box (Simplified Chinese) | Unboxing: Eevee ex",
+      "publisher": "KCS Card Store",
+      "source_id": "UNBOX-TCG-POK-020-01",
+      "catalog": "https://www.pokemon.cn/tcg/product/21997.html",
+      "crop_xywh": [
+        0,
+        0,
+        810,
+        1080
+      ],
+      "note": "The received public MP4 is truncated around its end; sampled video interval ≤145.7 s decodes.",
+      "media_sha256": "88fb4499cffabb79268bce5c248898a473bf9c5c3c5f6352330f82d3e2596a2e"
+    }
+  },
+  "samples": [
+    {
+      "source": "en",
+      "language": null,
+      "printing_id": null,
+      "negative": true,
+      "painting_id": null,
+      "catalog_name": null,
+      "start_s": 215.7,
+      "end_s": 217.1,
+      "frame_s": 216.15,
+      "id": "001",
+      "frame_sha256": "a09fca7ff4d94224a7183f2ff0056c4e8553376e095213839c469a00f599f7ff",
+      "variants": {
+        "baseline": {
+          "status": "unknown",
+          "candidate_print": null,
+          "candidate_art": null,
+          "evidence": null,
+          "reason": "no_card",
+          "classification": "right_rejection"
+        },
+        "candidate": {
+          "status": "unknown",
+          "candidate_print": null,
+          "candidate_art": null,
+          "evidence": null,
+          "reason": "no_card",
+          "classification": "right_rejection"
+        }
+      }
+    },
+    {
+      "source": "en",
+      "language": "en",
+      "printing_id": "english/fusion-strike/096",
+      "negative": false,
+      "painting_id": "eelektrik-skwb",
+      "catalog_name": "Eelektrik",
+      "start_s": 220.95,
+      "end_s": 221.8,
+      "frame_s": 221.25,
+      "id": "002",
+      "frame_sha256": "e1569c1bb2b7e57832867dd33690607c7ddfdb707f1b15795c2b41c930efce46",
+      "variants": {
+        "candidate": {
+          "status": "art",
+          "candidate_print": "english/fusion-strike/096",
+          "candidate_art": "eelektrik-skwb",
+          "evidence": null,
+          "reason": "printing_unconfirmed",
+          "classification": "right_art"
+        },
+        "baseline": {
+          "status": "art",
+          "candidate_print": "english/fusion-strike/096",
+          "candidate_art": "eelektrik-skwb",
+          "evidence": null,
+          "reason": "printing_unconfirmed",
+          "classification": "right_art"
+        }
+      },
+      "visual_candidates": [
+        {
+          "printing_id": "english/fusion-strike/096",
+          "painting_id": "eelektrik-skwb",
+          "similarity": 0.90922
+        },
+        {
+          "printing_id": "english/astral-radiance/052",
+          "painting_id": "hisuian-typhlosion-qmm3",
+          "similarity": 0.672094
+        },
+        {
+          "printing_id": "english/ultra-prism/33",
+          "painting_id": "prinplup-zkai",
+          "similarity": 0.639628
+        },
+        {
+          "printing_id": "english/supreme-victors/49",
+          "painting_id": "altaria-c-28ju",
+          "similarity": 0.628366
+        },
+        {
+          "printing_id": "english/destined-rivals/034",
+          "painting_id": "ethan-s-typhlosion-radu",
+          "similarity": 0.625644
+        },
+        {
+          "printing_id": "english/fates-collide/47",
+          "painting_id": "lucario-gssx",
+          "similarity": 0.625613
+        }
+      ]
+    },
+    {
+      "source": "en",
+      "language": "en",
+      "printing_id": "english/fusion-strike/207",
+      "negative": false,
+      "painting_id": "dunsparce-v7hy",
+      "catalog_name": "Dunsparce",
+      "start_s": 222.1,
+      "end_s": 222.73,
+      "frame_s": 222.4,
+      "id": "003",
+      "frame_sha256": "c36ee90fc36aaeb529b726ef1bf1bd81b79d83dc48ff06c520982c42793afdca",
+      "variants": {
+        "baseline": {
+          "status": "art",
+          "candidate_print": "english/fusion-strike/207",
+          "candidate_art": "dunsparce-v7hy",
+          "evidence": null,
+          "reason": "printing_unconfirmed",
+          "classification": "right_art"
+        },
+        "candidate": {
+          "status": "art",
+          "candidate_print": "english/fusion-strike/207",
+          "candidate_art": "dunsparce-v7hy",
+          "evidence": null,
+          "reason": "printing_unconfirmed",
+          "classification": "right_art"
+        }
+      },
+      "visual_candidates": [
+        {
+          "printing_id": "english/fusion-strike/207",
+          "painting_id": "dunsparce-v7hy",
+          "similarity": 0.921095
+        },
+        {
+          "printing_id": "english/chilling-reign/049",
+          "painting_id": "ampharos-ynon",
+          "similarity": 0.719321
+        },
+        {
+          "printing_id": "english/prismatic-evolutions/079",
+          "painting_id": "dunsparce-619f",
+          "similarity": 0.714161
+        },
+        {
+          "printing_id": "english/lost-origin/032",
+          "painting_id": "politoed-9h5j",
+          "similarity": 0.689465
+        },
+        {
+          "printing_id": "english/paldea-evolved/093",
+          "painting_id": "dedenne-ex-syt4",
+          "similarity": 0.688467
+        },
+        {
+          "printing_id": "english/dark-explorers/41",
+          "painting_id": "joltik-iu11",
+          "similarity": 0.684943
+        }
+      ]
+    },
+    {
+      "source": "en",
+      "language": "en",
+      "printing_id": "english/fusion-strike/232",
+      "negative": false,
+      "painting_id": "dancer-mr49",
+      "catalog_name": "Dancer",
+      "start_s": 222.91,
+      "end_s": 223.86,
+      "frame_s": 223.45,
+      "id": "004",
+      "frame_sha256": "7b1cb53123ace2746740dfa6908274130e4c8b88f2ae72e42e6c1ce7fddd5708",
+      "variants": {
+        "candidate": {
+          "status": "art",
+          "candidate_print": "english/fusion-strike/232",
+          "candidate_art": "dancer-mr49",
+          "evidence": null,
+          "reason": "printing_unconfirmed",
+          "classification": "right_art"
+        },
+        "baseline": {
+          "status": "art",
+          "candidate_print": "english/fusion-strike/232",
+          "candidate_art": "dancer-mr49",
+          "evidence": null,
+          "reason": "printing_unconfirmed",
+          "classification": "right_art"
+        }
+      },
+      "visual_candidates": [
+        {
+          "printing_id": "english/fusion-strike/232",
+          "painting_id": "dancer-mr49",
+          "similarity": 0.906457
+        },
+        {
+          "printing_id": "english/burning-shadows/115a",
+          "painting_id": "guzma-lo6z",
+          "similarity": 0.754636
+        },
+        {
+          "printing_id": "english/lost-thunder/189",
+          "painting_id": "sightseer-bcan",
+          "similarity": 0.729172
+        },
+        {
+          "printing_id": "english/temporal-forces/142",
+          "painting_id": "bianca-s-devotion-k7om",
+          "similarity": 0.700035
+        },
+        {
+          "printing_id": "english/ultra-prism/18",
+          "painting_id": "magmar-01jy",
+          "similarity": 0.681402
+        },
+        {
+          "printing_id": "english/surging-sparks/149",
+          "painting_id": "zangoose-1fnt",
+          "similarity": 0.681327
+        }
+      ]
+    },
+    {
+      "source": "en",
+      "language": "en",
+      "printing_id": "english/fusion-strike/147",
+      "negative": false,
+      "painting_id": "drilbur-p0dd",
+      "catalog_name": "Drilbur",
+      "start_s": 224.3,
+      "end_s": 225.35,
+      "frame_s": 224.54,
+      "id": "005",
+      "frame_sha256": "c0197ddb4f22facba885b1b4079657093f4fd5f6da358d3f0e09679040e35a6a",
+      "variants": {
+        "baseline": {
+          "status": "ambiguous",
+          "candidate_print": "english/fusion-strike/147",
+          "candidate_art": "drilbur-p0dd",
+          "evidence": null,
+          "reason": "choose_printing",
+          "classification": "ambiguous"
+        },
+        "candidate": {
+          "status": "ambiguous",
+          "candidate_print": "english/fusion-strike/147",
+          "candidate_art": "drilbur-p0dd",
+          "evidence": null,
+          "reason": "choose_printing",
+          "classification": "ambiguous"
+        }
+      },
+      "visual_candidates": [
+        {
+          "printing_id": "english/fusion-strike/147",
+          "painting_id": "drilbur-p0dd",
+          "similarity": 0.841858
+        },
+        {
+          "printing_id": "zh-hans/nine-colours-gathering-origin/065",
+          "painting_id": "drilbur-p0dd",
+          "similarity": 0.780294
+        },
+        {
+          "printing_id": "english/ex-emerald/57",
+          "painting_id": "numel-4b8g",
+          "similarity": 0.746148
+        },
+        {
+          "printing_id": "english/primal-clash/75",
+          "painting_id": "rhydon-x79f",
+          "similarity": 0.735437
+        },
+        {
+          "printing_id": "english/xy-trainer-kit-latios/4",
+          "painting_id": "rhydon-x79f",
+          "similarity": 0.734125
+        },
+        {
+          "printing_id": "english/xy-trainer-kit-latios/25",
+          "painting_id": "rhydon-x79f",
+          "similarity": 0.734125
+        }
+      ]
+    },
+    {
+      "source": "en",
+      "language": "en",
+      "printing_id": "english/fusion-strike/091",
+      "negative": false,
+      "painting_id": "shinx-i0jz",
+      "catalog_name": "Shinx",
+      "start_s": 225.63,
+      "end_s": 226.34,
+      "frame_s": 225.93,
+      "id": "006",
+      "frame_sha256": "8b05a85382a485fed1f3c87532cc45279ab39e94e8fd59f75e32f0296b1f970d",
+      "variants": {
+        "candidate": {
+          "status": "art",
+          "candidate_print": "english/fusion-strike/091",
+          "candidate_art": "shinx-i0jz",
+          "evidence": null,
+          "reason": "printing_unconfirmed",
+          "classification": "right_art"
+        },
+        "baseline": {
+          "status": "art",
+          "candidate_print": "english/fusion-strike/091",
+          "candidate_art": "shinx-i0jz",
+          "evidence": null,
+          "reason": "printing_unconfirmed",
+          "classification": "right_art"
+        }
+      },
+      "visual_candidates": [
+        {
+          "printing_id": "english/fusion-strike/091",
+          "painting_id": "shinx-i0jz",
+          "similarity": 0.941672
+        },
+        {
+          "printing_id": "english/swsh-black-star-promos/swsh269",
+          "painting_id": "sunflora-2306",
+          "similarity": 0.773822
+        },
+        {
+          "printing_id": "english/phantasmal-flames/027",
+          "painting_id": "piplup-964w",
+          "similarity": 0.773399
+        },
+        {
+          "printing_id": "english/sword-shield/127",
+          "painting_id": "galarian-meowth-zytk",
+          "similarity": 0.736954
+        },
+        {
+          "printing_id": "english/black-white/41",
+          "painting_id": "blitzle-v2uf",
+          "similarity": 0.728088
+        },
+        {
+          "printing_id": "english/scarlet-violet/013",
+          "painting_id": "sprigatito-l3y8",
+          "similarity": 0.722632
+        }
+      ]
+    },
+    {
+      "source": "en",
+      "language": "en",
+      "printing_id": "english/fusion-strike/212",
+      "negative": false,
+      "painting_id": "buneary-y03j",
+      "catalog_name": "Buneary",
+      "start_s": 226.56,
+      "end_s": 227.43,
+      "frame_s": 227.15,
+      "id": "007",
+      "frame_sha256": "0e2e6f34d240b03b4fe3a77f660c24050c38790375db77eb3e9b955e5f1fa4ea",
+      "variants": {
+        "baseline": {
+          "status": "art",
+          "candidate_print": "english/fusion-strike/212",
+          "candidate_art": "buneary-y03j",
+          "evidence": null,
+          "reason": "printing_unconfirmed",
+          "classification": "right_art"
+        },
+        "candidate": {
+          "status": "art",
+          "candidate_print": "english/fusion-strike/212",
+          "candidate_art": "buneary-y03j",
+          "evidence": null,
+          "reason": "printing_unconfirmed",
+          "classification": "right_art"
+        }
+      },
+      "visual_candidates": [
+        {
+          "printing_id": "english/fusion-strike/212",
+          "painting_id": "buneary-y03j",
+          "similarity": 0.955931
+        },
+        {
+          "printing_id": "english/sm-black-star-promos/sm97",
+          "painting_id": "gumshoos-l9l2",
+          "similarity": 0.761992
+        },
+        {
+          "printing_id": "english/secret-wonders/111",
+          "painting_id": "spinda-0o14",
+          "similarity": 0.759195
+        },
+        {
+          "printing_id": "english/scarlet-violet/074",
+          "painting_id": "pawmi-8y5v",
+          "similarity": 0.724552
+        },
+        {
+          "printing_id": "english/mcdonald-s-match-battle-2023/007",
+          "painting_id": "pawmi-8y5v",
+          "similarity": 0.724533
+        },
+        {
+          "printing_id": "english/triumphant/42",
+          "painting_id": "magmar-7h2s",
+          "similarity": 0.714802
+        }
+      ]
+    },
+    {
+      "source": "en",
+      "language": "en",
+      "printing_id": "english/fusion-strike/070",
+      "negative": false,
+      "painting_id": "basculin-b251",
+      "catalog_name": "Basculin",
+      "start_s": 227.87,
+      "end_s": 228.7,
+      "frame_s": 228.18,
+      "id": "008",
+      "frame_sha256": "aaf2921d8fd657c08589db6aa67e40bc7a54abda0c0f3ec091acd9cfa94ab8f4",
+      "variants": {
+        "candidate": {
+          "status": "art",
+          "candidate_print": "english/fusion-strike/070",
+          "candidate_art": "basculin-b251",
+          "evidence": "english/fusion-strike/070",
+          "reason": "printing_unconfirmed",
+          "classification": "right_art"
+        },
+        "baseline": {
+          "status": "art",
+          "candidate_print": "english/fusion-strike/070",
+          "candidate_art": "basculin-b251",
+          "evidence": "english/fusion-strike/070",
+          "reason": "printing_unconfirmed",
+          "classification": "right_art"
+        }
+      },
+      "visual_candidates": [
+        {
+          "printing_id": "english/fusion-strike/070",
+          "painting_id": "basculin-b251",
+          "similarity": 0.954954
+        },
+        {
+          "printing_id": "english/scarlet-violet/113",
+          "painting_id": "riolu-kurv",
+          "similarity": 0.709514
+        },
+        {
+          "printing_id": "english/next-destinies/30",
+          "painting_id": "basculin-qrho",
+          "similarity": 0.707726
+        },
+        {
+          "printing_id": "english/darkness-ablaze/091",
+          "painting_id": "flygon-88bz",
+          "similarity": 0.70358
+        },
+        {
+          "printing_id": "english/destined-rivals/063",
+          "painting_id": "barraskewda-e2mx",
+          "similarity": 0.686306
+        },
+        {
+          "printing_id": "english/paldean-fates/052",
+          "painting_id": "grapploct-divu",
+          "similarity": 0.685374
+        }
+      ]
+    },
+    {
+      "source": "en",
+      "language": "en",
+      "printing_id": "english/fusion-strike/018",
+      "negative": false,
+      "painting_id": "grubbin-u089",
+      "catalog_name": "Grubbin",
+      "start_s": 229.01,
+      "end_s": 229.61,
+      "frame_s": 229.38,
+      "id": "009",
+      "frame_sha256": "2bb71ab65d7b19df9c1d8ca9ed3d35c57f224a34524a516779a4fb7c751926b2",
+      "variants": {
+        "baseline": {
+          "status": "art",
+          "candidate_print": "english/fusion-strike/018",
+          "candidate_art": "grubbin-u089",
+          "evidence": "english/fusion-strike/018",
+          "reason": "printing_unconfirmed",
+          "classification": "right_art"
+        },
+        "candidate": {
+          "status": "art",
+          "candidate_print": "english/fusion-strike/018",
+          "candidate_art": "grubbin-u089",
+          "evidence": "english/fusion-strike/018",
+          "reason": "printing_unconfirmed",
+          "classification": "right_art"
+        }
+      },
+      "visual_candidates": [
+        {
+          "printing_id": "english/fusion-strike/018",
+          "painting_id": "grubbin-u089",
+          "similarity": 0.91058
+        },
+        {
+          "printing_id": "english/battle-styles/089",
+          "painting_id": "zubat-y07n",
+          "similarity": 0.659673
+        },
+        {
+          "printing_id": "english/scarlet-violet-151/104",
+          "painting_id": "cubone-wwvo",
+          "similarity": 0.646971
+        },
+        {
+          "printing_id": "english/battle-styles/075",
+          "painting_id": "conkeldurr-a5sv",
+          "similarity": 0.620751
+        },
+        {
+          "printing_id": "japanese/fusion-arts/010",
+          "painting_id": "grubbin-u089",
+          "similarity": 0.619819
+        },
+        {
+          "printing_id": "english/platinum/24",
+          "painting_id": "dugtrio-03ne",
+          "similarity": 0.60794
+        }
+      ]
+    },
+    {
+      "source": "en",
+      "language": "en",
+      "printing_id": "english/fusion-strike/141",
+      "negative": false,
+      "painting_id": "gliscor-e2qb",
+      "catalog_name": "Gliscor",
+      "start_s": 230.01,
+      "end_s": 233.4,
+      "frame_s": 232.17,
+      "id": "010",
+      "frame_sha256": "c77061a7f574aa8b9d6f6171f6ddaf77160bd181f3e82e12f208e89df1a18fbd",
+      "variants": {
+        "candidate": {
+          "status": "art",
+          "candidate_print": "english/fusion-strike/141",
+          "candidate_art": "gliscor-e2qb",
+          "evidence": "english/fusion-strike/141",
+          "reason": "printing_unconfirmed",
+          "classification": "right_art"
+        },
+        "baseline": {
+          "status": "art",
+          "candidate_print": "english/fusion-strike/141",
+          "candidate_art": "gliscor-e2qb",
+          "evidence": "english/fusion-strike/141",
+          "reason": "printing_unconfirmed",
+          "classification": "right_art"
+        }
+      },
+      "visual_candidates": [
+        {
+          "printing_id": "english/fusion-strike/141",
+          "painting_id": "gliscor-e2qb",
+          "similarity": 0.923173
+        },
+        {
+          "printing_id": "english/ascended-heroes/096",
+          "painting_id": "hop-s-trevenant-6srb",
+          "similarity": 0.732062
+        },
+        {
+          "printing_id": "english/pitch-black/056",
+          "painting_id": "zarude-ats4",
+          "similarity": 0.714438
+        },
+        {
+          "printing_id": "english/xy-black-star-promos/xy100",
+          "painting_id": "mewtwo-y3e6",
+          "similarity": 0.707299
+        },
+        {
+          "printing_id": "english/phantom-forces/90",
+          "painting_id": "furfrou-xpf1",
+          "similarity": 0.701134
+        },
+        {
+          "printing_id": "english/dragon-vault/17",
+          "painting_id": "druddigon-nwt8",
+          "similarity": 0.699675
+        }
+      ]
+    },
+    {
+      "source": "ja",
+      "language": "ja",
+      "printing_id": "japanese/pokemon-card-151/069",
+      "negative": false,
+      "painting_id": "bellsprout-qwqt",
+      "catalog_name": "マダツボミ",
+      "start_s": 19,
+      "end_s": 22.7,
+      "frame_s": 20.25,
+      "id": "011",
+      "frame_sha256": "3775cee646ad0a5e1df2e6ae8b546d686d47bd8bff2456e70268a439ed04b90a",
+      "variants": {
+        "baseline": {
+          "status": "exact",
+          "candidate_print": "japanese/pokemon-card-151/069",
+          "candidate_art": "bellsprout-qwqt",
+          "evidence": null,
+          "reason": null,
+          "classification": "right_exact"
+        },
+        "candidate": {
+          "status": "exact",
+          "candidate_print": "japanese/pokemon-card-151/069",
+          "candidate_art": "bellsprout-qwqt",
+          "evidence": null,
+          "reason": null,
+          "classification": "right_exact"
+        }
+      },
+      "visual_candidates": [
+        {
+          "printing_id": "japanese/pokemon-card-151/069",
+          "painting_id": "bellsprout-qwqt",
+          "similarity": 0.941521
+        },
+        {
+          "printing_id": "japanese/golden-sky-silvery-ocean/003",
+          "painting_id": "scyther-mvl6",
+          "similarity": 0.664735
+        },
+        {
+          "printing_id": "japanese/tag-all-stars/151",
+          "painting_id": "giovanni-s-exile-a2xc",
+          "similarity": 0.659034
+        },
+        {
+          "printing_id": "japanese/rebellion-crash/088",
+          "painting_id": "tool-scrapper-7exq",
+          "similarity": 0.652689
+        },
+        {
+          "printing_id": "japanese/single-strike-rapid-strike-premium-trainer-boxes/011",
+          "painting_id": "tool-scrapper-7exq",
+          "similarity": 0.651234
+        },
+        {
+          "printing_id": "japanese/vstar-premium-trainer-box/014",
+          "painting_id": "tool-scrapper-7exq",
+          "similarity": 0.651156
+        }
+      ]
+    },
+    {
+      "source": "ja",
+      "language": "ja",
+      "printing_id": "japanese/pokemon-card-151/058",
+      "negative": false,
+      "painting_id": "growlithe-9t2e",
+      "catalog_name": "ガーディ",
+      "start_s": 26.5,
+      "end_s": 29.8,
+      "frame_s": 27.1,
+      "id": "012",
+      "frame_sha256": "0ffdc81f7d40942ec7e65f57eb65cc9fdf8a46c66edd026a013a1439209f73bb",
+      "variants": {
+        "candidate": {
+          "status": "exact",
+          "candidate_print": "japanese/pokemon-card-151/058",
+          "candidate_art": "growlithe-9t2e",
+          "evidence": null,
+          "reason": null,
+          "classification": "right_exact"
+        },
+        "baseline": {
+          "status": "exact",
+          "candidate_print": "japanese/pokemon-card-151/058",
+          "candidate_art": "growlithe-9t2e",
+          "evidence": null,
+          "reason": null,
+          "classification": "right_exact"
+        }
+      },
+      "visual_candidates": [
+        {
+          "printing_id": "japanese/pokemon-card-151/058",
+          "painting_id": "growlithe-9t2e",
+          "similarity": 0.915708
+        },
+        {
+          "printing_id": "japanese/fuecoco-ampharos-ex-starter-set-ex/001",
+          "painting_id": "growlithe-icd1",
+          "similarity": 0.762753
+        },
+        {
+          "printing_id": "japanese/sword-shield-promos/338",
+          "painting_id": "arcanine-y40m",
+          "similarity": 0.752453
+        },
+        {
+          "printing_id": "japanese/ex-battle-boost/012",
+          "painting_id": "vulpix-59fo",
+          "similarity": 0.728555
+        },
+        {
+          "printing_id": "japanese/zygarde-ex-perfect-battle-deck/004",
+          "painting_id": "riolu-vm4u",
+          "similarity": 0.715583
+        },
+        {
+          "printing_id": "japanese/miracle-twins/051",
+          "painting_id": "archen-t3qo",
+          "similarity": 0.713606
+        }
+      ]
+    },
+    {
+      "source": "ja",
+      "language": "ja",
+      "printing_id": "japanese/pokemon-card-151/108",
+      "negative": false,
+      "painting_id": "lickitung-rhvt",
+      "catalog_name": "ベロリンガ",
+      "start_s": 30.9,
+      "end_s": 34.6,
+      "frame_s": 32,
+      "id": "013",
+      "frame_sha256": "dfd7aa1f48c23b4e4d9b80998a5b493dfa11a30f5dee1c39db6ba1d058d3ccf2",
+      "variants": {
+        "baseline": {
+          "status": "exact",
+          "candidate_print": "japanese/pokemon-card-151/108",
+          "candidate_art": "lickitung-rhvt",
+          "evidence": null,
+          "reason": null,
+          "classification": "right_exact"
+        },
+        "candidate": {
+          "status": "exact",
+          "candidate_print": "japanese/pokemon-card-151/108",
+          "candidate_art": "lickitung-rhvt",
+          "evidence": null,
+          "reason": null,
+          "classification": "right_exact"
+        }
+      },
+      "visual_candidates": [
+        {
+          "printing_id": "japanese/pokemon-card-151/108",
+          "painting_id": "lickitung-rhvt",
+          "similarity": 0.968017
+        },
+        {
+          "printing_id": "zh-hans/collect-151/108",
+          "painting_id": "lickitung-rhvt",
+          "similarity": 0.705311
+        },
+        {
+          "printing_id": "japanese/incandescent-arcana/054",
+          "painting_id": "smeargle-xyy3",
+          "similarity": 0.702038
+        },
+        {
+          "printing_id": "japanese/shiny-star-v/149",
+          "painting_id": "greedent-tc9g",
+          "similarity": 0.699401
+        },
+        {
+          "printing_id": "japanese/scarlet-violet-promos/244",
+          "painting_id": "buddy-buddy-poffin-8b9d",
+          "similarity": 0.697088
+        },
+        {
+          "printing_id": "japanese/space-juggler/053",
+          "painting_id": "lickilicky-88l9",
+          "similarity": 0.695688
+        }
+      ]
+    },
+    {
+      "source": "ja",
+      "language": "ja",
+      "printing_id": "japanese/pokemon-card-151/031",
+      "negative": false,
+      "painting_id": "nidoqueen-nvpv",
+      "catalog_name": "ニドクイン",
+      "start_s": 36.1,
+      "end_s": 44.65,
+      "frame_s": 39.5,
+      "id": "014",
+      "frame_sha256": "f19310e5fefdb759fa9a098ea5a2717ea918e9a03cf7085d4bb9ebca02a7c91c",
+      "variants": {
+        "candidate": {
+          "status": "exact",
+          "candidate_print": "japanese/pokemon-card-151/031",
+          "candidate_art": "nidoqueen-nvpv",
+          "evidence": null,
+          "reason": null,
+          "classification": "right_exact"
+        },
+        "baseline": {
+          "status": "exact",
+          "candidate_print": "japanese/pokemon-card-151/031",
+          "candidate_art": "nidoqueen-nvpv",
+          "evidence": null,
+          "reason": null,
+          "classification": "right_exact"
+        }
+      },
+      "visual_candidates": [
+        {
+          "printing_id": "japanese/pokemon-card-151/031",
+          "painting_id": "nidoqueen-nvpv",
+          "similarity": 0.933949
+        },
+        {
+          "printing_id": "japanese/secret-of-the-lakes/dpbp-298",
+          "painting_id": "tyranitar-7fi9",
+          "similarity": 0.704664
+        },
+        {
+          "printing_id": "japanese/battle-gift-set-thundurus-vs-tornadus/010",
+          "painting_id": "scrafty-l3ww",
+          "similarity": 0.699593
+        },
+        {
+          "printing_id": "japanese/bonds-to-the-end-of-time/065",
+          "painting_id": "aggron-rcf7",
+          "similarity": 0.697445
+        },
+        {
+          "printing_id": "japanese/gaia-volcano/027",
+          "painting_id": "nidoqueen-ot6a",
+          "similarity": 0.686726
+        },
+        {
+          "printing_id": "japanese/triplet-beat/023",
+          "painting_id": "gyarados-1k77",
+          "similarity": 0.679898
+        }
+      ]
+    },
+    {
+      "source": "ja",
+      "language": "ja",
+      "printing_id": "japanese/pokemon-card-151/136",
+      "negative": false,
+      "painting_id": "flareon-fcl3",
+      "catalog_name": "ブースター",
+      "start_s": 46.5,
+      "end_s": 50.85,
+      "frame_s": 48,
+      "id": "015",
+      "frame_sha256": "02b520dffa5514f0defffd4018886b901c28ff50aec300b43f01759acee3f3d2",
+      "variants": {
+        "baseline": {
+          "status": "exact",
+          "candidate_print": "japanese/pokemon-card-151/136",
+          "candidate_art": "flareon-fcl3",
+          "evidence": null,
+          "reason": null,
+          "classification": "right_exact"
+        },
+        "candidate": {
+          "status": "exact",
+          "candidate_print": "japanese/pokemon-card-151/136",
+          "candidate_art": "flareon-fcl3",
+          "evidence": null,
+          "reason": null,
+          "classification": "right_exact"
+        }
+      },
+      "visual_candidates": [
+        {
+          "printing_id": "japanese/pokemon-card-151/136",
+          "painting_id": "flareon-fcl3",
+          "similarity": 0.87217
+        },
+        {
+          "printing_id": "japanese/mask-of-change/126",
+          "painting_id": "hearthflame-mask-ogerpon-ex-vc5p",
+          "similarity": 0.725037
+        },
+        {
+          "printing_id": "japanese/rulers-of-the-heavens/009",
+          "painting_id": "magcargo-ex-xtnt",
+          "similarity": 0.717567
+        },
+        {
+          "printing_id": "japanese/mirage-forest/016",
+          "painting_id": "arcanine-ex-5tav",
+          "similarity": 0.710493
+        },
+        {
+          "printing_id": "japanese/battle-starter-deck-raichu/005",
+          "painting_id": "riolu-e6ml",
+          "similarity": 0.704257
+        },
+        {
+          "printing_id": "japanese/leader-s-stadium-gym-heroes/no-037-brock-s-vulpix-v2",
+          "painting_id": "brock-s-vulpix-4gig",
+          "similarity": 0.703354
+        }
+      ]
+    },
+    {
+      "source": "ja",
+      "language": "ja",
+      "printing_id": "japanese/pokemon-card-151/093",
+      "negative": false,
+      "painting_id": "haunter-cddq",
+      "catalog_name": "ゴースト",
+      "start_s": 54.05,
+      "end_s": 59.2,
+      "frame_s": 55.65,
+      "id": "016",
+      "frame_sha256": "467b385080be67e977c9d9a981fd15293163361ed1b63b08f0bc0dbdc5d605f1",
+      "variants": {
+        "candidate": {
+          "status": "exact",
+          "candidate_print": "japanese/pokemon-card-151/093",
+          "candidate_art": "haunter-cddq",
+          "evidence": null,
+          "reason": null,
+          "classification": "right_exact"
+        },
+        "baseline": {
+          "status": "exact",
+          "candidate_print": "japanese/pokemon-card-151/093",
+          "candidate_art": "haunter-cddq",
+          "evidence": null,
+          "reason": null,
+          "classification": "right_exact"
+        }
+      },
+      "visual_candidates": [
+        {
+          "printing_id": "japanese/pokemon-card-151/093",
+          "painting_id": "haunter-cddq",
+          "similarity": 0.983425
+        },
+        {
+          "printing_id": "japanese/reshiram-ex-battle-strength-deck/004",
+          "painting_id": "reshiram-ex-gt8w",
+          "similarity": 0.753628
+        },
+        {
+          "printing_id": "japanese/ex-battle-boost/021",
+          "painting_id": "reshiram-ex-gt8w",
+          "similarity": 0.734679
+        },
+        {
+          "printing_id": "japanese/terastal-festival-ex/062",
+          "painting_id": "espeon-s8fc",
+          "similarity": 0.67705
+        },
+        {
+          "printing_id": "japanese/violet-ex/020",
+          "painting_id": "slowbro-lztk",
+          "similarity": 0.666442
+        },
+        {
+          "printing_id": "japanese/fusion-arts/025",
+          "painting_id": "gorebyss-o01d",
+          "similarity": 0.660137
+        }
+      ]
+    },
+    {
+      "source": "ja",
+      "language": "ja",
+      "printing_id": "japanese/pokemon-card-151/064",
+      "negative": false,
+      "painting_id": "kadabra-jsld",
+      "catalog_name": "ユンゲラー",
+      "start_s": 60.55,
+      "end_s": 62.7,
+      "frame_s": 61.35,
+      "id": "017",
+      "frame_sha256": "7d5e38dda93ecbcb18a1d8a578dbea563ba88463fe6684a7cd8f9c5365ae4b11",
+      "variants": {
+        "baseline": {
+          "status": "exact",
+          "candidate_print": "japanese/pokemon-card-151/064",
+          "candidate_art": "kadabra-jsld",
+          "evidence": null,
+          "reason": null,
+          "classification": "right_exact"
+        },
+        "candidate": {
+          "status": "exact",
+          "candidate_print": "japanese/pokemon-card-151/064",
+          "candidate_art": "kadabra-jsld",
+          "evidence": null,
+          "reason": null,
+          "classification": "right_exact"
+        }
+      },
+      "visual_candidates": [
+        {
+          "printing_id": "japanese/pokemon-card-151/064",
+          "painting_id": "kadabra-jsld",
+          "similarity": 0.96189
+        },
+        {
+          "printing_id": "japanese/shiny-treasure-ex/074",
+          "painting_id": "kadabra-jsld",
+          "similarity": 0.798065
+        },
+        {
+          "printing_id": "japanese/ex-starter-set-steven-s-beldum-metagross-ex/003",
+          "painting_id": "steven-s-carbink-4ru3",
+          "similarity": 0.713862
+        },
+        {
+          "printing_id": "japanese/sylveon-ex-starter-set-tera-type-stellar/008",
+          "painting_id": "mimikyu-b83n",
+          "similarity": 0.711217
+        },
+        {
+          "printing_id": "japanese/stellar-miracle/100",
+          "painting_id": "briar-lfyw",
+          "similarity": 0.706915
+        },
+        {
+          "printing_id": "japanese/terastal-festival-ex/176",
+          "painting_id": "briar-lfyw",
+          "similarity": 0.704523
+        }
+      ]
+    },
+    {
+      "source": "kcs-zh",
+      "language": "zh-Hans",
+      "printing_id": "zh-hans/terastal-gathering/140",
+      "negative": false,
+      "painting_id": "eevee-ex-bki8",
+      "catalog_name": "伊布ex",
+      "start_s": 106.3,
+      "end_s": 115.3,
+      "frame_s": 110.6,
+      "id": "018",
+      "frame_sha256": "4a5964b82b5c595d63056fed31b5ca8d104a7217255649aa47879570a325e972",
+      "variants": {
+        "candidate": {
+          "status": "exact",
+          "candidate_print": "zh-hans/terastal-gathering/140",
+          "candidate_art": "eevee-ex-bki8",
+          "evidence": null,
+          "reason": null,
+          "classification": "right_exact"
+        },
+        "baseline": {
+          "status": "exact",
+          "candidate_print": "zh-hans/terastal-gathering/140",
+          "candidate_art": "eevee-ex-bki8",
+          "evidence": null,
+          "reason": null,
+          "classification": "right_exact"
+        }
+      },
+      "visual_candidates": [
+        {
+          "printing_id": "zh-hans/happy-set-trainer-s-pokemon-reward-pack/006",
+          "painting_id": "eevee-ex-bki8",
+          "similarity": 0.934071
+        },
+        {
+          "printing_id": "zh-hans/terastal-gathering/140",
+          "painting_id": "eevee-ex-bki8",
+          "similarity": 0.920775
+        },
+        {
+          "printing_id": "zh-hans/stellar-crystal/152",
+          "painting_id": "tatsugiri-ex-eh32",
+          "similarity": 0.864592
+        },
+        {
+          "printing_id": "zh-hans/stellar-crystal/144",
+          "painting_id": "alolan-exeggutor-ex-akv0",
+          "similarity": 0.846958
+        },
+        {
+          "printing_id": "zh-hans/true-mystery/099",
+          "painting_id": "skeledirge-ex-krao",
+          "similarity": 0.827415
+        },
+        {
+          "printing_id": "zh-hans/stellar-crystal/090",
+          "painting_id": "sylveon-ex-ot3w",
+          "similarity": 0.823813
+        }
+      ]
+    },
+    {
+      "source": "kcs-zh",
+      "language": "zh-Hans",
+      "printing_id": "zh-hans/terastal-gathering/253",
+      "negative": false,
+      "painting_id": "lacey-5ftq",
+      "catalog_name": "紫竽",
+      "start_s": 130,
+      "end_s": 135.3,
+      "frame_s": 132,
+      "id": "019",
+      "frame_sha256": "11c6d34675aef13f8ff423b74bd92822971e484afad2c8113f837601001ac561",
+      "variants": {
+        "baseline": {
+          "status": "exact",
+          "candidate_print": "zh-hans/terastal-gathering/253",
+          "candidate_art": "lacey-5ftq",
+          "evidence": null,
+          "reason": null,
+          "classification": "right_exact"
+        },
+        "candidate": {
+          "status": "exact",
+          "candidate_print": "zh-hans/terastal-gathering/253",
+          "candidate_art": "lacey-5ftq",
+          "evidence": null,
+          "reason": null,
+          "classification": "right_exact"
+        }
+      },
+      "visual_candidates": [
+        {
+          "printing_id": "zh-hans/terastal-gathering/253",
+          "painting_id": "lacey-5ftq",
+          "similarity": 0.960093
+        },
+        {
+          "printing_id": "japanese/terastal-festival-ex/231",
+          "painting_id": "lacey-5ftq",
+          "similarity": 0.767932
+        },
+        {
+          "printing_id": "english/prismatic-evolutions/175",
+          "painting_id": "lacey-5ftq",
+          "similarity": 0.709888
+        },
+        {
+          "printing_id": "zh-hans/storming-emergence-abundant/197",
+          "painting_id": "lycanroc-gx-w0r1",
+          "similarity": 0.679765
+        },
+        {
+          "printing_id": "zh-hans/miracle-journey/147",
+          "painting_id": "dendra-bn1u",
+          "similarity": 0.679542
+        },
+        {
+          "printing_id": "zh-hans/shining-synergy-shower/186",
+          "painting_id": "pikachu-zekrom-gx-8kno",
+          "similarity": 0.675964
+        }
+      ]
+    },
+    {
+      "source": "kcs-zh",
+      "language": "zh-Hans",
+      "printing_id": "zh-hans/terastal-gathering/165",
+      "negative": false,
+      "painting_id": "tera-orb-z9zz",
+      "catalog_name": "太晶珠",
+      "start_s": 140.5,
+      "end_s": 140.57,
+      "frame_s": 140.54,
+      "id": "020",
+      "frame_sha256": "274ddbec4696dfbf482bb8fb3d22a25715ea46b800fc737b50699ddc700c23df",
+      "variants": {
+        "candidate": {
+          "status": "ambiguous",
+          "candidate_print": "zh-hans/terastal-gathering/165",
+          "candidate_art": "tera-orb-z9zz",
+          "evidence": null,
+          "reason": "choose_printing",
+          "classification": "ambiguous"
+        },
+        "baseline": {
+          "status": "ambiguous",
+          "candidate_print": "zh-hans/terastal-gathering/165",
+          "candidate_art": "tera-orb-z9zz",
+          "evidence": null,
+          "reason": "choose_printing",
+          "classification": "ambiguous"
+        }
+      },
+      "visual_candidates": [
+        {
+          "printing_id": "zh-hans/terastal-gathering/165",
+          "painting_id": "tera-orb-z9zz",
+          "similarity": 0.898665
+        },
+        {
+          "printing_id": "zh-hans/stellar-crystal/181",
+          "painting_id": "tera-orb-z9zz",
+          "similarity": 0.849659
+        },
+        {
+          "printing_id": "zh-hans/sv-chinese-promos/407",
+          "painting_id": "tera-orb-z9zz",
+          "similarity": 0.835263
+        },
+        {
+          "printing_id": "zh-hans/chasing-glory/058",
+          "painting_id": "huntail-g0hx",
+          "similarity": 0.828486
+        },
+        {
+          "printing_id": "zh-hans/brilliant-illusions/169",
+          "painting_id": "bouffalant-0j5t",
+          "similarity": 0.824391
+        },
+        {
+          "printing_id": "zh-hans/storming-emergence-radiant/061",
+          "painting_id": "poipole-pv0f",
+          "similarity": 0.818234
+        }
+      ]
+    },
+    {
+      "source": "kcs-zh",
+      "language": "zh-Hans",
+      "printing_id": "zh-hans/terastal-gathering/142",
+      "negative": false,
+      "painting_id": "noctowl-ed2w",
+      "catalog_name": "猫头夜鹰",
+      "start_s": 141.02,
+      "end_s": 141.15,
+      "frame_s": 141.07,
+      "id": "021",
+      "frame_sha256": "ae034e39869a94743c54a38b43284567e7ee3cf275ccc00da7a4962f94c5aa00",
+      "variants": {
+        "baseline": {
+          "status": "unknown",
+          "candidate_print": null,
+          "candidate_art": null,
+          "evidence": null,
+          "reason": "no_confident_match",
+          "classification": "unknown"
+        },
+        "candidate": {
+          "status": "unknown",
+          "candidate_print": null,
+          "candidate_art": null,
+          "evidence": null,
+          "reason": "no_confident_match",
+          "classification": "unknown"
+        }
+      },
+      "visual_candidates": [
+        {
+          "printing_id": "japanese/mega-dream-ex/138",
+          "painting_id": "noctowl-ed2w",
+          "similarity": 0.789843
+        },
+        {
+          "printing_id": "japanese/start-deck-100-battle-collection/573",
+          "painting_id": "noctowl-ed2w",
+          "similarity": 0.783614
+        },
+        {
+          "printing_id": "japanese/premium-trainer-box-mega/009",
+          "painting_id": "noctowl-ed2w",
+          "similarity": 0.782276
+        },
+        {
+          "printing_id": "japanese/battle-partners-deck-build-box/008",
+          "painting_id": "noctowl-ed2w",
+          "similarity": 0.778913
+        },
+        {
+          "printing_id": "japanese/terastal-festival-ex/128",
+          "painting_id": "noctowl-ed2w",
+          "similarity": 0.777497
+        },
+        {
+          "printing_id": "japanese/ceruledge-ex-starter-set-tera-type-stellar/010",
+          "painting_id": "noctowl-ed2w",
+          "similarity": 0.776063
+        }
+      ]
+    },
+    {
+      "source": "kcs-zh",
+      "language": "zh-Hans",
+      "printing_id": "zh-hans/terastal-gathering/057",
+      "negative": false,
+      "painting_id": "jolteon-d7pi",
+      "catalog_name": "雷伊布",
+      "start_s": 141.19,
+      "end_s": 141.25,
+      "frame_s": 141.23,
+      "id": "022",
+      "frame_sha256": "570808de8f713ec1d60c5f051440e5e3edf44e22baed66b833cd68feb39369ed",
+      "variants": {
+        "candidate": {
+          "status": "ambiguous",
+          "candidate_print": "zh-hans/terastal-gathering/057",
+          "candidate_art": "jolteon-d7pi",
+          "evidence": null,
+          "reason": "choose_printing",
+          "classification": "ambiguous"
+        },
+        "baseline": {
+          "status": "ambiguous",
+          "candidate_print": "zh-hans/terastal-gathering/057",
+          "candidate_art": "jolteon-d7pi",
+          "evidence": null,
+          "reason": "choose_printing",
+          "classification": "ambiguous"
+        }
+      },
+      "visual_candidates": [
+        {
+          "printing_id": "zh-hans/terastal-gathering/057",
+          "painting_id": "jolteon-d7pi",
+          "similarity": 0.892468
+        },
+        {
+          "printing_id": "zh-hans/shining-synergy-shower/081",
+          "painting_id": "zeraora-w1xi",
+          "similarity": 0.759824
+        },
+        {
+          "printing_id": "zh-hans/battle-party-dream-together-reward-pack/015",
+          "painting_id": "zapdos-u2ht",
+          "similarity": 0.757757
+        },
+        {
+          "printing_id": "zh-hans/storming-emergence-gx-starter-deck/092",
+          "painting_id": "zebstrika-qfmq",
+          "similarity": 0.752287
+        },
+        {
+          "printing_id": "zh-hans/vivid-portrayals-indigo/026",
+          "painting_id": "zapdos-78gw",
+          "similarity": 0.748382
+        },
+        {
+          "printing_id": "zh-hans/stellar-crystal/069",
+          "painting_id": "zeraora-f7xb",
+          "similarity": 0.748019
+        }
+      ]
+    },
+    {
+      "source": "kcs-zh",
+      "language": "zh-Hans",
+      "printing_id": "zh-hans/terastal-gathering/064",
+      "negative": false,
+      "painting_id": "alakazam-kd2k",
+      "catalog_name": "胡地",
+      "start_s": 141.53,
+      "end_s": 141.62,
+      "frame_s": 141.59,
+      "id": "023",
+      "frame_sha256": "8e6c1db457220a4c3be80e206abfba66855f0bc6396370bcb2df7eaf2d78c234",
+      "variants": {
+        "baseline": {
+          "status": "unknown",
+          "candidate_print": null,
+          "candidate_art": null,
+          "evidence": null,
+          "reason": "no_confident_match",
+          "classification": "unknown"
+        },
+        "candidate": {
+          "status": "unknown",
+          "candidate_print": null,
+          "candidate_art": null,
+          "evidence": null,
+          "reason": "no_confident_match",
+          "classification": "unknown"
+        }
+      },
+      "visual_candidates": [
+        {
+          "printing_id": "english/twilight-masquerade/082",
+          "painting_id": "alakazam-kd2k",
+          "similarity": 0.77448
+        },
+        {
+          "printing_id": "japanese/terastal-festival-ex/059",
+          "painting_id": "alakazam-kd2k",
+          "similarity": 0.735526
+        },
+        {
+          "printing_id": "zh-hans/terastal-gathering/064",
+          "painting_id": "alakazam-kd2k",
+          "similarity": 0.693456
+        },
+        {
+          "printing_id": "japanese/mask-of-change/049",
+          "painting_id": "alakazam-kd2k",
+          "similarity": 0.673798
+        },
+        {
+          "printing_id": "zh-hans/brilliant-illusions/075",
+          "painting_id": "alakazam-kd2k",
+          "similarity": 0.669584
+        },
+        {
+          "printing_id": "japanese/mega-symphonia/071",
+          "painting_id": "alakazam-77bu",
+          "similarity": 0.624222
+        }
+      ]
+    },
+    {
+      "source": "kcs-zh",
+      "language": "zh-Hans",
+      "printing_id": "zh-hans/terastal-gathering/242",
+      "negative": false,
+      "painting_id": "gholdengo-ex-a7bb",
+      "catalog_name": "赛富豪ex",
+      "start_s": 144.9,
+      "end_s": 145.72,
+      "frame_s": 145.21,
+      "id": "024",
+      "frame_sha256": "ebc8978d30dd0c5e8f9ecab5349b720e778aea548b9a72c03ec209f0fa97c9d3",
+      "variants": {
+        "candidate": {
+          "status": "art",
+          "candidate_print": "zh-hans/terastal-gathering/242",
+          "candidate_art": "gholdengo-ex-a7bb",
+          "evidence": null,
+          "reason": "printing_unconfirmed",
+          "classification": "right_art"
+        },
+        "baseline": {
+          "status": "art",
+          "candidate_print": "zh-hans/terastal-gathering/242",
+          "candidate_art": "gholdengo-ex-a7bb",
+          "evidence": null,
+          "reason": "printing_unconfirmed",
+          "classification": "right_art"
+        }
+      },
+      "visual_candidates": [
+        {
+          "printing_id": "zh-hans/terastal-gathering/242",
+          "painting_id": "gholdengo-ex-a7bb",
+          "similarity": 0.964513
+        },
+        {
+          "printing_id": "zh-hans/30th-anniversary-chinese-promos/011",
+          "painting_id": "chimchar-elr9",
+          "similarity": 0.743658
+        },
+        {
+          "printing_id": "english/prismatic-evolutions/164",
+          "painting_id": "gholdengo-ex-a7bb",
+          "similarity": 0.719121
+        },
+        {
+          "printing_id": "zh-hans/victory-star-guide/080",
+          "painting_id": "unown-v-wn8a",
+          "similarity": 0.70529
+        },
+        {
+          "printing_id": "zh-hans/swsh-chinese-promos/109",
+          "painting_id": "pikachu-v-union-d2b8",
+          "similarity": 0.70315
+        },
+        {
+          "printing_id": "zh-hans/shadow-of-the-blue-sea-roar/132",
+          "painting_id": "magmortar-syhi",
+          "similarity": 0.702533
+        }
+      ]
+    }
+  ],
+  "inputs_sha256": "e379ec9946226845a3e7a2548c4ecec4c5934e6f49539b6b55884c2a14d4a454",
+  "labels_sha256": "757b1a512a27ecb13bb61260847d86fbc08cfd0a902334e03a82b7b0958dbe04",
+  "snapshot_sha256": {
+    "assets.mjs": "8f785584d2367b7c24b75cac51e29ceb67205d664fefa87b24a33710b7902064",
+    "geometry.mjs": "4d381401e42d7a194d01b9057a4d6e181ab0d3a3b86c06e6170d5909fd2baab9",
+    "index.mjs": "f46120837f4fd8ae9662c465ae8cdf89714a2bdb34cbb69db079ed18ce61e2e3",
+    "pixels.mjs": "4b1165e2d60c4d2ba887d01d7e58c4633ab97f547155a6cc270de0a5889c099a",
+    "readers.mjs": "925484345b46c492cf1655d5bcb485fe0bddbe8c5039b20758dfa3784ab1eb22",
+    "text.mjs": "2d3263070314d1a3f3ba970e57f059fc1f9081cb611fdec1d1df11e8785623b8"
+  },
+  "data_sha256": {
+    "catalog.sqlite3": "dca3e5a23994d912775e98988e5cd3295f8c7ab94372dc3390c33ad8a59f2234",
+    "printed-text.sqlite3": "e96c5a6d6cd229ffbb6093bfed18ff09838bfc1b8620b9706909f836913c942f",
+    "release.json": "437ad84f0780072bbfc492613483ec123cacfa829bcd15b9aeee0efeedf034ad",
+    "pipeline.json": "bd8ec3f5ed79df67231191b706b2315e966b530be35200bde70554c71bd853fa"
+  },
+  "frame": {
+    "format": "jpeg",
+    "width": 720,
+    "height": 1280,
+    "seek_unit": "s",
+    "scale": "aspect ratio preserved, centered black padding, SAR 1",
+    "ffmpeg_quality": 3
+  },
+  "settings": {
+    "language": "auto",
+    "baseline_flag": "0",
+    "candidate_flag": "1",
+    "flag": "POKE_DIAGNOSTIC_COMPOUND",
+    "node": "22.13.1",
+    "index": "2026-11-27"
+  },
+  "counts": {
+    "en": {
+      "baseline": {
+        "right_exact": 0,
+        "wrong_exact": 0,
+        "right_art": 8,
+        "wrong_art": 0,
+        "ungraded_art": 0,
+        "ambiguous": 1,
+        "unknown": 0,
+        "right_rejection": 0,
+        "frames": 9,
+        "right_evidence": 3,
+        "wrong_evidence": 0
+      },
+      "candidate": {
+        "right_exact": 0,
+        "wrong_exact": 0,
+        "right_art": 8,
+        "wrong_art": 0,
+        "ungraded_art": 0,
+        "ambiguous": 1,
+        "unknown": 0,
+        "right_rejection": 0,
+        "frames": 9,
+        "right_evidence": 3,
+        "wrong_evidence": 0
+      }
+    },
+    "ja": {
+      "baseline": {
+        "right_exact": 7,
+        "wrong_exact": 0,
+        "right_art": 0,
+        "wrong_art": 0,
+        "ungraded_art": 0,
+        "ambiguous": 0,
+        "unknown": 0,
+        "right_rejection": 0,
+        "frames": 7,
+        "right_evidence": 0,
+        "wrong_evidence": 0
+      },
+      "candidate": {
+        "right_exact": 7,
+        "wrong_exact": 0,
+        "right_art": 0,
+        "wrong_art": 0,
+        "ungraded_art": 0,
+        "ambiguous": 0,
+        "unknown": 0,
+        "right_rejection": 0,
+        "frames": 7,
+        "right_evidence": 0,
+        "wrong_evidence": 0
+      }
+    },
+    "zh-Hans": {
+      "baseline": {
+        "right_exact": 2,
+        "wrong_exact": 0,
+        "right_art": 1,
+        "wrong_art": 0,
+        "ungraded_art": 0,
+        "ambiguous": 2,
+        "unknown": 2,
+        "right_rejection": 0,
+        "frames": 7,
+        "right_evidence": 0,
+        "wrong_evidence": 0
+      },
+      "candidate": {
+        "right_exact": 2,
+        "wrong_exact": 0,
+        "right_art": 1,
+        "wrong_art": 0,
+        "ungraded_art": 0,
+        "ambiguous": 2,
+        "unknown": 2,
+        "right_rejection": 0,
+        "frames": 7,
+        "right_evidence": 0,
+        "wrong_evidence": 0
+      }
+    },
+    "all": {
+      "baseline": {
+        "right_exact": 9,
+        "wrong_exact": 0,
+        "right_art": 9,
+        "wrong_art": 0,
+        "ungraded_art": 0,
+        "ambiguous": 3,
+        "unknown": 2,
+        "right_rejection": 0,
+        "frames": 23,
+        "right_evidence": 3,
+        "wrong_evidence": 0
+      },
+      "candidate": {
+        "right_exact": 9,
+        "wrong_exact": 0,
+        "right_art": 9,
+        "wrong_art": 0,
+        "ungraded_art": 0,
+        "ambiguous": 3,
+        "unknown": 2,
+        "right_rejection": 0,
+        "frames": 23,
+        "right_evidence": 3,
+        "wrong_evidence": 0
+      }
+    },
+    "controls": {
+      "baseline": {
+        "right_exact": 0,
+        "wrong_exact": 0,
+        "right_art": 0,
+        "wrong_art": 0,
+        "ungraded_art": 0,
+        "ambiguous": 0,
+        "unknown": 0,
+        "right_rejection": 1,
+        "frames": 1,
+        "right_evidence": 0,
+        "wrong_evidence": 0
+      },
+      "candidate": {
+        "right_exact": 0,
+        "wrong_exact": 0,
+        "right_art": 0,
+        "wrong_art": 0,
+        "ungraded_art": 0,
+        "ambiguous": 0,
+        "unknown": 0,
+        "right_rejection": 1,
+        "frames": 1,
+        "right_evidence": 0,
+        "wrong_evidence": 0
+      }
+    }
+  }
+}

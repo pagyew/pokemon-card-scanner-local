@@ -1,85 +1,21 @@
 "use client";
+import { ScanSettings } from "./ScanSettings.jsx";
+import { Notice } from "@/components/ui";
 
 import Link from "next/link";
 import { ChevronDown, CircleStop, ScanLine, Search, Settings2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import {
+  ScanPrintingChoices,
+  CardDescription,
   CardPicker,
   CardThumb,
-  ChoiceCard,
   SearchDialog,
-  langName,
-  languages,
-} from "./CardPicker.jsx";
+} from "../CardPicker.jsx";
 import { createScanSession, initialScan } from "./scan-session.mjs";
 import "./scanner.css";
 
 const sameLanguage = (card, language) => !language || language === card.language;
-
-function ScanSettings({ view, session }) {
-  return (
-    <div className="scanner-settings" id="scanner-settings" hidden={!view.settings}>
-      {view.devices.length > 0 && (
-        <div className="field">
-          <label className="label" htmlFor="scanner-device">
-            Камера
-          </label>
-          <span className="select is-fullwidth">
-            <select
-              id="scanner-device"
-              value={view.device}
-              disabled={view.phase === "opening"}
-              onChange={(event) => session.current?.switchCamera(event.target.value)}
-            >
-              <option value="">Автовыбор</option>
-              {view.devices.map((device, index) => (
-                <option value={device.deviceId} key={device.deviceId}>
-                  {device.label || `Камера ${index + 1}`}
-                </option>
-              ))}
-            </select>
-          </span>
-        </div>
-      )}
-      <div className="field">
-        <label className="label" htmlFor="scanner-language">
-          Язык сканирования
-        </label>
-        <span className="select is-fullwidth">
-          <select
-            id="scanner-language"
-            value={view.language}
-            onChange={(event) => session.current?.setLanguage(event.target.value)}
-          >
-            <option value="">Все три языка</option>
-            {languages.map(([code, label]) => (
-              <option value={code} key={code}>
-                {label}
-              </option>
-            ))}
-          </select>
-        </span>
-      </div>
-      <div className="field">
-        <label className="label" htmlFor="scanner-duplicates">
-          Повторные карты
-        </label>
-        <span className="select is-fullwidth">
-          <select
-            id="scanner-duplicates"
-            value={view.duplicatePolicy}
-            disabled={view.policySaving}
-            onChange={(event) => session.current?.setDuplicatePolicy(event.target.value)}
-          >
-            <option value="all">Добавлять каждый экземпляр</option>
-            <option value="ask">Спрашивать перед добавлением</option>
-            <option value="skip">Пропускать повторы</option>
-          </select>
-        </span>
-      </div>
-    </div>
-  );
-}
 
 function CandidatePanel({ data, language, session, saving }) {
   const candidates = data.candidates.filter((card) => sameLanguage(card, language));
@@ -104,7 +40,7 @@ function CandidatePanel({ data, language, session, saving }) {
     <section className="panel scanner-panel scanner-review" data-scan-review>
       <h2>{sameArt ? "Выбери издание" : "Какая это иллюстрация?"}</h2>
       {sameArt ? (
-        <CardPicker
+        <ScanPrintingChoices
           painting={painting}
           language={language}
           leads={data.candidates}
@@ -112,17 +48,12 @@ function CandidatePanel({ data, language, session, saving }) {
           onPick={(card) => choose(card, false)}
         />
       ) : (
-        <div className="scanner-card-choices">
-          {[...distinctArts.values()].slice(0, 3).map((card) => (
-            <ChoiceCard
-              key={card.printing_id}
-              card={card}
-              artOnly={Boolean(card.painting_id)}
-              onPick={() => choose(card, Boolean(card.painting_id))}
-              disabled={saving}
-            />
-          ))}
-        </div>
+        <CardPicker
+          choices={[...distinctArts.values()].slice(0, 3)}
+          detailFor={(card) => (card.painting_id ? "Сохранится иллюстрация" : null)}
+          onPick={(card) => choose(card, Boolean(card.painting_id))}
+          disabled={saving}
+        />
       )}
       <div className="buttons">
         {sameArt && (
@@ -171,12 +102,7 @@ function LatestCard({ view, session }) {
           <div className="scanner-latest-card">
             <CardThumb card={card} key={card.printing_id} />
             <div>
-              <strong>{card.name}</strong>
-              <small>
-                {copy.printing_id
-                  ? `${langName(copy.language || card.language)} · ${card.number}`
-                  : "Иллюстрация · выпуск уточняется"}
-              </small>
+              <CardDescription card={copy.printing_id ? card : { name: card.name }} />
               <small>
                 {count} {copy.printing_id ? "экз. этого издания" : "экз. без уточнённого издания"}
               </small>
@@ -350,7 +276,12 @@ export default function Scanner() {
                 <ChevronDown size={20} aria-hidden />
               </button>
             </div>
-            <ScanSettings view={view} session={session} />
+            <ScanSettings
+              view={view}
+              changeDevice={(id) => session.current?.switchCamera(id)}
+              changeLanguage={(value) => session.current?.setLanguage(value)}
+              changeDuplicates={(value) => session.current?.setDuplicatePolicy(value)}
+            />
             <nav
               id="scanner-sections"
               className="scanner-sections"
@@ -405,9 +336,7 @@ export default function Scanner() {
         </section>
 
         <aside className="scanner-aside">
-          <p className="scanner-feedback" role="status">
-            {view.message}
-          </p>
+          {view.message && <Notice>{view.message}</Notice>}
           {view.duplicate && (
             <DuplicatePanel current={view.duplicate} saving={view.saving} session={session} />
           )}

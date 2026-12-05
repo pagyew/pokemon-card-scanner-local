@@ -9,6 +9,18 @@ const pages = [
   ["/pokedex", "Покедекс", BookOpenText],
   ["/binder", "Альбомы", BookOpen],
 ];
+export function NavItem({ href, name, icon: Icon, current = false }) {
+  return (
+    <Link
+      href={href}
+      className={"workspace-tab" + (current ? " is-current" : "")}
+      aria-current={current ? "page" : undefined}
+    >
+      <Icon aria-hidden size={19} />
+      <span>{name}</span>
+    </Link>
+  );
+}
 export default function Workspace({ children }) {
   const pathname = usePathname(),
     router = useRouter();
@@ -22,21 +34,12 @@ export default function Workspace({ children }) {
     window.addEventListener("hashchange", legacy);
     return () => window.removeEventListener("hashchange", legacy);
   }, [router]);
-  const menu = pages.map(([href, name, Icon]) => (
-    <Link
-      className={
-        "workspace-tab" +
-        (pathname === href || (pathname === "/" && href === "/scan") ? " is-current" : "")
-      }
+  const menu = pages.map(([href, name, icon]) => (
+    <NavItem
       key={href}
-      href={href}
-      aria-current={
-        pathname === href || (pathname === "/" && href === "/scan") ? "page" : undefined
-      }
-    >
-      <Icon aria-hidden size={18} />
-      <span>{name}</span>
-    </Link>
+      {...{ href, name, icon }}
+      current={pathname === href || (href === "/scan" && pathname === "/")}
+    />
   ));
   return (
     <>
@@ -49,11 +52,27 @@ export default function Workspace({ children }) {
             <img src="/brand/mark.svg" alt="" width="34" height="34" />
             Картотека
           </Link>
-          <nav className="desktop-nav" aria-label="Разделы">
+          <nav className="desktop-nav menu" aria-label="Разделы">
             {menu}
           </nav>
-          <Link className="button phone-link" href="/connect">
-            <Smartphone size={16} /> <span>Подключить телефон</span>
+          <div className="rail-tools">
+            <NavItem
+              href="/connect"
+              name="Подключение"
+              icon={Smartphone}
+              current={pathname === "/connect"}
+            />
+            <NavItem
+              href="/design"
+              name="Дизайн-система"
+              icon={Palette}
+              current={pathname === "/design"}
+            />
+          </div>
+          <Link className="button phone-link" href="/connect" aria-label="Подключить телефон">
+            <Smartphone aria-hidden size={17} />
+            <span className="phone-full">Подключить телефон</span>
+            <span className="phone-short">Телефон</span>
           </Link>
         </div>
       </header>
@@ -66,7 +85,7 @@ export default function Workspace({ children }) {
       <footer className="site-footer">
         <span>Картотека</span>
         <Link href="/design">
-          <Palette size={14} /> Дизайн-система
+          <Palette aria-hidden size={15} /> Дизайн-система
         </Link>
       </footer>
     </>

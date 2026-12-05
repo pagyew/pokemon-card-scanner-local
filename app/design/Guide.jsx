@@ -1,0 +1,506 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import {
+  ScanLine,
+  Trash2,
+  ArrowDownToLine,
+  LayoutGrid,
+  X,
+  Plus,
+  ChevronLeft,
+  ChevronRight,
+  Search,
+  ImageOff,
+} from "lucide-react";
+import { Button, IconButton, Dialog, Notice } from "@/components/ui";
+import { NavItem } from "@/components/workspace";
+import { StackPicker } from "@/components/collection/StackPicker";
+import { ScanSettings } from "@/components/scanner/ScanSettings";
+import { CardPicker } from "@/components/CardPicker";
+import { CollectionTile, CollectionFilters } from "@/components/collection/CollectionVisuals";
+import { DexFilters, DexTile } from "@/components/pokedex/DexVisuals";
+import { BinderAlbumPage, BinderNumberField } from "@/components/binder/Binder";
+import { SelectField, CheckField } from "@/lib/dex/client";
+import { api } from "@/lib/client.mjs";
+const chapters = [
+  ["actions", "Кнопки"],
+  ["forms", "Поля и фильтры"],
+  ["cards", "Карты и альбом"],
+  ["states", "Окна и состояния"],
+  ["brand", "Стиль и знак"],
+];
+const variants = [
+  ["primary", "Основная", "Сканировать", ScanLine],
+  ["secondary", "Вторичная", "Добавить карту", Plus],
+  ["soft", "С подложкой", "Скачать копию", ArrowDownToLine],
+  ["quiet", "Без обводки", "Отменить", null],
+  ["danger", "Удаление", "Убрать альбом", Trash2],
+];
+const samples = [
+  ["english/prismatic-evolutions/005", "Leafeon", 470],
+  ["japanese/double-blaze/043", "Diglett", 50],
+  ["zh-hans/30th-celebration/012", "Articuno", 144],
+];
+function Part({ title, children }) {
+  return (
+    <section className="guide-part">
+      <h2>{title}</h2>
+      {children}
+    </section>
+  );
+}
+function Actions({ choose }) {
+  const [pressed, setPressed] = useState(true),
+    [action, setAction] = useState("");
+  const click = (label) => setAction("Выбрано действие «" + label + "».");
+  return (
+    <>
+      <Part title="Варианты кнопок">
+        <div className="guide-variants">
+          {variants.map(([v, label, text, Icon]) => (
+            <div key={v}>
+              <span>{label}</span>
+              <Button variant={v} onClick={() => click(text)}>
+                {Icon && <Icon aria-hidden size={17} />} {text}
+              </Button>
+            </div>
+          ))}
+          <div>
+            <span>Только иконка</span>
+            <IconButton label="Найти карту" onClick={() => choose("picker")}>
+              <Search aria-hidden size={18} />
+            </IconButton>
+          </div>
+        </div>
+      </Part>
+      <Part title="Размеры и состояния">
+        <div className="guide-variants">
+          {[
+            ["Стандартная", <Button onClick={() => click("Открыть")}>Открыть</Button>],
+            [
+              "Компактная",
+              <Button compact onClick={() => click("Назад")}>
+                Назад
+              </Button>,
+            ],
+            [
+              "С выбором",
+              <Button aria-pressed={pressed} onClick={() => setPressed(!pressed)}>
+                <LayoutGrid aria-hidden size={17} /> Галерея
+              </Button>,
+            ],
+            ["Недоступна", <Button disabled>Зафиксировать</Button>],
+            [
+              "Загрузка",
+              <Button variant="primary" loading>
+                Сохранение
+              </Button>,
+            ],
+            [
+              "На всю ширину",
+              <Button className="is-fullwidth" onClick={() => choose("picker")}>
+                Выбрать карту
+              </Button>,
+            ],
+          ].map(([label, button]) => (
+            <div key={label}>
+              <span>{label}</span>
+              {button}
+            </div>
+          ))}
+        </div>
+        <p className="guide-feedback" role="status">
+          {action}
+        </p>
+      </Part>
+    </>
+  );
+}
+function Fields() {
+  const [count, setCount] = useState("20"),
+    [side, setSide] = useState("2"),
+    [checked, setChecked] = useState(true),
+    [view, setView] = useState("grid"),
+    [q, setQ] = useState(""),
+    [dexQ, setDexQ] = useState(""),
+    [status, setStatus] = useState("");
+  const [camera, setCamera] = useState({
+    settings: true,
+    devices: [{ deviceId: "sample", label: "Пример камеры" }],
+    device: "",
+    language: "",
+    duplicatePolicy: "all",
+  });
+  const option = (key, value) => setCamera((current) => ({ ...current, [key]: value }));
+  return (
+    <>
+      <Part title="Поля альбома">
+        <div className="guide-fields">
+          <BinderNumberField
+            title="Количество листов"
+            name="sheet_count"
+            value={count}
+            change={(_, v) => setCount(v)}
+            max={200}
+          />
+          <SelectField title="Сторон листа" value={side} onChange={setSide}>
+            <option value="1">Одна</option>
+            <option value="2">Две</option>
+          </SelectField>
+        </div>
+        <CheckField title="Учитывать региональные формы" checked={checked} onChange={setChecked} />
+      </Part>
+      <Part title="Фильтры коллекции">
+        <CollectionFilters
+          {...{ view, setView, query: q, setQuery: setQ, split: checked, setSplit: setChecked }}
+        />
+      </Part>
+      <Part title="Параметры сканера">
+        <ScanSettings
+          view={camera}
+          changeDevice={(v) => option("device", v)}
+          changeLanguage={(v) => option("language", v)}
+          changeDuplicates={(v) => option("duplicatePolicy", v)}
+        />
+      </Part>
+      <Part title="Поиск в покедексе">
+        <DexFilters query={dexQ} setQuery={setDexQ} status={status} setStatus={setStatus} />
+      </Part>
+    </>
+  );
+}
+function GuideCards({ cards, choose, onInspect, loadError }) {
+  const [selected, setSelected] = useState("");
+  const first = cards[0];
+  const target = first
+    ? {
+        ...first,
+        name: first.speciesName,
+        species_id: first.dex_number,
+        known_card: true,
+        collected: true,
+      }
+    : null;
+  return (
+    <>
+      <Part title="Выбор выпуска">
+        {cards.length ? (
+          <CardPicker
+            choices={cards}
+            selected={selected}
+            onPick={(c) => setSelected(c.printing_id)}
+          />
+        ) : (
+          <p role="status">{loadError || "Загружаем эталоны из локального каталога…"}</p>
+        )}
+      </Part>
+      {first && (
+        <Part title="Коллекция и покедекс">
+          <div className="guide-tiles">
+            <CollectionTile card={first} count={2} printing onOpen={() => onInspect(first.name)} />
+            <DexTile
+              species={{ name: first.speciesName, species_id: first.dex_number }}
+              targets={[target]}
+              onOpen={() => onInspect(first.speciesName)}
+            />
+          </div>
+        </Part>
+      )}
+      {cards.length > 0 && (
+        <Part title="Стопки иллюстраций">
+          <details className="card-desk-panel">
+            <summary>Выбор стопки</summary>
+            <div className="card-desk-panel-body">
+              <StackPicker
+                copies={cards.map((c) => ({
+                  card: c,
+                  painting_id: c.painting_id || c.printing_id,
+                }))}
+                current={selected}
+                onSave={setSelected}
+              />
+            </div>
+          </details>
+        </Part>
+      )}
+      <Part title="Карманы альбома">
+        <div className="guide-book binder-workspace">
+          <BinderAlbumPage
+            album={{ name: "Образец" }}
+            page={{
+              number: 1,
+              sheet: 1,
+              cols: 3,
+              slots: [
+                { row: 1, col: 1, target },
+                { row: 1, col: 2, reserved: true },
+                { row: 1, col: 3 },
+              ],
+            }}
+            inspect={({ slot }) =>
+              onInspect(
+                "Ряд " +
+                  slot.row +
+                  ", карман " +
+                  slot.col +
+                  " · " +
+                  (slot.target?.name || (slot.reserved ? "Зарезервировано" : "Свободно")),
+              )
+            }
+          />
+        </div>
+      </Part>
+    </>
+  );
+}
+function States({ choose }) {
+  const [page, setPage] = useState(1);
+  return (
+    <>
+      <Part title="Окна">
+        <div className="button-row">
+          <Button onClick={() => choose("picker")}>Выбрать из каталога</Button>
+          <Button onClick={() => choose("confirm")}>Окно подтверждения</Button>
+        </div>
+      </Part>
+      <Part title="Сообщения">
+        <div className="guide-stack">
+          <Notice tone="success">Экземпляр добавлен.</Notice>
+          <Notice>Иллюстрация добавлена. Выпуск можно уточнить позже.</Notice>
+          <Notice tone="error">Камера недоступна. Разреши доступ в настройках браузера.</Notice>
+        </div>
+      </Part>
+      <Part title="Навигация и раскрытие">
+        <div className="guide-nav">
+          <NavItem href="/scan" name="Сканер" icon={ScanLine} />
+          <NavItem href="/collection" name="Коллекция" icon={LayoutGrid} />
+        </div>
+        <details className="card-desk-panel">
+          <summary>Настройки раскладки</summary>
+          <div className="card-desk-panel-body">Порядок карточек и размеры альбома.</div>
+        </details>
+        <div className="card-desk-pagination">
+          <IconButton
+            label="Предыдущая страница"
+            disabled={page === 1}
+            onClick={() => setPage(page - 1)}
+          >
+            <ChevronLeft size={18} />
+          </IconButton>
+          <span aria-live="polite">Страница {page} из 3</span>
+          <IconButton
+            label="Следующая страница"
+            disabled={page === 3}
+            onClick={() => setPage(page + 1)}
+          >
+            <ChevronRight size={18} />
+          </IconButton>
+        </div>
+      </Part>
+      <Part title="Пустое состояние и прогресс">
+        <div className="empty-state">
+          <ImageOff aria-hidden size={24} />
+          <h3>По запросу нет карт</h3>
+          <p>Попробуй имя или номер другого выпуска.</p>
+        </div>
+        <progress
+          className="progress guide-progress"
+          value="2"
+          max="3"
+          aria-label="Две из трёх карт"
+        />
+      </Part>
+    </>
+  );
+}
+function Brand() {
+  return (
+    <>
+      <Part title="Знак и название">
+        <div className="brand-specimen">
+          <img src="/brand/wordmark.svg" width="270" height="67" alt="Картотека" />
+        </div>
+        <div className="button-row">
+          <a href="/brand/mark.svg" className="button" download>
+            <ArrowDownToLine size={16} /> Знак SVG
+          </a>
+          <a href="/brand/wordmark.svg" className="button" download>
+            Название со знаком
+          </a>
+        </div>
+      </Part>
+      <Part title="Типографика">
+        <div className="type-sheet">
+          <h3>Source Sans 3</h3>
+          <p>Коллекция физических карт. Региональные формы.</p>
+          <p>
+            <span lang="ja">ピカチュウV-UNION</span> · <span lang="zh-Hans">皮卡丘V-UNION</span>
+          </p>
+          <code>№ 0025　111/S-P</code>
+        </div>
+      </Part>
+      <Part title="Цвет">
+        <div className="swatches">
+          {[
+            ["Бумага", "paper"],
+            ["Чернила", "ink"],
+            ["Подпись", "muted"],
+            ["Граница", "line"],
+            ["Метка", "gold"],
+            ["Фокус", "focus"],
+            ["Успех", "success"],
+            ["Ошибка", "error"],
+          ].map(([label, id]) => (
+            <div key={id}>
+              <i style={{ background: "var(--k-" + id + ")" }} />
+              <span>{label}</span>
+            </div>
+          ))}
+        </div>
+      </Part>
+    </>
+  );
+}
+export default function Guide() {
+  const [tab, setTab] = useState("actions"),
+    [modal, setModal] = useState(""),
+    [inspected, setInspected] = useState(""),
+    [cards, setCards] = useState([]),
+    [loadError, setLoadError] = useState("");
+  const tabs = useRef(null);
+  useEffect(() => {
+    const pick = () => {
+      const id = location.hash.slice(1);
+      setTab(chapters.some(([key]) => key === id) ? id : "actions");
+    };
+    pick();
+    window.addEventListener("hashchange", pick);
+    return () => window.removeEventListener("hashchange", pick);
+  }, []);
+  useEffect(() => {
+    if (tab !== "cards" || cards.length) return;
+    const ctrl = new AbortController();
+    Promise.all(
+      samples.map(async ([id, name, no]) => {
+        const rows = await api("/api/catalog?" + new URLSearchParams({ q: id, limit: "1" }), null, {
+          signal: ctrl.signal,
+        });
+        const c = rows.find((x) => x.printing_id === id);
+        return c && { ...c, speciesName: name, dex_number: no };
+      }),
+    )
+      .then((rows) => {
+        if (!ctrl.signal.aborted) {
+          const found = rows.filter(Boolean);
+          setCards(found);
+          if (!found.length) setLoadError("Чтобы увидеть эталоны, подготовь локальный каталог.");
+        }
+      })
+      .catch(() => {
+        if (!ctrl.signal.aborted) setLoadError("Каталог недоступен. Проверь подготовку данных.");
+      });
+    return () => ctrl.abort();
+  }, [tab, cards.length]);
+  const activate = (id) => {
+    setTab(id);
+    history.replaceState(null, "", "#" + id);
+  };
+  const inspect = (text) => {
+    setInspected(text);
+    setModal("inspect");
+  };
+  return (
+    <article className="design-page">
+      <header className="page-heading">
+        <h1 className="page-title">Дизайн-система</h1>
+        <p>Компоненты Картотеки. Здесь можно менять настройки и открывать примеры.</p>
+      </header>
+      <div className="tabs is-boxed guide-tabs">
+        <div role="tablist" aria-label="Компоненты" ref={tabs}>
+          {chapters.map(([id, text], i) => (
+            <button
+              type="button"
+              role="tab"
+              id={"tab-" + id}
+              aria-controls={"panel-" + id}
+              aria-selected={tab === id}
+              tabIndex={tab === id ? 0 : -1}
+              key={id}
+              onClick={() => activate(id)}
+              onKeyDown={(e) => {
+                const n = chapters.length,
+                  next = {
+                    ArrowLeft: (i + n - 1) % n,
+                    ArrowRight: (i + 1) % n,
+                    Home: 0,
+                    End: n - 1,
+                  }[e.key];
+                if (next === undefined) return;
+                e.preventDefault();
+                activate(chapters[next][0]);
+                tabs.current.children[next].focus();
+              }}
+            >
+              {text}
+            </button>
+          ))}
+        </div>
+      </div>
+      {chapters.map(([id]) => (
+        <div
+          role="tabpanel"
+          key={id}
+          hidden={tab !== id}
+          id={"panel-" + id}
+          aria-labelledby={"tab-" + id}
+          tabIndex={0}
+        >
+          {tab === id &&
+            (id === "actions" ? (
+              <Actions choose={setModal} />
+            ) : id === "forms" ? (
+              <Fields />
+            ) : id === "cards" ? (
+              <GuideCards cards={cards} onInspect={inspect} loadError={loadError} />
+            ) : id === "states" ? (
+              <States choose={setModal} />
+            ) : (
+              <Brand />
+            ))}
+        </div>
+      ))}
+      {modal && (
+        <Dialog
+          title={
+            modal === "picker"
+              ? "Выбор из каталога"
+              : modal === "confirm"
+                ? "Убрать альбом?"
+                : inspected
+          }
+          wide={modal === "picker"}
+          initialFocus={modal === "picker" ? "input" : undefined}
+          onClose={() => setModal("")}
+          footer={
+            modal === "confirm" ? (
+              <>
+                <Button onClick={() => setModal("")}>Отмена</Button>
+                <Button variant="danger" onClick={() => setModal("")}>
+                  Убрать
+                </Button>
+              </>
+            ) : null
+          }
+        >
+          {modal === "picker" ? (
+            <CardPicker initial="Pikachu" onPick={(c) => inspect(c.name + " · " + c.number)} />
+          ) : modal === "confirm" ? (
+            <p>В этом примере можно закрыть окно любой из кнопок.</p>
+          ) : (
+            <p>Образец в дизайн-системе.</p>
+          )}
+        </Dialog>
+      )}
+    </article>
+  );
+}

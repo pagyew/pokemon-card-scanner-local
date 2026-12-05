@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import { Dialog } from "@/components/ui";
 import { api, langName } from "../client.mjs";
 
 export const numberFormat = new Intl.NumberFormat("ru-RU");
@@ -42,42 +43,10 @@ export function CardArt({ target, className }) {
 }
 
 export function DeskDialog({ title, children, onClose }) {
-  const ref = useRef(null);
-  const titleRef = useRef(null);
-  useEffect(() => {
-    const node = ref.current;
-    const previouslyFocused = document.activeElement;
-    node.showModal();
-    titleRef.current.focus();
-    return () => {
-      node.close();
-      if (previouslyFocused instanceof HTMLElement && previouslyFocused.isConnected)
-        previouslyFocused.focus();
-    };
-  }, []);
-  useEffect(() => {
-    titleRef.current.focus();
-  }, [title]);
   return (
-    <dialog
-      className="card-desk-dialog"
-      ref={ref}
-      aria-label={title}
-      onCancel={(event) => {
-        event.preventDefault();
-        onClose();
-      }}
-    >
-      <header className="card-desk-dialog-heading">
-        <h2 className="title is-4" ref={titleRef} tabIndex={-1}>
-          {title}
-        </h2>
-        <button className="button is-small" type="button" onClick={onClose}>
-          Закрыть
-        </button>
-      </header>
+    <Dialog wide title={title} onClose={onClose}>
       {children}
-    </dialog>
+    </Dialog>
   );
 }
 

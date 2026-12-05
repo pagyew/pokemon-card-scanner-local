@@ -1,19 +1,12 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import {
-  ArrowDownToLine,
-  ArrowUpFromLine,
-  Plus,
-  ScanLine,
-  Search,
-  LayoutGrid,
-  List,
-  FolderOpen,
-} from "lucide-react";
-import { api, langName, plural } from "@/lib/client.mjs";
-import { Dialog, ArtImage, CatalogSearch } from "@/components/ui";
-import "./collection.css";
+import { ArrowDownToLine, ArrowUpFromLine, Plus, ScanLine, FolderOpen } from "lucide-react";
+import { api, plural } from "@/lib/client.mjs";
+import { StackPicker } from "@/components/collection/StackPicker";
+import { Dialog, ArtImage } from "@/components/ui";
+import { CardPicker, CardThumb, CardDescription } from "@/components/CardPicker.jsx";
+import { CollectionFilters, CollectionTile } from "@/components/collection/CollectionVisuals.jsx";
 const copyWord = (n) => plural(n, ["экземпляр", "экземпляра", "экземпляров"]),
   artWord = (n) => plural(n, ["иллюстрация", "иллюстрации", "иллюстраций"]);
 export default function Collection() {
@@ -24,7 +17,6 @@ export default function Collection() {
     [modal, setModal] = useState(null),
     [current, setCurrent] = useState(null),
     [editing, setEditing] = useState(null),
-    [group, setGroup] = useState(""),
     [restore, setRestore] = useState(null),
     [error, setError] = useState(""),
     [notice, setNotice] = useState(""),
@@ -128,47 +120,15 @@ export default function Collection() {
           {notice}
         </p>
       )}
-      <div className="collection-toolbar">
-        <div className="display-options" aria-label="Вид коллекции">
-          {[
-            [true, LayoutGrid, "Галерея"],
-            [false, List, "Список"],
-          ].map(([isGrid, Icon, name]) => (
-            <button
-              key={name}
-              onClick={() => setView(isGrid ? "grid" : "list")}
-              className={"button " + ((view === "grid") === isGrid ? "chosen" : "")}
-              aria-pressed={(view === "grid") === isGrid}
-            >
-              <Icon size={16} />
-              {name}
-            </button>
-          ))}
-        </div>
-        <div className="collection-filters">
-          <label className="search-field">
-            <Search size={16} />
-            <input
-              aria-label="Поиск по коллекции"
-              className="input"
-              placeholder="Имя, номер или художник"
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-            />
-          </label>
-          <label className="checkbox">
-            <input
-              type="checkbox"
-              checked={split}
-              disabled={busy}
-              onChange={(e) =>
-                act(() => api("/api/preferences", { split_languages: e.target.checked }))
-              }
-            />{" "}
-            По языкам
-          </label>
-        </div>
-      </div>
+      <CollectionFilters
+        view={view}
+        setView={setView}
+        query={q}
+        setQuery={setQ}
+        split={split}
+        setSplit={(value) => act(() => api("/api/preferences", { split_languages: value }))}
+        disabled={busy}
+      />
       {copies === null ? (
         <div className="k-skeleton" role="status">
           {error ? "Коллекция недоступна" : "Открываем коллекцию…"}
@@ -184,20 +144,13 @@ export default function Collection() {
       ) : (
         <div className={view === "grid" ? "art-grid" : "art-list"}>
           {filtered.map((s) => (
-            <button className="collection-card" key={s.key} onClick={() => openStack(s)}>
-              <span className="card-cover">
-                <ArtImage card={s.card} alt={s.card.name} />
-                <span className="copy-badge">×{s.rows.length}</span>
-              </span>
-              <span className="card-description">
-                <span className="card-number">
-                  {s.card.number}
-                  {split && " · " + langName(s.rows[0].language)}
-                </span>
-                <strong>{s.card.name}</strong>
-                <span className="artist">{s.card.illustrator || "Художник не указан"}</span>
-              </span>
-            </button>
+            <CollectionTile
+              key={s.key}
+              card={s.card}
+              count={s.rows.length}
+              printing={Boolean(s.rows[0].printing_id)}
+              onOpen={() => openStack(s)}
+            />
           ))}
         </div>
       )}
@@ -209,6 +162,7 @@ export default function Collection() {
       </div>
       {modal && (
         <Dialog
+          wide={modal === "add" || modal === "stack"}
           title={
             {
               add: "Добавить из каталога",
@@ -220,8 +174,10 @@ export default function Collection() {
           onClose={close}
         >
           {modal === "add" && (
-            <CatalogSearch
-              onChoose={(c) =>
+            <CardPicker
+              disabled={busy}
+              autoFocus
+              onPick={(c) =>
                 act(async () => {
                   await api("/api/copies", {
                     printing_id: c.printing_id,
@@ -292,12 +248,22 @@ export default function Collection() {
               </div>
               {selected.rows.map((c) => (
                 <section className="copy-row" key={c.id}>
-                  <strong>
-                    {c.printing_id
-                      ? langName(c.language) + " · " + c.card.number
-                      : "Иллюстрация · выпуск уточняется"}
-                  </strong>
-                  <p>{c.card.set_name}</p>
+                  <div className="collection-copy-preview">
+                    <CardThumb card={c.card} />
+                    <CardDescription
+                      card={
+                        c.printing_id
+                          ? c.card
+                          : {
+                              ...c.card,
+                              number: null,
+                              language: null,
+                              set_name: null,
+                              set_code: null,
+                            }
+                      }
+                    />
+                  </div>
                   {c.address && <p>{c.address}</p>}
                   <div className="button-row">
                     <button
@@ -310,7 +276,6 @@ export default function Collection() {
                       className="button is-small"
                       onClick={() => {
                         setEditing({ id: c.id, type: "group" });
-                        setGroup(c.painting_id);
                       }}
                     >
                       Изменить стопку
@@ -318,9 +283,11 @@ export default function Collection() {
                   </div>
                   {editing?.id === c.id &&
                     (editing.type === "card" ? (
-                      <CatalogSearch
+                      <CardPicker
                         initial={c.card.english_name || c.card.name}
-                        onChoose={(chosen) =>
+                        disabled={busy}
+                        autoFocus
+                        onPick={(chosen) =>
                           act(async () => {
                             await api("/api/copies/edit", {
                               id: c.id,
@@ -332,36 +299,19 @@ export default function Collection() {
                         }
                       />
                     ) : (
-                      <form
-                        className="group-form"
-                        onSubmit={(e) => {
-                          e.preventDefault();
+                      <StackPicker
+                        key={c.id}
+                        copies={copies}
+                        current={c.painting_id}
+                        disabled={busy}
+                        onSave={(painting_id) =>
                           act(async () => {
-                            await api("/api/copies/edit", { id: c.id, painting_id: group });
+                            await api("/api/copies/edit", { id: c.id, painting_id });
                             close();
-                          });
-                        }}
-                      >
-                        <label>
-                          Идентификатор стопки
-                          <input
-                            className="input"
-                            value={group}
-                            onChange={(e) => setGroup(e.target.value)}
-                            list="art-groups"
-                            required
-                            maxLength={300}
-                          />
-                        </label>
-                        <datalist id="art-groups">
-                          {[...new Set(copies.map((c) => c.painting_id))].map((g) => (
-                            <option key={g} value={g} />
-                          ))}
-                        </datalist>
-                        <button className="button is-primary" disabled={busy}>
-                          Сохранить
-                        </button>
-                      </form>
+                            setNotice("Экземпляр переложен в выбранную стопку.");
+                          })
+                        }
+                      />
                     ))}
                 </section>
               ))}

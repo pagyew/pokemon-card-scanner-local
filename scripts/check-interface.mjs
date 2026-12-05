@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import { chromium } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { mkdir } from "node:fs/promises";
@@ -12,16 +13,37 @@ try {
   for (const [screen, width, height] of [
     ["desktop", 1360, 900],
     ["mobile", 390, 844],
+    ["narrow", 320, 740],
   ]) {
     const context = await browser.newContext({
       viewport: { width, height },
       reducedMotion: "reduce",
     });
     const page = await context.newPage();
-    for (const name of ["collection", "scan", "pokedex", "binder", "design", "connect"]) {
+    let pageTitleSize;
+    for (const name of [
+      "collection",
+      "scan",
+      "pokedex",
+      "binder",
+      "design",
+      "connect",
+      "measure",
+    ]) {
       await page.goto(new URL("/" + name, base).href);
       await page.locator("main h1").first().waitFor();
       await page.evaluate(() => document.fonts.ready);
+      const titleStyle = await page
+        .locator("main h1")
+        .first()
+        .evaluate((h) => {
+          const style = getComputedStyle(h);
+          return { size: style.fontSize, tracking: style.letterSpacing, family: style.fontFamily };
+        });
+      pageTitleSize ??= titleStyle.size;
+      assert.equal(titleStyle.size, pageTitleSize, screen + " " + name + " heading size");
+      assert.ok(["normal", "0px"].includes(titleStyle.tracking), name + " heading spacing");
+      assert.match(titleStyle.family, /Source Sans 3/);
       if (name === "collection")
         await page.waitForFunction(
           () => !document.querySelector(".collection-count")?.textContent.includes("Загрузка"),
@@ -50,6 +72,21 @@ try {
             })),
           }),
         );
+      }
+      if (name === "design") {
+        await page.getByRole("tab", { name: "Окна и состояния" }).click();
+        const opener = page.getByRole("button", { name: "Выбрать из каталога", exact: true });
+        await opener.click();
+        const dialog = page.getByRole("dialog");
+        await dialog.waitFor();
+        assert.equal(
+          await dialog.locator("input").evaluate((e) => e === document.activeElement),
+          true,
+        );
+        await page.keyboard.press("Escape");
+        await dialog.waitFor({ state: "hidden", timeout: 2000 });
+        assert.equal(await opener.evaluate((e) => e === document.activeElement), true);
+        await page.getByRole("tab", { name: "Кнопки", exact: true }).click();
       }
       if (dir && name !== "connect")
         await page.screenshot({ path: path.join(dir, screen + "-" + name + ".png") });

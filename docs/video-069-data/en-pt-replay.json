@@ -1,0 +1,294 @@
+{
+  "recording": "en-double-crisis",
+  "source_trial": "B1",
+  "selection": "First up to two successful requests within each physical presentation, selected before replay.",
+  "candidate_commits": {
+    "B": "832825a2c817197e7ed9acc416f84cdb6cc84a80",
+    "C": "f29bab30c873278dc783dfb2381431cec3ee449f"
+  },
+  "pt_source": "https://github.com/tcgdex/cards-database/tree/bb47efe9685679c04413fcebd6881056c2982b5f",
+  "totals": {
+    "B": {
+      "presentations": 12,
+      "frames": 19,
+      "exact": 0,
+      "wrongExact": 0,
+      "raw": {
+        "art": 13,
+        "ambiguous": 4,
+        "unknown": 2
+      }
+    },
+    "C": {
+      "presentations": 12,
+      "frames": 19,
+      "exact": 0,
+      "wrongExact": 0,
+      "raw": {
+        "art": 13,
+        "ambiguous": 4,
+        "unknown": 2
+      }
+    },
+    "C-PT": {
+      "presentations": 12,
+      "frames": 19,
+      "exact": 0,
+      "wrongExact": 0,
+      "raw": {
+        "art": 13,
+        "ambiguous": 4,
+        "unknown": 2
+      }
+    }
+  },
+  "samples": [
+    {
+      "sample": "en-double-crisis-01",
+      "source_s": 71.06840100000001,
+      "sha256": "08cc9d19f06a7805698b9c2594b6d79f448096317fbfb0441fac1f182b3b0a83",
+      "all_three": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing": "english/double-crisis/9"
+      },
+      "candidate_gate": [
+        "visual_prefilter"
+      ]
+    },
+    {
+      "sample": "en-double-crisis-01",
+      "source_s": 71.952028,
+      "sha256": "14536eb48f051bd3d46d5d0fb24321dccd36d43e34d542d3affdb71ab1de9efe",
+      "all_three": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing": "english/double-crisis/9"
+      },
+      "candidate_gate": [
+        "visual_prefilter"
+      ]
+    },
+    {
+      "sample": "en-double-crisis-02",
+      "source_s": 74.09359,
+      "sha256": "fe6db9db35a929cf59a7d7e76b286e9f897d1bd07eda532b3bc687c28d3093bb",
+      "all_three": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing": "english/double-crisis/1"
+      },
+      "candidate_gate": [
+        "pair_or_number_check"
+      ]
+    },
+    {
+      "sample": "en-double-crisis-03",
+      "source_s": 75.104414,
+      "sha256": "fb2d20ee05f20b6a9aa18db277ce292cde825ec486f33800209c9c6de7902ff5",
+      "all_three": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing": "english/double-crisis/18"
+      },
+      "candidate_gate": [
+        "unreadable_title"
+      ]
+    },
+    {
+      "sample": "en-double-crisis-04",
+      "source_s": 76.953889,
+      "sha256": "92222f1da9c88143c77f16c152117a282b8eadf5fca1c9cb3b63280315357714",
+      "all_three": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing": "english/double-crisis/34"
+      },
+      "candidate_gate": [
+        "visual_prefilter"
+      ]
+    },
+    {
+      "sample": "en-double-crisis-04",
+      "source_s": 77.935232,
+      "sha256": "51c658d783959c2ec33bfc96247c9278484a69492088bdc81e6c4b1602c4331c",
+      "all_three": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing": "english/double-crisis/34"
+      },
+      "candidate_gate": [
+        "visual_prefilter"
+      ]
+    },
+    {
+      "sample": "en-double-crisis-05",
+      "source_s": 79.329345,
+      "sha256": "56bf1302b532267095eceb32f0a52dd37576ab64ca44f7591516ca0a8f8e327c",
+      "all_three": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing": "english/double-crisis/31"
+      },
+      "candidate_gate": [
+        "visual_prefilter"
+      ]
+    },
+    {
+      "sample": "en-double-crisis-05",
+      "source_s": 79.990602,
+      "sha256": "ef000907308d1a559fd7964d6d640849c43467a361d83547ebac257c5eb33a02",
+      "all_three": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing": "english/double-crisis/31"
+      },
+      "candidate_gate": [
+        "incomplete_text_group"
+      ]
+    },
+    {
+      "sample": "en-double-crisis-06",
+      "source_s": 81.69100300000001,
+      "sha256": "2f1a01eb0b0f37e58965bc2d285457f0eec64cc201cdad140f41f39d9f21f6e4",
+      "all_three": {
+        "status": "ambiguous",
+        "reason": "choose_printing",
+        "printing": "english/double-crisis/12"
+      },
+      "candidate_gate": [
+        "initial_art_required"
+      ]
+    },
+    {
+      "sample": "en-double-crisis-06",
+      "source_s": 82.736223,
+      "sha256": "99a1692c1a9ac87051f5038d515eae8ddbca4d2abed5621fe018e06f2420bf71",
+      "all_three": {
+        "status": "ambiguous",
+        "reason": "choose_printing",
+        "printing": "english/double-crisis/12"
+      },
+      "candidate_gate": [
+        "initial_art_required"
+      ]
+    },
+    {
+      "sample": "en-double-crisis-07",
+      "source_s": 84.1593,
+      "sha256": "a1a91272115c9ec52ba29cf8b9597bdb92a79c8def192cbef4a322dec6cb43b5",
+      "all_three": {
+        "status": "unknown",
+        "reason": "no_confident_match",
+        "printing": null
+      },
+      "candidate_gate": [
+        "initial_art_required"
+      ]
+    },
+    {
+      "sample": "en-double-crisis-07",
+      "source_s": 84.543908,
+      "sha256": "a8f2672ca1e7774868048affb71841af337d1792edd0ada89aa4b11134fc93be",
+      "all_three": {
+        "status": "unknown",
+        "reason": "no_confident_match",
+        "printing": null
+      },
+      "candidate_gate": [
+        "initial_art_required"
+      ]
+    },
+    {
+      "sample": "en-double-crisis-08",
+      "source_s": 95.47031100000001,
+      "sha256": "29672fe306d08dfe9256a2f1a3dd6b5927d6f8d729601860144e5ad65f54a546",
+      "all_three": {
+        "status": "ambiguous",
+        "reason": "choose_printing",
+        "printing": "english/double-crisis/16"
+      },
+      "candidate_gate": [
+        "initial_art_required"
+      ]
+    },
+    {
+      "sample": "en-double-crisis-09",
+      "source_s": 98.160638,
+      "sha256": "1382fa9871a0eef6388634670241ada6e3c1d841a1be0058bc9165d84bafdf53",
+      "all_three": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing": "english/double-crisis/1"
+      },
+      "candidate_gate": [
+        "pair_or_number_check"
+      ]
+    },
+    {
+      "sample": "en-double-crisis-10",
+      "source_s": 98.943473,
+      "sha256": "1a6c8257874fa9f9ba2a06220a1dec18114cbcb6e67013cc77781e4a3ce27438",
+      "all_three": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing": "english/double-crisis/3"
+      },
+      "candidate_gate": [
+        "incomplete_text_group"
+      ]
+    },
+    {
+      "sample": "en-double-crisis-10",
+      "source_s": 99.745093,
+      "sha256": "05afa7c5132b2c5f0094224e26d12a48dc215e636d968bc43e1df6b6aa3c5901",
+      "all_three": {
+        "status": "ambiguous",
+        "reason": "choose_printing",
+        "printing": "english/double-crisis/3"
+      },
+      "candidate_gate": [
+        "initial_art_required"
+      ]
+    },
+    {
+      "sample": "en-double-crisis-11",
+      "source_s": 100.532368,
+      "sha256": "946cc16ed5109c2510f4e47c86158425fd0ecfc6524538583f6133d546ac58e2",
+      "all_three": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing": "english/double-crisis/34"
+      },
+      "candidate_gate": [
+        "visual_prefilter"
+      ]
+    },
+    {
+      "sample": "en-double-crisis-11",
+      "source_s": 101.772917,
+      "sha256": "676dca764c36f2da7b084824a609904e09943396d27f66287414d8dcd66280ac",
+      "all_three": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing": "english/double-crisis/34"
+      },
+      "candidate_gate": [
+        "visual_prefilter"
+      ]
+    },
+    {
+      "sample": "en-double-crisis-12",
+      "source_s": 103.645925,
+      "sha256": "bbd0d036cc34964843425e816527d7464300cb853da7c269af9b2b0b4447a60e",
+      "all_three": {
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing": "english/double-crisis/26"
+      },
+      "candidate_gate": [
+        "visual_prefilter"
+      ]
+    }
+  ]
+}

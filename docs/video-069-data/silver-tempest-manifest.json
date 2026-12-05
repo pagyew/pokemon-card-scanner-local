@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "protocol": "One uninterrupted physical English pack excerpt at native tempo, labeled by visual review before scanner results. No inserted dwell time or per-card image adjustment. Physical fronts are ground truth. The official set list and the working CardCorpus catalog verify exact identifier and artwork mapping. Transition controls remain in the video.",
+  "preprocessing": {
+    "target_width": 720,
+    "target_height": 1280,
+    "frames_per_second": 15,
+    "aspect_ratio": "fixed crop, contain and pad; original tempo; no per-card crop"
+  },
+  "clips": {
+    "en-silver-tempest-100packs": {
+      "video": "media/tempest-next.mp4",
+      "source_url": "https://rutube.ru/video/6807c390ab07cea32bb80aa42ad90058/",
+      "original_source_url": "https://www.youtube.com/watch?v=MbDxd2eluy8",
+      "source_title": "ABRIENDO 100 SOBRES TEMPESTAD PLATEADA! MEGA APERTURA DE CARTAS POKÉMON 2022",
+      "source_author": "POKEMILLON (creator credited in description); Стол романтики и душевности (Rutube uploader)",
+      "source_reuse": "Neither the mirror ID nor the original video ID appears in historical validation manifests and reports.",
+      "checklist_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+      "source_start_s": 92.0,
+      "source_end_s": 110.5,
+      "source_nominal_seek_s": 135,
+      "original_page_approx_s": [
+        227.0,
+        245.5
+      ],
+      "crop_xywh": [
+        420,
+        0,
+        1040,
+        1080
+      ],
+      "letterbox": {
+        "vertical_pad_each_side_px_approx": 266
+      },
+      "notes": "Timestamps in source_start_s, source_end_s, sample and control windows are local MP4 playback timestamps; original page approximate timestamps add the nominal input seek (135 s). This fixed source crop omits the edited overlays in the upper corners and includes the physical cards and hands. Movement, note-sized VSTAR insert, short cards, reverse foil and prior cards on the table remain visible.",
+      "language": "en",
+      "source_resolution": [
+        1920,
+        1080
+      ],
+      "source_frame_rate": "50/1",
+      "media_sha256": "d484d207073a13d3962a34eeb904d75db4e53771ef972a06c77e1345018a8606",
+      "samples": [
+        {
+          "id": "en-silver-tempest-100packs-01",
+          "order": 1,
+          "language": "en",
+          "start_s": 93.08,
+          "end_s": 94.0,
+          "expected_printing_id": "english/silver-tempest/028",
+          "expected_painting_id": "fletchinder-f7ar",
+          "card_number": "028/195",
+          "expected_name": "Fletchinder",
+          "evidence_frame_s": 93.7,
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+          "condition": "Short hold; name, art and physical 028/195 visible."
+        },
+        {
+          "id": "en-silver-tempest-100packs-02",
+          "order": 2,
+          "language": "en",
+          "start_s": 94.1,
+          "end_s": 99.46,
+          "expected_printing_id": "english/silver-tempest/124",
+          "expected_painting_id": "klang-5ksw",
+          "card_number": "124/195",
+          "expected_name": "Klang",
+          "evidence_frame_s": 97.7,
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+          "condition": "The presenter moves closer to the camera. 124/195 is legible."
+        },
+        {
+          "id": "en-silver-tempest-100packs-03",
+          "order": 3,
+          "language": "en",
+          "start_s": 99.62,
+          "end_s": 100.42,
+          "expected_printing_id": "english/silver-tempest/155",
+          "expected_painting_id": "emergency-jelly-fej3",
+          "card_number": "155/195",
+          "expected_name": "Emergency Jelly",
+          "evidence_frame_s": 100.15,
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+          "condition": "English Item card. Foreshortened 155/195 is visible before the flip."
+        },
+        {
+          "id": "en-silver-tempest-100packs-04",
+          "order": 4,
+          "language": "en",
+          "start_s": 100.7,
+          "end_s": 101.8,
+          "expected_printing_id": "english/silver-tempest/098",
+          "expected_painting_id": "hawlucha-qkrq",
+          "card_number": "098/195",
+          "expected_name": "Hawlucha",
+          "evidence_frame_s": 101.04,
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+          "condition": "Complete identity from English title, art, attacks Allure and Acrobatics, visible set symbol, and official checklist. The collector line is softer than on the other cards."
+        },
+        {
+          "id": "en-silver-tempest-100packs-05",
+          "order": 5,
+          "language": "en",
+          "start_s": 102.0,
+          "end_s": 102.81,
+          "expected_printing_id": "english/silver-tempest/148",
+          "expected_painting_id": "rufflet-a6lc",
+          "card_number": "148/195",
+          "expected_name": "Rufflet",
+          "evidence_frame_s": 102.48,
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+          "condition": "English 148/195, short hold."
+        },
+        {
+          "id": "en-silver-tempest-100packs-06",
+          "order": 6,
+          "language": "en",
+          "start_s": 103.05,
+          "end_s": 103.89,
+          "expected_printing_id": "english/silver-tempest/017",
+          "expected_painting_id": "vulpix-8eu0",
+          "card_number": "017/195",
+          "expected_name": "Vulpix",
+          "evidence_frame_s": 103.48,
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+          "condition": "English 017/195, short hold."
+        },
+        {
+          "id": "en-silver-tempest-100packs-07",
+          "order": 7,
+          "language": "en",
+          "start_s": 104.25,
+          "end_s": 105.63,
+          "expected_printing_id": "english/silver-tempest/060",
+          "expected_painting_id": "drowzee-15qm",
+          "card_number": "060/195",
+          "expected_name": "Drowzee",
+          "evidence_frame_s": 104.86,
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+          "condition": "English 060/195."
+        },
+        {
+          "id": "en-silver-tempest-100packs-08",
+          "order": 8,
+          "language": "en",
+          "start_s": 105.88,
+          "end_s": 106.83,
+          "expected_printing_id": "english/silver-tempest/019",
+          "expected_painting_id": "growlithe-2vba",
+          "card_number": "019/195",
+          "expected_name": "Growlithe",
+          "evidence_frame_s": 106.34,
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+          "condition": "English 019/195, fast reveal."
+        },
+        {
+          "id": "en-silver-tempest-100packs-09",
+          "order": 9,
+          "language": "en",
+          "start_s": 107.06,
+          "end_s": 108.02,
+          "expected_printing_id": "english/silver-tempest/091",
+          "expected_painting_id": "phanpy-a67a",
+          "card_number": "091/195",
+          "expected_name": "Phanpy",
+          "evidence_frame_s": 107.48,
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+          "condition": "English 091/195 reverse foil, dark printed line."
+        },
+        {
+          "id": "en-silver-tempest-100packs-10",
+          "order": 10,
+          "language": "en",
+          "start_s": 108.26,
+          "end_s": 109.06,
+          "expected_printing_id": "english/silver-tempest/064",
+          "expected_painting_id": "mismagius-3vsh",
+          "card_number": "064/195",
+          "expected_name": "Mismagius",
+          "evidence_frame_s": 108.5,
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+          "condition": "English 064/195, short final hold."
+        }
+      ],
+      "excluded_intervals": [
+        {
+          "start_s": 92.0,
+          "end_s": 93.08,
+          "kind": "negative_non_card",
+          "description": "White VSTAR marker and card edge during the turn."
+        },
+        {
+          "start_s": 94.0,
+          "end_s": 94.1,
+          "kind": "unreadable",
+          "description": "Change of card with moving fingers."
+        },
+        {
+          "start_s": 99.46,
+          "end_s": 99.62,
+          "kind": "unreadable",
+          "description": "Blurred motion during Trainer reveal."
+        },
+        {
+          "start_s": 100.42,
+          "end_s": 100.7,
+          "kind": "unreadable",
+          "description": "Moving edges of the two faces overlap."
+        },
+        {
+          "start_s": 101.8,
+          "end_s": 102.0,
+          "kind": "unreadable",
+          "description": "Two faces overlap during the flip."
+        },
+        {
+          "start_s": 102.81,
+          "end_s": 103.05,
+          "kind": "unreadable",
+          "description": "Glare and card movement."
+        },
+        {
+          "start_s": 103.89,
+          "end_s": 104.25,
+          "kind": "unreadable",
+          "description": "The departing Vulpix covers part of Drowzee."
+        },
+        {
+          "start_s": 105.63,
+          "end_s": 105.88,
+          "kind": "unreadable",
+          "description": "The cards overlap and move."
+        },
+        {
+          "start_s": 106.83,
+          "end_s": 107.06,
+          "kind": "unreadable",
+          "description": "Reverse foil enters behind a moving card."
+        },
+        {
+          "start_s": 108.02,
+          "end_s": 108.26,
+          "kind": "unreadable",
+          "description": "Overlapping Phanpy and Mismagius."
+        },
+        {
+          "start_s": 109.06,
+          "end_s": 110.5,
+          "kind": "same_physical_card",
+          "description": "The stack is put away; the Phanpy reappearing is the same copy."
+        }
+      ]
+    }
+  }
+}

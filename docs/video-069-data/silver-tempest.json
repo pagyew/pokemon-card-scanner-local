@@ -1,0 +1,1952 @@
+{
+  "version": "0.6.9",
+  "build_id": "aWnoUmKyw_makUsY-DEu9",
+  "recognition_sha256": {
+    "index.mjs": "5b55e23819534bc325cfa489a28be73d9217882267b11606c0ce4b50e9f8b62e",
+    "text.mjs": "69db1e0de284ed5e963a5ca1e8fee7ed26e25a0ac543bb4749c5bb317efc5da4"
+  },
+  "manifest_sha256": "347eed13c89b705530604b28ea35b73a5077206aa0f0bc9fbcfd58c69f51cb78",
+  "virtual_camera_sha256": "91367d87d719d6b6b97ad4e7f2003349a263e3759ce2ef516e2d8dec9dd82edb",
+  "protocol": "One uninterrupted physical English pack excerpt at native tempo, labeled by visual review before scanner results. No inserted dwell time or per-card image adjustment. Physical fronts are ground truth. The official set list and the working CardCorpus catalog verify exact identifier and artwork mapping. Transition controls remain in the video.",
+  "preprocessing": {
+    "target_width": 720,
+    "target_height": 1280,
+    "frames_per_second": 15,
+    "aspect_ratio": "fixed crop, contain and pad; original tempo; no per-card crop"
+  },
+  "browser_profile": {
+    "viewport_css_px": [
+      390,
+      844
+    ],
+    "device_scale_factor": 3,
+    "touch": true,
+    "scanner_language": "auto",
+    "duplicate_policy": "all",
+    "offline": true,
+    "fresh_sqlite_per_run": true,
+    "frames_injected_by_virtual_camera": true
+  },
+  "source": {
+    "source_url": "https://rutube.ru/video/6807c390ab07cea32bb80aa42ad90058/",
+    "original_source_url": "https://www.youtube.com/watch?v=MbDxd2eluy8",
+    "source_title": "ABRIENDO 100 SOBRES TEMPESTAD PLATEADA! MEGA APERTURA DE CARTAS POKÉMON 2022",
+    "source_author": "POKEMILLON (creator credited in description); Стол романтики и душевности (Rutube uploader)",
+    "source_reuse": "Neither the mirror ID nor the original video ID appears in historical validation manifests and reports.",
+    "checklist_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+    "source_start_s": 92.0,
+    "source_end_s": 110.5,
+    "source_nominal_seek_s": 135,
+    "original_page_approx_s": [
+      227.0,
+      245.5
+    ],
+    "crop_xywh": [
+      420,
+      0,
+      1040,
+      1080
+    ],
+    "letterbox": {
+      "vertical_pad_each_side_px_approx": 266
+    },
+    "notes": "Timestamps in source_start_s, source_end_s, sample and control windows are local MP4 playback timestamps; original page approximate timestamps add the nominal input seek (135 s). This fixed source crop omits the edited overlays in the upper corners and includes the physical cards and hands. Movement, note-sized VSTAR insert, short cards, reverse foil and prior cards on the table remain visible.",
+    "language": "en",
+    "source_resolution": [
+      1920,
+      1080
+    ],
+    "source_frame_rate": "50/1",
+    "media_sha256": "d484d207073a13d3962a34eeb904d75db4e53771ef972a06c77e1345018a8606",
+    "samples": [
+      {
+        "id": "en-silver-tempest-100packs-01",
+        "order": 1,
+        "language": "en",
+        "start_s": 93.08,
+        "end_s": 94.0,
+        "expected_printing_id": "english/silver-tempest/028",
+        "expected_painting_id": "fletchinder-f7ar",
+        "card_number": "028/195",
+        "expected_name": "Fletchinder",
+        "evidence_frame_s": 93.7,
+        "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+        "condition": "Short hold; name, art and physical 028/195 visible."
+      },
+      {
+        "id": "en-silver-tempest-100packs-02",
+        "order": 2,
+        "language": "en",
+        "start_s": 94.1,
+        "end_s": 99.46,
+        "expected_printing_id": "english/silver-tempest/124",
+        "expected_painting_id": "klang-5ksw",
+        "card_number": "124/195",
+        "expected_name": "Klang",
+        "evidence_frame_s": 97.7,
+        "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+        "condition": "The presenter moves closer to the camera. 124/195 is legible."
+      },
+      {
+        "id": "en-silver-tempest-100packs-03",
+        "order": 3,
+        "language": "en",
+        "start_s": 99.62,
+        "end_s": 100.42,
+        "expected_printing_id": "english/silver-tempest/155",
+        "expected_painting_id": "emergency-jelly-fej3",
+        "card_number": "155/195",
+        "expected_name": "Emergency Jelly",
+        "evidence_frame_s": 100.15,
+        "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+        "condition": "English Item card. Foreshortened 155/195 is visible before the flip."
+      },
+      {
+        "id": "en-silver-tempest-100packs-04",
+        "order": 4,
+        "language": "en",
+        "start_s": 100.7,
+        "end_s": 101.8,
+        "expected_printing_id": "english/silver-tempest/098",
+        "expected_painting_id": "hawlucha-qkrq",
+        "card_number": "098/195",
+        "expected_name": "Hawlucha",
+        "evidence_frame_s": 101.04,
+        "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+        "condition": "Complete identity from English title, art, attacks Allure and Acrobatics, visible set symbol, and official checklist. The collector line is softer than on the other cards."
+      },
+      {
+        "id": "en-silver-tempest-100packs-05",
+        "order": 5,
+        "language": "en",
+        "start_s": 102.0,
+        "end_s": 102.81,
+        "expected_printing_id": "english/silver-tempest/148",
+        "expected_painting_id": "rufflet-a6lc",
+        "card_number": "148/195",
+        "expected_name": "Rufflet",
+        "evidence_frame_s": 102.48,
+        "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+        "condition": "English 148/195, short hold."
+      },
+      {
+        "id": "en-silver-tempest-100packs-06",
+        "order": 6,
+        "language": "en",
+        "start_s": 103.05,
+        "end_s": 103.89,
+        "expected_printing_id": "english/silver-tempest/017",
+        "expected_painting_id": "vulpix-8eu0",
+        "card_number": "017/195",
+        "expected_name": "Vulpix",
+        "evidence_frame_s": 103.48,
+        "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+        "condition": "English 017/195, short hold."
+      },
+      {
+        "id": "en-silver-tempest-100packs-07",
+        "order": 7,
+        "language": "en",
+        "start_s": 104.25,
+        "end_s": 105.63,
+        "expected_printing_id": "english/silver-tempest/060",
+        "expected_painting_id": "drowzee-15qm",
+        "card_number": "060/195",
+        "expected_name": "Drowzee",
+        "evidence_frame_s": 104.86,
+        "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+        "condition": "English 060/195."
+      },
+      {
+        "id": "en-silver-tempest-100packs-08",
+        "order": 8,
+        "language": "en",
+        "start_s": 105.88,
+        "end_s": 106.83,
+        "expected_printing_id": "english/silver-tempest/019",
+        "expected_painting_id": "growlithe-2vba",
+        "card_number": "019/195",
+        "expected_name": "Growlithe",
+        "evidence_frame_s": 106.34,
+        "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+        "condition": "English 019/195, fast reveal."
+      },
+      {
+        "id": "en-silver-tempest-100packs-09",
+        "order": 9,
+        "language": "en",
+        "start_s": 107.06,
+        "end_s": 108.02,
+        "expected_printing_id": "english/silver-tempest/091",
+        "expected_painting_id": "phanpy-a67a",
+        "card_number": "091/195",
+        "expected_name": "Phanpy",
+        "evidence_frame_s": 107.48,
+        "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+        "condition": "English 091/195 reverse foil, dark printed line."
+      },
+      {
+        "id": "en-silver-tempest-100packs-10",
+        "order": 10,
+        "language": "en",
+        "start_s": 108.26,
+        "end_s": 109.06,
+        "expected_printing_id": "english/silver-tempest/064",
+        "expected_painting_id": "mismagius-3vsh",
+        "card_number": "064/195",
+        "expected_name": "Mismagius",
+        "evidence_frame_s": 108.5,
+        "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+        "condition": "English 064/195, short final hold."
+      }
+    ],
+    "excluded_intervals": [
+      {
+        "start_s": 92.0,
+        "end_s": 93.08,
+        "kind": "negative_non_card",
+        "description": "White VSTAR marker and card edge during the turn."
+      },
+      {
+        "start_s": 94.0,
+        "end_s": 94.1,
+        "kind": "unreadable",
+        "description": "Change of card with moving fingers."
+      },
+      {
+        "start_s": 99.46,
+        "end_s": 99.62,
+        "kind": "unreadable",
+        "description": "Blurred motion during Trainer reveal."
+      },
+      {
+        "start_s": 100.42,
+        "end_s": 100.7,
+        "kind": "unreadable",
+        "description": "Moving edges of the two faces overlap."
+      },
+      {
+        "start_s": 101.8,
+        "end_s": 102.0,
+        "kind": "unreadable",
+        "description": "Two faces overlap during the flip."
+      },
+      {
+        "start_s": 102.81,
+        "end_s": 103.05,
+        "kind": "unreadable",
+        "description": "Glare and card movement."
+      },
+      {
+        "start_s": 103.89,
+        "end_s": 104.25,
+        "kind": "unreadable",
+        "description": "The departing Vulpix covers part of Drowzee."
+      },
+      {
+        "start_s": 105.63,
+        "end_s": 105.88,
+        "kind": "unreadable",
+        "description": "The cards overlap and move."
+      },
+      {
+        "start_s": 106.83,
+        "end_s": 107.06,
+        "kind": "unreadable",
+        "description": "Reverse foil enters behind a moving card."
+      },
+      {
+        "start_s": 108.02,
+        "end_s": 108.26,
+        "kind": "unreadable",
+        "description": "Overlapping Phanpy and Mismagius."
+      },
+      {
+        "start_s": 109.06,
+        "end_s": 110.5,
+        "kind": "same_physical_card",
+        "description": "The stack is put away; the Phanpy reappearing is the same copy."
+      }
+    ]
+  },
+  "runs": [
+    {
+      "run": 1,
+      "chromium": "158.0.8127.108",
+      "clock_ms_per_media_second": 1000.144,
+      "environment_note": "Possible brief overlap with separate model diagnostics; keep timing descriptive.",
+      "aggregate": {
+        "presentations": 10,
+        "unique_printings": 10,
+        "strict": {
+          "no_add": 6,
+          "art_only": 1,
+          "exact": 3
+        },
+        "reviewed": {
+          "art_only": 3,
+          "exact": 6,
+          "no_add": 1
+        },
+        "windows_without_request": 1,
+        "sqlite_writes": 9,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "background_writes": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_exact_save_ms": {
+          "n": 3,
+          "p50": 1291,
+          "p95": 1772
+        },
+        "http_in_window_ms": {
+          "n": 13,
+          "p50": 802,
+          "p95": 1081
+        }
+      },
+      "samples": [
+        {
+          "id": "en-silver-tempest-100packs-01",
+          "order": 1,
+          "language": "en",
+          "start_s": 93.08,
+          "end_s": 94.0,
+          "expected_printing_id": "english/silver-tempest/028",
+          "expected_painting_id": "fletchinder-f7ar",
+          "card_number": "028/195",
+          "expected_name": "Fletchinder",
+          "evidence_frame_s": 93.7,
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+          "condition": "Short hold; name, art and physical 028/195 visible.",
+          "strict_result": "no_add",
+          "reviewed_result": "art_only",
+          "strict_exact_save_ms": null,
+          "requests_in_frozen_window": 0,
+          "writes": [
+            {
+              "disposition": "art_only",
+              "printing_id": null,
+              "painting_id": "fletchinder-f7ar",
+              "source_frame_s": 92.925058,
+              "frame_sha256": "a367947874efa8cf0afe5e6e33dd79736869aad58b05431c198febc7ab55e997",
+              "assigned_by": "visual_boundary_review",
+              "visual_boundary_evidence": "Fletchinder title and unobstructed artwork are the foreground. The departing white VSTAR marker is already moving away."
+            }
+          ]
+        },
+        {
+          "id": "en-silver-tempest-100packs-02",
+          "order": 2,
+          "language": "en",
+          "start_s": 94.1,
+          "end_s": 99.46,
+          "expected_printing_id": "english/silver-tempest/124",
+          "expected_painting_id": "klang-5ksw",
+          "card_number": "124/195",
+          "expected_name": "Klang",
+          "evidence_frame_s": 97.7,
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+          "condition": "The presenter moves closer to the camera. 124/195 is legible.",
+          "strict_result": "no_add",
+          "reviewed_result": "exact",
+          "strict_exact_save_ms": null,
+          "requests_in_frozen_window": 5,
+          "writes": [
+            {
+              "disposition": "exact",
+              "printing_id": "english/silver-tempest/124",
+              "painting_id": "klang-5ksw",
+              "source_frame_s": 94.019915,
+              "frame_sha256": "58414edc329c5b0ef04189bf095492b248321364d8725006912371430794df58",
+              "assigned_by": "visual_boundary_review",
+              "visual_boundary_evidence": "Klang is centered with 124/195 visible; the departing red Fletchinder is only a corner above it."
+            }
+          ]
+        },
+        {
+          "id": "en-silver-tempest-100packs-03",
+          "order": 3,
+          "language": "en",
+          "start_s": 99.62,
+          "end_s": 100.42,
+          "expected_printing_id": "english/silver-tempest/155",
+          "expected_painting_id": "emergency-jelly-fej3",
+          "card_number": "155/195",
+          "expected_name": "Emergency Jelly",
+          "evidence_frame_s": 100.15,
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+          "condition": "English Item card. Foreshortened 155/195 is visible before the flip.",
+          "strict_result": "art_only",
+          "reviewed_result": "art_only",
+          "strict_exact_save_ms": null,
+          "requests_in_frozen_window": 1,
+          "writes": [
+            {
+              "disposition": "art_only",
+              "printing_id": null,
+              "painting_id": "emergency-jelly-fej3",
+              "source_frame_s": 99.642699,
+              "frame_sha256": "c4946f73fd68e50a0825e012d7fe0cc720189cbdfdd92b3f26bf914b7392cd1c",
+              "assigned_by": "frozen_interval",
+              "visual_boundary_evidence": null
+            }
+          ]
+        },
+        {
+          "id": "en-silver-tempest-100packs-04",
+          "order": 4,
+          "language": "en",
+          "start_s": 100.7,
+          "end_s": 101.8,
+          "expected_printing_id": "english/silver-tempest/098",
+          "expected_painting_id": "hawlucha-qkrq",
+          "card_number": "098/195",
+          "expected_name": "Hawlucha",
+          "evidence_frame_s": 101.04,
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+          "condition": "Complete identity from English title, art, attacks Allure and Acrobatics, visible set symbol, and official checklist. The collector line is softer than on the other cards.",
+          "strict_result": "no_add",
+          "reviewed_result": "art_only",
+          "strict_exact_save_ms": null,
+          "requests_in_frozen_window": 1,
+          "writes": [
+            {
+              "disposition": "art_only",
+              "printing_id": null,
+              "painting_id": "hawlucha-qkrq",
+              "source_frame_s": 100.48422,
+              "frame_sha256": "44f8b360f0e6128463b73ab2ef5c4e6c8e9dcb30a18b048a31bb51014449fe1a",
+              "assigned_by": "visual_boundary_review",
+              "visual_boundary_evidence": "Hawlucha title, art and move names are visible through motion; the departing Trainer is behind the new foreground."
+            }
+          ]
+        },
+        {
+          "id": "en-silver-tempest-100packs-05",
+          "order": 5,
+          "language": "en",
+          "start_s": 102.0,
+          "end_s": 102.81,
+          "expected_printing_id": "english/silver-tempest/148",
+          "expected_painting_id": "rufflet-a6lc",
+          "card_number": "148/195",
+          "expected_name": "Rufflet",
+          "evidence_frame_s": 102.48,
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+          "condition": "English 148/195, short hold.",
+          "strict_result": "exact",
+          "reviewed_result": "exact",
+          "strict_exact_save_ms": 1291,
+          "requests_in_frozen_window": 1,
+          "writes": [
+            {
+              "disposition": "exact",
+              "printing_id": "english/silver-tempest/148",
+              "painting_id": "rufflet-a6lc",
+              "source_frame_s": 102.23877,
+              "frame_sha256": "e0b94b591436954f281ed03229d41c11eb56696322a175facbc26577be3fb0ea",
+              "assigned_by": "frozen_interval",
+              "visual_boundary_evidence": null
+            }
+          ]
+        },
+        {
+          "id": "en-silver-tempest-100packs-06",
+          "order": 6,
+          "language": "en",
+          "start_s": 103.05,
+          "end_s": 103.89,
+          "expected_printing_id": "english/silver-tempest/017",
+          "expected_painting_id": "vulpix-8eu0",
+          "card_number": "017/195",
+          "expected_name": "Vulpix",
+          "evidence_frame_s": 103.48,
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+          "condition": "English 017/195, short hold.",
+          "strict_result": "exact",
+          "reviewed_result": "exact",
+          "strict_exact_save_ms": 1060,
+          "requests_in_frozen_window": 1,
+          "writes": [
+            {
+              "disposition": "exact",
+              "printing_id": "english/silver-tempest/017",
+              "painting_id": "vulpix-8eu0",
+              "source_frame_s": 103.198681,
+              "frame_sha256": "d9242721307ae6075b3471060bcd484c18e25d60288bc65c4dcf56f4a665a079",
+              "assigned_by": "frozen_interval",
+              "visual_boundary_evidence": null
+            }
+          ]
+        },
+        {
+          "id": "en-silver-tempest-100packs-07",
+          "order": 7,
+          "language": "en",
+          "start_s": 104.25,
+          "end_s": 105.63,
+          "expected_printing_id": "english/silver-tempest/060",
+          "expected_painting_id": "drowzee-15qm",
+          "card_number": "060/195",
+          "expected_name": "Drowzee",
+          "evidence_frame_s": 104.86,
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+          "condition": "English 060/195.",
+          "strict_result": "exact",
+          "reviewed_result": "exact",
+          "strict_exact_save_ms": 1772,
+          "requests_in_frozen_window": 1,
+          "writes": [
+            {
+              "disposition": "exact",
+              "printing_id": "english/silver-tempest/060",
+              "painting_id": "drowzee-15qm",
+              "source_frame_s": 105.024151,
+              "frame_sha256": "6f7aa21533bc4af36098e856005458027386f46fe68cde087f9597dbed9566d1",
+              "assigned_by": "frozen_interval",
+              "visual_boundary_evidence": null
+            }
+          ]
+        },
+        {
+          "id": "en-silver-tempest-100packs-08",
+          "order": 8,
+          "language": "en",
+          "start_s": 105.88,
+          "end_s": 106.83,
+          "expected_printing_id": "english/silver-tempest/019",
+          "expected_painting_id": "growlithe-2vba",
+          "card_number": "019/195",
+          "expected_name": "Growlithe",
+          "evidence_frame_s": 106.34,
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+          "condition": "English 019/195, fast reveal.",
+          "strict_result": "no_add",
+          "reviewed_result": "exact",
+          "strict_exact_save_ms": null,
+          "requests_in_frozen_window": 1,
+          "writes": [
+            {
+              "disposition": "exact",
+              "printing_id": "english/silver-tempest/019",
+              "painting_id": "growlithe-2vba",
+              "source_frame_s": 105.844879,
+              "frame_sha256": "ec64324619c651b3db60d372453014e2e590e5b7cf746b99adf6f2abcee524a5",
+              "assigned_by": "visual_boundary_review",
+              "visual_boundary_evidence": "Growlithe is the only displayed face and 019/195 is visible."
+            }
+          ]
+        },
+        {
+          "id": "en-silver-tempest-100packs-09",
+          "order": 9,
+          "language": "en",
+          "start_s": 107.06,
+          "end_s": 108.02,
+          "expected_printing_id": "english/silver-tempest/091",
+          "expected_painting_id": "phanpy-a67a",
+          "card_number": "091/195",
+          "expected_name": "Phanpy",
+          "evidence_frame_s": 107.48,
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+          "condition": "English 091/195 reverse foil, dark printed line.",
+          "strict_result": "no_add",
+          "reviewed_result": "no_add",
+          "strict_exact_save_ms": null,
+          "requests_in_frozen_window": 1,
+          "writes": []
+        },
+        {
+          "id": "en-silver-tempest-100packs-10",
+          "order": 10,
+          "language": "en",
+          "start_s": 108.26,
+          "end_s": 109.06,
+          "expected_printing_id": "english/silver-tempest/064",
+          "expected_painting_id": "mismagius-3vsh",
+          "card_number": "064/195",
+          "expected_name": "Mismagius",
+          "evidence_frame_s": 108.5,
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+          "condition": "English 064/195, short final hold.",
+          "strict_result": "no_add",
+          "reviewed_result": "exact",
+          "strict_exact_save_ms": null,
+          "requests_in_frozen_window": 1,
+          "writes": [
+            {
+              "disposition": "exact",
+              "printing_id": "english/silver-tempest/064",
+              "painting_id": "mismagius-3vsh",
+              "source_frame_s": 108.215108,
+              "frame_sha256": "07cf155a9c4934d0bbf1aaa6f63d28884335822eb1560147d09704221b2ae512",
+              "assigned_by": "visual_boundary_review",
+              "visual_boundary_evidence": "Mismagius is centered with 064/195 visible. Only a narrow corner of the previous Phanpy remains."
+            }
+          ]
+        }
+      ],
+      "requests": [
+        {
+          "source_frame_s": 90.474388,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 126
+        },
+        {
+          "source_frame_s": 90.564996,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 123
+        },
+        {
+          "source_frame_s": 90.694511,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 128
+        },
+        {
+          "source_frame_s": 90.826746,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 123
+        },
+        {
+          "source_frame_s": 90.962073,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 120
+        },
+        {
+          "source_frame_s": 91.094451,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 141
+        },
+        {
+          "source_frame_s": 91.229227,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 121
+        },
+        {
+          "source_frame_s": 91.374922,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 124
+        },
+        {
+          "source_frame_s": 91.503182,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 119
+        },
+        {
+          "source_frame_s": 91.648372,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 109
+        },
+        {
+          "source_frame_s": 91.769913,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 110
+        },
+        {
+          "source_frame_s": 91.884127,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 132
+        },
+        {
+          "source_frame_s": 92.015159,
+          "strict_sample": null,
+          "frame_sha256": "0e51b221e1b55cbc0e170b08bba151e86e68a70e670425bb72c0e97ab63606a5",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 470
+        },
+        {
+          "source_frame_s": 92.443089,
+          "strict_sample": null,
+          "frame_sha256": "b641cf48d4ebaa25ebd5d8c2dfabf893cd4836d9ffa06dbc1d26fd14a45c1383",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 388
+        },
+        {
+          "source_frame_s": 92.925058,
+          "strict_sample": null,
+          "frame_sha256": "a367947874efa8cf0afe5e6e33dd79736869aad58b05431c198febc7ab55e997",
+          "http_status": 200,
+          "status": "art",
+          "reason": "printing_unconfirmed",
+          "first_printing": "english/silver-tempest/028",
+          "response_ms": 1229
+        },
+        {
+          "source_frame_s": 94.019915,
+          "strict_sample": null,
+          "frame_sha256": "58414edc329c5b0ef04189bf095492b248321364d8725006912371430794df58",
+          "http_status": 200,
+          "status": "exact",
+          "reason": null,
+          "first_printing": "english/silver-tempest/124",
+          "response_ms": 881
+        },
+        {
+          "source_frame_s": 95.066473,
+          "strict_sample": "en-silver-tempest-100packs-02",
+          "frame_sha256": "2d7cb6c1c851d9912195b294d1da655e1a19334fe1ec7ec6589273636fe6362e",
+          "http_status": 200,
+          "status": "exact",
+          "reason": null,
+          "first_printing": "english/silver-tempest/124",
+          "response_ms": 1077
+        },
+        {
+          "source_frame_s": 96.107238,
+          "strict_sample": "en-silver-tempest-100packs-02",
+          "frame_sha256": "8bf80e75e4b2adbe53b963fb8b39c39676d43bd6e21b2c6a7e751e2a54bd6c78",
+          "http_status": 200,
+          "status": "exact",
+          "reason": null,
+          "first_printing": "english/silver-tempest/124",
+          "response_ms": 1081
+        },
+        {
+          "source_frame_s": 97.135213,
+          "strict_sample": "en-silver-tempest-100packs-02",
+          "frame_sha256": "d59d92a9f0102abaf489262ba37cb1578b20bc1778fb25d0954fa640ad2fb7f7",
+          "http_status": 200,
+          "status": "exact",
+          "reason": null,
+          "first_printing": "english/silver-tempest/124",
+          "response_ms": 789
+        },
+        {
+          "source_frame_s": 98.014275,
+          "strict_sample": "en-silver-tempest-100packs-02",
+          "frame_sha256": "ba382503264c6a59c535ceb02bddd0ae506bbbabe7628f0e9a20d61670a20c69",
+          "http_status": 200,
+          "status": "art",
+          "reason": "printing_unconfirmed",
+          "first_printing": "english/silver-tempest/124",
+          "response_ms": 816
+        },
+        {
+          "source_frame_s": 98.80733,
+          "strict_sample": "en-silver-tempest-100packs-02",
+          "frame_sha256": "06183d2e70d16cbc5e364917d791da324e20669898e36e34eb4afff362ca2906",
+          "http_status": 200,
+          "status": "exact",
+          "reason": null,
+          "first_printing": "english/silver-tempest/124",
+          "response_ms": 765
+        },
+        {
+          "source_frame_s": 99.642699,
+          "strict_sample": "en-silver-tempest-100packs-03",
+          "frame_sha256": "c4946f73fd68e50a0825e012d7fe0cc720189cbdfdd92b3f26bf914b7392cd1c",
+          "http_status": 200,
+          "status": "art",
+          "reason": "printing_unconfirmed",
+          "first_printing": "english/silver-tempest/155",
+          "response_ms": 827
+        },
+        {
+          "source_frame_s": 100.48422,
+          "strict_sample": null,
+          "frame_sha256": "44f8b360f0e6128463b73ab2ef5c4e6c8e9dcb30a18b048a31bb51014449fe1a",
+          "http_status": 200,
+          "status": "art",
+          "reason": "printing_unconfirmed",
+          "first_printing": "english/silver-tempest/098",
+          "response_ms": 825
+        },
+        {
+          "source_frame_s": 101.330803,
+          "strict_sample": "en-silver-tempest-100packs-04",
+          "frame_sha256": "eebcbd1f421f147832908b084a517c290752e214e2a355b9f81bcb93ea5cb40e",
+          "http_status": 200,
+          "status": "ambiguous",
+          "reason": "choose_printing",
+          "first_printing": "english/silver-tempest/098",
+          "response_ms": 1011
+        },
+        {
+          "source_frame_s": 102.23877,
+          "strict_sample": "en-silver-tempest-100packs-05",
+          "frame_sha256": "e0b94b591436954f281ed03229d41c11eb56696322a175facbc26577be3fb0ea",
+          "http_status": 200,
+          "status": "exact",
+          "reason": null,
+          "first_printing": "english/silver-tempest/148",
+          "response_ms": 782
+        },
+        {
+          "source_frame_s": 103.198681,
+          "strict_sample": "en-silver-tempest-100packs-06",
+          "frame_sha256": "d9242721307ae6075b3471060bcd484c18e25d60288bc65c4dcf56f4a665a079",
+          "http_status": 200,
+          "status": "exact",
+          "reason": null,
+          "first_printing": "english/silver-tempest/017",
+          "response_ms": 802
+        },
+        {
+          "source_frame_s": 103.996903,
+          "strict_sample": null,
+          "frame_sha256": "88f136e129a2d9e9bc8ac5865f83d3a2cc3596107afa6bf3b44c0cbe221cc071",
+          "http_status": 200,
+          "status": "art",
+          "reason": "printing_unconfirmed",
+          "first_printing": "english/silver-tempest/017",
+          "response_ms": 1084
+        },
+        {
+          "source_frame_s": 105.024151,
+          "strict_sample": "en-silver-tempest-100packs-07",
+          "frame_sha256": "6f7aa21533bc4af36098e856005458027386f46fe68cde087f9597dbed9566d1",
+          "http_status": 200,
+          "status": "exact",
+          "reason": null,
+          "first_printing": "english/silver-tempest/060",
+          "response_ms": 795
+        },
+        {
+          "source_frame_s": 105.844879,
+          "strict_sample": null,
+          "frame_sha256": "ec64324619c651b3db60d372453014e2e590e5b7cf746b99adf6f2abcee524a5",
+          "http_status": 200,
+          "status": "exact",
+          "reason": null,
+          "first_printing": "english/silver-tempest/019",
+          "response_ms": 799
+        },
+        {
+          "source_frame_s": 106.658306,
+          "strict_sample": "en-silver-tempest-100packs-08",
+          "frame_sha256": "38597ebb075d2efa13afd892923d1077419bda0e951ce370743dc3d9e1522b9b",
+          "http_status": 200,
+          "status": "exact",
+          "reason": null,
+          "first_printing": "english/silver-tempest/019",
+          "response_ms": 870
+        },
+        {
+          "source_frame_s": 107.616257,
+          "strict_sample": "en-silver-tempest-100packs-09",
+          "frame_sha256": "c85818bdf4eefec5a518e787093f2552581509842710598ac94e3fe549ed6284",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_confident_match",
+          "first_printing": null,
+          "response_ms": 629
+        },
+        {
+          "source_frame_s": 108.215108,
+          "strict_sample": null,
+          "frame_sha256": "07cf155a9c4934d0bbf1aaa6f63d28884335822eb1560147d09704221b2ae512",
+          "http_status": 200,
+          "status": "exact",
+          "reason": null,
+          "first_printing": "english/silver-tempest/064",
+          "response_ms": 763
+        },
+        {
+          "source_frame_s": 108.991399,
+          "strict_sample": "en-silver-tempest-100packs-10",
+          "frame_sha256": "b618487590cfb8f3ada85cf0a979e227f52aeac529a7826a9519d353e0298975",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 398
+        },
+        {
+          "source_frame_s": 109.426819,
+          "strict_sample": null,
+          "frame_sha256": "ca4eaa0f5112bb51320c7195c89a2dff5f52db9eedf2992f44eed7fa32ca8391",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 534
+        },
+        {
+          "source_frame_s": 109.973205,
+          "strict_sample": null,
+          "frame_sha256": "db49f483af128b511d1c63bc201b529bacc44c601fc5f205c647d6a6b9ce20a8",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 160
+        },
+        {
+          "source_frame_s": 110.166104,
+          "strict_sample": null,
+          "frame_sha256": "a7a04be1139d80e93b1d905f7274ef3a04cf772d6ae925b7576bda678fc70ae2",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 122
+        },
+        {
+          "source_frame_s": 110.281832,
+          "strict_sample": null,
+          "frame_sha256": "c81dfaf0c86cb28304c5305a9332b02d952b722fdf488ebea8d5e3a9d2e0e03e",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 125
+        },
+        {
+          "source_frame_s": 110.414208,
+          "strict_sample": null,
+          "frame_sha256": "a9be4935150af1066b95f4811ddadab54ef30ed6cc119dd6549553c45a7adbdb",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 95
+        },
+        {
+          "source_frame_s": 110.547831,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 99
+        },
+        {
+          "source_frame_s": 110.648691,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 108
+        },
+        {
+          "source_frame_s": 110.76171,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 115
+        },
+        {
+          "source_frame_s": 110.877396,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 103
+        },
+        {
+          "source_frame_s": 110.998799,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 136
+        },
+        {
+          "source_frame_s": 111.107772,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 119
+        },
+        {
+          "source_frame_s": 111.250966,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 124
+        },
+        {
+          "source_frame_s": 111.374813,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 108
+        },
+        {
+          "source_frame_s": 111.510558,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 116
+        },
+        {
+          "source_frame_s": 111.626105,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 99
+        },
+        {
+          "source_frame_s": 111.748868,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 105
+        },
+        {
+          "source_frame_s": 111.854484,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 110
+        },
+        {
+          "source_frame_s": 111.96595,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 108
+        },
+        {
+          "source_frame_s": 112.094996,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": null,
+          "status": null,
+          "reason": null,
+          "first_printing": null,
+          "response_ms": null
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "chromium": "158.0.8127.108",
+      "clock_ms_per_media_second": 1000.252,
+      "environment_note": "Repeated on the same virtual-camera bytes, with other model work paused.",
+      "aggregate": {
+        "presentations": 10,
+        "unique_printings": 10,
+        "strict": {
+          "art_only": 2,
+          "exact": 3,
+          "no_add": 5
+        },
+        "reviewed": {
+          "art_only": 3,
+          "exact": 6,
+          "no_add": 1
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 9,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "background_writes": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_exact_save_ms": {
+          "n": 3,
+          "p50": 1352,
+          "p95": 1390
+        },
+        "http_in_window_ms": {
+          "n": 15,
+          "p50": 856,
+          "p95": 1194
+        }
+      },
+      "samples": [
+        {
+          "id": "en-silver-tempest-100packs-01",
+          "order": 1,
+          "language": "en",
+          "start_s": 93.08,
+          "end_s": 94.0,
+          "expected_printing_id": "english/silver-tempest/028",
+          "expected_painting_id": "fletchinder-f7ar",
+          "card_number": "028/195",
+          "expected_name": "Fletchinder",
+          "evidence_frame_s": 93.7,
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+          "condition": "Short hold; name, art and physical 028/195 visible.",
+          "strict_result": "art_only",
+          "reviewed_result": "art_only",
+          "strict_exact_save_ms": null,
+          "requests_in_frozen_window": 1,
+          "writes": [
+            {
+              "disposition": "art_only",
+              "printing_id": null,
+              "painting_id": "fletchinder-f7ar",
+              "source_frame_s": 93.397156,
+              "frame_sha256": "03c50c44c79721cdcc6dbc0f74b3e3d618495d6fb2f40f642f07ac3a3e1150e5",
+              "assigned_by": "frozen_interval",
+              "visual_boundary_evidence": null
+            }
+          ]
+        },
+        {
+          "id": "en-silver-tempest-100packs-02",
+          "order": 2,
+          "language": "en",
+          "start_s": 94.1,
+          "end_s": 99.46,
+          "expected_printing_id": "english/silver-tempest/124",
+          "expected_painting_id": "klang-5ksw",
+          "card_number": "124/195",
+          "expected_name": "Klang",
+          "evidence_frame_s": 97.7,
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+          "condition": "The presenter moves closer to the camera. 124/195 is legible.",
+          "strict_result": "exact",
+          "reviewed_result": "exact",
+          "strict_exact_save_ms": 1352,
+          "requests_in_frozen_window": 5,
+          "writes": [
+            {
+              "disposition": "exact",
+              "printing_id": "english/silver-tempest/124",
+              "painting_id": "klang-5ksw",
+              "source_frame_s": 94.41582,
+              "frame_sha256": "a7806f7c828b71bfa52fc529d2a4ae08b9a31e9ab3fbc70127d8067f5a48b68b",
+              "assigned_by": "frozen_interval",
+              "visual_boundary_evidence": null
+            }
+          ]
+        },
+        {
+          "id": "en-silver-tempest-100packs-03",
+          "order": 3,
+          "language": "en",
+          "start_s": 99.62,
+          "end_s": 100.42,
+          "expected_printing_id": "english/silver-tempest/155",
+          "expected_painting_id": "emergency-jelly-fej3",
+          "card_number": "155/195",
+          "expected_name": "Emergency Jelly",
+          "evidence_frame_s": 100.15,
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+          "condition": "English Item card. Foreshortened 155/195 is visible before the flip.",
+          "strict_result": "no_add",
+          "reviewed_result": "art_only",
+          "strict_exact_save_ms": null,
+          "requests_in_frozen_window": 1,
+          "writes": [
+            {
+              "disposition": "art_only",
+              "printing_id": null,
+              "painting_id": "emergency-jelly-fej3",
+              "source_frame_s": 99.542899,
+              "frame_sha256": "f5ac24dccf274b92f1beab8d165cf9d5e011e2c1fed9c9b3b85edc7f6d841c2a",
+              "assigned_by": "visual_boundary_review",
+              "visual_boundary_evidence": "Emergency Jelly name, green jelly artwork and the entire Trainer face are visible."
+            }
+          ]
+        },
+        {
+          "id": "en-silver-tempest-100packs-04",
+          "order": 4,
+          "language": "en",
+          "start_s": 100.7,
+          "end_s": 101.8,
+          "expected_printing_id": "english/silver-tempest/098",
+          "expected_painting_id": "hawlucha-qkrq",
+          "card_number": "098/195",
+          "expected_name": "Hawlucha",
+          "evidence_frame_s": 101.04,
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+          "condition": "Complete identity from English title, art, attacks Allure and Acrobatics, visible set symbol, and official checklist. The collector line is softer than on the other cards.",
+          "strict_result": "art_only",
+          "reviewed_result": "art_only",
+          "strict_exact_save_ms": null,
+          "requests_in_frozen_window": 1,
+          "writes": [
+            {
+              "disposition": "art_only",
+              "printing_id": null,
+              "painting_id": "hawlucha-qkrq",
+              "source_frame_s": 100.805572,
+              "frame_sha256": "cbc0bc1e6d5607d9f9d106154b4c4e89fa67ab28b7659593241bf9f7ccd66e79",
+              "assigned_by": "frozen_interval",
+              "visual_boundary_evidence": null
+            }
+          ]
+        },
+        {
+          "id": "en-silver-tempest-100packs-05",
+          "order": 5,
+          "language": "en",
+          "start_s": 102.0,
+          "end_s": 102.81,
+          "expected_printing_id": "english/silver-tempest/148",
+          "expected_painting_id": "rufflet-a6lc",
+          "card_number": "148/195",
+          "expected_name": "Rufflet",
+          "evidence_frame_s": 102.48,
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+          "condition": "English 148/195, short hold.",
+          "strict_result": "no_add",
+          "reviewed_result": "exact",
+          "strict_exact_save_ms": null,
+          "requests_in_frozen_window": 1,
+          "writes": [
+            {
+              "disposition": "exact",
+              "printing_id": "english/silver-tempest/148",
+              "painting_id": "rufflet-a6lc",
+              "source_frame_s": 101.874501,
+              "frame_sha256": "5d6938ad2513e68327667c384e387103bc089a71bbacf9e863ecdf28c70915ba",
+              "assigned_by": "visual_boundary_review",
+              "visual_boundary_evidence": "Rufflet is centered with 148/195 visible. The previous Hawlucha has moved off its face."
+            }
+          ]
+        },
+        {
+          "id": "en-silver-tempest-100packs-06",
+          "order": 6,
+          "language": "en",
+          "start_s": 103.05,
+          "end_s": 103.89,
+          "expected_printing_id": "english/silver-tempest/017",
+          "expected_painting_id": "vulpix-8eu0",
+          "card_number": "017/195",
+          "expected_name": "Vulpix",
+          "evidence_frame_s": 103.48,
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+          "condition": "English 017/195, short hold.",
+          "strict_result": "exact",
+          "reviewed_result": "exact",
+          "strict_exact_save_ms": 1390,
+          "requests_in_frozen_window": 1,
+          "writes": [
+            {
+              "disposition": "exact",
+              "printing_id": "english/silver-tempest/017",
+              "painting_id": "vulpix-8eu0",
+              "source_frame_s": 103.401702,
+              "frame_sha256": "567f3e993fb0c93667bb8b14764e4a94bf6b9f20cce03af8ffc19ac5dea254a8",
+              "assigned_by": "frozen_interval",
+              "visual_boundary_evidence": null
+            }
+          ]
+        },
+        {
+          "id": "en-silver-tempest-100packs-07",
+          "order": 7,
+          "language": "en",
+          "start_s": 104.25,
+          "end_s": 105.63,
+          "expected_printing_id": "english/silver-tempest/060",
+          "expected_painting_id": "drowzee-15qm",
+          "card_number": "060/195",
+          "expected_name": "Drowzee",
+          "evidence_frame_s": 104.86,
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+          "condition": "English 060/195.",
+          "strict_result": "exact",
+          "reviewed_result": "exact",
+          "strict_exact_save_ms": 976,
+          "requests_in_frozen_window": 2,
+          "writes": [
+            {
+              "disposition": "exact",
+              "printing_id": "english/silver-tempest/060",
+              "painting_id": "drowzee-15qm",
+              "source_frame_s": 104.256883,
+              "frame_sha256": "887dfe3e7bee185d81ddc219992a4821afcaff0a7149d98f5a79630e37b1a19c",
+              "assigned_by": "frozen_interval",
+              "visual_boundary_evidence": null
+            }
+          ]
+        },
+        {
+          "id": "en-silver-tempest-100packs-08",
+          "order": 8,
+          "language": "en",
+          "start_s": 105.88,
+          "end_s": 106.83,
+          "expected_printing_id": "english/silver-tempest/019",
+          "expected_painting_id": "growlithe-2vba",
+          "card_number": "019/195",
+          "expected_name": "Growlithe",
+          "evidence_frame_s": 106.34,
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+          "condition": "English 019/195, fast reveal.",
+          "strict_result": "no_add",
+          "reviewed_result": "exact",
+          "strict_exact_save_ms": null,
+          "requests_in_frozen_window": 1,
+          "writes": [
+            {
+              "disposition": "exact",
+              "printing_id": "english/silver-tempest/019",
+              "painting_id": "growlithe-2vba",
+              "source_frame_s": 105.869674,
+              "frame_sha256": "23ea9b6ff333e42481dacff304a594985d52d298b2b4cd997208b23a6fc408fd",
+              "assigned_by": "visual_boundary_review",
+              "visual_boundary_evidence": "Growlithe and 019/195 are sharp. The departing Drowzee is a purple motion streak in the background."
+            }
+          ]
+        },
+        {
+          "id": "en-silver-tempest-100packs-09",
+          "order": 9,
+          "language": "en",
+          "start_s": 107.06,
+          "end_s": 108.02,
+          "expected_printing_id": "english/silver-tempest/091",
+          "expected_painting_id": "phanpy-a67a",
+          "card_number": "091/195",
+          "expected_name": "Phanpy",
+          "evidence_frame_s": 107.48,
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+          "condition": "English 091/195 reverse foil, dark printed line.",
+          "strict_result": "no_add",
+          "reviewed_result": "no_add",
+          "strict_exact_save_ms": null,
+          "requests_in_frozen_window": 1,
+          "writes": []
+        },
+        {
+          "id": "en-silver-tempest-100packs-10",
+          "order": 10,
+          "language": "en",
+          "start_s": 108.26,
+          "end_s": 109.06,
+          "expected_printing_id": "english/silver-tempest/064",
+          "expected_painting_id": "mismagius-3vsh",
+          "card_number": "064/195",
+          "expected_name": "Mismagius",
+          "evidence_frame_s": 108.5,
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh12_web_cardlist_en.pdf",
+          "condition": "English 064/195, short final hold.",
+          "strict_result": "no_add",
+          "reviewed_result": "exact",
+          "strict_exact_save_ms": null,
+          "requests_in_frozen_window": 1,
+          "writes": [
+            {
+              "disposition": "exact",
+              "printing_id": "english/silver-tempest/064",
+              "painting_id": "mismagius-3vsh",
+              "source_frame_s": 108.187985,
+              "frame_sha256": "72eeabf403c8e91cee21f92c68844b56ea75009435b69e22a5b898ae1ee5f043",
+              "assigned_by": "visual_boundary_review",
+              "visual_boundary_evidence": "Mismagius and 064/195 are visible. The previous card is at the outer edge only."
+            }
+          ]
+        }
+      ],
+      "requests": [
+        {
+          "source_frame_s": 90.478299,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 197
+        },
+        {
+          "source_frame_s": 90.561446,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 205
+        },
+        {
+          "source_frame_s": 90.772077,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 175
+        },
+        {
+          "source_frame_s": 90.980476,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 155
+        },
+        {
+          "source_frame_s": 91.159491,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 125
+        },
+        {
+          "source_frame_s": 91.322108,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 182
+        },
+        {
+          "source_frame_s": 91.451691,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 124
+        },
+        {
+          "source_frame_s": 91.640022,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 144
+        },
+        {
+          "source_frame_s": 91.768449,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 133
+        },
+        {
+          "source_frame_s": 91.923508,
+          "strict_sample": null,
+          "frame_sha256": "de81bac19f40496e037b20bbcae33137a54871b8abb7a206271c2be68d2d8a51",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 540
+        },
+        {
+          "source_frame_s": 92.413818,
+          "strict_sample": null,
+          "frame_sha256": "b641cf48d4ebaa25ebd5d8c2dfabf893cd4836d9ffa06dbc1d26fd14a45c1383",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 414
+        },
+        {
+          "source_frame_s": 92.835315,
+          "strict_sample": null,
+          "frame_sha256": "760bf2e7efa18b13ef786c1fa16de422752e381e50756acd5b6e31acdf526342",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 450
+        },
+        {
+          "source_frame_s": 93.397156,
+          "strict_sample": "en-silver-tempest-100packs-01",
+          "frame_sha256": "03c50c44c79721cdcc6dbc0f74b3e3d618495d6fb2f40f642f07ac3a3e1150e5",
+          "http_status": 200,
+          "status": "art",
+          "reason": "printing_unconfirmed",
+          "first_printing": "english/silver-tempest/028",
+          "response_ms": 1037
+        },
+        {
+          "source_frame_s": 94.41582,
+          "strict_sample": "en-silver-tempest-100packs-02",
+          "frame_sha256": "a7806f7c828b71bfa52fc529d2a4ae08b9a31e9ab3fbc70127d8067f5a48b68b",
+          "http_status": 200,
+          "status": "exact",
+          "reason": null,
+          "first_printing": "english/silver-tempest/124",
+          "response_ms": 872
+        },
+        {
+          "source_frame_s": 95.271948,
+          "strict_sample": "en-silver-tempest-100packs-02",
+          "frame_sha256": "30ed0115069a71bb318025734bd4dbb7bf6137676bdeb35559d5f7623856fa6c",
+          "http_status": 200,
+          "status": "exact",
+          "reason": null,
+          "first_printing": "english/silver-tempest/124",
+          "response_ms": 1125
+        },
+        {
+          "source_frame_s": 96.439072,
+          "strict_sample": "en-silver-tempest-100packs-02",
+          "frame_sha256": "195ea60b0d0ae56e6e0c66a60dbd78eb9ad4e92fc400e7515af6b8af457acb7b",
+          "http_status": 200,
+          "status": "exact",
+          "reason": null,
+          "first_printing": "english/silver-tempest/124",
+          "response_ms": 964
+        },
+        {
+          "source_frame_s": 97.36082,
+          "strict_sample": "en-silver-tempest-100packs-02",
+          "frame_sha256": "d901548b34d7ca9b023eb5e910848a096725eda0618a10c1eae235b196be45cb",
+          "http_status": 200,
+          "status": "exact",
+          "reason": null,
+          "first_printing": "english/silver-tempest/124",
+          "response_ms": 856
+        },
+        {
+          "source_frame_s": 98.325503,
+          "strict_sample": "en-silver-tempest-100packs-02",
+          "frame_sha256": "62dd091241d0d9e33970a6d36cbe39604ffbe220301c10eb98847fd5e64d0614",
+          "http_status": 200,
+          "status": "art",
+          "reason": "printing_unconfirmed",
+          "first_printing": "english/silver-tempest/124",
+          "response_ms": 1194
+        },
+        {
+          "source_frame_s": 99.542899,
+          "strict_sample": null,
+          "frame_sha256": "f5ac24dccf274b92f1beab8d165cf9d5e011e2c1fed9c9b3b85edc7f6d841c2a",
+          "http_status": 200,
+          "status": "art",
+          "reason": "printing_unconfirmed",
+          "first_printing": "english/silver-tempest/155",
+          "response_ms": 810
+        },
+        {
+          "source_frame_s": 100.324599,
+          "strict_sample": "en-silver-tempest-100packs-03",
+          "frame_sha256": "346e78215d4994e43d32c7f7f3c631d00f9d0318f87e7824c531d69bfa76747b",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_confident_match",
+          "first_printing": null,
+          "response_ms": 431
+        },
+        {
+          "source_frame_s": 100.805572,
+          "strict_sample": "en-silver-tempest-100packs-04",
+          "frame_sha256": "cbc0bc1e6d5607d9f9d106154b4c4e89fa67ab28b7659593241bf9f7ccd66e79",
+          "http_status": 200,
+          "status": "art",
+          "reason": "printing_unconfirmed",
+          "first_printing": "english/silver-tempest/098",
+          "response_ms": 1110
+        },
+        {
+          "source_frame_s": 101.874501,
+          "strict_sample": null,
+          "frame_sha256": "5d6938ad2513e68327667c384e387103bc089a71bbacf9e863ecdf28c70915ba",
+          "http_status": 200,
+          "status": "exact",
+          "reason": null,
+          "first_printing": "english/silver-tempest/148",
+          "response_ms": 805
+        },
+        {
+          "source_frame_s": 102.652807,
+          "strict_sample": "en-silver-tempest-100packs-05",
+          "frame_sha256": "846236ccceb9df510d706f6b1bdfdf610b54e8b763f4ca2468296568d728fc89",
+          "http_status": 200,
+          "status": "exact",
+          "reason": null,
+          "first_printing": "english/silver-tempest/148",
+          "response_ms": 757
+        },
+        {
+          "source_frame_s": 103.401702,
+          "strict_sample": "en-silver-tempest-100packs-06",
+          "frame_sha256": "567f3e993fb0c93667bb8b14764e4a94bf6b9f20cce03af8ffc19ac5dea254a8",
+          "http_status": 200,
+          "status": "exact",
+          "reason": null,
+          "first_printing": "english/silver-tempest/017",
+          "response_ms": 809
+        },
+        {
+          "source_frame_s": 104.256883,
+          "strict_sample": "en-silver-tempest-100packs-07",
+          "frame_sha256": "887dfe3e7bee185d81ddc219992a4821afcaff0a7149d98f5a79630e37b1a19c",
+          "http_status": 200,
+          "status": "exact",
+          "reason": null,
+          "first_printing": "english/silver-tempest/060",
+          "response_ms": 770
+        },
+        {
+          "source_frame_s": 105.146909,
+          "strict_sample": "en-silver-tempest-100packs-07",
+          "frame_sha256": "a59daa4bb6f5bef3f0302c344d167d096fe47201fd6bf1f556ceb59794347b4e",
+          "http_status": 200,
+          "status": "exact",
+          "reason": null,
+          "first_printing": "english/silver-tempest/060",
+          "response_ms": 760
+        },
+        {
+          "source_frame_s": 105.869674,
+          "strict_sample": null,
+          "frame_sha256": "23ea9b6ff333e42481dacff304a594985d52d298b2b4cd997208b23a6fc408fd",
+          "http_status": 200,
+          "status": "exact",
+          "reason": null,
+          "first_printing": "english/silver-tempest/019",
+          "response_ms": 874
+        },
+        {
+          "source_frame_s": 106.639433,
+          "strict_sample": "en-silver-tempest-100packs-08",
+          "frame_sha256": "fe3b17e1d441c1797be4f9f37909f721eb1807a9186692678a901a9d4d227a50",
+          "http_status": 200,
+          "status": "exact",
+          "reason": null,
+          "first_printing": "english/silver-tempest/019",
+          "response_ms": 922
+        },
+        {
+          "source_frame_s": 107.676101,
+          "strict_sample": "en-silver-tempest-100packs-09",
+          "frame_sha256": "697943e74fc9219aa3113b342884cfe97193b4e0cc5145456113423a0437c93e",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_confident_match",
+          "first_printing": null,
+          "response_ms": 440
+        },
+        {
+          "source_frame_s": 108.187985,
+          "strict_sample": null,
+          "frame_sha256": "72eeabf403c8e91cee21f92c68844b56ea75009435b69e22a5b898ae1ee5f043",
+          "http_status": 200,
+          "status": "exact",
+          "reason": null,
+          "first_printing": "english/silver-tempest/064",
+          "response_ms": 798
+        },
+        {
+          "source_frame_s": 108.9932,
+          "strict_sample": "en-silver-tempest-100packs-10",
+          "frame_sha256": "eca8c8a81f710c126e34f0651197693b1d6df9d764643817ccd21fdd7e9a17bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 91
+        },
+        {
+          "source_frame_s": 109.106881,
+          "strict_sample": null,
+          "frame_sha256": "885facb9fe7fff4689ba3d15c6940f85f8193e5ebc5186edb0a0e01f45909b6e",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 109
+        },
+        {
+          "source_frame_s": 109.205069,
+          "strict_sample": null,
+          "frame_sha256": "f01933ca6890349d8c4151801d37450048b0c04f838a397cf9c91487fd80a153",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 710
+        },
+        {
+          "source_frame_s": 109.951591,
+          "strict_sample": null,
+          "frame_sha256": "db49f483af128b511d1c63bc201b529bacc44c601fc5f205c647d6a6b9ce20a8",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 108
+        },
+        {
+          "source_frame_s": 110.039306,
+          "strict_sample": null,
+          "frame_sha256": "183aa075e602fab33bf6ae1dd88dd25e736561d6c6095d5cdae6087789739a00",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 102
+        },
+        {
+          "source_frame_s": 110.154786,
+          "strict_sample": null,
+          "frame_sha256": "a7a04be1139d80e93b1d905f7274ef3a04cf772d6ae925b7576bda678fc70ae2",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 130
+        },
+        {
+          "source_frame_s": 110.272388,
+          "strict_sample": null,
+          "frame_sha256": "c81dfaf0c86cb28304c5305a9332b02d952b722fdf488ebea8d5e3a9d2e0e03e",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 123
+        },
+        {
+          "source_frame_s": 110.422503,
+          "strict_sample": null,
+          "frame_sha256": "a9be4935150af1066b95f4811ddadab54ef30ed6cc119dd6549553c45a7adbdb",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 105
+        },
+        {
+          "source_frame_s": 110.557118,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 103
+        },
+        {
+          "source_frame_s": 110.666936,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 122
+        },
+        {
+          "source_frame_s": 110.781474,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 115
+        },
+        {
+          "source_frame_s": 110.904958,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 119
+        },
+        {
+          "source_frame_s": 111.038636,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 109
+        },
+        {
+          "source_frame_s": 111.163751,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 152
+        },
+        {
+          "source_frame_s": 111.278566,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 112
+        },
+        {
+          "source_frame_s": 111.434552,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 99
+        },
+        {
+          "source_frame_s": 111.570417,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 124
+        },
+        {
+          "source_frame_s": 111.688825,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 135
+        },
+        {
+          "source_frame_s": 111.820741,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 111
+        },
+        {
+          "source_frame_s": 111.970767,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": 200,
+          "status": "unknown",
+          "reason": "no_card",
+          "first_printing": null,
+          "response_ms": 129
+        },
+        {
+          "source_frame_s": 112.089635,
+          "strict_sample": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf",
+          "http_status": null,
+          "status": null,
+          "reason": null,
+          "first_printing": null,
+          "response_ms": null
+        }
+      ]
+    }
+  ]
+}

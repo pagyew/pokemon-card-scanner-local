@@ -91,6 +91,7 @@ async function route() {
     }
     const status = await api("/api/status");
     if (mine !== generation) return;
+    main.dataset.section = tab;
     document.querySelector(".pair-nav").hidden = !status.desktop;
     for (const a of document.querySelectorAll("[data-feature]"))
       a.hidden = !status.features[a.dataset.feature];

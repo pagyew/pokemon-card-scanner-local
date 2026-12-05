@@ -4,7 +4,6 @@ import {
   el,
   action,
   cardImage,
-  sectionTitle,
   langName,
   searchBox,
   showDialog,
@@ -29,18 +28,30 @@ const sameScan = (previous, next) =>
   (!previous.printing || !next.printing || previous.printing === next.printing);
 
 export function renderScanner(main, status, owned) {
+  if (!document.getElementById("scan-styles"))
+    document.head.append(el("link", {
+      id: "scan-styles",
+      rel: "stylesheet",
+      href: new URL("./scan.css", import.meta.url),
+    }));
+  const media = navigator.mediaDevices;
+  const immersive = matchMedia("(max-width: 800px), (max-height: 560px) and (pointer: coarse)");
   let stream = null,
     active = true,
     busy = false,
     frameTimer,
-    cameraEpoch = 0;
+    cameraEpoch = 0,
+    openingCamera = false,
+    chosenCamera = "";
   let lastCopy = owned[0],
     holding = null,
+    previousEvidence = null,
     blanks = 0,
     pending = null,
     review = false,
     reviewedData = null,
     reviewSaving = false,
+    decisionEpoch = 0,
     duplicatePrompt = null,
     openEditions = null,
     lastBits = null;
@@ -62,21 +73,20 @@ export function renderScanner(main, status, owned) {
     });
     art.addEventListener("load", () => {
       sample.replaceChildren(art);
-      if (!stream) lamp.textContent = "Пример карты · камера выключена";
     }, {
       once: true,
     });
   }
   const lamp = el("span", { class: "frame-top" }, "Камера выключена");
-  const prompt = el("span", {}, "Помести одну карту в рамку");
-  const last = el("div", { class: "panel panel-header" });
+  const prompt = el("span", { role: "status" }, "Помести одну карту в рамку");
+  const last = el("div", { class: "panel panel-header scan-latest" });
   const choices = el("div", {
-    class: "panel",
+    class: "panel scan-review",
     hidden: true,
     "aria-live": "polite",
   });
   const duplicatePanel = el("section", {
-    class: "panel stack",
+    class: "panel stack scan-review",
     hidden: true,
     "aria-live": "polite",
   });
@@ -124,8 +134,12 @@ export function renderScanner(main, status, owned) {
     video,
     el("div", { class: "viewfinder" }),
     sample,
-    lamp,
-    el("div", { class: "frame-bottom" }, prompt),
+  );
+  const hud = el(
+    "div",
+    { class: "scan-hud" },
+    el("div", { class: "scan-messages" },
+      lamp, el("div", { class: "frame-bottom" }, prompt)),
     quickAdd,
   );
   function copyForQuickAdd() {
@@ -139,7 +153,7 @@ export function renderScanner(main, status, owned) {
   function updateQuickAdd() {
     const current = copyForQuickAdd();
     quickAdd.hidden = !current;
-    frame.classList.toggle("has-quick-add", Boolean(current));
+    hud.classList.toggle("has-quick-add", Boolean(current));
     if (current) {
       const { name, number } = current.card;
       quickAdd.setAttribute(
@@ -154,12 +168,22 @@ export function renderScanner(main, status, owned) {
       duplicateOf: current.id,
     });
   }
-  function stop() {
+  function releaseCamera() {
     ++cameraEpoch;
     clearTimeout(frameTimer);
-    stream?.getTracks().forEach((t) => t.stop());
+    const previous = stream;
     stream = null;
     video.srcObject = null;
+    previous?.getTracks().forEach((track) => track.stop());
+  }
+  function stop() {
+    releaseCamera();
+    openingCamera = false;
+    camera.disabled = false;
+    deviceSelect.disabled = false;
+    main.classList.remove("scan-camera-open");
+    setSettings(false);
+    sections.open = false;
     video.hidden = true;
     sample.hidden = false;
     lamp.textContent = "Камера выключена";
@@ -167,6 +191,7 @@ export function renderScanner(main, status, owned) {
     updateQuickAdd();
   }
   function showLatest() {
+    last.classList.toggle("scan-no-latest", !lastCopy);
     last.replaceChildren(el("h2", {}, "Последняя карта"));
     updateQuickAdd();
     if (!lastCopy) {
@@ -348,6 +373,7 @@ export function renderScanner(main, status, owned) {
     requestId = crypto.randomUUID(),
     allowDuplicate = false,
     duplicateOf,
+    onAdded,
   } = {}) {
     if (duplicatePrompt && duplicatePrompt.requestId !== requestId) {
       notify("Сначала реши, добавлять ли повтор.");
@@ -373,6 +399,7 @@ export function renderScanner(main, status, owned) {
     }
     if (!owned.some((c) => c.id === item.id)) owned = [item, ...owned];
     lastCopy = item;
+    onAdded?.(item);
     showLatest();
     showHistory();
     notify(
@@ -382,18 +409,18 @@ export function renderScanner(main, status, owned) {
     );
     return "added";
   }
+  function dismissCandidates() {
+    reviewedData = null;
+    choices.hidden = true;
+    choices.replaceChildren();
+    ++decisionEpoch;
+    updateQuickAdd();
+  }
   function candidates(data) {
-    review = true;
     reviewedData = data;
     updateQuickAdd();
     choices.hidden = false;
-    const dismiss = () => {
-      review = false;
-      reviewedData = null;
-      choices.hidden = true;
-      choices.replaceChildren();
-      updateQuickAdd();
-    };
+    const dismiss = dismissCandidates;
     const best = data.candidates[0];
     const plausible = data.candidates.filter((card) =>
       card === best ||
@@ -406,9 +433,11 @@ export function renderScanner(main, status, owned) {
     async function choose(card, artOnly) {
       if (reviewSaving || reviewedData !== data) return;
       reviewSaving = true;
+      ++decisionEpoch;
+      const selected = { ...scanIdentity(card, artOnly), fromCamera: true };
       try {
-        const outcome = await add(card, artOnly);
-        holding = { ...scanIdentity(card, artOnly), fromCamera: true };
+        const outcome = await add(card, artOnly, { onAdded: copy => { selected.copyId = copy.id; } });
+        holding = selected;
         dismiss();
         if (outcome === "added") prompt.textContent = "Можно поднести следующую карту";
       } finally {
@@ -499,6 +528,7 @@ export function renderScanner(main, status, owned) {
       notify("Сначала реши, добавлять ли повтор.");
       return;
     }
+    ++decisionEpoch;
     review = true;
     reviewedData = null;
     updateQuickAdd();
@@ -516,64 +546,185 @@ export function renderScanner(main, status, owned) {
       updateQuickAdd();
     }, { once: true });
   }
-  const camera = action(
-    "Включить камеру",
-    async () => {
-      if (stream) {
+  const deviceSelect = el("select", {});
+  const deviceField = el("label", { class: "scan-setting", hidden: true },
+    el("span", {}, "Камера"), deviceSelect);
+  const settings = el("div", { id: "scan-settings", class: "scan-settings" },
+    deviceField,
+    el("label", { class: "scan-setting" }, el("span", {}, "Язык сканирования"), lang),
+    el("label", { class: "scan-setting" }, el("span", {}, "Повторные карты"), duplicateSelect),
+  );
+  const settingsToggle = action("Настройки", () => {
+    setSettings(settingsToggle.getAttribute("aria-expanded") !== "true");
+    if (settingsToggle.getAttribute("aria-expanded") === "true") sections.open = false;
+  }, "scan-settings-toggle ghost");
+  settingsToggle.setAttribute("title", "Настройки сканера");
+  settingsToggle.setAttribute("aria-label", "Настройки");
+  settingsToggle.setAttribute("aria-controls", "scan-settings");
+  settingsToggle.setAttribute("aria-expanded", "false");
+  const sectionLinks = el("div", { class: "scan-section-links" },
+    el("a", { href: "#collection" }, "Коллекция"),
+    status.features?.pokedex ? el("a", { href: "#pokedex" }, "Покедекс") : null,
+    status.features?.binder ? el("a", { href: "#binder" }, "Альбомы") : null,
+  );
+  const sections = el("details", { class: "scan-sections" },
+    el("summary", { "aria-label": "Разделы", title: "Разделы" },
+      el("span", { class: "scan-sections-label" }, "Разделы")), sectionLinks);
+  sections.addEventListener("toggle", () => {
+    if (sections.open) setSettings(false);
+  });
+  function setSettings(open) {
+    settingsToggle.setAttribute("aria-expanded", String(open));
+    settings.classList.toggle("scan-settings-open", open);
+  }
+  function overlayOpen() {
+    return immersive.matches && (sections.open || settings.classList.contains("scan-settings-open"));
+  }
+  function dismissCameraOverlay(event) {
+    if (event.key !== "Escape" || (!stream && !openingCamera) ||
+        document.querySelector("dialog[open]")) return;
+    if (sections.open) {
+      sections.open = false;
+      sections.querySelector("summary").focus();
+    } else if (settings.classList.contains("scan-settings-open")) {
+      setSettings(false);
+      settingsToggle.focus();
+    } else {
+      turnOff();
+      camera.focus();
+    }
+    event.preventDefault();
+  }
+  document.addEventListener("keydown", dismissCameraOverlay);
+  async function refreshCameras() {
+    if (!media?.enumerateDevices) return;
+    const generation = cameraEpoch;
+    try {
+      const devices = (await media.enumerateDevices()).filter(
+        (device) => device.kind === "videoinput" && device.deviceId,
+      );
+      if (!active || generation !== cameraEpoch) return;
+      deviceSelect.replaceChildren(el("option", { value: "" }, "Автовыбор"),
+        ...devices.map((device, index) => el(
+          "option", { value: device.deviceId }, device.label || `Камера ${index + 1}`,
+        )),
+      );
+      deviceSelect.value = devices.some((device) => device.deviceId === chosenCamera)
+        ? chosenCamera : "";
+      deviceField.hidden = !devices.length;
+    } catch {
+      // Some browsers expose getUserMedia but restrict enumeration.
+    }
+  }
+  async function getCamera(deviceId, generation) {
+    const size = { width: { ideal: 1600 }, height: { ideal: 1200 } };
+    const preferred = deviceId ? { deviceId: { exact: deviceId } } :
+      { facingMode: { ideal: "environment" } };
+    try {
+      return { source: await media.getUserMedia({
+        video: { ...size, ...preferred }, audio: false,
+      }), fallback: false };
+    } catch (error) {
+      if (!active || generation !== cameraEpoch ||
+          !["OverconstrainedError", "ConstraintNotSatisfiedError", "NotFoundError",
+        "DevicesNotFoundError", "TypeError"].includes(error.name)) throw error;
+      return { source: await media.getUserMedia({ video: true, audio: false }), fallback: true };
+    }
+  }
+  function turnOff() {
+    previousEvidence = null;
+    stop();
+    prompt.textContent = "Камера остановлена";
+  }
+  async function openCamera(deviceId, switching = false) {
+    if (!media?.getUserMedia) {
+      prompt.textContent = "Камере нужен доверенный HTTPS. Открой подключение телефона.";
+      return;
+    }
+    const restoreDeviceFocus = document.activeElement === deviceSelect;
+    releaseCamera();
+    const generation = cameraEpoch;
+    openingCamera = true;
+    deviceSelect.disabled = true;
+    camera.textContent = switching ? "Остановить" : "Отменить запуск";
+    lamp.textContent = "Подключаем камеру";
+    try {
+      const { source, fallback } = await getCamera(deviceId, generation);
+      if (!active || generation !== cameraEpoch) {
+        source.getTracks().forEach((track) => track.stop());
+        return;
+      }
+      stream = source;
+      const track = source.getVideoTracks()[0];
+      chosenCamera = track?.getSettings?.().deviceId || (fallback ? "" : deviceId);
+      track?.addEventListener("ended", () => {
+        if (stream !== source) return;
         stop();
-        prompt.textContent = "Камера остановлена";
-        return;
-      }
-      if (!navigator.mediaDevices?.getUserMedia) {
-        prompt.textContent =
-          "Камере нужен доверенный HTTPS. Открой подключение телефона.";
-        return;
-      }
-      try {
-        const generation = ++cameraEpoch;
-        const media = await navigator.mediaDevices.getUserMedia({
-          video: {
-            facingMode: { ideal: "environment" },
-            width: { ideal: 1600 },
-            height: { ideal: 1200 },
-          },
-          audio: false,
-        });
-        if (!active || generation !== cameraEpoch) {
-          media.getTracks().forEach((t) => t.stop());
-          return;
-        }
-        stream = media;
-        video.srcObject = media;
-        video.hidden = false;
-        await video.play();
-        sample.hidden = true;
-        lamp.textContent = "Камера включена";
-        camera.textContent = "Остановить";
-        prompt.textContent = "Держи карту неподвижно";
-        lastBits = null;
+        prompt.textContent = "Камера отключилась. Подключи её и включи снова.";
+        camera.focus();
+      }, { once: true });
+      video.srcObject = source;
+      video.hidden = false;
+      await video.play();
+      if (!active || generation !== cameraEpoch) return;
+      sample.hidden = true;
+      main.classList.add("scan-camera-open");
+      lamp.textContent = "Камера включена";
+      camera.textContent = "Остановить";
+      prompt.textContent = "Держи карту неподвижно";
+      if (deviceId && fallback)
+        notify("Выбрана доступная камера.");
+      lastBits = null;
+      if (!switching) {
         holding = null;
         blanks = 0;
         pending = null;
-        updateQuickAdd();
-        loop(generation);
-      } catch (error) {
-        stop();
-        prompt.textContent =
-          error.name === "NotAllowedError"
-            ? "Разреши камеру в настройках браузера и нажми ещё раз."
-            : "Камера недоступна. Подключи её или воспользуйся поиском.";
       }
-    },
-    "primary",
-  );
+      updateQuickAdd();
+      void refreshCameras();
+      loop(generation);
+    } catch (error) {
+      if (!active || generation !== cameraEpoch) return;
+      stop();
+      prompt.textContent = ["NotAllowedError", "PermissionDeniedError", "SecurityError"].includes(error.name)
+        ? "Разреши доступ к камере в настройках браузера и попробуй снова."
+        : "Камера недоступна. Проверь подключение или найди карту вручную.";
+      camera.focus();
+    } finally {
+      if (generation === cameraEpoch) {
+        openingCamera = false;
+        deviceSelect.disabled = false;
+        if (restoreDeviceFocus && document.activeElement === document.body && deviceSelect.offsetWidth)
+          deviceSelect.focus();
+      }
+    }
+  }
+  const camera = action("Включить камеру", () => {
+    if (stream || openingCamera) turnOff();
+    else void openCamera(chosenCamera);
+  }, "primary scan-camera-toggle");
+  deviceSelect.addEventListener("change", () => {
+    chosenCamera = deviceSelect.value;
+    if (stream) void openCamera(chosenCamera, true);
+  });
+  media?.addEventListener?.("devicechange", refreshCameras);
+  video.addEventListener("resize", () => { lastBits = null; });
   const canvas = document.createElement("canvas"),
     tiny = document.createElement("canvas");
   tiny.width = 24;
   tiny.height = 24;
   const thumb = tiny.getContext("2d", { willReadFrequently: true });
-  function stable() {
-    thumb.drawImage(video, 0, 0, 24, 24);
+  function frameSource() {
+    const width = video.videoWidth, height = video.videoHeight;
+    if (!immersive.matches || !video.clientWidth || !video.clientHeight)
+      return [0, 0, width, height];
+    const scale = Math.max(video.clientWidth / width, video.clientHeight / height);
+    const visibleWidth = video.clientWidth / scale;
+    const visibleHeight = video.clientHeight / scale;
+    return [(width - visibleWidth) / 2, (height - visibleHeight) / 2, visibleWidth, visibleHeight];
+  }
+  function stable(source) {
+    thumb.drawImage(video, ...source, 0, 0, 24, 24);
     const bits = thumb.getImageData(0, 0, 24, 24).data;
     let delta = 0;
     if (lastBits)
@@ -586,17 +737,17 @@ export function renderScanner(main, status, owned) {
   async function loop(gen) {
     if (!active || !stream || gen !== cameraEpoch) return;
     try {
-      if (!review && !duplicatePrompt && !busy && video.readyState >= 2 && stable()) {
+      if (!review && !reviewSaving && !duplicatePrompt && !busy && !overlayOpen() &&
+          !choices.contains(document.activeElement) && video.readyState >= 2 && stable(frameSource())) {
         busy = true;
-        const ratio = Math.min(
-          1,
-          1600 / Math.max(video.videoWidth, video.videoHeight),
-        );
-        canvas.width = Math.round(video.videoWidth * ratio);
-        canvas.height = Math.round(video.videoHeight * ratio);
+        const currentDecision = decisionEpoch;
+        const source = frameSource();
+        const ratio = Math.min(1, 1600 / Math.max(source[2], source[3]));
+        canvas.width = Math.round(source[2] * ratio);
+        canvas.height = Math.round(source[3] * ratio);
         canvas
           .getContext("2d")
-          .drawImage(video, 0, 0, canvas.width, canvas.height);
+          .drawImage(video, ...source, 0, 0, canvas.width, canvas.height);
         const blob = await new Promise((resolve) =>
           canvas.toBlob(resolve, "image/jpeg", 0.9),
         );
@@ -611,15 +762,29 @@ export function renderScanner(main, status, owned) {
             headers: { "Content-Type": "image/jpeg" },
           },
         );
-        if (!active || gen !== cameraEpoch || review || duplicatePrompt) return;
+        if (!active || gen !== cameraEpoch || currentDecision !== decisionEpoch ||
+            review || reviewSaving || duplicatePrompt || overlayOpen() || choices.contains(document.activeElement)) return;
         const elapsed = new Intl.NumberFormat("ru", { maximumFractionDigits: 1 }).format((performance.now() - scanStart) / 1000);
         status.model_state = "ready";
-        const card = data.candidates[0];
-        if (data.status === "unknown" || !card) {
+        let card = data.candidates[0];
+        let decision = data.status;
+        const evidence = decision === "art" && data.print_evidence
+          ? data.candidates.find(candidate => candidate.printing_id === data.print_evidence &&
+              candidate.painting_id === card?.painting_id) : null;
+        if (evidence && previousEvidence?.id === evidence.printing_id &&
+            previousEvidence.art === evidence.painting_id && previousEvidence.camera === gen &&
+            previousEvidence.language === lang.value && previousEvidence.epoch === currentDecision) {
+          card = evidence;
+          decision = "exact";
+        }
+        previousEvidence = evidence ? { id:evidence.printing_id, art:evidence.painting_id,
+          camera:gen, language:lang.value, epoch:currentDecision } : null;
+        if (decision === "unknown" || !card) {
           if (data.reason === "no_card") {
             if (++blanks >= 1) {
               holding = null;
               pending = null;
+              if (reviewedData) dismissCandidates();
             }
           } else blanks = 0;
           prompt.textContent =
@@ -627,28 +792,43 @@ export function renderScanner(main, status, owned) {
         } else {
           blanks = 0;
           const identity = {
-            ...scanIdentity(card, data.status !== "exact"),
+            ...scanIdentity(card, decision !== "exact"),
             fromCamera: true,
           };
+          if (reviewedData && (decision === "exact" || decision === "art")) dismissCandidates();
           if (sameScan(holding, identity)) {
-            if (identity.printing || !holding.printing) holding = identity;
-          } else if (data.status === "exact" || data.status === "art") {
+            if (identity.printing && !holding.printing && holding.copyId) {
+              const copy = await post("/api/copies/resolve-scan", {id:holding.copyId, printing_id:identity.printing});
+              if (copy && active) {
+                owned = owned.map(previous => previous.id === copy.id ? copy : previous);
+                if (lastCopy?.id === copy.id) {
+                  lastCopy = copy;
+                  openEditions = null;
+                  showLatest();
+                }
+                showHistory();
+              }
+            }
+            if (identity.printing) holding = { ...identity, copyId:holding.copyId };
+          } else if (decision === "exact" || decision === "art") {
             const key = identity.printing || identity.artwork;
             if (!pending || pending.key !== key)
               pending = { key, id: crypto.randomUUID() };
-            const outcome = await add(card, data.status === "art", { requestId: pending.id });
+            const outcome = await add(card, decision === "art", {
+              requestId: pending.id, onAdded: copy => { identity.copyId = copy.id; },
+            });
             holding = identity;
             pending = null;
             if (outcome === "added") prompt.textContent = "Можно поднести следующую карту";
           } else {
-            prompt.textContent = "Уточни карту ниже";
-            candidates(data);
+            prompt.textContent = "Покажи карту чётче или выбери вариант";
+            if (reviewedData?.candidates[0]?.printing_id !== card.printing_id) candidates(data);
           }
         }
         lamp.textContent = `Ответ за ${elapsed} с`;
       }
     } catch (error) {
-      if (active) {
+      if (active && gen === cameraEpoch) {
         prompt.textContent = error.message;
         lamp.textContent = "Пауза";
         stop();
@@ -660,46 +840,42 @@ export function renderScanner(main, status, owned) {
         frameTimer = setTimeout(() => loop(gen), 230);
     }
   }
+  const search = action("", manual, "ghost scan-search");
+  search.setAttribute("aria-label", "Найти вручную");
+  search.title = "Найти вручную";
+  search.append(
+    el("span", { class: "scan-search-full" }, "Найти вручную"),
+    el("span", { class: "scan-search-short" }, "Поиск"),
+  );
   const controls = el(
     "div",
     { class: "btns scan-controls" },
     camera,
-    lang,
-    action("Найти вручную", manual, "ghost"),
+    search,
+    settingsToggle,
+    sections,
+  );
+  const toolbar = el("div", { class: "scan-toolbar" }, controls, settings);
+  const cameraColumn = el("section", { class: "stack scan-camera-column" },
+    toolbar,
+    el("div", { class: "scan-stage" }, frame, hud),
   );
   showLatest();
   showHistory();
   main.replaceChildren(
-    sectionTitle("Pokémon Trading Card Game", "Сканер карт"),
+    el("header", { class: "scan-heading" }, el("h1", {}, "Сканер карт")),
     el(
       "div",
-      { class: "cols" },
-      el(
-        "section",
-        { class: "stack" },
-        el(
-          "div",
-          {},
-          frame,
-          controls,
-          el(
-            "label",
-            { class: "scan-duplicates" },
-            el("span", {}, "Повторные карты"),
-            duplicateSelect,
-          ),
-        ),
-        duplicatePanel,
-        choices,
-      ),
-      el("aside", { class: "aside" }, last, history,
-        el("a", { href: "#measure", class: "mini" }, "Замерить точность на своих картах →")),
+      { class: "cols scan-workspace" },
+      cameraColumn,
+      el("aside", { class: "aside scan-aside" },
+        duplicatePanel, choices, last,
+        el("div", { class: "stack scan-history" }, history,
+          el("a", { href: "#measure", class: "mini" }, "Замерить точность на своих картах →"))),
     ),
   );
   if (!status.scanner)
-    main
-      .querySelector(".stack")
-      .append(
+    cameraColumn.append(
         el(
           "div",
           { class: "panel" },
@@ -714,6 +890,8 @@ export function renderScanner(main, status, owned) {
       );
   return () => {
     active = false;
+    document.removeEventListener("keydown", dismissCameraOverlay);
+    media?.removeEventListener?.("devicechange", refreshCameras);
     stop();
   };
 }

@@ -5,3 +5,5 @@ Original application code is licensed under Apache-2.0. No rights in Pokémon ca
 Catalog and visual reference index: CardCorpus (https://github.com/cardcorpus/pokemon-card-dataset and https://huggingface.co/cardcorpus/pokemon-card-scanner), CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. The application normalizes catalog metadata and presents selected languages. Card artwork is accessed via the upstream image interface.
 Built with DINOv3. Model components retain the licenses listed at https://huggingface.co/cardcorpus/pokemon-card-scanner/blob/main/LICENSE.md.
 Species and evolution data: PokéAPI (https://github.com/PokeAPI/pokeapi).
+
+Inter by the Inter Project Authors (https://rsms.me/inter/), distributed under the SIL Open Font License 1.1. See src/pokelocal/static/inter-license.txt.

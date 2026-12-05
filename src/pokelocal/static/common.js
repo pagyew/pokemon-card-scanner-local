@@ -76,7 +76,7 @@ export function cardImage(card, cls = "card-image") {
     "error",
     () => {
       img.remove();
-      div.textContent = "Нет изображения";
+      div.prepend(el("span", { class:"no-image" }, "Нет изображения"));
       div.classList.add("missing-image");
     },
     { once: true },
@@ -101,6 +101,15 @@ export const langName = (code) =>
   })[code] ||
   code ||
   "Язык не уточнён";
+export function printingButton(card, onPick) {
+  const button = action("", () => onPick(card), "result-button latest");
+  const cover = cardImage(card);
+  cover.setAttribute("aria-hidden", "true");
+  button.append(cover, el("span", { class:"print-description" },
+    el("strong", {}, card.name),
+    el("small", {}, [langName(card.language), card.set_name, card.number].filter(Boolean).join(" · "))));
+  return button;
+}
 export function searchBox(onPick) {
   const input = el("input", {
     type: "search",
@@ -123,21 +132,7 @@ export function searchBox(onPick) {
           "/api/catalog?q=" + encodeURIComponent(input.value.trim()),
         );
         if (current !== ticket) return;
-        list.replaceChildren(
-          ...cards.map((c) =>
-            action(
-              c.name +
-                " · " +
-                langName(c.language) +
-                " · " +
-                c.set_name +
-                " " +
-                c.number,
-              () => onPick(c),
-              "result-button",
-            ),
-          ),
-        );
+        list.replaceChildren(...cards.map(card => printingButton(card, onPick)));
         if (!cards.length)
           list.textContent = "Совпадений нет. Попробуй номер карты.";
       } catch (error) {

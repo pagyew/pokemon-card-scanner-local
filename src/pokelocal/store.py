@@ -123,6 +123,18 @@ class Store:
                 raise ValueError("Экземпляр уже удалён.")
             return self.unpack(row)
 
+    def resolve_scan(self, copy_id, card):
+        """Upgrade this presentation only; a manual edit or deletion always wins."""
+        with self.db() as db:
+            db.execute("BEGIN IMMEDIATE")
+            db.execute("""UPDATE copies SET printing_id=?, language=?, card=?
+                          WHERE id=? AND printing_id IS NULL
+                          AND json_extract(card, '$.painting_id')=?""",
+                       (card["printing_id"], card["language"], json.dumps(card, ensure_ascii=False),
+                        copy_id, card.get("painting_id")))
+            row = db.execute("SELECT * FROM copies WHERE id=?", (copy_id,)).fetchone()
+            return self.unpack(row) if row else None
+
     @staticmethod
     def _option(db, key, default=None):
         row = db.execute("SELECT value FROM settings WHERE key=?", (key,)).fetchone()

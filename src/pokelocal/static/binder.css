@@ -204,3 +204,51 @@
   .binder-pocket { min-height: 4rem; }
   .binder-screen :is(input, select) { font-size: 1rem; }
 }
+
+.binder-zoom { display:flex; gap:.3rem; justify-content:center; }
+.binder-zoom:empty { display:none; }
+.binder-zoom button[aria-pressed="true"] { background:#34484a; color:white; }
+@media (max-width:700px) {
+  .binder-screen .binder-facing { grid-template-columns:repeat(2,minmax(0,1fr)); padding:4px; gap:4px; }
+  .binder-facing .binder-page { min-width:0; padding:4px; }
+  .binder-facing .binder-page header { display:block; }
+  .binder-facing .binder-page header span { display:none; }
+  .binder-facing .binder-pocket-viewport { margin:0; padding:0; }
+  .binder-facing .binder-pocket-grid { grid-template-columns:repeat(var(--pocket-columns),minmax(0,1fr)); gap:2px; }
+  .binder-facing .binder-pocket { min-height:0; }
+  .binder-facing .binder-pocket button { min-width:0; min-height:0; padding:1px; align-content:center; }
+  .binder-facing .binder-pocket button strong,.binder-facing .binder-pocket button small { display:none; }
+  .binder-facing .binder-pocket-empty button { font-size:0; }
+  .binder-facing .binder-pocket:not(:has(img)) .binder-dex-number { display:block; font-size:.55rem; }
+}
+
+.binder-heading, .binder-turnbar { display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; justify-content:space-between; }
+.binder-heading h1 { margin:0; }
+.binder-heading:has(details[open]) { display:grid; }
+.binder-toolbar, .binder-turnbar { margin-block:.3rem; }
+.binder-screen .binder-book {
+  width:min(100%, max(21rem, calc((100svh - 24rem) * var(--spread-ratio) + 52px)));
+  margin-inline:auto; padding:7px; border-radius:13px;
+}
+.binder-screen .binder-page { padding:clamp(6px,1vw,12px); gap:.4rem; background:#eceee7; }
+.binder-page header { gap:3px; }
+.binder-page header span { font-size:.75rem; }
+.binder-screen .binder-pocket-grid { gap:clamp(3px,.5vw,7px); grid-template-columns:repeat(var(--pocket-columns),minmax(0,1fr)); }
+.binder-screen .binder-pocket { display:block; min-height:0; aspect-ratio:63/88; position:relative; }
+.binder-screen .binder-pocket > button {
+  width:100%; height:100%; padding:3px; min-height:0; min-width:0; overflow:hidden;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:.25rem; border-radius:5px; background:#fbfcf8;
+}
+.binder-pocket > button img { width:100%; height:100%; object-fit:contain; border-radius:3px; }
+.binder-pocket > button:has(img) > :not(img) { display:none; }
+.binder-pocket > button:focus-visible { outline-offset:0; outline-width:3px; z-index:1; }
+.binder-pocket button strong { font-size:.76rem; line-height:1.15; text-align:center; }
+.binder-pocket > button small { display:none; }
+.binder-pocket-collected > button { border:2px solid #47755a; }
+@media(max-width:700px) {
+  .binder-screen .binder-book {width:100%;}
+  .binder-turnbar {gap:5px;}
+  .binder-screen .binder-facing .binder-page header h2 { font-size:.82rem; }
+  .binder-facing .binder-pocket:not(:has(img)) button > strong {display:none;}
+}

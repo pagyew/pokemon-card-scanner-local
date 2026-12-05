@@ -88,7 +88,9 @@ export async function renderPokedex(main) {
   const settingsPanel = el('details', { class: 'dex-panel' }, el('summary', {}, 'Правила коллекции'))
   const themePanel = el('details', { class: 'dex-panel' }, el('summary', {}, 'Тематические группы'))
   const content = el('div', { class: 'dex-content' })
-  shell.append(el('h1', { id: 'dex-heading' }, 'Pokédex'), notice, settingsPanel, themePanel, content)
+  const heading = el('div', {class:'dex-titlebar'}, el('h1', { id: 'dex-heading' }, 'Покедекс'))
+  const rules = el('div', {class:'dex-rulebar'}, settingsPanel, themePanel)
+  shell.append(heading, notice, content)
   settingsPanel.hidden = themePanel.hidden = true
   main.replaceChildren(shell)
 
@@ -111,7 +113,7 @@ export async function renderPokedex(main) {
   const pageControls = el('nav', { class: 'dex-pagination', 'aria-label': 'Страницы списка' })
   search.addEventListener('input', () => { query = search.value.trim().toLowerCase(); page = 0; drawList() })
   filter.addEventListener('change', () => { status = filter.value; page = 0; drawList() })
-  content.append(counts, el('div', { class: 'dex-search' }, search, filter), list, pageControls)
+  content.append(counts, rules, el('div', { class: 'dex-search' }, search, filter), list, pageControls)
   content.hidden = true
 
   function setNotice(message, error = false) {
@@ -168,12 +170,13 @@ export async function renderPokedex(main) {
     const targetCount = state.targets.length
     const num = id => state.targets.filter(target => target.status === id).length
     const item = (count, name) => el('div', {}, el('strong', {}, nfmt.format(count)), el('span', {}, name))
-    counts.replaceChildren(
-      item(state.species.length, 'Виды'),
-      item(targetCount, 'Цели'),
-      item(num('collected'), 'В коллекции'),
-      item(num('wanted'), 'Ищу'),
-      item(num('unconfirmed') + num('catalog_unavailable'), 'Без подтверждённой карты'))
+    const obtained = num('collected')
+    counts.replaceChildren(el('div', {class:'dex-completion'},
+      el('span', {}, 'Прогресс покедекса'),
+      el('strong', {}, nfmt.format(obtained), el('small', {}, ' / ' + nfmt.format(targetCount))),
+      el('progress', {value:obtained, max:Math.max(targetCount,1), 'aria-label':'Собрано целей'})),
+      el('div', {class:'dex-figures'}, item(state.species.length, 'видов в каталоге'),
+        item(num('wanted'), 'в поиске'), item(num('unconfirmed') + num('catalog_unavailable'), 'без подтверждённой карты')))
   }
 
   function drawSettings() {
@@ -196,8 +199,16 @@ export async function renderPokedex(main) {
         save(draft => {
           draft.form_categories = value ? [...draft.form_categories, id] : draft.form_categories.filter(item => item !== id)
         }, `category-${id}`), { 'data-focus': `category-${id}` })))
+    const order = el('select', { 'data-focus': 'order' },
+      ...[['dex', 'По номеру National Dex'], ['family', 'По эволюционным линиям'], ['thematic', 'По тематическим группам']]
+        .map(([value, name]) => el('option', { value }, name)))
+    order.value = settings.display_order || 'dex'
+    order.addEventListener('change', () => {
+      page = 0
+      save(draft => { draft.display_order = order.value }, 'order')
+    })
     settingsPanel.replaceChildren(el('summary', {}, 'Правила коллекции'), el('div', { class: 'dex-rules' },
-      choose,
+      choose, label('Порядок в покедексе', order),
       check('Только цели с подтверждёнными картами', settings.known_cards_only, value =>
         save(draft => { draft.known_cards_only = value }, 'known'), { 'data-focus': 'known' }),
       settings.form_mode === 'forms' ? formChoices : null))
@@ -400,6 +411,13 @@ export async function renderPokedex(main) {
         el('span', {}, numberOfTargets(targets.length)),
         species.generation ? el('span', {}, `Поколение ${species.generation}`) : null,
         species.types?.length ? el('span', {}, species.types.map(type => typeNames[type] || type).join(' · ')) : null),
+      check('Включать этот вид в покедекс', !(state.settings.excluded_species || []).includes(id), enabled =>
+        save(draft => {
+          const excluded = new Set(draft.excluded_species || [])
+          if (enabled) excluded.delete(id)
+          else excluded.add(id)
+          draft.excluded_species = [...excluded]
+        }, 'species-enabled'), { 'data-focus': 'species-enabled' }),
       evolution,
       groups.length ? el('p', {}, `Темы · ${groups.map(group => group.name).join(', ')}`) : null,
       base ? targetControls(base) : null,

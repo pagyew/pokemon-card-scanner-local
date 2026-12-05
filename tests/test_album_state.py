@@ -12,6 +12,32 @@ from pokelocal.store import Store
 
 
 class AlbumStateTest(unittest.TestCase):
+    def test_group_order_and_species_exclusions_survive_backup(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            catalog = [
+                (50, 22, None), (51, 22, 50), (52, 23, None),
+                (960, 475, None), (961, 475, 960),
+            ]
+            species = [
+                {"species_id": number, "dex_number": number, "name": str(number), "family": family,
+                 "stage": int(parent is not None), "parent": parent, "generation": 1, "types": [],
+                 "forms": [], "form_cards": {}, "card_ids": [str(number)]}
+                for number, family, parent in catalog
+            ]
+            (directory / "dex.json").write_text(json.dumps({
+                "catalog_mapped": True, "unmapped_cards": 0, "species": species,
+            }))
+            store = Store(directory)
+            store.put("dex", {"display_order":"thematic", "excluded_species":[51]})
+            store.restore(store.backup())
+            restored = get_dex_state(directory, store.option("dex"))
+            self.assertEqual([50,51,960,961,52], [s["species_id"] for s in restored["species"]])
+            self.assertNotIn(51, {t["species_id"] for t in restored["targets"]})
+            default = get_dex_state(directory)
+            self.assertEqual([50,51,52,960,961], [s["species_id"] for s in default["species"]])
+            self.assertEqual(5, len(default["targets"]))
+
     def test_selected_art_uses_painting_across_languages_in_the_saved_pocket(self):
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp)

@@ -22,7 +22,7 @@ def _dex_key(target: Mapping) -> tuple:
         _dex_number(target),
         int(_field(target, "order", default=0)),
         str(_field(target, "form_id", "form", default="")),
-        str(target["id"]),
+        str(_field(target, "id", "species_id")),
     )
 
 
@@ -93,7 +93,7 @@ def _album_pages(configs: list[dict]) -> tuple[list[dict], list[list[dict]]]:
     return albums, spreads
 
 
-def _families(targets: list[Target], mode: str) -> list[list[Target]]:
+def evolution_families(targets: list[Target], mode: str) -> list[list[Target]]:
     grouped: dict[str, list[Target]] = defaultdict(list)
     for target in targets:
         family = _field(target, "family_id", "family", default=_dex_number(target))
@@ -345,7 +345,7 @@ def generate_layout(
             slot["target"] = target
         overflow = ordered[capacity:]
     else:
-        overflow = _place_grouped(spreads, _families(ordered, mode))
+        overflow = _place_grouped(spreads, evolution_families(ordered, mode))
     return {
         "mode": mode,
         "albums": planned_albums,

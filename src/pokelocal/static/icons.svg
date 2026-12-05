@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="scan" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3m8 0h3a1 1 0 0 1 1 1v3m0 8v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M3 12h18"/><path d="M8 8h8v8H8z" opacity=".55"/></g></symbol>
+<symbol id="collection" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="12" height="15" rx="2"/><path d="m6 17-2-1 .4-11a2 2 0 0 1 2-2l9 .4M11 16l2.4-2.8 1.8 1.7 2.2-3.1"/></g></symbol>
+<symbol id="pokedex" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M4 10h7l3-3h6M8 15h4m-4 3h2"/><circle cx="8" cy="6.5" r="1"/></g></symbol>
+<symbol id="binder" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.2c3.2-.8 6.1-.6 9 1.1 2.9-1.7 5.8-1.9 9-1.1v14c-3.2-.8-6.1-.6-9 1.1-2.9-1.7-5.8-1.9-9-1.1zM12 6.5v13M6 9l2.5.3M16 9l2.5-.3"/></g></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="2.7"/><path d="M10 5h4m-3 13.5h2"/></g></symbol>
+</defs></svg>

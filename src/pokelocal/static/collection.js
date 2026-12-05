@@ -4,6 +4,7 @@ import {
   el,
   action,
   cardImage,
+  printingButton,
   sectionTitle,
   langName,
   searchBox,
@@ -14,20 +15,6 @@ import {
 const printingLanguages = ["en", "ja", "zh-Hans"];
 const sameLanguage = (card, language) =>
   !language || card.language?.toLowerCase() === language.toLowerCase();
-
-function printingButton(card, onPick) {
-  const button = action("", () => onPick(card), "result-button latest");
-  button.append(
-    cardImage(card),
-    el(
-      "span",
-      {},
-      el("strong", {}, card.name),
-      el("small", {}, `${langName(card.language)} · ${card.set_name} ${card.number}`),
-    ),
-  );
-  return button;
-}
 
 export function printingChoices({
   painting,
@@ -136,7 +123,7 @@ export async function renderCollection(main) {
   const check = el("input", { type: "checkbox" });
   check.checked = split;
   const grid = el("div", { class: "cards" }),
-    counts = el("div", { class: "counts" }),
+    counts = el("div", { class: "collection-folio" }),
     region = el("div", {});
   async function refresh() {
     copies = await api("/api/copies");
@@ -214,6 +201,8 @@ export async function renderCollection(main) {
         ),
       ),
       current = items[0];
+    if (current.card.illustrator)
+      stack.append(el("p", { class: "art-credit" }, current.card.illustrator));
     const dialog = showDialog(current.card.name, stack);
     const shownPrintings = new Set();
     for (const c of items) {
@@ -364,7 +353,8 @@ export async function renderCollection(main) {
     const arts = new Set(copies.map((c) => c.painting_id));
     const plural = new Intl.PluralRules("ru");
     const forms = (count, one, few, many) => ({ one, few, many })[plural.select(count)] || many;
-    counts.replaceChildren(
+    const covers = [...new Map(copies.map(c => [c.painting_id, c.card])).values()].slice(0, 3);
+    counts.replaceChildren(el("div", {class: "folio-stats"},
       el(
         "div",
         {},
@@ -379,13 +369,14 @@ export async function renderCollection(main) {
         " ",
         el("span", {}, forms(arts.size, "иллюстрация", "иллюстрации", "иллюстраций")),
       ),
-    );
+    ), el("div", {class:"folio-fan", "aria-hidden":"true"},
+      ...covers.map(card => cardImage(card, "folio-cover"))));
     const q = filter.value.toLowerCase().trim(),
       groups = new Map();
     for (const c of copies) {
       if (
         q &&
-        ![c.card.name, c.card.illustrator, c.card.set_name, c.card.number]
+        ![c.card.name, c.card.english_name, c.card.illustrator, c.card.set_name, c.card.number]
           .join(" ")
           .toLowerCase()
           .includes(q)
@@ -399,8 +390,11 @@ export async function renderCollection(main) {
     for (const items of groups.values()) {
       const c = items[0],
         tile = action("", () => inspect(items), "tile");
+      const picture = cardImage(c.card);
+      picture.append(el("span", {class:"copy-badge"}, `×${items.length}`));
       tile.append(
-        cardImage(c.card),
+        picture,
+        el("small", {class:"tile-number"}, c.printing_id ? c.card.number : "Выпуск уточняется"),
         el("strong", {}, c.card.name),
         el(
           "small",
@@ -408,7 +402,6 @@ export async function renderCollection(main) {
           [
             c.card.illustrator,
             split ? langName(c.language) : null,
-            items.length + " экз.",
           ]
             .filter(Boolean)
             .join(" · "),
@@ -502,21 +495,21 @@ export async function renderCollection(main) {
   });
   main.replaceChildren(
     sectionTitle(
-      "Собранные карты",
+      "",
       "Коллекция",
       action("Добавить", add, "primary"),
     ),
     counts,
     el(
       "div",
-      { class: "row" },
+      { class: "collection-filters" },
       filter,
       el("label", { class: "check" }, check, "Разделять языки"),
     ),
     region,
     el(
       "details",
-      {},
+      { class: "collection-backup" },
       el("summary", {}, "Резервная копия"),
       el(
         "div",

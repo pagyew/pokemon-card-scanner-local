@@ -7,6 +7,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from .binder import evolution_families
 from .catalog import Catalog
 
 FORM_CATEGORIES = (
@@ -74,7 +75,14 @@ def normalize_dex_settings(settings: dict | None = None) -> dict:
     prints = settings.get("preferred_prints", {})
     if not isinstance(prints, dict):
         prints = {}
+    raw_exclusions = settings.get("excluded_species", [])
+    excluded_species = []
+    if isinstance(raw_exclusions, list):
+        excluded_species = sorted({item for item in raw_exclusions if type(item) is int and item > 0})
+    display_order = settings.get("display_order")
     return {
+        "excluded_species": excluded_species,
+        "display_order": display_order if display_order in ("family", "thematic") else "dex",
         "form_mode": "forms" if settings.get("form_mode") == "forms" else "species",
         "form_categories": [item for item in FORM_CATEGORIES if item in categories],
         "known_cards_only": settings.get("known_cards_only") is not False,
@@ -242,6 +250,7 @@ def get_dex_state(
                 "art_only": not bool(printing_id),
             })
     targets = []
+    excluded_species = set(settings["excluded_species"])
     all_species = []
     catalog_mapped = prepared["catalog_mapped"]
     preference = settings["preferred_prints"]
@@ -269,7 +278,7 @@ def get_dex_state(
             available = bool(form_card_ids) or not settings["known_cards_only"]
             override = overrides.get(form_id)
             requested = overrides.get(form_id, default)
-            included = requested and available
+            included = requested and available and species_id not in excluded_species
             if included and (not base or override is True):
                 use_forms = True
             elif override is False and default and (base or available):
@@ -291,7 +300,7 @@ def get_dex_state(
                     owned, owned_art, owned_paintings, favorite_ids,
                     preference, preferred_paintings, catalog_mapped,
                 ))
-        if not use_forms and (species["card_ids"] or not settings["known_cards_only"]):
+        if species_id not in excluded_species and not use_forms and (species["card_ids"] or not settings["known_cards_only"]):
             targets.append(_select_target(
                 species, None, species["form_cards"], groups,
                 owned, owned_art, owned_paintings, favorite_ids,
@@ -304,6 +313,9 @@ def get_dex_state(
             "known_card": bool(species["card_ids"]), "target_id": f"species:{species_id}",
             "favorite": f"species:{species_id}" in favorite_ids,
         })
+    if settings["display_order"] != "dex":
+        families = evolution_families(all_species, settings["display_order"])
+        all_species = [species for family in families for species in family]
     return {
         "ready": True,
         "catalog_mapped": catalog_mapped,

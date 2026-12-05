@@ -18,6 +18,19 @@ class CollectionTest(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.store = Store(Path(tmp.name))
 
+    def test_following_frame_can_resolve_only_the_same_unconfirmed_copy(self):
+        created = self.store.add(print_card(), True, str(uuid4()))
+        copy_id = created["id"]
+        self.store.change(copy_id, group="my-custom-stack")
+        localized = print_card("ja/two", "ja")
+        other = {**localized, "painting_id": "unrelated-art"}
+        self.assertIsNone(self.store.resolve_scan(copy_id, other)["printing_id"])
+        self.assertEqual(self.store.resolve_scan(copy_id, localized)["painting_id"], "my-custom-stack")
+        self.assertEqual(self.store.resolve_scan(copy_id, print_card())["printing_id"], "ja/two")
+        self.assertEqual(len(self.store.all()), 1)
+        self.store.remove(copy_id)
+        self.assertIsNone(self.store.resolve_scan(copy_id, localized))
+
     def test_art_resolution_does_not_add_copy(self):
         record = self.store.add(print_card(), True, str(uuid4()))
         self.assertIsNone(record["printing_id"])

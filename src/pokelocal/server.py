@@ -149,6 +149,12 @@ class Application:
             return address_copies(self, [copy])[0] if copy else None
         if path == "/api/copies/remove" and body is not None:
             return {"removed": bool(db.remove(body.get("id")))}
+        if path == "/api/copies/resolve-scan" and body is not None:
+            copy = db.resolve_scan(body["id"], self.card(body.get("printing_id")))
+            if copy:
+                self.cache_reference(copy["card"])
+                return address_copies(self, [copy])[0]
+            return None
         if path == "/api/copies/edit" and body is not None:
             if "printing_id" in body:
                 card = self.card(body["printing_id"])

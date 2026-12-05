@@ -88,7 +88,7 @@ function pocket(slot, inspect) {
   const state = stateOf(target)
   const name = targetName(target)
   const number = node('span', { class: 'binder-dex-number' }, `№ ${String(target.dex_number ?? target.species_id).padStart(4, '0')}`)
-  const select = button(name, inspect, { 'aria-label': `${address}, ${name}, ${targetStates[state]}` })
+  const select = button(name, inspect, { title:name, 'aria-label': `${address}, ${name}, ${targetStates[state]}` })
   select.replaceChildren(number, node('strong', {}, name), node('small', {}, targetStates[state]))
   const art = cardImage(target)
   if (art) select.prepend(art)
@@ -117,7 +117,8 @@ export async function renderBinder(main) {
   const config = node('details', { class: 'binder-config' }, node('summary', {}, 'Настройки раскладки'))
   const view = node('div', { class: 'binder-view' })
   const details = node('dialog', { class: 'binder-pocket-dialog', 'aria-labelledby': 'binder-pocket-title' })
-  shell.append(node('h1', { id: 'binder-title' }, 'Альбомы'), feedback, config, view, details)
+  const heading = node('header', { class:'binder-heading' }, node('h1', { id:'binder-title' }, 'Альбомы'), config)
+  shell.append(heading, feedback, view, details)
   config.hidden = true
   main.replaceChildren(shell)
 
@@ -126,6 +127,7 @@ export async function renderBinder(main) {
   let mode = 'family'
   let activeAlbum = 0
   let activeSpread = 0
+  let enlargedPage = null
   let preview = false
   let previewKey = null
   let busy = false
@@ -163,7 +165,19 @@ export async function renderBinder(main) {
     view.replaceChildren()
     const counts = layout?.counts
     if (!counts || !layout.albums.length) {
-      view.append(node('p', { class: 'binder-empty-state' }, 'Добавь альбом и открой предпросмотр.'))
+      const sheet = () => node('div', {class:'pocket-sheet'},
+        ...Array.from({length:9}, () => node('i', {})))
+      view.append(node('section', {class:'binder-intro'},
+        node('div', {class:'binder-intro-text'}, node('h2', {}, 'Первый альбом'),
+          node('p', {}, 'Выбери размер листа. Покедекс займёт карманы по порядку, а для недостающих карт останутся места.'),
+          button('Настроить альбом', () => {
+            config.open = true
+            if (!albums.length) config.querySelector('[data-add-album]')?.click()
+            const first = config.querySelector('fieldset input') || config.querySelector('select')
+            first?.focus()
+            config.scrollIntoView({block:'nearest'})
+          }, {class:'binder-primary'})),
+        node('div', {class:'pocket-illustration','aria-hidden':'true'}, sheet(), sheet())))
       showOverflow()
       return
     }
@@ -180,6 +194,7 @@ export async function renderBinder(main) {
     albumSelect.addEventListener('change', () => {
       activeAlbum = Number(albumSelect.value)
       activeSpread = 0
+      enlargedPage = null
       drawLayout('album')
     })
     const spreadSelect = node('select', { 'aria-label': 'Открытые страницы', 'data-control': 'spread' },
@@ -189,9 +204,11 @@ export async function renderBinder(main) {
       }, item.pages.length === 1 ? `Страница ${item.pages[0]}` : `Страницы ${item.pages.join('–')}`)))
     spreadSelect.addEventListener('change', () => {
       activeSpread = Number(spreadSelect.value)
+      enlargedPage = null
       drawLayout('spread')
     })
     const turn = (step, control) => {
+      enlargedPage = null
       activeSpread += step
       drawLayout(control)
     }
@@ -205,16 +222,30 @@ export async function renderBinder(main) {
         'data-control': 'next',
         disabled: activeSpread === curr.spreads.length - 1 ? '' : undefined,
       }))
+    const facing = spread.pages.length === 2
+    const zoomed = facing && spread.pages.includes(enlargedPage)
+    const pages = zoomed ? [enlargedPage] : spread.pages
+    const zoomControls = node('div', { class: 'binder-zoom', role: 'group', 'aria-label': 'Масштаб страниц' })
+    if (facing) {
+      for (const [number, label] of [[null, 'Разворот'], ...spread.pages.map(n => [n, 'Стр. ' + n])]) {
+        const control = number ? 'side-' + number : 'overview'
+        zoomControls.append(button(label, () => {
+          enlargedPage = number
+          drawLayout(control)
+        }, { 'data-control': control, 'aria-pressed': String(number === (zoomed ? enlargedPage : null)) }))
+      }
+    }
     const book = node('div', {
-      class: `binder-book${spread.pages.length === 1 ? ' binder-book-single' : ''}`,
-      'aria-label': position,
-    }, ...spread.pages.map(number => pageView(curr.pages[number - 1], (page, slot) => inspect(curr, page, slot))))
+      class: 'binder-book' + (pages.length === 1 ? ' binder-book-single' : ' binder-facing'),
+      'aria-label': zoomed ? 'Страница ' + enlargedPage : position,
+      style: '--spread-ratio:' + (pages.length * curr.cols / curr.rows * 63 / 88),
+    }, ...pages.map(number => pageView(curr.pages[number - 1], (page, slot) => inspect(curr, page, slot))))
     view.append(node('div', { class: 'binder-toolbar' },
       field('Альбом', albumSelect),
       node('div', { class: 'binder-layout-summary' },
         node('strong', {}, status),
         node('span', {}, `${format.format(counts.placed)} из ${format.format(counts.targets)} целей · ${format.format(counts.capacity)} карманов`))),
-    navigation, book)
+    node('div', {class:'binder-turnbar'}, navigation, zoomControls), book)
     showOverflow()
     if (restoreFocus) {
       const control = view.querySelector(`[data-control="${restoreFocus}"]`)
@@ -338,7 +369,7 @@ export async function renderBinder(main) {
     mode = saved.mode || 'family'
     layout = saved.layout
     config.hidden = false
-    config.open = !layout || !albums.length
+    config.open = false
     setStatus('')
     drawConfig()
     drawLayout()

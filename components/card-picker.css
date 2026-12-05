@@ -130,7 +130,7 @@
 
 .card-picker-description strong {
   font-size: var(--k-control);
-  font-weight: 650;
+  font-weight: var(--k-weight-strong);
 }
 .card-picker-description small {
   font-weight: 400;
@@ -147,12 +147,12 @@
   display: inline-block;
   max-width: 100%;
   color: var(--k-ink);
-  font-weight: 600;
+  font-weight: var(--k-weight-strong);
   font-variant-numeric: tabular-nums;
 }
 
 .card-picker-detail {
-  font-weight: 600;
+  font-weight: var(--k-weight-strong);
 }
 
 .card-picker-pages {
@@ -308,7 +308,7 @@
 }
 
 .card-preview-meta h3 {
-  font-weight: 650;
+  font-weight: var(--k-weight-strong);
   color: var(--k-ink);
 }
 
@@ -337,4 +337,56 @@
   .card-picker-tools {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.print-comparison,
+.print-specimen {
+  display: grid;
+  min-width: 0;
+  gap: var(--k-space-3);
+}
+.print-comparison .field {
+  min-width: 0;
+  margin: 0;
+}
+.print-comparison select {
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+.print-comparison-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--k-space-3);
+}
+.print-specimen {
+  grid-template-rows: auto 1fr auto;
+  align-content: start;
+  padding: var(--k-space-2);
+  border: 1px solid var(--k-line);
+  border-radius: var(--k-radius);
+}
+.print-specimen .card-enlargement {
+  width: 100%;
+  aspect-ratio: 63 / 88;
+  max-height: min(28rem, 50dvh);
+  min-height: 0;
+  padding: var(--k-space-1);
+}
+.print-specimen .card-enlargement img {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+}
+@container gallery (max-width: 18rem) {
+  .print-comparison-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.print-comparison-credit {
+  font-size: var(--k-small);
+  color: var(--k-muted);
+  overflow-wrap: anywhere;
 }

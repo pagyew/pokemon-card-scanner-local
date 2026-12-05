@@ -96,7 +96,7 @@
   margin: 0 0 2rem;
 }
 .guide-part > h2 {
-  font: 560 var(--k-h2)/1.3 var(--k-font);
+  font: var(--k-weight-heading) var(--k-h2)/1.3 var(--k-font);
   margin: 0 0 1rem;
   overflow-wrap: anywhere;
 }
@@ -173,9 +173,23 @@
 .brand-specimen + .button-row {
   margin-top: 12px;
 }
-.type-sheet h3 {
-  font-size: var(--k-h2);
-  font-weight: 620;
+.type-roles {
+  display: grid;
+  gap: var(--k-space-4);
+  padding-block-end: var(--k-space-4);
+  border-bottom: 1px solid var(--k-line);
+}
+.type-roles > div {
+  display: grid;
+  gap: var(--k-space-1);
+}
+.type-roles dt {
+  font-size: var(--k-caption);
+  color: var(--k-muted);
+}
+.type-roles dd {
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 .type-sheet p {
   margin-block: 8px;
@@ -281,4 +295,8 @@
 }
 .button-specimen-states .is-primary.is-loading::after {
   border-color: transparent transparent white white;
+}
+.guide-print-comparison {
+  max-width: 41rem;
+  container: gallery / inline-size;
 }

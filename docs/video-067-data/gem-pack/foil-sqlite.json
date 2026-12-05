@@ -1,0 +1,48 @@
+{
+  "baseline": {
+    "sqlite": [
+      {
+        "painting_id": "mismagius-e3ic",
+        "printing_id": null,
+        "language": null,
+        "representative_printing_id": "zh-hans/gem-pack-volume-3/0905"
+      }
+    ],
+    "write_events": [
+      {
+        "kind": "write",
+        "art_only": true
+      }
+    ],
+    "second_foil_at_s": 557.3896,
+    "second_foil_response": {
+      "status": "ambiguous",
+      "reason": "choose_printing",
+      "leader": "zh-hans/gem-pack-volume-3/0904",
+      "submitted_sha256": "577332acc64da775e3bbcbd1117f356539923fdca14a81032ddee468b5601bc5"
+    }
+  },
+  "candidate": {
+    "sqlite": [
+      {
+        "painting_id": "mismagius-e3ic",
+        "printing_id": null,
+        "language": null,
+        "representative_printing_id": "zh-hans/gem-pack-volume-3/0905"
+      }
+    ],
+    "write_events": [
+      {
+        "kind": "write",
+        "art_only": true
+      }
+    ],
+    "second_foil_at_s": 557.3512,
+    "second_foil_response": {
+      "status": "ambiguous",
+      "reason": "choose_printing",
+      "leader": "zh-hans/gem-pack-volume-3/0904",
+      "submitted_sha256": "3a62a49945f7a1ff23b07e16fadaa101fadad1134fa16c70d7b9662a400d43b9"
+    }
+  }
+}

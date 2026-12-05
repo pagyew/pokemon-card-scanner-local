@@ -1,0 +1,9 @@
+clip	language	sample	expected_printing	expected_painting	strict	reviewed	captured_requests	exact_save_ms	wrong_writes	extra_copies	final_writes
+zh-gem3-cake-pack-a	zh-Hans	zh-gem3-cake-pack-a-01	zh-hans/gem-pack-volume-3/0101	clefable-7uy5	art_only	art_only	4		0	0	clefable-7uy5
+zh-gem3-cake-pack-a	zh-Hans	zh-gem3-cake-pack-a-02	zh-hans/gem-pack-volume-3/1502	ceruledge-10wk	no_add	no_add	2		0	0	""
+zh-gem3-cake-pack-a	zh-Hans	zh-gem3-cake-pack-a-03	zh-hans/gem-pack-volume-3/0905	mismagius-e3ic	art_only	art_only	2		0	0	mismagius-e3ic
+zh-gem3-cake-pack-a	zh-Hans	zh-gem3-cake-pack-a-04	zh-hans/gem-pack-volume-3/0904	mismagius-e3ic	no_add	no_add	8		0	0	""
+zh-gem3-cake-pack-b	zh-Hans	zh-gem3-cake-pack-b-01	zh-hans/gem-pack-volume-3/1602	greavard-k9kl	no_add	art_only	4		0	0	greavard-k9kl
+zh-gem3-cake-pack-b	zh-Hans	zh-gem3-cake-pack-b-02	zh-hans/gem-pack-volume-3/1101	chandelure-hf1o	art_only	art_only	2		0	0	chandelure-hf1o
+zh-gem3-cake-pack-b	zh-Hans	zh-gem3-cake-pack-b-03	zh-hans/gem-pack-volume-3/0303	gengar-1772	exact	exact	6	2319	0	0	zh-hans/gem-pack-volume-3/0303
+zh-gem3-cake-pack-b	zh-Hans	zh-gem3-cake-pack-b-04	zh-hans/gem-pack-volume-3/0405	cubone-wwvo	no_add	no_add	3		0	0	""

@@ -28,7 +28,7 @@
 }
 .card-desk-panel summary {
   cursor: pointer;
-  font-weight: 600;
+  font-weight: var(--k-weight-strong);
   padding: 0.8rem 1rem;
 }
 .card-desk-panel[open] > summary {
@@ -66,7 +66,7 @@
 }
 .card-desk-field > span:first-child,
 .card-desk legend {
-  font-weight: 600;
+  font-weight: var(--k-weight-strong);
   font-size: var(--k-small);
 }
 .card-desk :is(.input, .select select),
@@ -164,7 +164,7 @@
 }
 .card-desk-progress-stats dd {
   font-size: var(--k-h2);
-  font-weight: 650;
+  font-weight: var(--k-weight-strong);
 }
 .card-desk-grid {
   display: grid;
@@ -333,7 +333,7 @@
   border-radius: 4px;
   background: var(--k-soft);
   font-size: var(--k-caption);
-  font-weight: 700;
+  font-weight: var(--k-weight-strong);
 }
 .album-sample-sheet span:nth-child(5) {
   border-color: var(--k-ink);
@@ -354,7 +354,7 @@
 }
 .album-book-heading h2 {
   font-size: var(--k-h2);
-  font-weight: 680;
+  font-weight: var(--k-weight-strong);
   letter-spacing: normal;
 }
 .album-book-heading p {
@@ -414,7 +414,7 @@
   padding: 0.35rem;
 }
 .album-page h2 {
-  font-weight: 600;
+  font-weight: var(--k-weight-strong);
 }
 .album-page header span {
   color: var(--k-muted);
@@ -545,5 +545,5 @@
   overflow-wrap: anywhere;
 }
 .album-print-name {
-  font-weight: 650;
+  font-weight: var(--k-weight-strong);
 }

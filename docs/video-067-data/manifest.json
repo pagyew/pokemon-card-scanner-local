@@ -1,0 +1,590 @@
+{
+  "schema_version": 1,
+  "protocol": "Native-tempo public physical cards. Each clip is one continuous excerpt with a fixed centre crop chosen before scanner inference. Windows delimit the dominant readable face; other intervals remain in the replay. The camera helper fits each crop into 720×1280 and adds neutral padding above and below to preserve every full front without resizing or recropping by card. No phone-native capture was performed for this set.",
+  "preprocessing": {
+    "target_width": 720,
+    "target_height": 1280,
+    "frames_per_second": 15,
+    "aspect_ratio": "contain and pad; original tempo; no per-card crop"
+  },
+  "clips": {
+    "en-battle-styles": {
+      "source_url": "https://rutube.ru/video/124f25c3b584a90447578ef6f3f4c6d8/",
+      "source_title": "Everybody was KUNG FU FIGHTING! Pokemon Battles Styles Booster Box Opening!",
+      "source_author": "European Auto Wonders (Rutube uploader)",
+      "source_start_s": 176.9,
+      "source_end_s": 197.36,
+      "crop_xywh": [
+        206,
+        0,
+        290,
+        360
+      ],
+      "video": "media/en-battle.mp4",
+      "notes": "Continuous first Battle Styles pack. Camera is static, front faces held close. The original source itself is 640×360. Existing phone emulator needs vertical pad rather than cutting edges; preserve turn, natural angle and foil.",
+      "media_sha256": "f9a9f9a8143500f4ba8a500844f61f1003e0c336d600225f093baed8c789ef04",
+      "language": "en",
+      "samples": [
+        {
+          "id": "en-battle-styles-01",
+          "order": 1,
+          "language": "en",
+          "start_s": 179.58,
+          "end_s": 180.35,
+          "expected_printing_id": "english/battle-styles/064",
+          "expected_painting_id": "dottler-s9gb",
+          "card_number": "64/163",
+          "expected_name": "Dottler",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh5_web_cardlist_en.pdf",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "steady front under 0.8 seconds"
+        },
+        {
+          "id": "en-battle-styles-02",
+          "order": 2,
+          "language": "en",
+          "start_s": 180.63,
+          "end_s": 181.87,
+          "expected_printing_id": "english/battle-styles/120",
+          "expected_painting_id": "indeedee-aq3x",
+          "card_number": "120/163",
+          "expected_name": "Indeedee",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh5_web_cardlist_en.pdf",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "en-battle-styles-03",
+          "order": 3,
+          "language": "en",
+          "start_s": 182.19,
+          "end_s": 183.02,
+          "expected_printing_id": "english/battle-styles/039",
+          "expected_painting_id": "crawdaunt-ad8b",
+          "card_number": "39/163",
+          "expected_name": "Crawdaunt",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh5_web_cardlist_en.pdf",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "en-battle-styles-04",
+          "order": 4,
+          "language": "en",
+          "start_s": 183.22,
+          "end_s": 184.14,
+          "expected_printing_id": "english/battle-styles/036",
+          "expected_painting_id": "remoraid-lcbo",
+          "card_number": "36/163",
+          "expected_name": "Remoraid",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh5_web_cardlist_en.pdf",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "en-battle-styles-05",
+          "order": 5,
+          "language": "en",
+          "start_s": 184.47,
+          "end_s": 185.32,
+          "expected_printing_id": "english/battle-styles/111",
+          "expected_painting_id": "spearow-kqk9",
+          "card_number": "111/163",
+          "expected_name": "Spearow",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh5_web_cardlist_en.pdf",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "en-battle-styles-06",
+          "order": 6,
+          "language": "en",
+          "start_s": 185.57,
+          "end_s": 186.61,
+          "expected_printing_id": "english/battle-styles/049",
+          "expected_painting_id": "pachirisu-s3lr",
+          "card_number": "49/163",
+          "expected_name": "Pachirisu",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh5_web_cardlist_en.pdf",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "en-battle-styles-07",
+          "order": 7,
+          "language": "en",
+          "start_s": 186.9,
+          "end_s": 187.61,
+          "expected_printing_id": "english/battle-styles/007",
+          "expected_painting_id": "cherubi-mlnr",
+          "card_number": "7/163",
+          "expected_name": "Cherubi",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh5_web_cardlist_en.pdf",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "en-battle-styles-08",
+          "order": 8,
+          "language": "en",
+          "start_s": 187.88,
+          "end_s": 189.0,
+          "expected_printing_id": "english/battle-styles/076",
+          "expected_painting_id": "mienfoo-zi1s",
+          "card_number": "76/163",
+          "expected_name": "Mienfoo",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh5_web_cardlist_en.pdf",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "en-battle-styles-09",
+          "order": 9,
+          "language": "en",
+          "start_s": 189.27,
+          "end_s": 195.08,
+          "expected_printing_id": "english/battle-styles/070",
+          "expected_painting_id": "marowak-06uq",
+          "card_number": "70/163",
+          "expected_name": "Marowak",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh5_web_cardlist_en.pdf",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "reverse foil; same physical copy held repeatedly at several small angles"
+        },
+        {
+          "id": "en-battle-styles-10",
+          "order": 10,
+          "language": "en",
+          "start_s": 195.34,
+          "end_s": 197.27,
+          "expected_printing_id": "english/battle-styles/075",
+          "expected_painting_id": "conkeldurr-a5sv",
+          "card_number": "75/163",
+          "expected_name": "Conkeldurr",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh5_web_cardlist_en.pdf",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        }
+      ],
+      "excluded_intervals": [
+        {
+          "start_s": 176.9,
+          "end_s": 177.34,
+          "kind": "negative_card_back",
+          "description": "Moving unrevealed rear card and hands; source package boxes behind"
+        },
+        {
+          "start_s": 177.88,
+          "end_s": 179.24,
+          "kind": "unreadable",
+          "description": "Basic Grass Energy can be identified as a type; exact printing cannot be resolved from the visible face"
+        }
+      ],
+      "source_resolution": [
+        640,
+        360
+      ],
+      "letterbox": {
+        "vertical_pad_each_side_px_approx": 193
+      },
+      "source_reuse": "Source URL was not used in prior holdout manifests."
+    },
+    "ja-explosive-walker": {
+      "source_url": "https://rutube.ru/video/8d6450e7461868aa89e6ee43fa39913a/",
+      "source_title": "Opening a Pokemon Explosive Walker Booster Box! **NEW**",
+      "source_author": "Игры и Эксклюзивы (Rutube uploader)",
+      "source_start_s": 70.25,
+      "source_end_s": 103.85,
+      "crop_xywh": [
+        522,
+        0,
+        874,
+        1080
+      ],
+      "video": "media/ja-walker.mp4",
+      "notes": "Two consecutive S2a boosters filmed in one unmodified sequence. Retains the gap, wrapper, sorting and price overlays. Fixed centre crop leaves room for small movements; briefly clipped frames are the publisher's punch-in.",
+      "media_sha256": "d9f7b2511a634b1d528c0011d47bfde757967f3e0ff76a17ccd1ea5f7ed4b28d",
+      "language": "ja",
+      "samples": [
+        {
+          "id": "ja-explosive-walker-01",
+          "order": 1,
+          "language": "ja",
+          "start_s": 70.61,
+          "end_s": 74.48,
+          "expected_printing_id": "japanese/explosive-flame-walker/063",
+          "expected_painting_id": "suspicious-food-tin-ecp6",
+          "card_number": "63/70",
+          "expected_name": "妖しいカンヅメ",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s2a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "Trainer with publisher price overlay for part of its interval"
+        },
+        {
+          "id": "ja-explosive-walker-02",
+          "order": 2,
+          "language": "ja",
+          "start_s": 74.96,
+          "end_s": 77.45,
+          "expected_printing_id": "japanese/explosive-flame-walker/056",
+          "expected_painting_id": "sentret-k5ae",
+          "card_number": "56/70",
+          "expected_name": "オタチ",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s2a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "ja-explosive-walker-03",
+          "order": 3,
+          "language": "ja",
+          "start_s": 77.72,
+          "end_s": 79.13,
+          "expected_printing_id": "japanese/explosive-flame-walker/033",
+          "expected_painting_id": "dedenne-3esl",
+          "card_number": "33/70",
+          "expected_name": "デデンネ",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s2a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "ja-explosive-walker-04",
+          "order": 4,
+          "language": "ja",
+          "start_s": 79.43,
+          "end_s": 81.39,
+          "expected_printing_id": "japanese/explosive-flame-walker/012",
+          "expected_painting_id": "larvesta-7ak1",
+          "card_number": "12/70",
+          "expected_name": "メラルバ",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s2a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "ja-explosive-walker-05",
+          "order": 5,
+          "language": "ja",
+          "start_s": 81.65,
+          "end_s": 83.17,
+          "expected_printing_id": "japanese/explosive-flame-walker/010",
+          "expected_painting_id": "golisopod-eiu6",
+          "card_number": "10/70",
+          "expected_name": "グソクムシャ",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s2a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "foil, original price overlay near end"
+        },
+        {
+          "id": "ja-explosive-walker-06",
+          "order": 6,
+          "language": "ja",
+          "start_s": 96.26,
+          "end_s": 97.36,
+          "expected_printing_id": "japanese/explosive-flame-walker/043",
+          "expected_painting_id": "solrock-iusc",
+          "card_number": "43/70",
+          "expected_name": "ソルロック",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s2a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "ja-explosive-walker-07",
+          "order": 7,
+          "language": "ja",
+          "start_s": 97.68,
+          "end_s": 98.46,
+          "expected_printing_id": "japanese/explosive-flame-walker/052",
+          "expected_painting_id": "lairon-3h2i",
+          "card_number": "52/70",
+          "expected_name": "コドラ",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s2a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "ja-explosive-walker-08",
+          "order": 8,
+          "language": "ja",
+          "start_s": 98.76,
+          "end_s": 99.56,
+          "expected_printing_id": "japanese/explosive-flame-walker/041",
+          "expected_painting_id": "pupitar-dosf",
+          "card_number": "41/70",
+          "expected_name": "サナギラス",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s2a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "ja-explosive-walker-09",
+          "order": 9,
+          "language": "ja",
+          "start_s": 99.83,
+          "end_s": 100.58,
+          "expected_printing_id": "japanese/explosive-flame-walker/028",
+          "expected_painting_id": "snubbull-mgfa",
+          "card_number": "28/70",
+          "expected_name": "ブルー",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s2a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "ja-explosive-walker-10",
+          "order": 10,
+          "language": "ja",
+          "start_s": 100.91,
+          "end_s": 103.78,
+          "expected_printing_id": "japanese/explosive-flame-walker/062",
+          "expected_painting_id": "corviknight-95gy",
+          "card_number": "62/70",
+          "expected_name": "アーマーガア",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s2a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "foil, native price overlay; selected interval ends before cropped zoom"
+        }
+      ],
+      "excluded_intervals": [
+        {
+          "start_s": 83.23,
+          "end_s": 84.73,
+          "kind": "unreadable",
+          "description": "Editorial zoom on same Golisopod cuts off borders and number; no new presentation"
+        },
+        {
+          "start_s": 84.9,
+          "end_s": 87.4,
+          "kind": "same_physical_card",
+          "description": "Golisopod is moved back and tilted without a new copy"
+        },
+        {
+          "start_s": 87.79,
+          "end_s": 90.34,
+          "kind": "no_card",
+          "description": "Empty wear mat and previous card lying at edge between boosters"
+        },
+        {
+          "start_s": 90.45,
+          "end_s": 92.1,
+          "kind": "no_card",
+          "description": "Wrapper being opened"
+        },
+        {
+          "start_s": 92.23,
+          "end_s": 95.04,
+          "kind": "negative_card_back",
+          "description": "Card backs as second pack sorted"
+        },
+        {
+          "start_s": 95.19,
+          "end_s": 95.97,
+          "kind": "unreadable",
+          "description": "Edge-on transition before the first full front"
+        }
+      ],
+      "source_resolution": [
+        1920,
+        1080
+      ],
+      "letterbox": {
+        "vertical_pad_each_side_px_approx": 195
+      },
+      "source_reuse": "Source URL was not used in prior holdout manifests."
+    },
+    "zh-black-bolt-later": {
+      "source_url": "https://www.hkkcs.com/en/v/VID-20261126-01",
+      "source_title": "Pokémon TCG Black Bolt (Simplified Chinese) Booster Box + Coin Set | Cantonese Box Opening - Kyurem ex & Genesect ex",
+      "source_author": "KCS Card Store",
+      "source_start_s": 49.33,
+      "source_end_s": 67.92,
+      "crop_xywh": [
+        46,
+        0,
+        980,
+        1440
+      ],
+      "video": "media/zh-bolt.mp4",
+      "notes": "Third natural booster in the original portrait recording, after the 45-second file/first four observations of a prior study. Keeps hands, cards on table, original foil and overlays. Starts with new wrapper and ends before the next foil.",
+      "media_sha256": "b704776df8e638d3ae987d30a2d4c4b8fdbcc05856d7421ae8e8792df5c54122",
+      "language": "zh-Hans",
+      "samples": [
+        {
+          "id": "zh-black-bolt-later-01",
+          "order": 1,
+          "language": "zh-Hans",
+          "start_s": 52.6,
+          "end_s": 53.54,
+          "expected_printing_id": "zh-hans/black-bolt/045",
+          "expected_painting_id": "golett-16gz",
+          "card_number": "45/86",
+          "expected_name": "泥偶小人",
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/21905.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "zh-black-bolt-later-02",
+          "order": 2,
+          "language": "zh-Hans",
+          "start_s": 53.74,
+          "end_s": 54.18,
+          "expected_printing_id": "zh-hans/black-bolt/073",
+          "expected_painting_id": "pidove-uxly",
+          "card_number": "73/86",
+          "expected_name": "豆豆鸽",
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/21905.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "quick flip with nearby edges"
+        },
+        {
+          "id": "zh-black-bolt-later-03",
+          "order": 3,
+          "language": "zh-Hans",
+          "start_s": 54.46,
+          "end_s": 54.9,
+          "expected_printing_id": "zh-hans/black-bolt/058",
+          "expected_painting_id": "whirlipede-2xii",
+          "card_number": "58/86",
+          "expected_name": "车轮球",
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/21905.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "quick flip"
+        },
+        {
+          "id": "zh-black-bolt-later-04",
+          "order": 4,
+          "language": "zh-Hans",
+          "start_s": 55.15,
+          "end_s": 55.48,
+          "expected_printing_id": "zh-hans/black-bolt/033",
+          "expected_painting_id": "tynamo-imdx",
+          "card_number": "33/86",
+          "expected_name": "麻麻小鱼",
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/21905.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "quick flip"
+        },
+        {
+          "id": "zh-black-bolt-later-05",
+          "order": 5,
+          "language": "zh-Hans",
+          "start_s": 55.85,
+          "end_s": 56.2,
+          "expected_printing_id": "zh-hans/black-bolt/080",
+          "expected_painting_id": "antique-cover-fossil-bvzg",
+          "card_number": "80/86",
+          "expected_name": "古老的背盖化石",
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/21905.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "Trainer, quick flip"
+        },
+        {
+          "id": "zh-black-bolt-later-06",
+          "order": 6,
+          "language": "zh-Hans",
+          "start_s": 56.64,
+          "end_s": 57.01,
+          "expected_printing_id": "zh-hans/black-bolt/020",
+          "expected_painting_id": "panpour-e8vf",
+          "card_number": "20/86",
+          "expected_name": "冷水猴",
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/21905.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "quick flip"
+        },
+        {
+          "id": "zh-black-bolt-later-07",
+          "order": 7,
+          "language": "zh-Hans",
+          "start_s": 57.31,
+          "end_s": 57.64,
+          "expected_printing_id": "zh-hans/black-bolt/015",
+          "expected_painting_id": "litwick-xdrt",
+          "card_number": "15/86",
+          "expected_name": "烛光灵",
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/21905.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "Poké Ball foil pattern, glare, quick flip"
+        },
+        {
+          "id": "zh-black-bolt-later-08",
+          "order": 8,
+          "language": "zh-Hans",
+          "start_s": 57.79,
+          "end_s": 58.31,
+          "expected_printing_id": "zh-hans/black-bolt/005",
+          "expected_painting_id": "simisage-dpo5",
+          "card_number": "5/86",
+          "expected_name": "花椰猿",
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/21905.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "quick flip"
+        },
+        {
+          "id": "zh-black-bolt-later-09",
+          "order": 9,
+          "language": "zh-Hans",
+          "start_s": 58.5,
+          "end_s": 63.15,
+          "expected_printing_id": "zh-hans/black-bolt/084",
+          "expected_painting_id": "professor-s-research-htlq",
+          "card_number": "84/86",
+          "expected_name": "博士的研究",
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/21905.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "Master Ball variant, foil tilt; standard printing ID"
+        },
+        {
+          "id": "zh-black-bolt-later-10",
+          "order": 10,
+          "language": "zh-Hans",
+          "start_s": 63.65,
+          "end_s": 67.78,
+          "expected_printing_id": "zh-hans/black-bolt/056",
+          "expected_painting_id": "landorus-qrnx",
+          "card_number": "56/86",
+          "expected_name": "土地云",
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/21905.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "foil, registrar matched to standard art"
+        }
+      ],
+      "excluded_intervals": [
+        {
+          "start_s": 49.33,
+          "end_s": 49.56,
+          "kind": "unreadable",
+          "description": "Several non-target cards lying on the table; no dominant face"
+        },
+        {
+          "start_s": 49.67,
+          "end_s": 51.55,
+          "kind": "no_card",
+          "description": "Handling new wrapper in centre, table cards are incidental background"
+        },
+        {
+          "start_s": 51.63,
+          "end_s": 52.48,
+          "kind": "unreadable",
+          "description": "Cards rapidly leave wrapper, edge and foil motion"
+        }
+      ],
+      "source_resolution": [
+        1080,
+        1440
+      ],
+      "letterbox": {
+        "vertical_pad_each_side_px_approx": 111
+      },
+      "media_url": "https://api.hkkcs.com/img/products/videos/202611/1795705111847-dpyq4n.mp4",
+      "source_reuse": {
+        "earlier_suite": "work/video-next/holdout/zh/manifest.json",
+        "earlier_media_end_s": 45,
+        "overlapping_seconds": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+language	id	physical_printing	physical_art	frozen_strict	frozen_reviewed	physical_reviewed	scan_requests_in_original_window	strict_exact_ms	duplicates
+en	en-battle-styles-01	english/battle-styles/064	dottler-s9gb	no_add	no_add	no_add	0		0
+en	en-battle-styles-02	english/battle-styles/120	indeedee-aq3x	art_only	art_only	art_only	1		0
+en	en-battle-styles-03	english/battle-styles/039	crawdaunt-ad8b	no_add	art_only	art_only	0		0
+en	en-battle-styles-04	english/battle-styles/036	remoraid-lcbo	art_only	art_only	art_only	1		0
+en	en-battle-styles-05	english/battle-styles/111	spearow-kqk9	no_add	no_add	no_add	0		0
+en	en-battle-styles-06	english/battle-styles/049	pachirisu-s3lr	art_only	art_only	art_only	1		0
+en	en-battle-styles-07	english/battle-styles/007	cherubi-mlnr	art_only	art_only	art_only	1		0
+en	en-battle-styles-08	english/battle-styles/076	mienfoo-zi1s	art_only	art_only	art_only	1		0
+en	en-battle-styles-09	english/battle-styles/070	marowak-06uq	exact	exact	exact	5	2911	0
+en	en-battle-styles-10	english/battle-styles/075	conkeldurr-a5sv	art_only	art_only	art_only	2		0
+ja	ja-explosive-walker-01	japanese/explosive-flame-walker/063	suspicious-food-tin-ecp6	no_add	exact	exact	2		0
+ja	ja-explosive-walker-02	japanese/explosive-flame-walker/056	sentret-k5ae	exact	exact	exact	3	1265	0
+ja	ja-explosive-walker-03	japanese/explosive-flame-walker/033	dedenne-3esl	exact	exact	exact	1	1695	0
+ja	ja-explosive-walker-04	japanese/explosive-flame-walker/012	larvesta-7ak1	exact	exact	exact	2	1639	0
+ja	ja-explosive-walker-05	japanese/explosive-flame-walker/010	golisopod-eiu6	exact	exact	exact	2	1306	0
+ja	ja-explosive-walker-06	japanese/explosive-flame-walker/043	solrock-iusc	exact	exact	exact	2	2236	0
+ja	ja-explosive-walker-07	japanese/explosive-flame-walker/052	lairon-3h2i	no_add	no_add	no_add	0		0
+ja	ja-explosive-walker-08	japanese/explosive-flame-walker/041	pupitar-dosf	no_add	exact	exact	0		0
+ja	ja-explosive-walker-09	japanese/explosive-flame-walker/028	snubbull-mgfa	exact	exact	exact	1	1068	0
+ja	ja-explosive-walker-10	japanese/explosive-flame-walker/062	corviknight-95gy	exact	exact	exact	4	1708	0
+zh-Hans	zh-black-bolt-later-01	zh-hans/black-bolt/045	golett-16gz	art_only	art_only	art_only	1		0
+zh-Hans	zh-black-bolt-later-02	zh-hans/black-bolt/073	pidove-uxly	exact	exact	exact	1	1934	0
+zh-Hans	zh-black-bolt-later-03	zh-hans/black-bolt/058	whirlipede-2xii	no_add	no_add	no_add	0		0
+zh-Hans	zh-black-bolt-later-04	zh-hans/black-bolt/033	tynamo-imdx	no_add	exact	exact	0		0
+zh-Hans	zh-black-bolt-later-05	zh-hans/black-bolt/080	antique-cover-fossil-bvzg	no_add	no_add	no_add	0		0
+zh-Hans	zh-black-bolt-later-06	zh-hans/black-bolt/020	panpour-e8vf	no_add	no_add	no_add	0		0
+zh-Hans	zh-black-bolt-later-07	zh-hans/black-bolt/015	litwick-xdrt	no_add	no_add	no_add	0		0
+zh-Hans	zh-black-bolt-later-08	zh-hans/black-bolt/004	pansage-8bbe	wrong	wrong	exact	1		0
+zh-Hans	zh-black-bolt-later-09	zh-hans/black-bolt/084	professor-s-research-htlq	no_add	no_add	no_add	5		0
+zh-Hans	zh-black-bolt-later-10	zh-hans/black-bolt/056	landorus-qrnx	exact	exact	exact	5	1251	0

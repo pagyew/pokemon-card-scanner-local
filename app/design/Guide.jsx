@@ -20,7 +20,7 @@ import { ScanGuide } from "@/components/scanner/ScanGuide";
 import { ScanSettings } from "@/components/scanner/ScanSettings";
 import { MeasureResults } from "@/components/scanner/MeasureResults";
 import { ConnectedPhone } from "../connect/ConnectedPhone.jsx";
-import { CardPicker } from "@/components/CardPicker";
+import { CardPicker, ComparePrintings } from "@/components/CardPicker";
 import { CollectionTile, CollectionFilters } from "@/components/collection/CollectionVisuals";
 import { DexFilters, DexTile } from "@/components/pokedex/DexVisuals";
 import { BinderAlbumPage, BinderNumberField } from "@/components/binder/Binder";
@@ -49,6 +49,10 @@ const sampleMeasurements = [
     observed: { status: "exact", printing_id: "example/4", warm: true, latency_ms: 880 },
   },
   { expected: null, observed: { status: "unknown", warm: true, latency_ms: 340 } },
+];
+const comparisonExamples = [
+  ["english/swsh-black-star-promos/swsh139", "Pikachu", 25],
+  ["zh-hans/swsh-chinese-promos/109", "Pikachu", 25],
 ];
 const variants = [
   ["primary", "Основная", "Сканировать", ScanLine],
@@ -201,6 +205,7 @@ function Fields() {
 }
 function GuideCards({ cards, choose, onInspect, loadError }) {
   const [selected, setSelected] = useState("");
+  const sameArt = comparisonExamples.map(([id]) => cards.find((card) => card.printing_id === id));
   const first = cards[0];
   const target = first
     ? {
@@ -213,6 +218,22 @@ function GuideCards({ cards, choose, onInspect, loadError }) {
     : null;
   return (
     <>
+      {sameArt.every(Boolean) && (
+        <Part title="Одна иллюстрация, два выпуска">
+          <div className="guide-print-comparison">
+            <ComparePrintings
+              original={sameArt[0]}
+              other={sameArt[1]}
+              alternatives={[sameArt[1]]}
+              onPick={(card) => setSelected(card.printing_id)}
+            />
+            <p className="guide-feedback" role="status">
+              {sameArt.some((c) => c.printing_id === selected) &&
+                "Выбран выпуск " + sameArt.find((c) => c.printing_id === selected).number}
+            </p>
+          </div>
+        </Part>
+      )}
       <Part title="Выбор выпуска">
         {cards.length ? (
           <CardPicker
@@ -367,10 +388,34 @@ function Brand() {
       </Part>
       <Part title="Типографика">
         <div className="type-sheet">
-          <h3>Rubik</h3>
-          <p>Коллекция физических карт. Региональные формы.</p>
+          <dl className="type-roles">
+            {[
+              ["Заголовок страницы", "h1", "Коллекция"],
+              ["Заголовок раздела", "h2", "Любимые иллюстрации"],
+              ["Основной текст", "body", "Карты из моей коллекции"],
+              ["Действие", "control", "Выбрать выпуск"],
+              ["Подпись", "caption", "Иллюстратор · Mitsuhiro Arita"],
+            ].map(([label, token, example]) => (
+              <div key={token}>
+                <dt>{label}</dt>
+                <dd
+                  style={{
+                    fontSize: "var(--k-" + token + ")",
+                    fontWeight: token.startsWith("h")
+                      ? "var(--k-weight-heading)"
+                      : token === "control"
+                        ? "var(--k-weight-label)"
+                        : 400,
+                  }}
+                >
+                  {example}
+                </dd>
+              </div>
+            ))}
+          </dl>
           <p>
-            <span lang="ja">ピカチュウV-UNION</span> · <span lang="zh-Hans">皮卡丘V-UNION</span>
+            Rubik · <span lang="ja">ピカチュウV-UNION</span> ·{" "}
+            <span lang="zh-Hans">皮卡丘V-UNION</span>
           </p>
           <code>№ 0025　111/S-P</code>
         </div>
@@ -419,7 +464,7 @@ export default function Guide() {
     if (tab !== "cards" || cards.length) return;
     const ctrl = new AbortController();
     Promise.all(
-      examplePrintings.map(async ([id, name, no]) => {
+      [...examplePrintings, ...comparisonExamples].map(async ([id, name, no]) => {
         const rows = await api("/api/catalog?" + new URLSearchParams({ q: id, limit: "1" }), null, {
           signal: ctrl.signal,
         });

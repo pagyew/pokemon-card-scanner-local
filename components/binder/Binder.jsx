@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   BookOpen,
   Check,
@@ -23,6 +23,11 @@ import {
   statusLabels,
   targetPrinting,
 } from "../../lib/dex/client.jsx";
+import {
+  defaultFormat as defaults,
+  formatLimits,
+  maxCapacity,
+} from "../../lib/dex/album-format.mjs";
 import { pocketWord, targetGenitive, targetWord } from "../../lib/dex/binder-copy.mjs";
 import "../../app/pocket-workspace.css";
 import "./binder.css";
@@ -40,7 +45,26 @@ const overflowReasons = {
     "Номера этой линии перемежаются с другими видами. Выбери порядок по эволюциям, чтобы поставить их рядом.",
   capacity: "Не осталось свободных карманов.",
 };
-const defaults = { sheet_count: 20, sides: 2, rows: 3, cols: 3 };
+
+function formatInteger(value, max) {
+  const text = String(value ?? "").trim();
+  const number = Number(text);
+  return /^\d+$/.test(text) && number >= 1 && number <= max ? number : null;
+}
+
+function albumFormat(album) {
+  const rows = formatInteger(album.rows, formatLimits.rows);
+  const cols = formatInteger(album.cols, formatLimits.cols);
+  const sheets = formatInteger(album.sheet_count, formatLimits.sheet_count);
+  const sides = formatInteger(album.sides, formatLimits.sides);
+  const perPage = rows && cols ? rows * cols : null;
+  return {
+    rows,
+    cols,
+    perPage,
+    capacity: perPage && sheets && sides ? perPage * sheets * sides : null,
+  };
+}
 const format = (count) => numberFormat.format(count);
 const targetName = (target) =>
   [target.name, target.form_name || target.form].filter(Boolean).join(" · ");
@@ -57,12 +81,19 @@ const targetState = (target) =>
 const spreadName = (spread) =>
   spread.pages.length === 1 ? `Страница ${spread.pages[0]}` : `Страницы ${spread.pages.join("–")}`;
 
-export function BinderNumberField({ title, name, value, max, change, disabled }) {
+export function BinderNumberField({ title, name, value, max, change, disabled, showErrors }) {
+  const id = useId();
+  const description = id + "-error";
+  const [touched, setTouched] = useState(false);
+  const invalid = (touched || showErrors) && formatInteger(value, max) === null;
   return (
-    <label className="field binder-field">
-      <span className="label">{title}</span>
-      <span className="control">
+    <div className="field binder-field binder-number-field">
+      <label className="label" htmlFor={id}>
+        {title}
+      </label>
+      <div className="control">
         <input
+          id={id}
           className="input"
           type="number"
           inputMode="numeric"
@@ -70,12 +101,19 @@ export function BinderNumberField({ title, name, value, max, change, disabled })
           name={name}
           min={1}
           max={max}
+          step={1}
           required
           disabled={disabled}
+          aria-invalid={invalid || undefined}
+          aria-describedby={invalid ? description : undefined}
+          onBlur={() => setTouched(true)}
           onChange={(event) => change(name, event.target.value)}
         />
-      </span>
-    </label>
+      </div>
+      <p className="help binder-field-message" id={description} aria-live="polite">
+        {invalid ? `Введи целое число от 1 до ${max}.` : ""}
+      </p>
+    </div>
   );
 }
 
@@ -93,7 +131,9 @@ export function FormatPresets({ rows, cols, choose, disabled }) {
       </span>
       <div className="buttons has-addons" role="group" aria-label="Готовые форматы страницы">
         {formats.map(([r, c]) => {
-          const selected = Number(rows) === r && Number(cols) === c;
+          const selected =
+            formatInteger(rows, formatLimits.rows) === r &&
+            formatInteger(cols, formatLimits.cols) === c;
           return (
             <Button
               key={r + "-" + c}
@@ -102,7 +142,7 @@ export function FormatPresets({ rows, cols, choose, disabled }) {
               aria-label={`Формат ${r} × ${c}`}
               onClick={() => choose(r, c)}
             >
-              {selected && <Check size={16} aria-hidden />}
+              <Check size={16} aria-hidden className="binder-format-check" />
               {r} × {c}
             </Button>
           );
@@ -113,22 +153,43 @@ export function FormatPresets({ rows, cols, choose, disabled }) {
 }
 
 function AlbumEditor({ albums, mode, onChange, onMode, onAdd, onRemove, apply, busy, form }) {
+  const [submitted, setSubmitted] = useState(false);
+  const [interacted, setInteracted] = useState(false);
+  const capacityMessage = useRef(null);
+  const albumFormats = albums.map(albumFormat);
+  const hasInvalid = albumFormats.some(({ capacity }) => capacity === null);
+  const capacityTooLarge =
+    !hasInvalid && albumFormats.reduce((total, { capacity }) => total + capacity, 0) > maxCapacity;
+
+  function submit(event) {
+    event.preventDefault();
+    if (busy) return;
+    if (hasInvalid || capacityTooLarge) {
+      setSubmitted(true);
+      requestAnimationFrame(() => {
+        if (hasInvalid) form.current?.querySelector('[aria-invalid="true"]')?.focus();
+        else capacityMessage.current?.focus();
+      });
+      return;
+    }
+    setSubmitted(false);
+    apply(false);
+  }
+
   return (
     <form
       className="binder-editor"
       ref={form}
       aria-busy={busy}
-      onSubmit={(event) => {
-        event.preventDefault();
-        apply(false);
-      }}
+      noValidate
+      onChange={() => setInteracted(true)}
+      onSubmit={submit}
     >
       <div className="binder-configs">
         {albums.map((album, index) => {
           const field = (name, value) => onChange(album.id, { [name]: value });
           const title = `Альбом ${index + 1}`;
-          const perPage = Number(album.rows) * Number(album.cols);
-          const capacity = Number(album.sheet_count) * Number(album.sides) * perPage;
+          const currentFormat = albumFormats[index];
           return (
             <fieldset className="binder-config" key={album.id}>
               <legend>
@@ -158,7 +219,10 @@ function AlbumEditor({ albums, mode, onChange, onMode, onAdd, onRemove, apply, b
                       rows={album.rows}
                       cols={album.cols}
                       disabled={busy}
-                      choose={(rows, cols) => onChange(album.id, { rows, cols })}
+                      choose={(rows, cols) => {
+                        setInteracted(true);
+                        onChange(album.id, { rows, cols });
+                      }}
                     />
                     <div className="binder-dimensions">
                       <div>
@@ -167,8 +231,9 @@ function AlbumEditor({ albums, mode, onChange, onMode, onAdd, onRemove, apply, b
                             title="Число листов"
                             name="sheet_count"
                             value={album.sheet_count}
-                            max={200}
+                            max={formatLimits.sheet_count}
                             disabled={busy}
+                            showErrors={submitted}
                             change={field}
                           />
                           <SelectField
@@ -188,23 +253,25 @@ function AlbumEditor({ albums, mode, onChange, onMode, onAdd, onRemove, apply, b
                             title="Ряды"
                             name="rows"
                             value={album.rows}
-                            max={10}
+                            max={formatLimits.rows}
                             disabled={busy}
+                            showErrors={submitted}
                             change={field}
                           />
                           <BinderNumberField
                             title="Колонки"
                             name="cols"
                             value={album.cols}
-                            max={10}
+                            max={formatLimits.cols}
                             disabled={busy}
+                            showErrors={submitted}
                             change={field}
                           />
                         </div>
                       </div>
                     </div>
                   </div>
-                  <AlbumFormat album={album} capacity={capacity} perPage={perPage} />
+                  <AlbumFormat {...currentFormat} />
                 </div>
                 <div className="binder-config-footer">
                   <Button
@@ -237,8 +304,21 @@ function AlbumEditor({ albums, mode, onChange, onMode, onAdd, onRemove, apply, b
           </p>
         )}
       </div>
+      <p ref={capacityMessage} className="help binder-capacity-message" role="status" tabIndex={-1}>
+        {(interacted || submitted) && capacityTooLarge
+          ? `В одной раскладке может быть до ${format(maxCapacity)} карманов. Уменьши число листов, рядов или колонок.`
+          : ""}
+      </p>
       <div className="binder-editor-actions">
-        <Button data-add-album variant="secondary" onClick={onAdd} disabled={busy}>
+        <Button
+          data-add-album
+          variant="secondary"
+          onClick={() => {
+            setInteracted(true);
+            onAdd();
+          }}
+          disabled={busy}
+        >
           <Plus size={18} aria-hidden="true" />
           Добавить альбом
         </Button>
@@ -250,13 +330,10 @@ function AlbumEditor({ albums, mode, onChange, onMode, onAdd, onRemove, apply, b
   );
 }
 
-function AlbumFormat({ album, capacity, perPage }) {
-  const { rows, cols } = album;
-  const valid =
-    rows >= 1 && rows <= 10 && cols >= 1 && cols <= 10 && /^\d+$/.test(rows) && /^\d+$/.test(cols);
+function AlbumFormat({ rows, cols, capacity, perPage }) {
   return (
     <div className="binder-format-summary">
-      {valid && (
+      {perPage !== null && (
         <div
           className="binder-format-sheet"
           style={{ "--format-rows": rows, "--format-cols": cols }}
@@ -264,8 +341,14 @@ function AlbumFormat({ album, capacity, perPage }) {
         />
       )}
       <p>
-        <strong>{capacity > 0 ? format(capacity) : "—"}</strong> {pocketWord(capacity)} в альбоме
-        {valid && <small>{format(perPage)} на странице</small>}
+        {capacity === null ? (
+          "Вместимость пока не рассчитана"
+        ) : (
+          <>
+            <strong>{format(capacity)}</strong> {pocketWord(capacity)} в альбоме
+          </>
+        )}
+        {perPage !== null && <small>{format(perPage)} на странице</small>}
       </p>
     </div>
   );

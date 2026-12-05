@@ -221,7 +221,7 @@
 
 .scanner-onboarding h2,
 .scanner-panel h2 {
-  font-weight: 700;
+  font-weight: var(--k-weight-strong);
   font-size: var(--k-h3);
   margin: 0;
 }
@@ -370,7 +370,7 @@
 }
 .scanner-dialog h2 {
   font-size: var(--k-h3);
-  font-weight: 700;
+  font-weight: var(--k-weight-strong);
   margin: 0;
 }
 .scanner-metrics {
@@ -391,7 +391,7 @@
 .scanner-metrics dd {
   flex: none;
   margin: 0;
-  font-weight: 650;
+  font-weight: var(--k-weight-strong);
 }
 .scanner-checks {
   display: flex;

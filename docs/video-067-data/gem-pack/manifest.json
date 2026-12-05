@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "protocol": "Independent Simplified Chinese supplement to field067. Native-tempo continuous physical pack excerpts in original order, one fixed crop shared by both excerpts, no per-card crop. Camera helper letterboxes into 720×1280 without cropping any fronts. Unreadable/transition/no-card controls are kept in replay and excluded only from the denominator for positive presentations. Labels fixed independently of the recognition engine.",
+  "preprocessing": {
+    "target_width": 720,
+    "target_height": 1280,
+    "frames_per_second": 15,
+    "aspect_ratio": "contain and pad; original tempo; no per-card crop"
+  },
+  "clips": {
+    "zh-gem3-cake-pack-a": {
+      "source_url": "https://rutube.ru/video/6c2d23ea7af544e1477b0fdd141d1f9a/",
+      "source_title": "Cake открыл китайские бустеры Pokémon TCG — получится ли мега окуп?",
+      "source_author": "Cake (presenter), Ремонтные умения (Rutube uploader)",
+      "source_start_s": 541.85,
+      "source_end_s": 558.26,
+      "source_resolution": [
+        1280,
+        720
+      ],
+      "source_reuse": "Source was not part of earlier test manifests; first 720 s had previously been cached while scouting.",
+      "crop_xywh": [
+        260,
+        0,
+        620,
+        720
+      ],
+      "letterbox": {
+        "vertical_pad_each_side_px_approx": 222
+      },
+      "language": "zh-Hans",
+      "video": "media/zh-cake.mp4",
+      "media_sha256": "5f76f0219262e6b1ac28c3a4c6bad83710b47b0de5f5e3dd9e91cac6700c5550",
+      "notes": "Continuous physical four-card Gem Pack Vol. 3 stack, original tempo, sampled from public webcam recording. Fixed centered crop retains all fronts, hands, reflected glare and parts of the surroundings. Source has natural focus changes and overlapping faces. No artificial glare is added.",
+      "samples": [
+        {
+          "id": "zh-gem3-cake-pack-a-01",
+          "order": 1,
+          "language": "zh-Hans",
+          "start_s": 544.75,
+          "end_s": 548.77,
+          "expected_printing_id": "zh-hans/gem-pack-volume-3/0101",
+          "expected_painting_id": "clefable-7uy5",
+          "card_number": "0101/07",
+          "expected_name": "皮可西",
+          "expected_finish": "energy-symbol",
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/15431.html",
+          "catalog_reference_url": "https://www.cardtan.tw/catalog/CBB3C?lang=zh-CN",
+          "ground_truth": "Physical simplified Chinese name, identical illustration, set CBB3C, and distinguishing foil pattern matched to CardCorpus reference image; directly legible collector number on sharp frames where noted.",
+          "condition": "Large Psychic energy mark, finger briefly crosses the front."
+        },
+        {
+          "id": "zh-gem3-cake-pack-a-02",
+          "order": 2,
+          "language": "zh-Hans",
+          "start_s": 549.0,
+          "end_s": 550.87,
+          "expected_printing_id": "zh-hans/gem-pack-volume-3/1502",
+          "expected_painting_id": "ceruledge-10wk",
+          "card_number": "1502/07",
+          "expected_name": "苍炎刃鬼",
+          "expected_finish": "poke-ball",
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/15431.html",
+          "catalog_reference_url": "https://www.cardtan.tw/catalog/CBB3C?lang=zh-CN",
+          "ground_truth": "Physical simplified Chinese name, identical illustration, set CBB3C, and distinguishing foil pattern matched to CardCorpus reference image; directly legible collector number on sharp frames where noted.",
+          "condition": "Visible Poké Ball mark and 140 HP; quick turn."
+        },
+        {
+          "id": "zh-gem3-cake-pack-a-03",
+          "order": 3,
+          "language": "zh-Hans",
+          "start_s": 551.36,
+          "end_s": 553.19,
+          "expected_printing_id": "zh-hans/gem-pack-volume-3/0905",
+          "expected_painting_id": "mismagius-e3ic",
+          "card_number": "0905/07",
+          "expected_name": "梦妖魔",
+          "expected_finish": "master-ball",
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/15431.html",
+          "catalog_reference_url": "https://www.cardtan.tw/catalog/CBB3C?lang=zh-CN",
+          "ground_truth": "Physical simplified Chinese name, identical illustration, set CBB3C, and distinguishing foil pattern matched to CardCorpus reference image; directly legible collector number on sharp frames where noted.",
+          "condition": "Master Ball mark with M; partly covered during turn."
+        },
+        {
+          "id": "zh-gem3-cake-pack-a-04",
+          "order": 4,
+          "language": "zh-Hans",
+          "start_s": 553.42,
+          "end_s": 557.77,
+          "expected_printing_id": "zh-hans/gem-pack-volume-3/0904",
+          "expected_painting_id": "mismagius-e3ic",
+          "card_number": "0904/07",
+          "expected_name": "梦妖魔",
+          "expected_finish": "rotary",
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/15431.html",
+          "catalog_reference_url": "https://www.cardtan.tw/catalog/CBB3C?lang=zh-CN",
+          "ground_truth": "Physical simplified Chinese name, identical illustration, set CBB3C, and distinguishing foil pattern matched to CardCorpus reference image; directly legible collector number on sharp frames where noted.",
+          "condition": "Different physical copy, angular rotary foil with specular glare; variant verified against reference faces."
+        }
+      ],
+      "excluded_intervals": [
+        {
+          "start_s": 541.85,
+          "end_s": 544.75,
+          "kind": "unreadable",
+          "description": "First card moves toward lens and remains out of focus."
+        },
+        {
+          "start_s": 548.77,
+          "end_s": 549.0,
+          "kind": "unreadable",
+          "description": "Turn between two fronts."
+        },
+        {
+          "start_s": 550.87,
+          "end_s": 551.36,
+          "kind": "unreadable",
+          "description": "Turn between two fronts."
+        },
+        {
+          "start_s": 553.19,
+          "end_s": 553.42,
+          "kind": "unreadable",
+          "description": "Turn between two Mismagius copies."
+        },
+        {
+          "start_s": 557.77,
+          "end_s": 558.26,
+          "kind": "unreadable",
+          "description": "Hand moves final card below the camera."
+        }
+      ]
+    },
+    "zh-gem3-cake-pack-b": {
+      "source_url": "https://rutube.ru/video/6c2d23ea7af544e1477b0fdd141d1f9a/",
+      "source_title": "Cake открыл китайские бустеры Pokémon TCG — получится ли мега окуп?",
+      "source_author": "Cake (presenter), Ремонтные умения (Rutube uploader)",
+      "source_start_s": 632.85,
+      "source_end_s": 654.0,
+      "source_resolution": [
+        1280,
+        720
+      ],
+      "source_reuse": "Source was not part of earlier test manifests; first 720 s had previously been cached while scouting.",
+      "crop_xywh": [
+        260,
+        0,
+        620,
+        720
+      ],
+      "letterbox": {
+        "vertical_pad_each_side_px_approx": 222
+      },
+      "language": "zh-Hans",
+      "video": "media/zh-cake.mp4",
+      "media_sha256": "5f76f0219262e6b1ac28c3a4c6bad83710b47b0de5f5e3dd9e91cac6700c5550",
+      "notes": "Continuous physical four-card Gem Pack Vol. 3 stack, original tempo, sampled from public webcam recording. Fixed centered crop retains all fronts, hands, reflected glare and parts of the surroundings. Source has natural focus changes and overlapping faces. No artificial glare is added.",
+      "samples": [
+        {
+          "id": "zh-gem3-cake-pack-b-01",
+          "order": 1,
+          "language": "zh-Hans",
+          "start_s": 635.65,
+          "end_s": 641.24,
+          "expected_printing_id": "zh-hans/gem-pack-volume-3/1602",
+          "expected_painting_id": "greavard-k9kl",
+          "card_number": "1602/07",
+          "expected_name": "墓仔狗",
+          "expected_finish": "poke-ball",
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/15431.html",
+          "catalog_reference_url": "https://www.cardtan.tw/catalog/CBB3C?lang=zh-CN",
+          "ground_truth": "Physical simplified Chinese name, identical illustration, set CBB3C, and distinguishing foil pattern matched to CardCorpus reference image; directly legible collector number on sharp frames where noted.",
+          "condition": "Poké Ball foil; shifting glare and 70 HP."
+        },
+        {
+          "id": "zh-gem3-cake-pack-b-02",
+          "order": 2,
+          "language": "zh-Hans",
+          "start_s": 641.52,
+          "end_s": 644.23,
+          "expected_printing_id": "zh-hans/gem-pack-volume-3/1101",
+          "expected_painting_id": "chandelure-hf1o",
+          "card_number": "1101/07",
+          "expected_name": "水晶灯火灵",
+          "expected_finish": "energy-symbol",
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/15431.html",
+          "catalog_reference_url": "https://www.cardtan.tw/catalog/CBB3C?lang=zh-CN",
+          "ground_truth": "Physical simplified Chinese name, identical illustration, set CBB3C, and distinguishing foil pattern matched to CardCorpus reference image; directly legible collector number on sharp frames where noted.",
+          "condition": "Large Fire energy mark and 150 HP."
+        },
+        {
+          "id": "zh-gem3-cake-pack-b-03",
+          "order": 3,
+          "language": "zh-Hans",
+          "start_s": 644.61,
+          "end_s": 650.61,
+          "expected_printing_id": "zh-hans/gem-pack-volume-3/0303",
+          "expected_painting_id": "gengar-1772",
+          "card_number": "0303/07",
+          "expected_name": "耿鬼",
+          "expected_finish": "stars",
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/15431.html",
+          "catalog_reference_url": "https://www.cardtan.tw/catalog/CBB3C?lang=zh-CN",
+          "ground_truth": "Physical simplified Chinese name, identical illustration, set CBB3C, and distinguishing foil pattern matched to CardCorpus reference image; directly legible collector number on sharp frames where noted.",
+          "condition": "Stars; 0303/07 is legible on a sharp frame around 646.3 s."
+        },
+        {
+          "id": "zh-gem3-cake-pack-b-04",
+          "order": 4,
+          "language": "zh-Hans",
+          "start_s": 650.97,
+          "end_s": 653.43,
+          "expected_printing_id": "zh-hans/gem-pack-volume-3/0405",
+          "expected_painting_id": "cubone-wwvo",
+          "card_number": "0405/07",
+          "expected_name": "卡拉卡拉",
+          "expected_finish": "master-ball",
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/15431.html",
+          "catalog_reference_url": "https://www.cardtan.tw/catalog/CBB3C?lang=zh-CN",
+          "ground_truth": "Physical simplified Chinese name, identical illustration, set CBB3C, and distinguishing foil pattern matched to CardCorpus reference image; directly legible collector number on sharp frames where noted.",
+          "condition": "Master Ball foil; previous Gengar remains behind this face on the left."
+        }
+      ],
+      "excluded_intervals": [
+        {
+          "start_s": 632.85,
+          "end_s": 635.65,
+          "kind": "unreadable",
+          "description": "First card enters with lens hunting focus and hand coverage."
+        },
+        {
+          "start_s": 641.24,
+          "end_s": 641.52,
+          "kind": "unreadable",
+          "description": "Physical flip."
+        },
+        {
+          "start_s": 644.23,
+          "end_s": 644.61,
+          "kind": "unreadable",
+          "description": "Unsteady physical flip and blur."
+        },
+        {
+          "start_s": 650.61,
+          "end_s": 650.97,
+          "kind": "unreadable",
+          "description": "Gengar moves upward; two fronts briefly overlap."
+        },
+        {
+          "start_s": 653.43,
+          "end_s": 653.72,
+          "kind": "unreadable",
+          "description": "End of hand-held stack as cards drop out of frame."
+        },
+        {
+          "start_s": 653.72,
+          "end_s": 654.0,
+          "kind": "no_card",
+          "description": "Presenter remains in view; no readable physical fronts."
+        }
+      ]
+    }
+  }
+}

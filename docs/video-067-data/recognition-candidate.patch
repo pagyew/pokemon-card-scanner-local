@@ -1,0 +1,348 @@
+diff --git a/lib/recognition/index.mjs b/lib/recognition/index.mjs
+index 629230a..48db231 100644
+--- a/lib/recognition/index.mjs
++++ b/lib/recognition/index.mjs
+@@ -411,6 +411,50 @@ class ScannerRuntime {
+           detected.confidence,
+         );
+         if (resolved) return resolved;
++        // A noisy denominator can be settled by a literal occurrence of the
++        // complete number, independently read localized title and a verified
++        // unique print. The normal number and art checks still run first.
++        if (
++          observed &&
++          CORE_LANGUAGES.includes(observed) &&
++          (!selected || selected === observed) &&
++          (result.status === "art" || result.status === "ambiguous") &&
++          read.footer &&
++          anchor?.painting_id &&
++          anchor.similarity >= MIN_SIMILARITY &&
++          all.every(
++            (row) =>
++              row.painting_id === anchor.painting_id ||
++              anchor.similarity - row.similarity >= ART_MARGIN,
++          )
++        ) {
++          const local = this.catalog.siblings(anchor.painting_id, observed, 2);
++          const direct =
++            local.length === 1 &&
++            all.find(
++              (candidate) =>
++                candidate.printing_id === local[0].printing_id &&
++                (!setId || candidate.set_id === setId) &&
++                anchor.similarity - candidate.similarity < ART_MARGIN &&
++                candidate.similarity >= MIN_SIMILARITY,
++            );
++          if (
++            direct &&
++            (await text.printedFooter(
++              upright,
++              direct,
++              read,
++              this.catalog.textGroup(anchor.painting_id),
++            ))
++          )
++            return answer(
++              "exact",
++              combine(
++                direct,
++                candidates.filter((row) => row.language === observed),
++              ),
++            );
++        }
+         if (result.status === "unknown") {
+           const identified = await headerEvidence(
+             this,
+diff --git a/lib/recognition/pixels.mjs b/lib/recognition/pixels.mjs
+index 800afdb..596f740 100644
+--- a/lib/recognition/pixels.mjs
++++ b/lib/recognition/pixels.mjs
+@@ -65,6 +65,30 @@ export function resize(
+   const [left, top, right, bottom] = box;
+   const channels = source.channels;
+   const data = new Uint8Array(width * height * channels);
++  const regionWidth = right - left;
++  const regionHeight = bottom - top;
++  if (
++    regionWidth === width &&
++    regionHeight === height &&
++    Number.isInteger(left) &&
++    Number.isInteger(top) &&
++    left >= 0 &&
++    top >= 0 &&
++    right <= source.width &&
++    bottom <= source.height
++  ) {
++    // Detector-sized frames and OCR crops already on the pixel grid need only a copy.
++    if (left === 0 && width === source.width) {
++      data.set(source.data.subarray(top * width * channels, bottom * width * channels));
++    } else {
++      const rowBytes = width * channels;
++      for (let y = 0; y < height; y++) {
++        const start = ((y + top) * source.width + left) * channels;
++        data.set(source.data.subarray(start, start + rowBytes), y * rowBytes);
++      }
++    }
++    return { data, width, height, channels };
++  }
+   for (let y = 0; y < height; y++) {
+     const sy = top + ((y + 0.5) * (bottom - top)) / height - 0.5;
+     for (let x = 0; x < width; x++) {
+diff --git a/lib/recognition/readers.mjs b/lib/recognition/readers.mjs
+index 0766dbb..f3a2d94 100644
+--- a/lib/recognition/readers.mjs
++++ b/lib/recognition/readers.mjs
+@@ -229,6 +229,26 @@ function count(votes, key) {
+ }
+ const byCount = (votes) => [...votes].sort((a, b) => b[1] - a[1]);
+ 
++export function footerNumber(cornerVotes) {
++  const readings = [];
++  for (const votes of Object.values(cornerVotes)) {
++    const prefixes = new Map();
++    const literal = new Map();
++    for (const [number, occurrences] of votes) {
++      if (!CTC_NUMBER.test(number)) continue;
++      const [prefix, denominator] = number.split("/");
++      if (Number(prefix) === 0 || Number(denominator) === 0) continue;
++      prefixes.set(prefix, (prefixes.get(prefix) ?? 0) + occurrences);
++      literal.set(number, occurrences);
++    }
++    const [best, runnerUp] = byCount(prefixes);
++    if (best?.[1] >= 10 && best[1] >= 2 * (runnerUp?.[1] ?? 0))
++      readings.push({ prefix: best[0], literal });
++  }
++  // Two printed-looking regions cannot independently identify the footer.
++  return readings.length === 1 ? readings[0] : null;
++}
++
+ export async function readNumber(session, upright, settings) {
+   const card = gray(upright);
+   const positions = numberStrips(card, settings);
+@@ -259,6 +279,7 @@ export async function readNumber(session, upright, settings) {
+   return {
+     general: best ? { value: best[0], votes: best[1] } : null,
+     corner: winners.length && new Set(winners).size === 1 ? winners[0] : null,
++    footer: footerNumber(cornerVotes),
+   };
+ }
+ 
+diff --git a/lib/recognition/text.mjs b/lib/recognition/text.mjs
+index 52a3d63..11ece06 100644
+--- a/lib/recognition/text.mjs
++++ b/lib/recognition/text.mjs
+@@ -177,6 +177,30 @@ export function localeFromPrintedText(rows, expected, titles, lines) {
+   return sameWording ? null : target.language;
+ }
+ 
++export function supportsPrintedFooter(target, number, numbers, rows) {
++  const footer = numbers.footer;
++  if (
++    !footer ||
++    !/^\d{1,3}\/\d{1,3}$/u.test(number) ||
++    number.split("/")[0] !== footer.prefix ||
++    (numbers.corner && numbers.corner.split("/")[0] !== footer.prefix) ||
++    (footer.literal.get(number) ?? 0) < 5
++  )
++    return false;
++  const local = rows.filter((row) => row.language === target.language);
++  const title = key(target.name);
++  // A shared/truncated/localization-unknown title cannot distinguish printings.
++  return (
++    local.length === 1 &&
++    local[0].printing_id === target.printing_id &&
++    key(local[0].title) === title &&
++    rows.every(
++      (row) =>
++        row.printing_id === target.printing_id || (key(row.title) && key(row.title) !== title),
++    )
++  );
++}
++
+ function components(mask, width, height) {
+   const visited = new Uint8Array(mask.length);
+   const todo = new Int32Array(mask.length);
+@@ -323,6 +347,13 @@ export class PrintedText {
+     return localeFromPrintedText(rows, target, titles, await this.bodyLines(upright));
+   }
+ 
++  async printedFooter(card, target, numbers, rows) {
++    const number = normalizeNumber(target.number);
++    if (!supportsPrintedFooter(target, number, numbers, rows)) return false;
++    const titles = await this.lines(card, INSET_TITLES);
++    return key(consensusTitle(titles)) === key(target.name) && localizedTitle(titles, target);
++  }
++
+   async resolve(card, decision, candidates, language, selected, read, detectorConfidence) {
+     if (
+       !["no_confident_match", "printing_unconfirmed", "check_language", "choose_printing"].includes(
+diff --git a/tests/printed-footer.test.mjs b/tests/printed-footer.test.mjs
+new file mode 100644
+--- /dev/null
++++ b/tests/printed-footer.test.mjs
+@@ -0,0 +1,130 @@
++import assert from "node:assert/strict";
++import { test } from "node:test";
++import { footerNumber } from "../lib/recognition/readers.mjs";
++import { PrintedText, supportsPrintedFooter } from "../lib/recognition/text.mjs";
++
++const articuno = {
++  printing_id: "japanese/incandescent-arcana/024",
++  language: "ja",
++  name: "フリーザー",
++  number: "024/068",
++};
++const xerneas = {
++  printing_id: "zh-hans/30th-celebration/063",
++  language: "zh-Hans",
++  name: "哲尔尼亚斯",
++  number: "063/103",
++};
++const print = (printing_id, language, title) => ({ printing_id, language, title });
++const reference = (target) => print(target.printing_id, target.language, target.name);
++const articunoPrints = [
++  reference(articuno),
++  print("english/silver-tempest/036", "en", "Articuno"),
++  print("zh-hant/incandescent-arcana/024", "zh-Hant", "急凍鳥"),
++];
++const xerneasPrints = [
++  reference(xerneas),
++  print("japanese/30th-celebration/063", "ja", "ゼルネアス"),
++  print("zh-hant/30th-celebration/063", "zh-Hant", "哲爾尼亞斯"),
++  print("english/30th-celebration/076", "en", "Xerneas"),
++];
++const articunoVotes = [
++  ["24/68", 12],
++  ["24/63", 9],
++  ["24/64", 5],
++  ["28/63", 3],
++];
++const xerneasVotes = [
++  ["63/102", 12],
++  ["63/122", 5],
++  ["63/103", 5],
++  ["53/102", 4],
++];
++const numberFrom = (left, right = [], corner = null) => ({
++  corner,
++  footer: footerNumber({ left: new Map(left), right: new Map(right) }),
++});
++const read = (text, confidence = 0.99, minConfidence = 0.97) => ({
++  text,
++  confidence,
++  minConfidence,
++});
++function textWith(readings) {
++  const text = new PrintedText({}, {}, []);
++  text.lines = async () => readings;
++  return text;
++}
++
++test("recovers a consistently read numerator from one footer region", () => {
++  assert.deepEqual(numberFrom(articunoVotes, [["6/164", 1]]).footer, {
++    prefix: "24",
++    literal: new Map(articunoVotes),
++  });
++});
++
++test("abstains when digits conflict or more than one region looks like the footer", () => {
++  assert.equal(
++    numberFrom([
++      ["63/103", 12],
++      ["64/103", 9],
++    ]).footer,
++    null,
++  );
++  assert.equal(numberFrom(xerneasVotes, [["24/68", 12]]).footer, null);
++  assert.equal(
++    numberFrom([
++      ["24/68", 5],
++      ["24/63", 4],
++      ["24/sv-p", 15],
++      ["24/0", 15],
++    ]).footer,
++    null,
++  );
++});
++
++test("confirms Articuno and Xerneas when their complete numbers and localized titles are read", async () => {
++  for (const [target, number, votes, prints, corner] of [
++    [articuno, "24/68", articunoVotes, articunoPrints, null],
++    [xerneas, "63/103", xerneasVotes, xerneasPrints, "63/102"],
++  ]) {
++    const numbers = numberFrom(votes, [], corner);
++    assert.equal(supportsPrintedFooter(target, number, numbers, prints), true);
++    const reader = textWith([read(target.name, 0.88, 0.74), read(target.name)]);
++    assert.equal(await reader.printedFooter({}, target, numbers, prints), true);
++  }
++});
++
++test("does not infer an unread denominator or ignore a conflicting observed numerator", () => {
++  const weak = numberFrom([
++    ["63/102", 18],
++    ["63/103", 4],
++  ]);
++  assert.equal(supportsPrintedFooter(xerneas, "63/103", weak, xerneasPrints), false);
++  const conflicting = numberFrom(xerneasVotes, [], "29/103");
++  assert.equal(supportsPrintedFooter(xerneas, "63/103", conflicting, xerneasPrints), false);
++});
++
++test("rejects same-language reprints, shared localized titles, and missing worldwide titles", () => {
++  const numbers = numberFrom(xerneasVotes);
++  for (const competitor of [
++    print("zh-hans/another-set/063", "zh-Hans", "哲尔尼亚斯"),
++    print("zh-hant/another-set/063", "zh-Hant", "哲 尔尼亚斯"),
++    print("korean/30th-celebration/063", "ko", null),
++  ]) {
++    assert.equal(
++      supportsPrintedFooter(xerneas, "63/103", numbers, [...xerneasPrints, competitor]),
++      false,
++    );
++  }
++});
++
++test("borrowed English, a truncated title, and one isolated title do not confirm a localized printing", async () => {
++  const numbers = numberFrom(xerneasVotes);
++  for (const titles of [
++    [read("Xerneas"), read("Xerneas")],
++    [read("哲尔尼"), read("哲尔尼")],
++    [read("哲尔尼亚斯")],
++  ]) {
++    assert.equal(await textWith(titles).printedFooter({}, xerneas, numbers, xerneasPrints), false);
++  }
++});
+diff --git a/tests/pixel-resize.test.mjs b/tests/pixel-resize.test.mjs
+new file mode 100644
+--- /dev/null
++++ b/tests/pixel-resize.test.mjs
+@@ -0,0 +1,30 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { resize } from "../lib/recognition/pixels.mjs";
++
++test("pixel-aligned RGB crops preserve each row and never alias a decoded Buffer", () => {
++  const source = {
++    width: 3,
++    height: 3,
++    channels: 3,
++    data: Buffer.from(Array.from({ length: 27 }, (_, n) => n)),
++  };
++  for (const [box, width, height, bytes] of [
++    [[0, 0, 3, 3], 3, 3, [...source.data]],
++    [[0, 1, 3, 3], 3, 2, [...source.data.subarray(9)]],
++    [[1, 1, 3, 3], 2, 2, [12, 13, 14, 15, 16, 17, 21, 22, 23, 24, 25, 26]],
++    [[2, 2, 3, 3], 1, 1, [24, 25, 26]],
++  ]) {
++    const output = resize(source, width, height, box);
++    assert.deepEqual([...output.data], bytes);
++    output.data.fill(255);
++    assert.equal(source.data.includes(255), false);
++  }
++});
++
++test("fractional and out-of-image strips retain the scanner's interpolation and padding", () => {
++  const src = { width: 3, height: 1, channels: 1, data: Uint8Array.of(10, 30, 50) };
++  assert.deepEqual([...resize(src, 2, 1, [0.5, 0, 2.5, 1]).data], [20, 40]);
++  assert.deepEqual([...resize(src, 3, 1, [-1, 0, 2, 1]).data], [0, 10, 30]);
++  assert.deepEqual([...resize(src, 3, 1, [-1, 0, 2, 1], true).data], [10, 10, 30]);
++});

@@ -73,6 +73,54 @@ async function checkBinderSpread(page, zoomed) {
   }
 }
 
+async function checkAlbumValidation(page) {
+  const form = page.locator(".binder-editor");
+  const sheets = form.getByLabel("Число листов");
+  const rows = form.getByLabel("Ряды");
+  const preview = form.getByRole("button", { name: "Открыть предпросмотр" });
+  const summary = form.locator(".binder-format-summary");
+  const bounds = await preview.boundingBox();
+  const getError = async (field) => {
+    const id = await field.getAttribute("aria-describedby");
+    assert.ok(id, "The invalid field refers to its description");
+    return form.locator(`[id="${id}"]`);
+  };
+
+  await sheets.fill("999");
+  assert.equal(await sheets.getAttribute("aria-invalid"), null);
+  assert.equal(await summary.locator("strong").count(), 0);
+  await summary.getByText("Вместимость пока не рассчитана").waitFor();
+  await sheets.press("Tab");
+  assert.equal(await sheets.getAttribute("aria-invalid"), "true");
+  assert.match(await (await getError(sheets)).textContent(), /от 1 до 200/);
+
+  await rows.fill("0");
+  await rows.press("Enter");
+  await page.waitForFunction(() => document.activeElement?.matches('input[name="sheet_count"]'));
+  assert.equal(await rows.getAttribute("aria-invalid"), "true");
+  assert.match(await (await getError(rows)).textContent(), /от 1 до 10/);
+  assert.equal(await sheets.inputValue(), "999");
+  assert.equal(await rows.inputValue(), "0");
+  assert.equal(await summary.locator(".binder-format-sheet").count(), 0);
+  assert.equal(await preview.isEnabled(), true);
+  const invalidBounds = await preview.boundingBox();
+  assert.equal(invalidBounds.width, bounds.width, "Validation preserves the action width");
+  assert.equal(invalidBounds.height, bounds.height, "Validation preserves the action height");
+
+  await sheets.fill("20");
+  await rows.fill("1.5");
+  assert.equal(await rows.inputValue(), "1.5");
+  assert.equal(await rows.getAttribute("aria-invalid"), "true");
+  await rows.fill("3");
+  assert.equal(await rows.getAttribute("aria-invalid"), null);
+  assert.equal(await sheets.getAttribute("aria-invalid"), null);
+  await rows.press("ArrowUp");
+  assert.equal(await rows.inputValue(), "4");
+  await rows.press("ArrowDown");
+  assert.equal(await rows.inputValue(), "3");
+  await summary.getByText("480", { exact: true }).waitFor();
+}
+
 async function checkWorkspaceExamples(page) {
   const writes = [];
   const observe = (request) => {
@@ -96,9 +144,26 @@ async function checkWorkspaceExamples(page) {
     await page.locator(".theme-group > summary").filter({ hasText: "Легендарная пара" }).waitFor();
     await page.getByRole("tab", { name: "Альбом", exact: true }).click();
     await page.getByRole("button", { name: "Настройка размеров" }).click();
+    const formatBounds = () =>
+      page
+        .getByRole("group", { name: "Готовые форматы страницы" })
+        .getByRole("button")
+        .evaluateAll((buttons) =>
+          buttons.map((b) => {
+            const { x, y, width } = b.getBoundingClientRect();
+            return [x + scrollX, y + scrollY, width];
+          }),
+        );
+    const previousBounds = await formatBounds();
     await page.getByRole("button", { name: "Формат 3 × 4" }).click();
+    assert.deepEqual(
+      await formatBounds(),
+      previousBounds,
+      "Preset buttons stay in place when selected",
+    );
     assert.equal(await page.locator("[name=cols]").inputValue(), "4");
     assert.equal(await page.locator("[name=rows]").inputValue(), "3");
+    await checkAlbumValidation(page);
     await page.getByRole("button", { name: "Открыть предпросмотр" }).click();
     await page.getByRole("heading", { name: "Предпросмотр", exact: true }).waitFor();
     await page.getByRole("button", { name: "Следующие страницы", exact: true }).click();
@@ -189,6 +254,35 @@ async function checkPicker(page, dialog) {
   const enlargement = dialog.getByRole("region", { name: "Pikachu 1", exact: true });
   await enlargement.waitFor();
   assert.equal(await page.locator("dialog[open]").count(), 1);
+  const compare = enlargement.getByRole("button", { name: "Сравнить выпуски" });
+  await compare.click();
+  const pair = dialog.getByRole("region", { name: "Сравнение выпусков", exact: true });
+  await pair.waitFor();
+  assert.equal(await pair.locator(".print-specimen img").count(), 2);
+  assert.equal(
+    await pair
+      .locator(".print-specimen")
+      .first()
+      .getByRole("button", { name: /Выбрать Pikachu 1 / })
+      .count(),
+    1,
+  );
+  await pair.getByRole("combobox").selectOption(pickerCards[4].printing_id);
+  await pair
+    .locator(".print-specimen")
+    .nth(1)
+    .getByRole("button", { name: /Выбрать Pikachu 5 / })
+    .waitFor();
+  const dimensions = await pair.locator(".print-specimen").evaluateAll((nodes) =>
+    nodes.map((n) => {
+      const { x, y, right } = n.getBoundingClientRect();
+      return { x, y, right, view: document.documentElement.clientWidth };
+    }),
+  );
+  assert.ok(dimensions.every((b) => b.x >= 0 && b.right <= b.view));
+  if (dimensions[0].view >= 390) assert.equal(dimensions[0].y, dimensions[1].y);
+  await page.keyboard.press("Escape");
+  assert.equal(await compare.evaluate((node) => node === document.activeElement), true);
   await enlargement.getByRole("button", { name: "Следующий выпуск" }).click();
   const next = dialog.getByRole("region", { name: "Pikachu 2", exact: true });
   await next.getByText("2 из 9").waitFor();

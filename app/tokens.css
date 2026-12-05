@@ -21,7 +21,10 @@
   --k-primary: #23523f;
   --k-primary-hover: #173c2c;
   --k-action-height: 2.75rem;
-  --k-tracking: 0.012em;
+  --k-tracking: 0.015em;
+  --k-weight-label: 500;
+  --k-weight-heading: 560;
+  --k-weight-strong: 600;
   --k-success: #275d44;
   --k-error: #9b362c;
   --k-font:

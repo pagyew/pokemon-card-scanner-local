@@ -106,7 +106,7 @@
   background: var(--k-paper);
   color: var(--k-ink);
   font-size: var(--k-caption, 0.75rem);
-  font-weight: 650;
+  font-weight: var(--k-weight-strong);
   box-shadow: 0 1px 5px #0002;
 }
 .card-description {

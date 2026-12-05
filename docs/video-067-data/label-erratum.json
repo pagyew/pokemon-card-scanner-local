@@ -1,0 +1,32 @@
+{
+  "frozen_manifest_sha256": "22dd036fe6489c8678a5f4cbb36fc8b5286b2cc793a2e5500324da53f97bb69b",
+  "sample_id": "zh-black-bolt-later-08",
+  "source_sha256": "b704776df8e638d3ae987d30a2d4c4b8fdbcc05856d7421ae8e8792df5c54122",
+  "source_url": "https://www.hkkcs.com/en/v/VID-20261126-01",
+  "original": {
+    "printing_id": "zh-hans/black-bolt/005",
+    "painting_id": "simisage-dpo5",
+    "name": "花椰猿",
+    "window_s": [
+      57.79,
+      58.31
+    ]
+  },
+  "physical": {
+    "printing_id": "zh-hans/black-bolt/004",
+    "painting_id": "pansage-8bbe",
+    "name": "花椰猴",
+    "visible_number": "004/086",
+    "submitted_camera_source_s": 57.937815,
+    "submitted_sha256": "54d1afcefaf0c83f34a592afaf0dd0a38861208e48edbc528f2050fb6542ab5b",
+    "source_frame_sha256": {
+      "57.79.jpg": "79fde22315e6b4d6cbd84c2e01a471b375e7c2773d5b2a1b5acdd727af30f18f",
+      "57.94.jpg": "7697e5e71ae3843665915a691664eb58c33cc9ac97424ae6e35b76b5d303e171",
+      "58.10.jpg": "1f691fc7fca44676192f1cf3b222e984c59a2e6cf1714a3fa986795464b86b79",
+      "58.26.jpg": "4a2f68568c22e744e9037134879a9f7103c1b55045e2fe083f44bcb5caf94bf1",
+      "58.30.jpg": "1dbf52c02e9a03e49a092adc184362aacd70830f00ccacbd8f39a1bd2dff8566"
+    },
+    "independent_source_review": "Same Pansage 004 at 57.780–58.155; the outgoing Pansage is partial at 58.230 and Professor’s Research dominates by 58.305. No Simisage physical presentation."
+  },
+  "scoring_note": "Frozen labels, windows and strict timings were left byte-for-byte unchanged. The separate physical audit replaces identity for this single observation, no time windows are widened."
+}

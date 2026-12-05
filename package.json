@@ -1,6 +1,6 @@
 {
   "name": "pokemon-card-scanner-local",
-  "version": "0.6.6",
+  "version": "0.6.7",
   "private": true,
   "description": "Локальный сканер Pokémon TCG, коллекция по иллюстрациям и планировщик физических альбомов.",
   "type": "module",

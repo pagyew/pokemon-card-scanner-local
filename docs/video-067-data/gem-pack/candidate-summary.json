@@ -1,0 +1,139 @@
+{
+  "manifest_sha256": "e13d9562b5ed7fab3ded4f62e06f80cda99d211a0494a08d6776a637521a33f3",
+  "finished_clips": 2,
+  "total_clips": 2,
+  "total": {
+    "presentations": 8,
+    "unique_printings": 8,
+    "strict": {
+      "art_only": 3,
+      "no_add": 4,
+      "exact": 1
+    },
+    "reviewed": {
+      "art_only": 4,
+      "no_add": 3,
+      "exact": 1
+    },
+    "windows_without_request": 0,
+    "sqlite_writes": 5,
+    "wrong_writes": 0,
+    "unassigned_writes": 0,
+    "visually_verified_outside_manifest": 0,
+    "background_writes": 0,
+    "late_mutations": 0,
+    "strict_wrong_writes": 0,
+    "strict_duplicates_in_windows": 0,
+    "reviewed_duplicates_in_windows": 0,
+    "strict_exact_save_ms": {
+      "n": 1,
+      "p50": 2319,
+      "p95": 2319
+    },
+    "http_in_window_ms": {
+      "n": 31,
+      "p50": 1064,
+      "p95": 1449
+    }
+  },
+  "languages": {
+    "zh-Hans": {
+      "presentations": 8,
+      "unique_printings": 8,
+      "strict": {
+        "art_only": 3,
+        "no_add": 4,
+        "exact": 1
+      },
+      "reviewed": {
+        "art_only": 4,
+        "no_add": 3,
+        "exact": 1
+      },
+      "windows_without_request": 0,
+      "sqlite_writes": 5,
+      "wrong_writes": 0,
+      "unassigned_writes": 0,
+      "visually_verified_outside_manifest": 0,
+      "background_writes": 0,
+      "late_mutations": 0,
+      "strict_wrong_writes": 0,
+      "strict_duplicates_in_windows": 0,
+      "reviewed_duplicates_in_windows": 0,
+      "strict_exact_save_ms": {
+        "n": 1,
+        "p50": 2319,
+        "p95": 2319
+      },
+      "http_in_window_ms": {
+        "n": 31,
+        "p50": 1064,
+        "p95": 1449
+      }
+    }
+  },
+  "clips": {
+    "zh-gem3-cake-pack-a": {
+      "presentations": 4,
+      "unique_printings": 4,
+      "strict": {
+        "art_only": 2,
+        "no_add": 2
+      },
+      "reviewed": {
+        "art_only": 2,
+        "no_add": 2
+      },
+      "windows_without_request": 0,
+      "sqlite_writes": 2,
+      "wrong_writes": 0,
+      "unassigned_writes": 0,
+      "visually_verified_outside_manifest": 0,
+      "background_writes": 0,
+      "late_mutations": 0,
+      "strict_wrong_writes": 0,
+      "strict_duplicates_in_windows": 0,
+      "reviewed_duplicates_in_windows": 0,
+      "strict_exact_save_ms": null,
+      "http_in_window_ms": {
+        "n": 16,
+        "p50": 949.5,
+        "p95": 1449
+      }
+    },
+    "zh-gem3-cake-pack-b": {
+      "presentations": 4,
+      "unique_printings": 4,
+      "strict": {
+        "no_add": 2,
+        "art_only": 1,
+        "exact": 1
+      },
+      "reviewed": {
+        "art_only": 2,
+        "exact": 1,
+        "no_add": 1
+      },
+      "windows_without_request": 0,
+      "sqlite_writes": 3,
+      "wrong_writes": 0,
+      "unassigned_writes": 0,
+      "visually_verified_outside_manifest": 0,
+      "background_writes": 0,
+      "late_mutations": 0,
+      "strict_wrong_writes": 0,
+      "strict_duplicates_in_windows": 0,
+      "reviewed_duplicates_in_windows": 0,
+      "strict_exact_save_ms": {
+        "n": 1,
+        "p50": 2319,
+        "p95": 2319
+      },
+      "http_in_window_ms": {
+        "n": 15,
+        "p50": 1170,
+        "p95": 1727
+      }
+    }
+  }
+}

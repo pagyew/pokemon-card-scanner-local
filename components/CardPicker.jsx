@@ -105,6 +105,63 @@ export function ChoiceCard({ card, onPick, detail, selected, disabled }) {
   );
 }
 
+export function ComparePrintings({ original, other, alternatives, onChange, onPick, disabled }) {
+  const sharedCredit =
+    original.illustrator && original.illustrator === other.illustrator
+      ? original.illustrator
+      : null;
+  return (
+    <div className="print-comparison">
+      {alternatives.length > 1 && (
+        <label className="field">
+          <span className="label">С чем сравнить</span>
+          <span className="select is-fullwidth">
+            <select value={other.printing_id} onChange={(event) => onChange(event.target.value)}>
+              {alternatives.map((card) => (
+                <option key={card.printing_id} value={card.printing_id}>
+                  {[card.name, card.number, langName(card.language), card.set_name || card.set_code]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </option>
+              ))}
+            </select>
+          </span>
+        </label>
+      )}
+      <div className="print-comparison-pair">
+        {[original, other].map((card) => (
+          <section
+            className="print-specimen"
+            key={card.printing_id}
+            aria-label={[card.name, card.number, langName(card.language)]
+              .filter(Boolean)
+              .join(" · ")}
+          >
+            <CardThumb card={card} large />
+            <CardDescription card={card} showArtist={!sharedCredit} />
+            <Button
+              disabled={disabled}
+              onClick={() => onPick(card)}
+              aria-label={[
+                "Выбрать",
+                card.name,
+                card.number,
+                langName(card.language),
+                card.set_name || card.set_code,
+              ]
+                .filter(Boolean)
+                .join(" ")}
+            >
+              Выбрать
+            </Button>
+          </section>
+        ))}
+      </div>
+      {sharedCredit && <p className="print-comparison-credit">Худ. {sharedCredit}</p>}
+    </div>
+  );
+}
+
 function focusChoice(event) {
   const { key, target, currentTarget: list } = event;
   if (
@@ -171,6 +228,8 @@ export function CardPicker({
   const [filter, setFilter] = useState("");
   const [localOnly, setLocalOnly] = useState(false);
   const [preview, setPreview] = useState(null);
+  const [comparisonId, setComparisonId] = useState(null);
+  const comparisonToggle = useRef(null);
   const returnToGallery = useRef(null);
   const previewRef = useRef(null);
   const previewHeading = useRef(null);
@@ -260,16 +319,28 @@ export function CardPicker({
         return;
       event.preventDefault();
       event.stopPropagation();
-      setPreview(null);
+      if (comparisonId) {
+        setComparisonId(null);
+        comparisonToggle.current?.focus({ preventScroll: true });
+      } else {
+        setPreview(null);
+      }
     }
     // The parent dialog also captures Escape, so handle this inner view before React's document listener.
     window.addEventListener("keydown", closeByKeyboard, true);
     return () => window.removeEventListener("keydown", closeByKeyboard, true);
-  }, [viewing]);
+  }, [viewing, comparisonId]);
+
+  function selectPreview(card) {
+    setPreview(null);
+    setComparisonId(null);
+    onPick(card);
+  }
 
   function openPreview(trigger, card) {
     const scroller = trigger.closest(".modal-card-body") || document.scrollingElement;
     returnToGallery.current = { trigger, scroller, position: scroller.scrollTop };
+    setComparisonId(null);
     setPreview(card);
   }
 
@@ -285,6 +356,8 @@ export function CardPicker({
   const previewIndex = preview
     ? results.findIndex((card) => card.printing_id === preview.printing_id)
     : -1;
+  const alternatives = preview ? results.filter((c) => c.printing_id !== preview.printing_id) : [];
+  const comparison = comparisonId && alternatives.find((c) => c.printing_id === comparisonId);
   const status = !canSearch
     ? ""
     : current?.error ||
@@ -397,7 +470,20 @@ export function CardPicker({
             <Button onClick={() => setPreview(null)}>
               <ChevronLeft size={18} aria-hidden />К результатам
             </Button>
-            {previewIndex !== -1 && results.length > 1 && (
+            {!!alternatives.length && (
+              <Button
+                ref={comparisonToggle}
+                aria-pressed={Boolean(comparison)}
+                onClick={() =>
+                  setComparisonId(
+                    comparison ? null : (results[previewIndex + 1] || alternatives[0]).printing_id,
+                  )
+                }
+              >
+                Сравнить выпуски
+              </Button>
+            )}
+            {!comparison && previewIndex !== -1 && results.length > 1 && (
               <div className="card-preview-navigation" role="group" aria-label="Просмотр выпусков">
                 <IconButton
                   label="Предыдущий выпуск"
@@ -419,23 +505,49 @@ export function CardPicker({
               </div>
             )}
           </div>
-          <div className="card-preview-details">
-            <div className="card-preview-meta" aria-live="polite">
+          {comparison ? (
+            <>
               <h3 id={previewTitleId} ref={previewHeading} tabIndex={-1}>
-                {preview.name}
+                Сравнение выпусков
               </h3>
-              <p>
-                {[preview.number, langName(preview.language), preview.set_name || preview.set_code]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </p>
-              {preview.illustrator && <p>Худ. {preview.illustrator}</p>}
-            </div>
-            <Button variant="primary" disabled={disabled} onClick={() => onPick(preview)}>
-              Выбрать карту
-            </Button>
-          </div>
-          <CardThumb card={preview} large />
+              <ComparePrintings
+                original={preview}
+                other={comparison}
+                alternatives={alternatives}
+                onChange={setComparisonId}
+                onPick={selectPreview}
+                disabled={disabled}
+              />
+            </>
+          ) : (
+            <>
+              <div className="card-preview-details">
+                <div className="card-preview-meta" aria-live="polite">
+                  <h3 id={previewTitleId} ref={previewHeading} tabIndex={-1}>
+                    {preview.name}
+                  </h3>
+                  <p>
+                    {[
+                      preview.number,
+                      langName(preview.language),
+                      preview.set_name || preview.set_code,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </p>
+                  {preview.illustrator && <p>Худ. {preview.illustrator}</p>}
+                </div>
+                <Button
+                  variant="primary"
+                  disabled={disabled}
+                  onClick={() => selectPreview(preview)}
+                >
+                  Выбрать карту
+                </Button>
+              </div>
+              <CardThumb card={preview} large />
+            </>
+          )}
         </section>
       )}
     </div>

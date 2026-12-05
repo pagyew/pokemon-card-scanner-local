@@ -1,0 +1,320 @@
+{
+  "schema": 1,
+  "baseline_revision": "591dc938527198809b25598141ded0b3cfd4195a",
+  "candidate_engine_sha256": {
+    "lib/recognition/index.mjs": "5b37388fffc5063bf184d2f700cb36ada6db9bf68d7eb3c6b6fc99025e53c7ef",
+    "lib/recognition/pixels.mjs": "5cad1faa7c50bd82b0cd2caf6a929037a1be5852b1809191e507334532897f27",
+    "lib/recognition/readers.mjs": "2da11522afae07d9fa8460cbf7aae6e3170c709a4d7c64c757a756683a9f517e",
+    "lib/recognition/text.mjs": "c4289bf12fedeccd51fbc24913211cb7aedafb8f0302fe87dc4c1ea75c79bb58"
+  },
+  "calibration_inputs": 19,
+  "calibration_exact_before": 4,
+  "calibration_exact_after": 6,
+  "improved_prints": [
+    {
+      "printing": "japanese/incandescent-arcana/024",
+      "captured_frame_sha256": "79f286706fe27411b0a1623eafb335e561d6e78e081e6fcb1f28c1acf690d96f",
+      "source_s": 175.601714
+    },
+    {
+      "printing": "zh-hans/30th-celebration/063",
+      "captured_frame_sha256": "0d0714a5ef07bd4395b705d6ed15e049473094025a75913262eb09e24bc0fe93",
+      "source_s": 71.88228600000001
+    }
+  ],
+  "preprocessing": {
+    "calibration_only": true,
+    "transforms_per_measurement": 6,
+    "warm_batches": 10,
+    "pixel_equivalence_vectors": 486,
+    "resize_batch_median_ms": {
+      "old": 86.61,
+      "direct": 44.24,
+      "cached": 32.51
+    },
+    "full_pipeline": [
+      {
+        "version": "baseline",
+        "frame": "en-151/023",
+        "ms": 1261.7602920000004,
+        "status": "exact",
+        "id": "english/scarlet-violet-151/066",
+        "digest": "61b0d4776d667785ba07529b62f7e5e41fdda50f6a027289b1f3070216c5c6f6"
+      },
+      {
+        "version": "baseline",
+        "frame": "en-151/009",
+        "ms": 131.91162499999973,
+        "status": "unknown",
+        "digest": "e97df595c13a7d66a06151f4bef523afb0c0f47a613d11e44a712b828cd5ccd5"
+      },
+      {
+        "version": "baseline",
+        "frame": "ja-two-packs/015",
+        "ms": 1224.6863750000002,
+        "status": "ambiguous",
+        "id": "japanese/start-deck-100-battle-collection/175",
+        "digest": "9da3c66a3837926089cbd6424e736c582202aafaa124342fcba9dad3f8937f95"
+      },
+      {
+        "version": "baseline",
+        "frame": "ja-two-packs/021",
+        "ms": 855.722417,
+        "status": "exact",
+        "id": "japanese/mega-symphonia/053",
+        "digest": "e5d8527451b2ce3a854e297794f72a98270f1e1463e2f69efb74d215466a5f57"
+      },
+      {
+        "version": "baseline",
+        "frame": "zh-terastal/019",
+        "ms": 1064.5454579999996,
+        "status": "art",
+        "id": "zh-hans/terastal-gathering/092",
+        "digest": "13c91f3d8fa24fdda69d9b55e82d300f4c9c6964c1a2fd1479ee4bfc0b7e4223"
+      },
+      {
+        "version": "baseline",
+        "frame": "zh-terastal/034",
+        "ms": 913.78125,
+        "status": "exact",
+        "id": "zh-hans/terastal-gathering/101",
+        "digest": "1916dfa61ded1bf23e6b4e2d2e2c34143d7dd922a6b5a221e834b3c939576f10"
+      },
+      {
+        "version": "direct",
+        "frame": "en-151/023",
+        "ms": 1150.5466249999995,
+        "status": "exact",
+        "id": "english/scarlet-violet-151/066",
+        "digest": "61b0d4776d667785ba07529b62f7e5e41fdda50f6a027289b1f3070216c5c6f6"
+      },
+      {
+        "version": "direct",
+        "frame": "en-151/009",
+        "ms": 118.64629199999945,
+        "status": "unknown",
+        "digest": "e97df595c13a7d66a06151f4bef523afb0c0f47a613d11e44a712b828cd5ccd5"
+      },
+      {
+        "version": "direct",
+        "frame": "ja-two-packs/015",
+        "ms": 1247.8572080000004,
+        "status": "ambiguous",
+        "id": "japanese/start-deck-100-battle-collection/175",
+        "digest": "9da3c66a3837926089cbd6424e736c582202aafaa124342fcba9dad3f8937f95"
+      },
+      {
+        "version": "direct",
+        "frame": "ja-two-packs/021",
+        "ms": 913.4629999999997,
+        "status": "exact",
+        "id": "japanese/mega-symphonia/053",
+        "digest": "e5d8527451b2ce3a854e297794f72a98270f1e1463e2f69efb74d215466a5f57"
+      },
+      {
+        "version": "direct",
+        "frame": "zh-terastal/019",
+        "ms": 1103.6372919999994,
+        "status": "art",
+        "id": "zh-hans/terastal-gathering/092",
+        "digest": "13c91f3d8fa24fdda69d9b55e82d300f4c9c6964c1a2fd1479ee4bfc0b7e4223"
+      },
+      {
+        "version": "direct",
+        "frame": "zh-terastal/034",
+        "ms": 1005.6728750000002,
+        "status": "exact",
+        "id": "zh-hans/terastal-gathering/101",
+        "digest": "1916dfa61ded1bf23e6b4e2d2e2c34143d7dd922a6b5a221e834b3c939576f10"
+      },
+      {
+        "version": "cached",
+        "frame": "en-151/023",
+        "ms": 1683.1858340000003,
+        "status": "exact",
+        "id": "english/scarlet-violet-151/066",
+        "digest": "61b0d4776d667785ba07529b62f7e5e41fdda50f6a027289b1f3070216c5c6f6"
+      },
+      {
+        "version": "cached",
+        "frame": "en-151/009",
+        "ms": 89.4130839999998,
+        "status": "unknown",
+        "digest": "e97df595c13a7d66a06151f4bef523afb0c0f47a613d11e44a712b828cd5ccd5"
+      },
+      {
+        "version": "cached",
+        "frame": "ja-two-packs/015",
+        "ms": 1122.6216670000003,
+        "status": "ambiguous",
+        "id": "japanese/start-deck-100-battle-collection/175",
+        "digest": "9da3c66a3837926089cbd6424e736c582202aafaa124342fcba9dad3f8937f95"
+      },
+      {
+        "version": "cached",
+        "frame": "ja-two-packs/021",
+        "ms": 830.3469160000004,
+        "status": "exact",
+        "id": "japanese/mega-symphonia/053",
+        "digest": "e5d8527451b2ce3a854e297794f72a98270f1e1463e2f69efb74d215466a5f57"
+      },
+      {
+        "version": "cached",
+        "frame": "zh-terastal/019",
+        "ms": 1015.3456249999999,
+        "status": "art",
+        "id": "zh-hans/terastal-gathering/092",
+        "digest": "13c91f3d8fa24fdda69d9b55e82d300f4c9c6964c1a2fd1479ee4bfc0b7e4223"
+      },
+      {
+        "version": "cached",
+        "frame": "zh-terastal/034",
+        "ms": 848.1396670000004,
+        "status": "exact",
+        "id": "zh-hans/terastal-gathering/101",
+        "digest": "1916dfa61ded1bf23e6b4e2d2e2c34143d7dd922a6b5a221e834b3c939576f10"
+      },
+      {
+        "version": "cached",
+        "frame": "en-151/023",
+        "ms": 1107.642375,
+        "status": "exact",
+        "id": "english/scarlet-violet-151/066",
+        "digest": "61b0d4776d667785ba07529b62f7e5e41fdda50f6a027289b1f3070216c5c6f6"
+      },
+      {
+        "version": "cached",
+        "frame": "en-151/009",
+        "ms": 80.68633399999999,
+        "status": "unknown",
+        "digest": "e97df595c13a7d66a06151f4bef523afb0c0f47a613d11e44a712b828cd5ccd5"
+      },
+      {
+        "version": "cached",
+        "frame": "ja-two-packs/015",
+        "ms": 1142.8889579999995,
+        "status": "ambiguous",
+        "id": "japanese/start-deck-100-battle-collection/175",
+        "digest": "9da3c66a3837926089cbd6424e736c582202aafaa124342fcba9dad3f8937f95"
+      },
+      {
+        "version": "cached",
+        "frame": "ja-two-packs/021",
+        "ms": 844.855458,
+        "status": "exact",
+        "id": "japanese/mega-symphonia/053",
+        "digest": "e5d8527451b2ce3a854e297794f72a98270f1e1463e2f69efb74d215466a5f57"
+      },
+      {
+        "version": "cached",
+        "frame": "zh-terastal/019",
+        "ms": 1003.0338329999995,
+        "status": "art",
+        "id": "zh-hans/terastal-gathering/092",
+        "digest": "13c91f3d8fa24fdda69d9b55e82d300f4c9c6964c1a2fd1479ee4bfc0b7e4223"
+      },
+      {
+        "version": "cached",
+        "frame": "zh-terastal/034",
+        "ms": 863.0363749999997,
+        "status": "exact",
+        "id": "zh-hans/terastal-gathering/101",
+        "digest": "1916dfa61ded1bf23e6b4e2d2e2c34143d7dd922a6b5a221e834b3c939576f10"
+      },
+      {
+        "version": "direct",
+        "frame": "en-151/023",
+        "ms": 1095.312125,
+        "status": "exact",
+        "id": "english/scarlet-violet-151/066",
+        "digest": "61b0d4776d667785ba07529b62f7e5e41fdda50f6a027289b1f3070216c5c6f6"
+      },
+      {
+        "version": "direct",
+        "frame": "en-151/009",
+        "ms": 132.78962500000034,
+        "status": "unknown",
+        "digest": "e97df595c13a7d66a06151f4bef523afb0c0f47a613d11e44a712b828cd5ccd5"
+      },
+      {
+        "version": "direct",
+        "frame": "ja-two-packs/015",
+        "ms": 1154.2080839999999,
+        "status": "ambiguous",
+        "id": "japanese/start-deck-100-battle-collection/175",
+        "digest": "9da3c66a3837926089cbd6424e736c582202aafaa124342fcba9dad3f8937f95"
+      },
+      {
+        "version": "direct",
+        "frame": "ja-two-packs/021",
+        "ms": 819.0420000000004,
+        "status": "exact",
+        "id": "japanese/mega-symphonia/053",
+        "digest": "e5d8527451b2ce3a854e297794f72a98270f1e1463e2f69efb74d215466a5f57"
+      },
+      {
+        "version": "direct",
+        "frame": "zh-terastal/019",
+        "ms": 1030.0237909999996,
+        "status": "art",
+        "id": "zh-hans/terastal-gathering/092",
+        "digest": "13c91f3d8fa24fdda69d9b55e82d300f4c9c6964c1a2fd1479ee4bfc0b7e4223"
+      },
+      {
+        "version": "direct",
+        "frame": "zh-terastal/034",
+        "ms": 919.7025410000006,
+        "status": "exact",
+        "id": "zh-hans/terastal-gathering/101",
+        "digest": "1916dfa61ded1bf23e6b4e2d2e2c34143d7dd922a6b5a221e834b3c939576f10"
+      },
+      {
+        "version": "baseline",
+        "frame": "en-151/023",
+        "ms": 1179.6979580000002,
+        "status": "exact",
+        "id": "english/scarlet-violet-151/066",
+        "digest": "61b0d4776d667785ba07529b62f7e5e41fdda50f6a027289b1f3070216c5c6f6"
+      },
+      {
+        "version": "baseline",
+        "frame": "en-151/009",
+        "ms": 112.81929200000013,
+        "status": "unknown",
+        "digest": "e97df595c13a7d66a06151f4bef523afb0c0f47a613d11e44a712b828cd5ccd5"
+      },
+      {
+        "version": "baseline",
+        "frame": "ja-two-packs/015",
+        "ms": 1227.4956249999996,
+        "status": "ambiguous",
+        "id": "japanese/start-deck-100-battle-collection/175",
+        "digest": "9da3c66a3837926089cbd6424e736c582202aafaa124342fcba9dad3f8937f95"
+      },
+      {
+        "version": "baseline",
+        "frame": "ja-two-packs/021",
+        "ms": 1009.2481669999997,
+        "status": "exact",
+        "id": "japanese/mega-symphonia/053",
+        "digest": "e5d8527451b2ce3a854e297794f72a98270f1e1463e2f69efb74d215466a5f57"
+      },
+      {
+        "version": "baseline",
+        "frame": "zh-terastal/019",
+        "ms": 1145.2703329999995,
+        "status": "art",
+        "id": "zh-hans/terastal-gathering/092",
+        "digest": "13c91f3d8fa24fdda69d9b55e82d300f4c9c6964c1a2fd1479ee4bfc0b7e4223"
+      },
+      {
+        "version": "baseline",
+        "frame": "zh-terastal/034",
+        "ms": 940.2797090000004,
+        "status": "exact",
+        "id": "zh-hans/terastal-gathering/101",
+        "digest": "1916dfa61ded1bf23e6b4e2d2e2c34143d7dd922a6b5a221e834b3c939576f10"
+      }
+    ]
+  }
+}

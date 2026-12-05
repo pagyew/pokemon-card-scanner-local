@@ -1,0 +1,683 @@
+{
+  "label_erratum": {
+    "frozen_manifest_sha256": "22dd036fe6489c8678a5f4cbb36fc8b5286b2cc793a2e5500324da53f97bb69b",
+    "sample_id": "zh-black-bolt-later-08",
+    "source_sha256": "b704776df8e638d3ae987d30a2d4c4b8fdbcc05856d7421ae8e8792df5c54122",
+    "source_url": "https://www.hkkcs.com/en/v/VID-20261126-01",
+    "original": {
+      "printing_id": "zh-hans/black-bolt/005",
+      "painting_id": "simisage-dpo5",
+      "name": "花椰猿",
+      "window_s": [
+        57.79,
+        58.31
+      ]
+    },
+    "physical": {
+      "printing_id": "zh-hans/black-bolt/004",
+      "painting_id": "pansage-8bbe",
+      "name": "花椰猴",
+      "visible_number": "004/086",
+      "submitted_camera_source_s": 57.937815,
+      "submitted_sha256": "54d1afcefaf0c83f34a592afaf0dd0a38861208e48edbc528f2050fb6542ab5b",
+      "source_frame_sha256": {
+        "57.79.jpg": "79fde22315e6b4d6cbd84c2e01a471b375e7c2773d5b2a1b5acdd727af30f18f",
+        "57.94.jpg": "7697e5e71ae3843665915a691664eb58c33cc9ac97424ae6e35b76b5d303e171",
+        "58.10.jpg": "1f691fc7fca44676192f1cf3b222e984c59a2e6cf1714a3fa986795464b86b79",
+        "58.26.jpg": "4a2f68568c22e744e9037134879a9f7103c1b55045e2fe083f44bcb5caf94bf1",
+        "58.30.jpg": "1dbf52c02e9a03e49a092adc184362aacd70830f00ccacbd8f39a1bd2dff8566"
+      },
+      "independent_source_review": "Same Pansage 004 at 57.780–58.155; the outgoing Pansage is partial at 58.230 and Professor’s Research dominates by 58.305. No Simisage physical presentation."
+    },
+    "scoring_note": "Frozen labels, windows and strict timings were left byte-for-byte unchanged. The separate physical audit replaces identity for this single observation, no time windows are widened."
+  },
+  "runs": {
+    "baseline": {
+      "frozen": {
+        "manifest_sha256": "22dd036fe6489c8678a5f4cbb36fc8b5286b2cc793a2e5500324da53f97bb69b",
+        "finished_clips": 3,
+        "total_clips": 3,
+        "total": {
+          "presentations": 30,
+          "unique_printings": 30,
+          "strict": {
+            "art_only": 7,
+            "no_add": 15,
+            "exact": 8
+          },
+          "reviewed": {
+            "art_only": 10,
+            "no_add": 6,
+            "exact": 14
+          },
+          "windows_without_request": 9,
+          "sqlite_writes": 25,
+          "wrong_writes": 0,
+          "unassigned_writes": 0,
+          "visually_verified_outside_manifest": 0,
+          "background_writes": 0,
+          "late_mutations": 0,
+          "strict_wrong_writes": 0,
+          "strict_duplicates_in_windows": 0,
+          "reviewed_duplicates_in_windows": 1,
+          "strict_exact_save_ms": {
+            "n": 8,
+            "p50": 1224.0,
+            "p95": 1914
+          },
+          "http_in_window_ms": {
+            "n": 46,
+            "p50": 955.0,
+            "p95": 1488
+          }
+        },
+        "languages": {
+          "en": {
+            "presentations": 10,
+            "unique_printings": 10,
+            "strict": {
+              "art_only": 6,
+              "no_add": 4
+            },
+            "reviewed": {
+              "art_only": 9,
+              "no_add": 1
+            },
+            "windows_without_request": 4,
+            "sqlite_writes": 9,
+            "wrong_writes": 0,
+            "unassigned_writes": 0,
+            "visually_verified_outside_manifest": 0,
+            "background_writes": 0,
+            "late_mutations": 0,
+            "strict_wrong_writes": 0,
+            "strict_duplicates_in_windows": 0,
+            "reviewed_duplicates_in_windows": 0,
+            "strict_exact_save_ms": null,
+            "http_in_window_ms": {
+              "n": 11,
+              "p50": 1185,
+              "p95": 2146
+            }
+          },
+          "ja": {
+            "presentations": 10,
+            "unique_printings": 10,
+            "strict": {
+              "exact": 5,
+              "no_add": 4,
+              "art_only": 1
+            },
+            "reviewed": {
+              "exact": 9,
+              "art_only": 1
+            },
+            "windows_without_request": 0,
+            "sqlite_writes": 11,
+            "wrong_writes": 0,
+            "unassigned_writes": 0,
+            "visually_verified_outside_manifest": 0,
+            "background_writes": 0,
+            "late_mutations": 0,
+            "strict_wrong_writes": 0,
+            "strict_duplicates_in_windows": 0,
+            "reviewed_duplicates_in_windows": 1,
+            "strict_exact_save_ms": {
+              "n": 5,
+              "p50": 1166,
+              "p95": 1372
+            },
+            "http_in_window_ms": {
+              "n": 22,
+              "p50": 788.5,
+              "p95": 1001
+            }
+          },
+          "zh-Hans": {
+            "presentations": 10,
+            "unique_printings": 10,
+            "strict": {
+              "exact": 3,
+              "no_add": 7
+            },
+            "reviewed": {
+              "exact": 5,
+              "no_add": 5
+            },
+            "windows_without_request": 5,
+            "sqlite_writes": 5,
+            "wrong_writes": 0,
+            "unassigned_writes": 0,
+            "visually_verified_outside_manifest": 0,
+            "background_writes": 0,
+            "late_mutations": 0,
+            "strict_wrong_writes": 0,
+            "strict_duplicates_in_windows": 0,
+            "reviewed_duplicates_in_windows": 0,
+            "strict_exact_save_ms": {
+              "n": 3,
+              "p50": 1348,
+              "p95": 1914
+            },
+            "http_in_window_ms": {
+              "n": 13,
+              "p50": 1000,
+              "p95": 1430
+            }
+          }
+        },
+        "clips": {
+          "en-battle-styles": {
+            "presentations": 10,
+            "unique_printings": 10,
+            "strict": {
+              "art_only": 6,
+              "no_add": 4
+            },
+            "reviewed": {
+              "art_only": 9,
+              "no_add": 1
+            },
+            "windows_without_request": 4,
+            "sqlite_writes": 9,
+            "wrong_writes": 0,
+            "unassigned_writes": 0,
+            "visually_verified_outside_manifest": 0,
+            "background_writes": 0,
+            "late_mutations": 0,
+            "strict_wrong_writes": 0,
+            "strict_duplicates_in_windows": 0,
+            "reviewed_duplicates_in_windows": 0,
+            "strict_exact_save_ms": null,
+            "http_in_window_ms": {
+              "n": 11,
+              "p50": 1185,
+              "p95": 2146
+            }
+          },
+          "ja-explosive-walker": {
+            "presentations": 10,
+            "unique_printings": 10,
+            "strict": {
+              "exact": 5,
+              "no_add": 4,
+              "art_only": 1
+            },
+            "reviewed": {
+              "exact": 9,
+              "art_only": 1
+            },
+            "windows_without_request": 0,
+            "sqlite_writes": 11,
+            "wrong_writes": 0,
+            "unassigned_writes": 0,
+            "visually_verified_outside_manifest": 0,
+            "background_writes": 0,
+            "late_mutations": 0,
+            "strict_wrong_writes": 0,
+            "strict_duplicates_in_windows": 0,
+            "reviewed_duplicates_in_windows": 1,
+            "strict_exact_save_ms": {
+              "n": 5,
+              "p50": 1166,
+              "p95": 1372
+            },
+            "http_in_window_ms": {
+              "n": 22,
+              "p50": 788.5,
+              "p95": 1001
+            }
+          },
+          "zh-black-bolt-later": {
+            "presentations": 10,
+            "unique_printings": 10,
+            "strict": {
+              "exact": 3,
+              "no_add": 7
+            },
+            "reviewed": {
+              "exact": 5,
+              "no_add": 5
+            },
+            "windows_without_request": 5,
+            "sqlite_writes": 5,
+            "wrong_writes": 0,
+            "unassigned_writes": 0,
+            "visually_verified_outside_manifest": 0,
+            "background_writes": 0,
+            "late_mutations": 0,
+            "strict_wrong_writes": 0,
+            "strict_duplicates_in_windows": 0,
+            "reviewed_duplicates_in_windows": 0,
+            "strict_exact_save_ms": {
+              "n": 3,
+              "p50": 1348,
+              "p95": 1914
+            },
+            "http_in_window_ms": {
+              "n": 13,
+              "p50": 1000,
+              "p95": 1430
+            }
+          }
+        }
+      },
+      "strict_without_mislabeled_row": {
+        "art_only": 7,
+        "no_add": 14,
+        "exact": 8
+      },
+      "reviewed_without_mislabeled_row": {
+        "art_only": 10,
+        "no_add": 5,
+        "exact": 14
+      },
+      "physical_reviewed_by_language": {
+        "en": {
+          "art_only": 9,
+          "no_add": 1
+        },
+        "ja": {
+          "exact": 9,
+          "art_only": 1
+        },
+        "zh-Hans": {
+          "exact": 5,
+          "no_add": 5
+        }
+      },
+      "physical_reviewed_total": {
+        "art_only": 10,
+        "no_add": 6,
+        "exact": 14
+      },
+      "actual_wrong_writes": 0,
+      "actual_duplicate_writes": 1
+    },
+    "candidate": {
+      "frozen": {
+        "manifest_sha256": "22dd036fe6489c8678a5f4cbb36fc8b5286b2cc793a2e5500324da53f97bb69b",
+        "finished_clips": 3,
+        "total_clips": 3,
+        "total": {
+          "presentations": 30,
+          "unique_printings": 30,
+          "strict": {
+            "no_add": 12,
+            "art_only": 7,
+            "exact": 10,
+            "wrong": 1
+          },
+          "reviewed": {
+            "no_add": 8,
+            "art_only": 8,
+            "exact": 13,
+            "wrong": 1
+          },
+          "windows_without_request": 10,
+          "sqlite_writes": 22,
+          "wrong_writes": 1,
+          "unassigned_writes": 0,
+          "visually_verified_outside_manifest": 0,
+          "background_writes": 0,
+          "late_mutations": 0,
+          "strict_wrong_writes": 1,
+          "strict_duplicates_in_windows": 0,
+          "reviewed_duplicates_in_windows": 0,
+          "strict_exact_save_ms": {
+            "n": 10,
+            "p50": 1667.0,
+            "p95": 2911
+          },
+          "http_in_window_ms": {
+            "n": 42,
+            "p50": 967.0,
+            "p95": 1449
+          }
+        },
+        "languages": {
+          "en": {
+            "presentations": 10,
+            "unique_printings": 10,
+            "strict": {
+              "no_add": 3,
+              "art_only": 6,
+              "exact": 1
+            },
+            "reviewed": {
+              "no_add": 2,
+              "art_only": 7,
+              "exact": 1
+            },
+            "windows_without_request": 3,
+            "sqlite_writes": 8,
+            "wrong_writes": 0,
+            "unassigned_writes": 0,
+            "visually_verified_outside_manifest": 0,
+            "background_writes": 0,
+            "late_mutations": 0,
+            "strict_wrong_writes": 0,
+            "strict_duplicates_in_windows": 0,
+            "reviewed_duplicates_in_windows": 0,
+            "strict_exact_save_ms": {
+              "n": 1,
+              "p50": 2911,
+              "p95": 2911
+            },
+            "http_in_window_ms": {
+              "n": 12,
+              "p50": 1253.5,
+              "p95": 1947
+            }
+          },
+          "ja": {
+            "presentations": 10,
+            "unique_printings": 10,
+            "strict": {
+              "no_add": 3,
+              "exact": 7
+            },
+            "reviewed": {
+              "exact": 9,
+              "no_add": 1
+            },
+            "windows_without_request": 2,
+            "sqlite_writes": 9,
+            "wrong_writes": 0,
+            "unassigned_writes": 0,
+            "visually_verified_outside_manifest": 0,
+            "background_writes": 0,
+            "late_mutations": 0,
+            "strict_wrong_writes": 0,
+            "strict_duplicates_in_windows": 0,
+            "reviewed_duplicates_in_windows": 0,
+            "strict_exact_save_ms": {
+              "n": 7,
+              "p50": 1639,
+              "p95": 2236
+            },
+            "http_in_window_ms": {
+              "n": 17,
+              "p50": 924,
+              "p95": 1335
+            }
+          },
+          "zh-Hans": {
+            "presentations": 10,
+            "unique_printings": 10,
+            "strict": {
+              "art_only": 1,
+              "exact": 2,
+              "no_add": 6,
+              "wrong": 1
+            },
+            "reviewed": {
+              "art_only": 1,
+              "exact": 3,
+              "no_add": 5,
+              "wrong": 1
+            },
+            "windows_without_request": 5,
+            "sqlite_writes": 5,
+            "wrong_writes": 1,
+            "unassigned_writes": 0,
+            "visually_verified_outside_manifest": 0,
+            "background_writes": 0,
+            "late_mutations": 0,
+            "strict_wrong_writes": 1,
+            "strict_duplicates_in_windows": 0,
+            "reviewed_duplicates_in_windows": 0,
+            "strict_exact_save_ms": {
+              "n": 2,
+              "p50": 1592.5,
+              "p95": 1934
+            },
+            "http_in_window_ms": {
+              "n": 13,
+              "p50": 959,
+              "p95": 1442
+            }
+          }
+        },
+        "clips": {
+          "en-battle-styles": {
+            "presentations": 10,
+            "unique_printings": 10,
+            "strict": {
+              "no_add": 3,
+              "art_only": 6,
+              "exact": 1
+            },
+            "reviewed": {
+              "no_add": 2,
+              "art_only": 7,
+              "exact": 1
+            },
+            "windows_without_request": 3,
+            "sqlite_writes": 8,
+            "wrong_writes": 0,
+            "unassigned_writes": 0,
+            "visually_verified_outside_manifest": 0,
+            "background_writes": 0,
+            "late_mutations": 0,
+            "strict_wrong_writes": 0,
+            "strict_duplicates_in_windows": 0,
+            "reviewed_duplicates_in_windows": 0,
+            "strict_exact_save_ms": {
+              "n": 1,
+              "p50": 2911,
+              "p95": 2911
+            },
+            "http_in_window_ms": {
+              "n": 12,
+              "p50": 1253.5,
+              "p95": 1947
+            }
+          },
+          "ja-explosive-walker": {
+            "presentations": 10,
+            "unique_printings": 10,
+            "strict": {
+              "no_add": 3,
+              "exact": 7
+            },
+            "reviewed": {
+              "exact": 9,
+              "no_add": 1
+            },
+            "windows_without_request": 2,
+            "sqlite_writes": 9,
+            "wrong_writes": 0,
+            "unassigned_writes": 0,
+            "visually_verified_outside_manifest": 0,
+            "background_writes": 0,
+            "late_mutations": 0,
+            "strict_wrong_writes": 0,
+            "strict_duplicates_in_windows": 0,
+            "reviewed_duplicates_in_windows": 0,
+            "strict_exact_save_ms": {
+              "n": 7,
+              "p50": 1639,
+              "p95": 2236
+            },
+            "http_in_window_ms": {
+              "n": 17,
+              "p50": 924,
+              "p95": 1335
+            }
+          },
+          "zh-black-bolt-later": {
+            "presentations": 10,
+            "unique_printings": 10,
+            "strict": {
+              "art_only": 1,
+              "exact": 2,
+              "no_add": 6,
+              "wrong": 1
+            },
+            "reviewed": {
+              "art_only": 1,
+              "exact": 3,
+              "no_add": 5,
+              "wrong": 1
+            },
+            "windows_without_request": 5,
+            "sqlite_writes": 5,
+            "wrong_writes": 1,
+            "unassigned_writes": 0,
+            "visually_verified_outside_manifest": 0,
+            "background_writes": 0,
+            "late_mutations": 0,
+            "strict_wrong_writes": 1,
+            "strict_duplicates_in_windows": 0,
+            "reviewed_duplicates_in_windows": 0,
+            "strict_exact_save_ms": {
+              "n": 2,
+              "p50": 1592.5,
+              "p95": 1934
+            },
+            "http_in_window_ms": {
+              "n": 13,
+              "p50": 959,
+              "p95": 1442
+            }
+          }
+        }
+      },
+      "strict_without_mislabeled_row": {
+        "no_add": 12,
+        "art_only": 7,
+        "exact": 10
+      },
+      "reviewed_without_mislabeled_row": {
+        "no_add": 8,
+        "art_only": 8,
+        "exact": 13
+      },
+      "physical_reviewed_by_language": {
+        "en": {
+          "no_add": 2,
+          "art_only": 7,
+          "exact": 1
+        },
+        "ja": {
+          "exact": 9,
+          "no_add": 1
+        },
+        "zh-Hans": {
+          "art_only": 1,
+          "exact": 4,
+          "no_add": 5
+        }
+      },
+      "physical_reviewed_total": {
+        "no_add": 8,
+        "art_only": 8,
+        "exact": 14
+      },
+      "actual_wrong_writes": 0,
+      "actual_duplicate_writes": 0
+    }
+  },
+  "physical_changes": [
+    {
+      "id": "en-battle-styles-01",
+      "language": "en",
+      "printing_id": "english/battle-styles/064",
+      "baseline": "art_only",
+      "candidate": "no_add",
+      "scan_counts_original_window": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": "en-battle-styles-09",
+      "language": "en",
+      "printing_id": "english/battle-styles/070",
+      "baseline": "art_only",
+      "candidate": "exact",
+      "scan_counts_original_window": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "ja-explosive-walker-06",
+      "language": "ja",
+      "printing_id": "japanese/explosive-flame-walker/043",
+      "baseline": "art_only",
+      "candidate": "exact",
+      "scan_counts_original_window": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "ja-explosive-walker-07",
+      "language": "ja",
+      "printing_id": "japanese/explosive-flame-walker/052",
+      "baseline": "exact",
+      "candidate": "no_add",
+      "scan_counts_original_window": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": "zh-black-bolt-later-01",
+      "language": "zh-Hans",
+      "printing_id": "zh-hans/black-bolt/045",
+      "baseline": "exact",
+      "candidate": "art_only",
+      "scan_counts_original_window": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "zh-black-bolt-later-02",
+      "language": "zh-Hans",
+      "printing_id": "zh-hans/black-bolt/073",
+      "baseline": "no_add",
+      "candidate": "exact",
+      "scan_counts_original_window": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "zh-black-bolt-later-03",
+      "language": "zh-Hans",
+      "printing_id": "zh-hans/black-bolt/058",
+      "baseline": "exact",
+      "candidate": "no_add",
+      "scan_counts_original_window": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "zh-black-bolt-later-05",
+      "language": "zh-Hans",
+      "printing_id": "zh-hans/black-bolt/080",
+      "baseline": "exact",
+      "candidate": "no_add",
+      "scan_counts_original_window": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "zh-black-bolt-later-08",
+      "language": "zh-Hans",
+      "printing_id": "zh-hans/black-bolt/004",
+      "baseline": "no_add",
+      "candidate": "exact",
+      "scan_counts_original_window": [
+        0,
+        1
+      ]
+    }
+  ]
+}

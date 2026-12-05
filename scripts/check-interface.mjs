@@ -332,6 +332,7 @@ async function checkCollectionRefinement(page) {
   const [current] = pickerCards;
   const alternate = { ...pickerCards[1], painting_id: current.painting_id, language: "ja" };
   const moved = pickerCards[2];
+  const third = { ...pickerCards[3], painting_id: current.painting_id, language: "zh-Hans" };
   const copies = [
     {
       id: "fixture-copy",
@@ -353,7 +354,11 @@ async function checkCollectionRefinement(page) {
         artQueries.push([query.get("painting"), query.get("q"), query.get("language")]);
         const art = query.get("painting");
         return route.fulfill({
-          json: [current, alternate, moved].filter((card) => card.painting_id === art),
+          json: [current, alternate, third, moved].filter(
+            (card) =>
+              card.painting_id === art &&
+              (!query.get("language") || card.language === query.get("language")),
+          ),
         });
       },
     ],
@@ -388,16 +393,78 @@ async function checkCollectionRefinement(page) {
     await refine.press("Enter");
     const edition = page.getByRole("dialog", { name: "Уточнить выпуск", exact: true });
     const search = edition.getByRole("searchbox");
-    await search.and(page.locator(":focus")).waitFor();
+    await edition
+      .getByRole("heading", { name: "Уточнить выпуск" })
+      .and(page.locator(":focus"))
+      .waitFor();
+    const filters = edition.getByRole("button", { name: "Фильтры" });
+    assert.equal(await filters.getAttribute("aria-expanded"), "false");
+    assert.equal(await search.count(), 0);
     const sameArt = edition.getByRole("button", { name: "Эта иллюстрация", exact: true });
     const fullCatalog = edition.getByRole("button", { name: "Весь каталог", exact: true });
     assert.equal(await sameArt.getAttribute("aria-pressed"), "true");
-    assert.equal(await search.inputValue(), "");
     const selected = edition.locator("[data-card-choice][aria-pressed=true]");
     await selected.waitFor();
     assert.match(await selected.innerText(), /Pikachu 1/);
-    assert.equal(await edition.locator("[data-card-choice]").count(), 2);
+    const choices = edition.locator("[data-card-choice]");
+    assert.equal(await choices.count(), 3);
     assert.deepEqual(artQueries[0], [current.painting_id, "", null]);
+    const insideBody = () =>
+      choices.evaluateAll((items) => {
+        const body = items[0].closest(".modal-card-body").getBoundingClientRect();
+        return items.filter((item) => {
+          const card = item.getBoundingClientRect();
+          return card.top >= body.top - 1 && card.bottom <= body.bottom + 1;
+        }).length;
+      });
+    assert.ok((await insideBody()) >= 2, "Two full printings fit before any scrolling");
+    const scopeBounds = await Promise.all([sameArt.boundingBox(), fullCatalog.boundingBox()]);
+    assert.ok(Math.abs(scopeBounds[0].y - scopeBounds[1].y) < 1, "The scope buttons share one row");
+
+    const baseFontSize = await page.evaluate(() =>
+      parseFloat(getComputedStyle(document.documentElement).fontSize),
+    );
+    const largeText = await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+    try {
+      await page.waitForFunction(
+        (fontSize) =>
+          parseFloat(getComputedStyle(document.documentElement).fontSize) >= fontSize * 1.8,
+        baseFontSize,
+      );
+      assert.ok(
+        await filters.evaluate((node) => {
+          const body = node.closest(".modal-card-body");
+          return body.scrollWidth <= body.clientWidth + 1;
+        }),
+        "The scoped dialog fits horizontally at 200% text",
+      );
+      const heading = edition.getByRole("heading", { name: "Уточнить выпуск" });
+      assert.ok(
+        await heading.evaluate((node) => {
+          const word = new Range();
+          word.selectNodeContents(node);
+          word.setEnd(node.firstChild, "Уточнить".length);
+          return word.getClientRects().length === 1;
+        }),
+        "The first word in the dialog title stays whole at 200% text",
+      );
+    } finally {
+      await largeText.evaluate((node) => node.remove());
+    }
+
+    await filters.press("Enter");
+    assert.equal(await filters.getAttribute("aria-expanded"), "true");
+    const language = edition.getByRole("combobox", { name: "Язык карты" });
+    await language.selectOption("ja");
+    await choices.filter({ hasText: alternate.name }).waitFor();
+    await filters.press("Enter");
+    assert.equal(await filters.getAttribute("aria-expanded"), "false");
+    await edition.locator(".card-picker-active-filters").getByText("Японский").waitFor();
+    await filters.and(page.locator(":focus")).waitFor();
+    assert.equal(await search.count(), 0);
+    assert.equal(await choices.count(), 1);
+    await filters.press("Enter");
+    await language.selectOption("");
     await search.fill(current.name);
 
     const zoom = edition.getByRole("button", { name: /Рассмотреть Pikachu 2/ });
@@ -416,11 +483,12 @@ async function checkCollectionRefinement(page) {
 
     await tile.press("Enter");
     await refine.press("Enter");
-    assert.equal(await search.inputValue(), "");
+    assert.equal(await filters.getAttribute("aria-expanded"), "false");
+    assert.equal(await search.count(), 0);
     const newEdition = edition.locator("[data-card-choice]").filter({ hasText: alternate.name });
     await newEdition.press("Enter");
     await edition.getByRole("alert").filter({ hasText: "Не удалось уточнить выпуск." }).waitFor();
-    assert.equal(await search.inputValue(), "");
+    assert.equal(await search.count(), 0);
     canSave = true;
     await newEdition.press("Enter");
     await edition.waitFor({ state: "hidden" });
@@ -444,6 +512,9 @@ async function checkCollectionRefinement(page) {
     assert.equal(await sameArt.getAttribute("aria-pressed"), "true");
     await fullCatalog.press("Enter");
     assert.equal(await fullCatalog.getAttribute("aria-pressed"), "true");
+    await search.waitFor();
+    await fullCatalog.and(page.locator(":focus")).waitFor();
+    assert.equal(await search.inputValue(), alternate.name);
     await edition.locator("[data-card-choice]").filter({ hasText: moved.name }).press("Enter");
     await edition.waitFor({ state: "hidden" });
     const destination = page.getByRole("dialog", { name: moved.name, exact: true });

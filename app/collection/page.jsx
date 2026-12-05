@@ -333,7 +333,7 @@ export default function Collection() {
           title="Уточнить выпуск"
           description={refining.card.name}
           wide
-          initialFocus="input"
+          initialFocus={canRefineArt ? undefined : "input"}
           onClose={() => {
             setEditing(null);
             setError("");
@@ -368,6 +368,7 @@ export default function Collection() {
           <CardPicker
             key={wholeCatalog ? "catalog" : originalArt}
             painting={wholeCatalog ? undefined : originalArt}
+            compactArt={!wholeCatalog}
             initial={wholeCatalog ? refining.card.english_name || refining.card.name : ""}
             selected={refining.printing_id}
             disabled={busy}

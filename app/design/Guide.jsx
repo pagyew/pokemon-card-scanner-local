@@ -231,6 +231,17 @@ function GuideCards({ cards, loadError, onInspect }) {
           </div>
         </Part>
       )}
+      {sameArt.every(Boolean) && (
+        <Part title="Подбор выпуска для иллюстрации">
+          <CardPicker
+            painting={sameArt[0].painting_id}
+            leads={sameArt}
+            compactArt
+            selected={selected}
+            onPick={(card) => setSelected(card.printing_id)}
+          />
+        </Part>
+      )}
       <Part title="Выбор выпуска">
         {cards.length ? (
           <CardPicker

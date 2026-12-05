@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, ImageOff, ZoomIn } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, ImageOff, ZoomIn } from "lucide-react";
 import { api, langName } from "@/lib/client.mjs";
 import { Button, Dialog, IconButton } from "@/components/ui";
 import "./card-picker.css";
@@ -86,7 +86,7 @@ export function CardDescription({ card, detail, showArtist = false }) {
   );
 }
 
-export function ChoiceCard({ card, onPick, detail, selected, disabled }) {
+export function ChoiceCard({ card, onPick, detail, selected, disabled, compact = false }) {
   return (
     <Button
       className="card-picker-option"
@@ -98,7 +98,7 @@ export function ChoiceCard({ card, onPick, detail, selected, disabled }) {
       <CardThumb card={card} />
       <CardDescription
         card={card}
-        showArtist
+        showArtist={!compact}
         detail={selected ? ["Выбрана", detail].filter(Boolean).join(" · ") : detail}
       />
     </Button>
@@ -222,11 +222,14 @@ export function CardPicker({
   onPick,
   disabled,
   autoFocus = false,
+  compactArt = false,
 }) {
   const [query, setQuery] = useState(initial);
   const [page, setPage] = useState(0);
   const [filter, setFilter] = useState("");
   const [localOnly, setLocalOnly] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const filtersId = useId();
   const [preview, setPreview] = useState(null);
   const [comparisonId, setComparisonId] = useState(null);
   const comparisonToggle = useRef(null);
@@ -243,6 +246,11 @@ export function CardPicker({
   const term = query.trim();
   const search = !choices;
   const canSearch = search;
+  const activeFilters = [
+    term && "«" + term + "»",
+    filter && langName(filter),
+    localOnly && "Локальные изображения",
+  ].filter(Boolean);
   const scope = JSON.stringify([painting, target, term, effectiveLanguage, localOnly, page]);
   const current = result?.scope === scope ? result : null;
 
@@ -364,7 +372,9 @@ export function CardPicker({
       (!current
         ? "Ищем карты…"
         : results.length
-          ? `Найдено на странице: ${results.length}`
+          ? compactArt && !page && !hasNext
+            ? `Выпусков: ${results.length}`
+            : `Найдено на странице: ${results.length}`
           : localOnly
             ? "Локальных изображений по этому запросу нет. Сними фильтр, чтобы увидеть все выпуски."
             : "Подходящих карт нет. Попробуй другое название, номер или язык.");
@@ -375,10 +385,25 @@ export function CardPicker({
     resultsHeading.current?.scrollIntoView({ block: "start" });
   }
   return (
-    <div className="card-picker">
+    <div className={compactArt ? "card-picker card-picker-refinement" : "card-picker"}>
       <div className="card-picker-gallery" hidden={viewing}>
+        {compactArt && search && (
+          <div className="card-picker-filter-bar">
+            <Button
+              variant="quiet"
+              aria-expanded={filtersOpen}
+              aria-controls={filtersId}
+              onClick={() => setFiltersOpen(!filtersOpen)}
+            >
+              Фильтры <ChevronDown size={16} aria-hidden />
+            </Button>
+            {!!activeFilters.length && (
+              <span className="card-picker-active-filters">{activeFilters.join(" · ")}</span>
+            )}
+          </div>
+        )}
         {search && (
-          <div className="card-picker-tools">
+          <div id={filtersId} className="card-picker-tools" hidden={compactArt && !filtersOpen}>
             <label className="field card-picker-field">
               <span className="label">{label}</span>
               <input
@@ -441,6 +466,7 @@ export function CardPicker({
                 selected={card.printing_id === selected}
                 detail={detailFor?.(card)}
                 disabled={disabled}
+                compact={compactArt}
               />
               <IconButton
                 className="card-zoom"

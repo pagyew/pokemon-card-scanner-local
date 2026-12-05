@@ -384,3 +384,89 @@
   color: var(--k-muted);
   overflow-wrap: anywhere;
 }
+
+.card-picker-tools[hidden] {
+  display: none;
+}
+
+.card-picker-refinement .card-picker-gallery {
+  gap: var(--k-space-2);
+}
+
+.card-picker-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--k-space-1) var(--k-space-2);
+  min-width: 0;
+}
+
+.card-picker-filter-bar .button {
+  gap: var(--k-space-1);
+  min-height: 44px;
+  padding-inline: var(--k-space-2);
+  font-size: var(--k-small);
+}
+
+.card-picker-filter-bar .button[aria-expanded="true"] svg {
+  rotate: 180deg;
+}
+
+.card-picker-active-filters {
+  color: var(--k-muted);
+  font-size: var(--k-small);
+  overflow-wrap: anywhere;
+}
+
+.card-picker-refinement .card-picker-results,
+.k-dialog .card-picker-refinement .card-picker-results {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--k-space-2);
+}
+
+.card-picker-refinement .card-picker-results > li {
+  --preview-button-space: 54px;
+}
+
+.card-picker-refinement .card-picker-option.button,
+.k-dialog .card-picker-refinement .card-picker-option.button {
+  grid-template-columns: 56px minmax(0, 1fr);
+  grid-template-rows: auto;
+  align-items: center;
+  gap: var(--k-space-2);
+  padding: var(--k-space-1) var(--preview-button-space) var(--k-space-1) var(--k-space-1);
+}
+
+.card-picker-refinement .card-picker-option .card-picker-thumb,
+.k-dialog .card-picker-refinement .card-picker-option .card-picker-thumb {
+  width: 56px;
+  height: 78px;
+  padding: 0;
+  aspect-ratio: auto;
+}
+
+.k-dialog .card-picker-refinement .card-picker-option .card-picker-missing > span {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+}
+
+.card-picker-refinement .card-zoom,
+.k-dialog .card-picker-refinement .card-zoom {
+  inset: 50% 5px auto auto;
+  translate: 0 -50%;
+}
+
+@container gallery (max-width: 13.75rem) {
+  .k-dialog .card-picker-refinement .card-picker-option.button {
+    align-items: start;
+    min-height: 134px;
+    padding-inline-end: var(--k-space-1);
+  }
+
+  .k-dialog .card-picker-refinement .card-zoom {
+    inset: 88px auto auto 10px;
+    translate: none;
+  }
+}

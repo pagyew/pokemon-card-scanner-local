@@ -129,7 +129,8 @@ export function renderScanner(main, status, owned) {
     quickAdd,
   );
   function copyForQuickAdd() {
-    if (!stream || review || duplicatePrompt || !lastCopy || !holding) return null;
+    if (!stream || review || duplicatePrompt || !lastCopy ||
+        !holding?.fromCamera || openEditions === lastCopy.id) return null;
     const current = scanIdentity(lastCopy.card, !lastCopy.printing_id);
     if (current.artwork !== holding.artwork ||
         (current.printing && current.printing !== holding.printing)) return null;
@@ -215,6 +216,7 @@ export function renderScanner(main, status, owned) {
     const editions = el("div", { class: "stack" });
     const showEditions = () => {
       openEditions = current.id;
+      updateQuickAdd();
       editions.replaceChildren(
         el("h3", {}, "Выбери издание"),
         printingChoices({
@@ -244,7 +246,14 @@ export function renderScanner(main, status, owned) {
         "div",
         { class: "btns" },
         card.painting_id && current.printing_id
-          ? action("Уточнить издание", showEditions, "ghost")
+          ? action(
+            openEditions === current.id ? "Скрыть издания" : "Уточнить издание",
+            () => {
+              openEditions = openEditions === current.id ? null : current.id;
+              showLatest();
+            },
+            "ghost",
+          )
           : null,
         action(
           "Ещё одна · +1",
@@ -309,7 +318,8 @@ export function renderScanner(main, status, owned) {
       duplicatePrompt = null;
       duplicatePanel.hidden = true;
       duplicatePanel.replaceChildren();
-      holding = scanIdentity(card, artOnly);
+      const identity = scanIdentity(card, artOnly);
+      if (!sameScan(holding, identity)) holding = identity;
       prompt.textContent = message;
       updateQuickAdd();
     }
@@ -398,7 +408,7 @@ export function renderScanner(main, status, owned) {
       reviewSaving = true;
       try {
         const outcome = await add(card, artOnly);
-        holding = scanIdentity(card, artOnly);
+        holding = { ...scanIdentity(card, artOnly), fromCamera: true };
         dismiss();
         if (outcome === "added") prompt.textContent = "Можно поднести следующую карту";
       } finally {
@@ -616,9 +626,12 @@ export function renderScanner(main, status, owned) {
             reasons[data.reason] || "Попробуй снова или найди карту по номеру.";
         } else {
           blanks = 0;
-          const identity = scanIdentity(card, data.status !== "exact");
+          const identity = {
+            ...scanIdentity(card, data.status !== "exact"),
+            fromCamera: true,
+          };
           if (sameScan(holding, identity)) {
-            if (!holding.printing && identity.printing) holding = identity;
+            if (identity.printing || !holding.printing) holding = identity;
           } else if (data.status === "exact" || data.status === "art") {
             const key = identity.printing || identity.artwork;
             if (!pending || pending.key !== key)

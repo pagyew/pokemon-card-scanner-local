@@ -9,6 +9,7 @@ import socket
 import ssl
 import threading
 import webbrowser
+from importlib.metadata import version
 
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
@@ -88,7 +89,8 @@ def main():
     base = args.data_dir.expanduser()
     ca, cert, key = certificates(base / "tls", ip)
     token = secrets.token_urlsafe(32)
-    phone = f"https://{ip}:{args.port}/#pair={token}"
+    release = version("pokemon-card-scanner-local")
+    phone = f"https://{ip}:{args.port}/?v={release}#pair={token}"
     desktop = f"http://127.0.0.1:{args.desktop_port}"
     app = Application(base, token=token, phone=phone, ca=ca, offline=args.offline)
     local = make_server("127.0.0.1", args.desktop_port, app, local=True)

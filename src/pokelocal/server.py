@@ -7,6 +7,7 @@ import secrets
 import sqlite3
 import threading
 from http import HTTPStatus
+from concurrent.futures import ThreadPoolExecutor
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -40,9 +41,29 @@ class Application:
         self.token, self.phone, self.ca = token, phone, ca
         self.offline = offline
         self.session = secrets.token_urlsafe(32)
+        self.images = ThreadPoolExecutor(max_workers=2, thread_name_prefix="reference-image")
+        self.model_state = "cold"
+
+    def start_warmup(self):
+        if not self.scanner.ready:
+            return
+        self.model_state = "loading"
+        def load():
+            try:
+                self.scanner.warmup()
+                self.model_state = "ready"
+            except Exception:
+                # The next scan retries and returns the underlying error to its caller.
+                self.model_state = "cold"
+        threading.Thread(target=load, name="model-warmup", daemon=True).start()
+
+    def cache_reference(self, card):
+        if not self.offline:
+            self.images.submit(self.catalog.image, card["printing_id"], allow_download=True)
 
     def state(self):
-        return {"catalog": bool(self.catalog.ready), "scanner": bool(self.scanner.ready),
+        return {"catalog": bool(self.catalog.ready), "scanner": bool(self.scanner.ready), "model_state": self.model_state,
+                "scan_language": self.store.option("scan_language", ""),
                 "features": {"pokedex": (STATIC / "pokedex.js").exists(),
                              "binder": (STATIC / "binder.js").exists()}}
 
@@ -100,23 +121,28 @@ class Application:
                                        offset=query.get("offset", 0), limit=40)
         if path == "/api/catalog" and body is None:
             return self.catalog.search(query.get("q", ""), language=query.get("language") or None, limit=40)
+        if path == "/api/art/printings" and body is None:
+            painting = query.get("painting")
+            return self.catalog.search(query.get("q", ""), painting_id=painting, language=query.get("language") or None,
+                                       limit=int(query.get("limit", 40)), offset=query.get("offset", 0)) if painting else []
         if path == "/api/copies":
             if body is None:
                 return address_copies(self, db.all())
             card = self.card(body.get("printing_id"))
             if not isinstance(body.get("request_id"), str):
                 raise ValueError("Для добавления нужен идентификатор сканирования.")
-            # Populate the reference cache while online so owned cards work offline.
-            self.catalog.image(card["printing_id"], allow_download=not self.offline)
             copy = db.add(card, bool(body.get("art_only")), body["request_id"])
+            if copy:
+                self.cache_reference(card)
             return address_copies(self, [copy])[0] if copy else None
         if path == "/api/copies/remove" and body is not None:
             return {"removed": bool(db.remove(body.get("id")))}
         if path == "/api/copies/edit" and body is not None:
             if "printing_id" in body:
                 card = self.card(body["printing_id"])
-                self.catalog.image(card["printing_id"], allow_download=not self.offline)
-                return address_copies(self, [db.change(body["id"], card=card)])[0]
+                copy = db.change(body["id"], card=card)
+                self.cache_reference(card)
+                return address_copies(self, [copy])[0]
             group = body.get("painting_id")
             if not isinstance(group, str) or not 1 <= len(group) <= 300:
                 raise ValueError("Выбери стопку.")
@@ -128,10 +154,14 @@ class Application:
             return {"restored": True}
         if path == "/api/preferences":
             if body is None:
-                return db.option("preferences", {})
-            prefs = {"split_languages": bool(body.get("split_languages"))}
-            db.put("preferences", prefs)
-            return prefs
+                return {**db.option("preferences", {}), "scan_language": db.option("scan_language", "")}
+            if "scan_language" in body:
+                if body["scan_language"] not in ("", "en", "ja", "zh-Hans"):
+                    raise ValueError("Выбери язык стопки.")
+                db.put("scan_language", body["scan_language"])
+            if "split_languages" in body:
+                db.put("preferences", {"split_languages": bool(body["split_languages"])})
+            return {**db.option("preferences", {}), "scan_language": db.option("scan_language", "")}
         return self.feature(path, body)
 
 

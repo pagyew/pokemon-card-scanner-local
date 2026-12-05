@@ -11,6 +11,117 @@ import {
   notify,
 } from "./common.js";
 
+const printingLanguages = ["en", "ja", "zh-Hans"];
+const sameLanguage = (card, language) =>
+  !language || card.language?.toLowerCase() === language.toLowerCase();
+
+function printingButton(card, onPick) {
+  const button = action("", () => onPick(card), "result-button latest");
+  button.append(
+    cardImage(card),
+    el(
+      "span",
+      {},
+      el("strong", {}, card.name),
+      el("small", {}, `${langName(card.language)} · ${card.set_name} ${card.number}`),
+    ),
+  );
+  return button;
+}
+
+export function printingChoices({
+  painting,
+  language,
+  leads = [],
+  skip,
+  onPick,
+}) {
+  const panel = el("div", { class: "stack" });
+  const results = el("div", { class: "search-results", "aria-live": "polite" });
+  const input = el("input", {
+    type: "search",
+    placeholder: "Номер или название набора",
+    "aria-label": "Поиск издания этой иллюстрации",
+    hidden: true,
+  });
+  const select = language === undefined
+    ? el(
+      "select",
+      { "aria-label": "Язык издания" },
+      el("option", { value: "" }, "Все три языка"),
+      ...printingLanguages.map((value) => el("option", { value }, langName(value))),
+    )
+    : null;
+  const search = action("Поиск по номеру", () => {
+    input.hidden = false;
+    search.hidden = true;
+    input.focus();
+  }, "ghost");
+  if (select) panel.append(select);
+  panel.append(input, results, search);
+
+  let generation = 0;
+  let saving = false;
+  let timer;
+  async function choose(card) {
+    if (saving) return;
+    saving = true;
+    try {
+      await onPick(card);
+    } finally {
+      saving = false;
+    }
+  }
+  const eligible = (cards, selected) => cards.filter(
+    (card) => card.painting_id === painting && card.printing_id !== skip &&
+      sameLanguage(card, selected),
+  );
+  const unique = (cards) => [...new Map(cards.map(
+    (card) => [card.printing_id, card],
+  )).values()];
+  async function load() {
+    const mine = ++generation;
+    const selected = select ? select.value : language;
+    const q = input.value.trim();
+    results.textContent = "Ищем издания…";
+    const preferred = q ? [] : eligible(leads, selected);
+    try {
+      const byLanguage = selected ? [selected] : printingLanguages;
+      const groups = await Promise.all(byLanguage.map(async (code) => {
+        const params = new URLSearchParams({ painting, language: code, limit: 3 });
+        if (q) params.set("q", q);
+        const cards = await api("/api/art/printings?" + params);
+        return unique([
+          ...preferred.filter((card) => sameLanguage(card, code)),
+          ...eligible(cards, code),
+        ]);
+      }));
+      if (mine !== generation) return;
+      const cards = unique([
+        ...groups.map((group) => group[0]).filter(Boolean),
+        ...groups.flat(),
+      ]).slice(0, 3);
+      results.replaceChildren(...cards.map((card) => printingButton(card, choose)));
+      if (!cards.length) results.textContent = "Подходящих изданий этой иллюстрации нет.";
+    } catch (error) {
+      if (mine !== generation) return;
+      results.replaceChildren(...preferred.slice(0, 3).map((card) => printingButton(card, choose)));
+      if (!preferred.length) results.textContent = error.message;
+    }
+  }
+  select?.addEventListener("change", () => {
+    clearTimeout(timer);
+    load();
+  });
+  input.addEventListener("input", () => {
+    ++generation;
+    clearTimeout(timer);
+    timer = setTimeout(load, 180);
+  });
+  load();
+  return panel;
+}
+
 export async function renderCollection(main) {
   let [copies, prefs] = await Promise.all([
     api("/api/copies"),
@@ -48,19 +159,30 @@ export async function renderCollection(main) {
       current = items[0];
     const dialog = showDialog(current.card.name, stack);
     for (const c of items) {
-      const fix = () => {
-        showDialog(
-          "Уточнить издание",
-          searchBox(async (card) => {
-            await post("/api/copies/edit", {
-              id: c.id,
-              printing_id: card.printing_id,
-            });
-            dialog.close();
-            await refresh();
-          }),
-        );
-      };
+      async function fixPrinting(card) {
+        await post("/api/copies/edit", {
+          id: c.id,
+          printing_id: card.printing_id,
+        });
+        dialog.close();
+        await refresh();
+      }
+      const fix = () => showDialog(
+        "Уточнить издание",
+        c.card.painting_id
+          ? el(
+            "div",
+            { class: "stack" },
+            printingChoices({
+              painting: c.card.painting_id,
+              skip: c.printing_id,
+              onPick: fixPrinting,
+            }),
+            action("Выбрать другую иллюстрацию", () =>
+              showDialog("Уточнить издание", searchBox(fixPrinting)), "ghost"),
+          )
+          : searchBox(fixPrinting),
+      );
       const regroup = () => {
         const groups = new Map(
           copies

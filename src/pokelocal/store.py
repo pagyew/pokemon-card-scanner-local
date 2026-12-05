@@ -6,6 +6,8 @@ import uuid
 from contextlib import contextmanager
 from pathlib import Path
 
+from .catalog import display_card
+
 
 class Store:
     def __init__(self, directory: Path):
@@ -36,7 +38,7 @@ class Store:
 
     @staticmethod
     def unpack(row):
-        return {**dict(row), "card": json.loads(row["card"])}
+        return {**dict(row), "card": display_card(json.loads(row["card"]))}
 
     def add(self, card, art_only, request_id):
         # A retry cannot re-add a copy, even if the original addition was undone.

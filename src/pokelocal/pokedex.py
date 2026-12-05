@@ -7,6 +7,8 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from .catalog import Catalog
+
 FORM_CATEGORIES = (
     "regional", "alternate", "cosmetic", "costume", "mega", "primal", "gigantamax", "battle",
 )
@@ -103,6 +105,25 @@ def _owned_cards(card_ids: list[str], owned: dict[str, dict]) -> list[dict]:
     return [owned[card_id] for card_id in card_ids if card_id in owned]
 
 
+def _preferred_paintings(data_dir: Path, preference: dict[str, str], owned: dict, owned_art: dict) -> dict:
+    if not preference:
+        return {}
+    printing_ids = set(preference.values())
+    paintings = {}
+    for printing_id in printing_ids:
+        card = owned.get(printing_id) or owned_art.get(printing_id)
+        if card is not None and card.get("painting_id"):
+            paintings[printing_id] = card["painting_id"]
+    missing = sorted(printing_ids - paintings.keys())
+    catalog = Catalog(data_dir)
+    if missing and catalog.ready:
+        for start in range(0, len(missing), 100):
+            batch = missing[start:start + 100]
+            for card in catalog.search(printing_ids=batch, limit=len(batch)):
+                paintings[card["printing_id"]] = card.get("painting_id")
+    return paintings
+
+
 @lru_cache(maxsize=3)
 def _load_prepared(path: Path, modified_ns: int, size: int) -> dict:
     with path.open(encoding="utf-8") as file:
@@ -116,8 +137,10 @@ def _select_target(
     groups: list[str],
     owned: dict[str, dict],
     owned_art: dict[str, dict],
+    owned_paintings: set[str],
     favorites: set[str],
     preference: dict[str, str],
+    preferred_paintings: dict,
     catalog_mapped: bool,
 ) -> dict:
     species_id = species["species_id"]
@@ -133,11 +156,14 @@ def _select_target(
     preferred_id = preference.get(identifier)
     if preferred_id not in card_ids:
         preferred_id = None
+    preferred_painting_id = preferred_paintings.get(preferred_id)
     preferred_print = next(
         (printing for printing in owned_prints if printing["printing_id"] == preferred_id),
         None,
     )
     collected = bool(owned_prints or artwork)
+    if preferred_id is not None:
+        collected = preferred_id in owned or preferred_painting_id in owned_paintings
     known = bool(card_ids)
     status = "unconfirmed" if catalog_mapped else "catalog_unavailable"
     if known:
@@ -170,6 +196,7 @@ def _select_target(
         "owned_art": artwork,
         "preferred_print": preferred_print,
         "preferred_print_id": preferred_id,
+        "preferred_painting_id": preferred_painting_id,
         "collected": collected,
         "status": status,
     }
@@ -218,6 +245,12 @@ def get_dex_state(
     all_species = []
     catalog_mapped = prepared["catalog_mapped"]
     preference = settings["preferred_prints"]
+    preferred_paintings = _preferred_paintings(path.parent, preference, owned, owned_art)
+    owned_paintings = {
+        card["painting_id"]
+        for cards in (owned, owned_art) for card in cards.values()
+        if card.get("painting_id")
+    }
 
     for species in prepared["species"]:
         species_id = species["species_id"]
@@ -255,12 +288,14 @@ def get_dex_state(
             if form_view["included"]:
                 targets.append(_select_target(
                     species, form_view, species["form_cards"], groups,
-                    owned, owned_art, favorite_ids, preference, catalog_mapped,
+                    owned, owned_art, owned_paintings, favorite_ids,
+                    preference, preferred_paintings, catalog_mapped,
                 ))
         if not use_forms and (species["card_ids"] or not settings["known_cards_only"]):
             targets.append(_select_target(
                 species, None, species["form_cards"], groups,
-                owned, owned_art, favorite_ids, preference, catalog_mapped,
+                owned, owned_art, owned_paintings, favorite_ids,
+                preference, preferred_paintings, catalog_mapped,
             ))
 
         all_species.append({

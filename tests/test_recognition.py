@@ -1,5 +1,9 @@
+from io import BytesIO
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+
+from PIL import Image
 
 from pokelocal.recognition import Recognizer
 
@@ -56,6 +60,36 @@ class RecognitionDecisionTests(unittest.TestCase):
         result = self.recognizer._interpret({"cards": [self.card]}, None, None)
         self.assertEqual(result["status"], "art")
         self.assertEqual(result["reason"], "check_language")
+
+    def _scan_first_cards(self, initial_cards, final_cards):
+        processing = []
+
+        def scan(_image, *, languages, on_first):
+            on_first({"cards": initial_cards})
+            processing.append("classified")
+            return {"cards": final_cards}
+
+        self.recognizer._scanner = SimpleNamespace(
+            cfg={"rules": {"back_sim": 0.6}}, scan=scan,
+        )
+        with BytesIO() as data:
+            with Image.new("RGB", (4, 4)) as image:
+                image.save(data, format="JPEG")
+            return self.recognizer.scan(data.getvalue()), processing
+
+    def test_multiple_fronts_skip_late_recognition(self):
+        result, processing = self._scan_first_cards([
+            {"back_sim": 0.2}, {"back_sim": 0.4},
+        ], [self.card, self.card])
+        self.assertEqual(self.recognizer._interpret({"cards": [self.card, self.card]}, None, None), result)
+        self.assertEqual([], processing)
+
+    def test_one_front_and_one_back_run_late_recognition(self):
+        result, processing = self._scan_first_cards([
+            {}, {"back_sim": 0.6},
+        ], [self.card, {"quality": "back"}])
+        self.assertEqual("exact", result["status"])
+        self.assertEqual(["classified"], processing)
 
     def test_no_card_is_separate_from_art_match(self):
         result = self.recognizer._interpret({"cards": []}, None, None)

@@ -10,6 +10,7 @@ import {
   showDialog,
   notify,
 } from "./common.js";
+import { printingChoices } from "./collection.js";
 
 const reasons = {
   no_card: "Помести одну карту в рамку",
@@ -30,6 +31,9 @@ export function renderScanner(main, status, owned) {
     blanks = 0,
     pending = null,
     review = false,
+    reviewedData = null,
+    reviewSaving = false,
+    openEditions = null,
     lastBits = null;
   const video = el("video", {
     autoplay: true,
@@ -128,10 +132,40 @@ export function renderScanner(main, status, owned) {
     );
     if (current.address)
       last.append(el("p", { class: "mini" }, current.address));
+    const editions = el("div", { class: "stack" });
+    const showEditions = () => {
+      openEditions = current.id;
+      editions.replaceChildren(
+        el("h3", {}, "Выбери издание"),
+        printingChoices({
+          painting: card.painting_id,
+          language: lang.value,
+          skip: current.printing_id,
+          onPick: async (chosen) => {
+            const updated = await post("/api/copies/edit", {
+              id: current.id,
+              printing_id: chosen.printing_id,
+            });
+            if (!active) return;
+            owned = owned.map((copy) => copy.id === current.id ? updated : copy);
+            if (lastCopy?.id === current.id) {
+              openEditions = null;
+              lastCopy = updated;
+              showLatest();
+            }
+            showHistory();
+            notify("Издание уточнено.");
+          },
+        }),
+      );
+    };
     last.append(
       el(
         "div",
         { class: "btns" },
+        card.painting_id && current.printing_id
+          ? action("Уточнить издание", showEditions, "ghost")
+          : null,
         action("Ещё одна", () => add(card, !current.printing_id), "ghost"),
         action(
           "Отменить",
@@ -147,6 +181,10 @@ export function renderScanner(main, status, owned) {
         ),
       ),
     );
+    if (card.painting_id) {
+      last.append(editions);
+      if (!current.printing_id || openEditions === current.id) showEditions();
+    }
   }
   function showHistory() {
     const count = new Set(owned.map((c) => c.painting_id)).size;
@@ -192,24 +230,72 @@ export function renderScanner(main, status, owned) {
   }
   function candidates(data) {
     review = true;
+    reviewedData = data;
     choices.hidden = false;
     const dismiss = () => {
       review = false;
+      reviewedData = null;
       choices.hidden = true;
       choices.replaceChildren();
       prompt.textContent = "Покажи карту ещё раз";
     };
+    const best = data.candidates[0];
+    const plausible = data.candidates.filter((card) =>
+      card === best ||
+      typeof card.similarity !== "number" ||
+      typeof best.similarity !== "number" ||
+      best.similarity - card.similarity < 0.06
+    );
+    const painting = best.painting_id;
+    const sameArt = painting && plausible.every((card) => card.painting_id === painting);
+    async function choose(card, artOnly) {
+      if (reviewSaving || reviewedData !== data) return;
+      reviewSaving = true;
+      try {
+        await add(card, artOnly);
+        holding = card.painting_id || card.printing_id;
+        dismiss();
+      } finally {
+        reviewSaving = false;
+      }
+    }
+    if (sameArt) {
+      choices.replaceChildren(
+        el("h2", {}, "Выбери издание"),
+        printingChoices({
+          painting,
+          language: lang.value,
+          leads: data.candidates,
+          onPick: (card) => choose(card, false),
+        }),
+        el(
+          "div",
+          { class: "btns" },
+          action("Сохранить только иллюстрацию", () => choose(best, true), "ghost"),
+          action("Переснять", dismiss, "ghost"),
+        ),
+      );
+      return;
+    }
+    const matchingLanguage = (card) =>
+      !lang.value || card.language?.toLowerCase() === lang.value.toLowerCase();
+    const distinctArts = new Map();
+    for (const card of data.candidates.filter(matchingLanguage)) {
+      const key = card.painting_id || card.printing_id;
+      if (!distinctArts.has(key)) distinctArts.set(key, card);
+    }
+    if (!distinctArts.size) {
+      dismiss();
+      prompt.textContent = "Покажи карту выбранного языка";
+      return;
+    }
     choices.replaceChildren(
-      el("h2", {}, "Какая это карта?"),
-      el("p", { class: "muted" }, "Сравни иллюстрацию и номер."),
-      ...data.candidates.slice(0, 3).map((c) => {
+      el("h2", {}, "Какая это иллюстрация?"),
+      el("p", { class: "muted" }, "Издание можно выбрать после иллюстрации."),
+      ...[...distinctArts.values()].slice(0, 3).map((c) => {
         const b = action(
           "",
-          async () => {
-            await add(c, false);
-            holding = c.painting_id || c.printing_id;
-            dismiss();
-          },
+          () => choose(c, Boolean(c.painting_id)),
           "result-button latest",
         );
         b.append(
@@ -218,7 +304,7 @@ export function renderScanner(main, status, owned) {
             "span",
             {},
             el("strong", {}, c.name),
-            el(
+            c.painting_id ? null : el(
               "small",
               {},
               langName(c.language) + " · " + c.set_name + " " + c.number,
@@ -242,14 +328,25 @@ export function renderScanner(main, status, owned) {
       ),
     );
   }
+  lang.value = status.scan_language || "";
+  lang.addEventListener("change", () => {
+    post("/api/preferences", { scan_language: lang.value }).catch((error) => notify(error.message));
+    showLatest();
+    if (reviewedData) candidates(reviewedData);
+  });
   function manual() {
-    showDialog(
+    review = true;
+    reviewedData = null;
+    choices.hidden = true;
+    const dialog = showDialog(
       "Добавить из каталога",
       searchBox(async (c) => {
         await add(c, false);
+        holding = c.painting_id || c.printing_id;
         document.querySelector("#modal").close();
       }),
     );
+    dialog.addEventListener("close", () => { review = false; }, { once: true });
   }
   const camera = action(
     "Включить камеру",
@@ -335,7 +432,8 @@ export function renderScanner(main, status, owned) {
           canvas.toBlob(resolve, "image/jpeg", 0.9),
         );
         if (!blob) throw new Error("Камера не передала кадр.");
-        lamp.textContent = "Распознавание";
+        const scanStart = performance.now();
+        lamp.textContent = status.model_state === "loading" ? "Прогрев распознавателя" : "Распознавание";
         const data = await api(
           "/api/scan?language=" + encodeURIComponent(lang.value),
           {
@@ -344,7 +442,9 @@ export function renderScanner(main, status, owned) {
             headers: { "Content-Type": "image/jpeg" },
           },
         );
-        if (!active || gen !== cameraEpoch) return;
+        if (!active || gen !== cameraEpoch || review) return;
+        const elapsed = new Intl.NumberFormat("ru", { maximumFractionDigits: 1 }).format((performance.now() - scanStart) / 1000);
+        status.model_state = "ready";
         const card = data.candidates[0];
         if (data.status === "unknown" || !card) {
           if (data.reason === "no_card") {
@@ -372,7 +472,7 @@ export function renderScanner(main, status, owned) {
             candidates(data);
           }
         }
-        lamp.textContent = "Камера включена";
+        lamp.textContent = `Ответ за ${elapsed} с`;
       }
     } catch (error) {
       if (active) {

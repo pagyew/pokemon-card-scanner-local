@@ -19,6 +19,10 @@ class ScannerUnavailable(RuntimeError):
     """The local weights or scanner dependencies are unavailable."""
 
 
+class _MultipleCards(Exception):
+    """Stop the upstream pipeline once the single-card rule has been decided."""
+
+
 def _result(status, candidates=(), reason=None):
     return {"status": status, "candidates": list(candidates), "reason": reason}
 
@@ -49,6 +53,11 @@ class Recognizer:
         from importlib.util import find_spec
 
         return self.catalog.ready and model_set_ready(self.weights) and find_spec("cardcorpus_scanner") is not None
+
+    def warmup(self):
+        """Load the model before a collector presents their first card."""
+        with self._lock:
+            self._engine()
 
     def _engine(self):
         if self._scanner is not None:
@@ -147,8 +156,23 @@ class Recognizer:
         with image, self._lock:
             scanner = self._engine()
             scanner.set_filter = set_id
-            # The bundled language classifier and number reader run locally.
-            result = scanner.scan(image, languages=mask)
+            back_floor = scanner.cfg["rules"]["back_sim"]
+
+            def require_single_card(first):
+                # The pinned scanner already dropped edge/junk boxes here.
+                # Its final "back" classification depends only on this score.
+                fronts = 0
+                for card in first["cards"]:
+                    score = card.get("back_sim")
+                    if not (score is not None and back_floor is not None and score >= back_floor):
+                        fronts += 1
+                        if fronts > 1:
+                            raise _MultipleCards
+
+            try:
+                result = scanner.scan(image, languages=mask, on_first=require_single_card)
+            except _MultipleCards:
+                return _result("unknown", reason="multiple_cards")
         return self._interpret(result, selected, set_id)
 
     def _interpret(self, result, language, set_id):

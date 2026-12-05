@@ -20,6 +20,14 @@ LANGUAGES = (
 LANGUAGE_ALIASES = {value.casefold(): value for value in LANGUAGES}
 LANGUAGE_ALIASES.update({"zh-cn": "zh-Hans", "zh-tw": "zh-Hant", "zh-hk": "zh-Hant"})
 
+# Pokémon China names the four cards in the Connected Quartet gift box.
+PRINT_NAME_OVERRIDES = {
+    f"zh-hans/swsh-chinese-promos/{number}": (
+        "皮卡丘V-UNION", "Pikachu V-UNION", "https://www.pokemon.cn/tcg/product/15977.html",
+    )
+    for number in range(109, 113)
+}
+
 
 def normalize_language(value):
     if value is None or value.strip().casefold() in {"", "auto", "all", "any"}:
@@ -51,6 +59,21 @@ def _image_url(printing_id, variant_id=None):
     return "/api/catalog/image?" + urlencode(params)
 
 
+def display_card(record):
+    """Resolve the printed name for both freshly imported and stored records."""
+    original = record.get("original_name")
+    if isinstance(original, str) and original.strip():
+        return {**record, "name": original.strip()}
+
+    override = PRINT_NAME_OVERRIDES.get(record.get("printing_id"))
+    if override is not None:
+        local, english, source = override
+        if not record.get("name") or _fold(record["name"]) == _fold(english):
+            return {**record, "name": local, "english_name": record.get("english_name") or english,
+                    "name_source": source}
+    return record
+
+
 def _records(set_data):
     set_id = set_data["id"]
     for card in set_data["cards"]:
@@ -69,7 +92,7 @@ def _records(set_data):
             })
         species = card.get("species") or []
         number = card.get("number") or {}
-        yield {
+        record = {
             "printing_id": printing_id,
             "painting_id": (card.get("painting") or {}).get("id"),
             "name": card.get("name") or card.get("englishName") or str(card["id"]),
@@ -92,6 +115,10 @@ def _records(set_data):
             "default_variant_id": card.get("defaultVariant"),
             "variants": variants,
         }
+        original = card.get("originalName")
+        if isinstance(original, str) and original.strip():
+            record["original_name"] = original.strip()
+        yield display_card(record)
 
 
 def build_catalog(data_dir, sources, revision, *, languages=None):
@@ -163,7 +190,7 @@ class Catalog:
         db = sqlite3.connect(self.path.as_uri() + "?mode=ro", uri=True)
         try:
             for (record,) in db.execute(sql, values):
-                yield json.loads(record)
+                yield display_card(json.loads(record))
         finally:
             db.close()
 
@@ -203,8 +230,18 @@ class Catalog:
             clauses.append("(number = ? OR number_short = ?)")
             values.extend((key, key))
         for term in _fold(query)[:150].split()[:8]:
-            clauses.append("instr(search_text, ?) > 0")
+            aliases = [
+                printing_id for printing_id, (local, _, _) in PRINT_NAME_OVERRIDES.items()
+                if term in _fold(local)
+            ]
+            if aliases:
+                # The older DB's search_text predates the verified local names.
+                placeholders = ", ".join("?" for _ in aliases)
+                clauses.append(f"(instr(search_text, ?) > 0 OR printing_id IN ({placeholders}))")
+            else:
+                clauses.append("instr(search_text, ?) > 0")
             values.append(term)
+            values.extend(aliases)
         where = " AND ".join(clauses) or "1"
         values.extend((_fold(query), max(1, min(int(limit), 100)), max(0, int(offset))))
         return list(self._records(

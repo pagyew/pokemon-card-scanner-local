@@ -103,6 +103,7 @@ def main():
     lan.socket = tls.wrap_socket(lan.socket, server_side=True)
     thread = threading.Thread(target=lan.serve_forever, daemon=True)
     thread.start()
+    app.start_warmup()
     print(f"Компьютер: {desktop}\nПодключение телефона и QR: {desktop}/#connect\nСертификат для телефона: {ca}", flush=True)
     if args.open:
         webbrowser.open(desktop)

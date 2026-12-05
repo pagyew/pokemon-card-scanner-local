@@ -6,11 +6,65 @@ from types import SimpleNamespace
 from uuid import uuid4
 
 from pokelocal.album_state import address_copies, binder_view, plan, preview_key, slots
+from pokelocal.catalog import build_catalog
 from pokelocal.pokedex import get_dex_state
 from pokelocal.store import Store
 
 
 class AlbumStateTest(unittest.TestCase):
+    def test_selected_art_uses_painting_across_languages_in_the_saved_pocket(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            store = Store(directory)
+            preferred_id = "english/fixture/selected"
+            target_id = "species:1"
+            source = directory / "fixture.json"
+            source.write_text(json.dumps({
+                "id": "english/fixture", "language": "en",
+                "cards": [{"id": "selected", "name": "Bulbasaur", "painting": {"id": "chosen-art"}}],
+            }), encoding="utf-8")
+            build_catalog(directory, [source], "fixture")
+            (directory / "dex.json").write_text(json.dumps({
+                "catalog_mapped": True, "unmapped_cards": 0,
+                "species": [{
+                    "species_id": 1, "dex_number": 1, "name": "Bulbasaur", "family": 1,
+                    "stage": 0, "parent": None, "generation": 1, "types": ["grass"],
+                    "forms": [], "form_cards": {}, "card_ids": [preferred_id, "english/fixture/other"],
+                }],
+            }), encoding="utf-8")
+
+            def dex_state(settings=None):
+                return get_dex_state(directory, settings, store.all())
+
+            app = SimpleNamespace(store=store, dex_state=dex_state)
+            store.put("binder", plan(dex_state(), [{"id": "main", "name": "Мой альбом", "sheet_count": 1}], "family"))
+            other = store.add({
+                "printing_id": "english/fixture/other", "painting_id": "other-art",
+                "name": "Bulbasaur", "language": "en",
+            }, False, str(uuid4()))
+            location = address_copies(app, [other])[0]["address"]
+            store.change(other["id"], group="chosen-art")
+            store.put("dex", {"preferred_prints": {target_id: preferred_id}})
+
+            def pocket():
+                return next(slot["target"] for _, _, slot in slots(binder_view(app, store.option("binder"))["layout"])
+                            if slot["target"])
+
+            self.assertEqual(preferred_id, pocket()["printing_id"])
+            self.assertFalse(pocket()["collected"])
+            self.assertNotIn("address", address_copies(app, store.all())[0])
+            self.assertNotIn("address", address_copies(app, [other])[0])
+
+            japanese = store.add({
+                "printing_id": "japanese/fixture/same", "painting_id": "chosen-art",
+                "name": "フシギダネ", "language": "ja",
+            }, False, str(uuid4()))
+            store.restore(store.backup())
+            self.assertTrue(pocket()["collected"])
+            copies = {copy["id"]: copy for copy in address_copies(app, store.all())}
+            self.assertEqual(location, copies[japanese["id"]]["address"])
+            self.assertNotIn("address", copies[other["id"]])
+
     def test_new_printing_fills_the_saved_pocket_and_returns_its_address(self):
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp)

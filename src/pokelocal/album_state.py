@@ -86,18 +86,34 @@ def address_copies(app, copies):
             locations[slot["target"]["id"]] = (
                 f'{album["name"]} · страница {page["number"]} · ряд {slot["row"]}, карман {slot["col"]}'
             )
-    # Match the saved targets to the exact edition, including regional/form membership.
+    # A chosen artwork takes precedence over generic species/form membership.
     wanted = {c["card"]["printing_id"] for c in copies}
     by_print = {}
+    by_preferred_print = {}
+    by_preferred_painting = {}
     for target in current_dex(app, saved)["targets"]:
-        location = locations.get(target["id"])
-        if location:
+        target_id = target["id"]
+        location = locations.get(target_id)
+        if not location:
+            continue
+        preferred_print = target.get("preferred_print_id")
+        if preferred_print:
+            by_preferred_print.setdefault(preferred_print, []).append(location)
+            painting = target.get("preferred_painting_id")
+            if painting:
+                by_preferred_painting.setdefault(painting, []).append(location)
+        else:
             for printing in wanted.intersection(target["card_ids"]):
-                by_print.setdefault(printing, []).append((target["id"], location))
+                by_print.setdefault(printing, []).append((target_id, location))
     for copy in copies:
-        matches = by_print.get(copy["card"]["printing_id"], [])
-        if not copy.get("printing_id"):
-            matches = [(key, address) for key, address in matches if key.startswith("species:")]
-        if matches:
-            copy["address"] = " / ".join(address for _, address in matches)
+        printing = copy.get("printing_id")
+        card = copy["card"]
+        addresses = [address for key, address in by_print.get(card["printing_id"], ())
+                     if printing or key.startswith("species:")]
+        addresses.extend(by_preferred_print.get(printing, ()))
+        addresses.extend(by_preferred_painting.get(card.get("painting_id"), ()))
+        if addresses:
+            copy["address"] = " / ".join(dict.fromkeys(addresses))
+        else:
+            copy.pop("address", None)
     return copies

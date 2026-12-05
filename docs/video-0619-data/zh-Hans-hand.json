@@ -1,0 +1,473 @@
+{
+  "source": {
+    "language": "zh-Hans",
+    "url": "https://rutube.ru/video/87387e6fc1d9242b50b7e2b2b9165138/",
+    "clip_sha256": "2f5794a180d24555be1a68c96cefe2a39206e0459789748654b87efcb2e5675c",
+    "original_interval_s": [
+      1145.4,
+      1149.9
+    ],
+    "title": "Открываю официальные карточки покемон на китайском. Очередная посылка из Китая.",
+    "creator": "Ремонтные мистерии",
+    "official_catalog": "https://www.pokemon.cn/tcg/product/15971.html",
+    "method": "Continuous original-speed close-up of one held physical card. The 1280×720 framing is unchanged. Earlier cards remain visible on the table at the right edge, beside packages and a patterned playmat. The holder tilts the foil gently, producing moving glare. The target was selected by the uninterrupted hold and legible physical printing without consulting a recognizer.",
+    "original_annotation_sha256": "173ef77eda0d802bd86ea717f317c4958259ae7374b5415154dbcd29598ce9b8",
+    "annotation_frozen_at_utc": "2026-12-05T21:26:56+00:00"
+  },
+  "presentations": [
+    {
+      "index": 1,
+      "name": "太阳伊布V",
+      "printing_id": "zh-hans/nine-colours-gathering-friend/058",
+      "painting_id": "espeon-v-0m9o",
+      "original_interval_s": [
+        1145.4,
+        1149.9
+      ]
+    }
+  ],
+  "runs": {
+    "desktop": {
+      "camera": {
+        "device": "desktop",
+        "fps": 15,
+        "fixture_size": [
+          1280,
+          720
+        ],
+        "size": [
+          1280,
+          720
+        ],
+        "timestamp_granularity_s": 0.06666666666666667,
+        "advance": "none"
+      },
+      "runtime": {
+        "version": "0.6.19",
+        "browser_version": "158.0.8127.108",
+        "os": "darwin",
+        "arch": "arm64",
+        "node": "v22.13.1",
+        "checkout_files_sha256": {
+          "components/scanner/camera-frame.mjs": "ee393038908f3a00bacd9fbd7644da85f85651b30bfaaa7b0d2b682fa6d56552",
+          "components/scanner/capture-burst.mjs": "20e21bc049e670197773dac8a48c1c33e948fa352400166e596b2d46dcaac3a4",
+          "components/scanner/scan-session.mjs": "23d707c141c57c90fbf4ea3cd453c64c614fe70699f4ad6b90dd808cb64b0b5f",
+          "lib/recognition/index.mjs": "f967a3b9a14e0ea3f8eb16f9d9dcfc39949621803049631311fcee3fd85e30b1",
+          "lib/server/scanner-worker.mjs": "979d12593c343a6887a6273beef54db74829b71928f1868e1aa26bd4937bebb1",
+          "scripts/benchmark-camera-browser.mjs": "51f120a1b4e1dbf129aa05534a1b515f7a13e5ceeee8e1e2373f3eace23be292",
+          "scripts/benchmark-camera-report.mjs": "93f4681fc1d4316146dbd9465957677ec1d84c9716a05fd595354d06fdf7466a",
+          "scripts/benchmark-camera.mjs": "d2a00466e786de0a432ef6e165f644c3e54f95cc5df6b79e773da0c70324b806",
+          "scripts/serve.mjs": "4f6a468bd95aaee2c09b99f72fe78ac25e8c0d31f0282f244e615394b012f242"
+        },
+        "next_build_id_sha256": "de791a5c8c3145087fe318300d4d821255602ab439334fcdc3322f3b5a527721",
+        "next_browser_artifacts_sha256": "40dd96f77b15dca2096381729b123733adbb0f9a3953521fb962430c0745ab63",
+        "asset_sha256": {
+          "catalog.sqlite3": "af46fb5a1d3ce8ae94bdc9fbb9269accc108bf071ae15b361b5d1d8b6dfd4136",
+          "models/SHA256SUMS": "1027e930313a470ed4c5e5de9872af243f70adaaa3897f29c670083a52170d7c",
+          "ocr/ch_PP-OCRv5_det_mobile.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+          "ocr/ch_PP-OCRv5_rec_mobile.onnx": "5825fc7ebf84ae7a412be049820b4d86d77620f204a041697b0494669b1742c5",
+          "onnx/corner-reader-585ebe3b2cc3e70e-v1.onnx": "84ed548ae7f336f41e046fba566bb28b675e70dbdeb16582d8a90898d00365d3",
+          "onnx/detector-a6d67bdfd6ce774f-v1.onnx": "571b416260f3738b2268401fa95362964c1416e621be4fb516299e9c1dc66f5d",
+          "onnx/matcher-16835719c1e117ec-v1.onnx": "81eede5ef1afc4c05325ac8016fb3e10225d065f8031a234d93c9f27151444fa",
+          "onnx/number-reader-3a8315e82295ef61-v1.onnx": "5d32f6ba33bc4134a040fec98f7e70fe0c09b226d80ba6761a3bb200a25031e8",
+          "onnx/picker-d62b1be736666a5a-v1.onnx": "499a7931ec91b34c5b51cc0f73831388613b9cbb5bfd1879e1c54e11eab29438",
+          "printed-text.sqlite3": "e96c5a6d6cd229ffbb6093bfed18ff09838bfc1b8620b9706909f836913c942f"
+        }
+      },
+      "decisions": [],
+      "capture_journal": [
+        {
+          "attempts": 2,
+          "manual": 0,
+          "discarded": 1,
+          "submitted": 1
+        }
+      ],
+      "known_outcomes": {
+        "correct_art": 1
+      },
+      "duplicate_writes": 0,
+      "requests": {
+        "scan_statuses": {
+          "art": 1
+        },
+        "scan_http_statuses": {
+          "200": 1
+        },
+        "write_http_statuses": {
+          "200": 1
+        },
+        "write_statuses": {
+          "ok": 1
+        }
+      },
+      "episodes": [
+        {
+          "index": 1,
+          "name": "太阳伊布V",
+          "printing_id": "zh-hans/nine-colours-gathering-friend/058",
+          "painting_id": "espeon-v-0m9o",
+          "original_interval_s": [
+            1145.4,
+            1149.9
+          ],
+          "outcome": "correct_art",
+          "requests": 1,
+          "writes": 1,
+          "status_counts": {
+            "art": 1
+          }
+        }
+      ],
+      "scans": [
+        {
+          "status": "art",
+          "reason": "printing_unconfirmed",
+          "http_status": 200,
+          "http_ms": 2394,
+          "original_s": 1146.396,
+          "window": 1,
+          "candidate_printing_id": "zh-hans/nine-colours-gathering-friend/058",
+          "candidate_painting_id": "espeon-v-0m9o"
+        }
+      ],
+      "writes": [
+        {
+          "printing_id": null,
+          "painting_id": "espeon-v-0m9o",
+          "window": 1,
+          "original_s": 1146.396,
+          "verdict": "correct_art",
+          "duplicate_in_window": false,
+          "before_first_click": true,
+          "capture_to_save_response_ms": 2654
+        }
+      ]
+    },
+    "phone": {
+      "camera": {
+        "device": "phone",
+        "fps": 15,
+        "fixture_size": [
+          1280,
+          720
+        ],
+        "size": [
+          1280,
+          720
+        ],
+        "timestamp_granularity_s": 0.06666666666666667,
+        "advance": "none"
+      },
+      "runtime": {
+        "version": "0.6.19",
+        "browser_version": "158.0.8127.108",
+        "os": "darwin",
+        "arch": "arm64",
+        "node": "v22.13.1",
+        "checkout_files_sha256": {
+          "components/scanner/camera-frame.mjs": "ee393038908f3a00bacd9fbd7644da85f85651b30bfaaa7b0d2b682fa6d56552",
+          "components/scanner/capture-burst.mjs": "20e21bc049e670197773dac8a48c1c33e948fa352400166e596b2d46dcaac3a4",
+          "components/scanner/scan-session.mjs": "23d707c141c57c90fbf4ea3cd453c64c614fe70699f4ad6b90dd808cb64b0b5f",
+          "lib/recognition/index.mjs": "f967a3b9a14e0ea3f8eb16f9d9dcfc39949621803049631311fcee3fd85e30b1",
+          "lib/server/scanner-worker.mjs": "979d12593c343a6887a6273beef54db74829b71928f1868e1aa26bd4937bebb1",
+          "scripts/benchmark-camera-browser.mjs": "51f120a1b4e1dbf129aa05534a1b515f7a13e5ceeee8e1e2373f3eace23be292",
+          "scripts/benchmark-camera-report.mjs": "93f4681fc1d4316146dbd9465957677ec1d84c9716a05fd595354d06fdf7466a",
+          "scripts/benchmark-camera.mjs": "d2a00466e786de0a432ef6e165f644c3e54f95cc5df6b79e773da0c70324b806",
+          "scripts/serve.mjs": "4f6a468bd95aaee2c09b99f72fe78ac25e8c0d31f0282f244e615394b012f242"
+        },
+        "next_build_id_sha256": "de791a5c8c3145087fe318300d4d821255602ab439334fcdc3322f3b5a527721",
+        "next_browser_artifacts_sha256": "40dd96f77b15dca2096381729b123733adbb0f9a3953521fb962430c0745ab63",
+        "asset_sha256": {
+          "catalog.sqlite3": "af46fb5a1d3ce8ae94bdc9fbb9269accc108bf071ae15b361b5d1d8b6dfd4136",
+          "models/SHA256SUMS": "1027e930313a470ed4c5e5de9872af243f70adaaa3897f29c670083a52170d7c",
+          "ocr/ch_PP-OCRv5_det_mobile.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+          "ocr/ch_PP-OCRv5_rec_mobile.onnx": "5825fc7ebf84ae7a412be049820b4d86d77620f204a041697b0494669b1742c5",
+          "onnx/corner-reader-585ebe3b2cc3e70e-v1.onnx": "84ed548ae7f336f41e046fba566bb28b675e70dbdeb16582d8a90898d00365d3",
+          "onnx/detector-a6d67bdfd6ce774f-v1.onnx": "571b416260f3738b2268401fa95362964c1416e621be4fb516299e9c1dc66f5d",
+          "onnx/matcher-16835719c1e117ec-v1.onnx": "81eede5ef1afc4c05325ac8016fb3e10225d065f8031a234d93c9f27151444fa",
+          "onnx/number-reader-3a8315e82295ef61-v1.onnx": "5d32f6ba33bc4134a040fec98f7e70fe0c09b226d80ba6761a3bb200a25031e8",
+          "onnx/picker-d62b1be736666a5a-v1.onnx": "499a7931ec91b34c5b51cc0f73831388613b9cbb5bfd1879e1c54e11eab29438",
+          "printed-text.sqlite3": "e96c5a6d6cd229ffbb6093bfed18ff09838bfc1b8620b9706909f836913c942f"
+        }
+      },
+      "decisions": [],
+      "capture_journal": [
+        {
+          "attempts": 0,
+          "manual": 0,
+          "discarded": 0,
+          "submitted": 0
+        }
+      ],
+      "known_outcomes": {
+        "no_submission": 1
+      },
+      "duplicate_writes": 0,
+      "requests": {
+        "scan_statuses": {},
+        "scan_http_statuses": {},
+        "write_http_statuses": {},
+        "write_statuses": {}
+      },
+      "episodes": [
+        {
+          "index": 1,
+          "name": "太阳伊布V",
+          "printing_id": "zh-hans/nine-colours-gathering-friend/058",
+          "painting_id": "espeon-v-0m9o",
+          "original_interval_s": [
+            1145.4,
+            1149.9
+          ],
+          "outcome": "no_submission",
+          "requests": 0,
+          "writes": 0,
+          "status_counts": {}
+        }
+      ],
+      "scans": [],
+      "writes": []
+    },
+    "landscape": {
+      "camera": {
+        "device": "phone",
+        "orientation": "landscape",
+        "viewport": [
+          844,
+          390
+        ],
+        "preview": {
+          "box_css_px": [
+            844,
+            390
+          ],
+          "object_fit": "cover",
+          "visible_source_xywh_px": [
+            0,
+            64.3,
+            1280,
+            591.5
+          ]
+        },
+        "fps": 15,
+        "fixture_size": [
+          1280,
+          720
+        ],
+        "size": [
+          1280,
+          720
+        ],
+        "timestamp_granularity_s": 0.06666666666666667,
+        "advance": "none"
+      },
+      "runtime": {
+        "version": "0.6.19",
+        "browser_version": "158.0.8127.108",
+        "os": "darwin",
+        "arch": "arm64",
+        "node": "v22.13.1",
+        "checkout_files_sha256": {
+          "components/scanner/camera-frame.mjs": "ee393038908f3a00bacd9fbd7644da85f85651b30bfaaa7b0d2b682fa6d56552",
+          "components/scanner/camera.mjs": "3d70fc628aa7de4691c30c74b504d38b2a761e775a4632e329597abac3060b7b",
+          "components/scanner/capture-burst.mjs": "20e21bc049e670197773dac8a48c1c33e948fa352400166e596b2d46dcaac3a4",
+          "components/scanner/scan-session.mjs": "23d707c141c57c90fbf4ea3cd453c64c614fe70699f4ad6b90dd808cb64b0b5f",
+          "lib/recognition/index.mjs": "f967a3b9a14e0ea3f8eb16f9d9dcfc39949621803049631311fcee3fd85e30b1",
+          "lib/server/scanner-worker.mjs": "979d12593c343a6887a6273beef54db74829b71928f1868e1aa26bd4937bebb1",
+          "scripts/benchmark-camera-browser.mjs": "d485d4646e53337439fa0f4f7b9c4ed9a2e01c5cdcc957f781d789392e49e3f4",
+          "scripts/benchmark-camera-report.mjs": "93f4681fc1d4316146dbd9465957677ec1d84c9716a05fd595354d06fdf7466a",
+          "scripts/benchmark-camera.mjs": "339d49e70c44596aee3b02de78d526560da96fb433eba7c096d8aabda75b1865",
+          "scripts/serve.mjs": "4f6a468bd95aaee2c09b99f72fe78ac25e8c0d31f0282f244e615394b012f242"
+        },
+        "next_build_id_sha256": "de791a5c8c3145087fe318300d4d821255602ab439334fcdc3322f3b5a527721",
+        "next_browser_artifacts_sha256": "40dd96f77b15dca2096381729b123733adbb0f9a3953521fb962430c0745ab63",
+        "asset_sha256": {
+          "catalog.sqlite3": "af46fb5a1d3ce8ae94bdc9fbb9269accc108bf071ae15b361b5d1d8b6dfd4136",
+          "models/SHA256SUMS": "1027e930313a470ed4c5e5de9872af243f70adaaa3897f29c670083a52170d7c",
+          "ocr/ch_PP-OCRv5_det_mobile.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+          "ocr/ch_PP-OCRv5_rec_mobile.onnx": "5825fc7ebf84ae7a412be049820b4d86d77620f204a041697b0494669b1742c5",
+          "onnx/corner-reader-585ebe3b2cc3e70e-v1.onnx": "84ed548ae7f336f41e046fba566bb28b675e70dbdeb16582d8a90898d00365d3",
+          "onnx/detector-a6d67bdfd6ce774f-v1.onnx": "571b416260f3738b2268401fa95362964c1416e621be4fb516299e9c1dc66f5d",
+          "onnx/matcher-16835719c1e117ec-v1.onnx": "81eede5ef1afc4c05325ac8016fb3e10225d065f8031a234d93c9f27151444fa",
+          "onnx/number-reader-3a8315e82295ef61-v1.onnx": "5d32f6ba33bc4134a040fec98f7e70fe0c09b226d80ba6761a3bb200a25031e8",
+          "onnx/picker-d62b1be736666a5a-v1.onnx": "499a7931ec91b34c5b51cc0f73831388613b9cbb5bfd1879e1c54e11eab29438",
+          "printed-text.sqlite3": "e96c5a6d6cd229ffbb6093bfed18ff09838bfc1b8620b9706909f836913c942f"
+        }
+      },
+      "decisions": [],
+      "capture_journal": [
+        {
+          "attempts": 1,
+          "manual": 0,
+          "discarded": 0,
+          "submitted": 1
+        }
+      ],
+      "known_outcomes": {
+        "correct_art": 1
+      },
+      "duplicate_writes": 0,
+      "requests": {
+        "scan_statuses": {
+          "art": 1
+        },
+        "scan_http_statuses": {
+          "200": 1
+        },
+        "write_http_statuses": {
+          "200": 1
+        },
+        "write_statuses": {
+          "ok": 1
+        }
+      },
+      "episodes": [
+        {
+          "index": 1,
+          "name": "太阳伊布V",
+          "printing_id": "zh-hans/nine-colours-gathering-friend/058",
+          "painting_id": "espeon-v-0m9o",
+          "original_interval_s": [
+            1145.4,
+            1149.9
+          ],
+          "outcome": "correct_art",
+          "requests": 1,
+          "writes": 1,
+          "status_counts": {
+            "art": 1
+          }
+        }
+      ],
+      "scans": [
+        {
+          "status": "art",
+          "reason": "printing_unconfirmed",
+          "http_status": 200,
+          "http_ms": 1877,
+          "original_s": 1147.934,
+          "window": 1,
+          "candidate_printing_id": "zh-hans/nine-colours-gathering-friend/058",
+          "candidate_painting_id": "espeon-v-0m9o"
+        }
+      ],
+      "writes": [
+        {
+          "printing_id": null,
+          "painting_id": "espeon-v-0m9o",
+          "window": 1,
+          "original_s": 1147.934,
+          "verdict": "correct_art",
+          "duplicate_in_window": false,
+          "before_first_click": true,
+          "capture_to_save_response_ms": 2288
+        }
+      ]
+    },
+    "portrait-geometry": {
+      "camera": {
+        "device": "phone",
+        "orientation": "portrait",
+        "viewport": [
+          390,
+          844
+        ],
+        "preview": {
+          "box_css_px": [
+            390,
+            844
+          ],
+          "object_fit": "cover",
+          "visible_source_xywh_px": [
+            473.6,
+            0,
+            332.7,
+            720
+          ]
+        },
+        "fps": 15,
+        "fixture_size": [
+          1280,
+          720
+        ],
+        "size": [
+          1280,
+          720
+        ],
+        "timestamp_granularity_s": 0.06666666666666667,
+        "advance": "none"
+      },
+      "runtime": {
+        "version": "0.6.19",
+        "browser_version": "158.0.8127.108",
+        "os": "darwin",
+        "arch": "arm64",
+        "node": "v22.13.1",
+        "checkout_files_sha256": {
+          "components/scanner/camera-frame.mjs": "ee393038908f3a00bacd9fbd7644da85f85651b30bfaaa7b0d2b682fa6d56552",
+          "components/scanner/camera.mjs": "3d70fc628aa7de4691c30c74b504d38b2a761e775a4632e329597abac3060b7b",
+          "components/scanner/capture-burst.mjs": "20e21bc049e670197773dac8a48c1c33e948fa352400166e596b2d46dcaac3a4",
+          "components/scanner/scan-session.mjs": "23d707c141c57c90fbf4ea3cd453c64c614fe70699f4ad6b90dd808cb64b0b5f",
+          "lib/recognition/index.mjs": "f967a3b9a14e0ea3f8eb16f9d9dcfc39949621803049631311fcee3fd85e30b1",
+          "lib/server/scanner-worker.mjs": "979d12593c343a6887a6273beef54db74829b71928f1868e1aa26bd4937bebb1",
+          "scripts/benchmark-camera-browser.mjs": "d485d4646e53337439fa0f4f7b9c4ed9a2e01c5cdcc957f781d789392e49e3f4",
+          "scripts/benchmark-camera-report.mjs": "93f4681fc1d4316146dbd9465957677ec1d84c9716a05fd595354d06fdf7466a",
+          "scripts/benchmark-camera.mjs": "339d49e70c44596aee3b02de78d526560da96fb433eba7c096d8aabda75b1865",
+          "scripts/serve.mjs": "4f6a468bd95aaee2c09b99f72fe78ac25e8c0d31f0282f244e615394b012f242"
+        },
+        "next_build_id_sha256": "de791a5c8c3145087fe318300d4d821255602ab439334fcdc3322f3b5a527721",
+        "next_browser_artifacts_sha256": "40dd96f77b15dca2096381729b123733adbb0f9a3953521fb962430c0745ab63",
+        "asset_sha256": {
+          "catalog.sqlite3": "af46fb5a1d3ce8ae94bdc9fbb9269accc108bf071ae15b361b5d1d8b6dfd4136",
+          "models/SHA256SUMS": "1027e930313a470ed4c5e5de9872af243f70adaaa3897f29c670083a52170d7c",
+          "ocr/ch_PP-OCRv5_det_mobile.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+          "ocr/ch_PP-OCRv5_rec_mobile.onnx": "5825fc7ebf84ae7a412be049820b4d86d77620f204a041697b0494669b1742c5",
+          "onnx/corner-reader-585ebe3b2cc3e70e-v1.onnx": "84ed548ae7f336f41e046fba566bb28b675e70dbdeb16582d8a90898d00365d3",
+          "onnx/detector-a6d67bdfd6ce774f-v1.onnx": "571b416260f3738b2268401fa95362964c1416e621be4fb516299e9c1dc66f5d",
+          "onnx/matcher-16835719c1e117ec-v1.onnx": "81eede5ef1afc4c05325ac8016fb3e10225d065f8031a234d93c9f27151444fa",
+          "onnx/number-reader-3a8315e82295ef61-v1.onnx": "5d32f6ba33bc4134a040fec98f7e70fe0c09b226d80ba6761a3bb200a25031e8",
+          "onnx/picker-d62b1be736666a5a-v1.onnx": "499a7931ec91b34c5b51cc0f73831388613b9cbb5bfd1879e1c54e11eab29438",
+          "printed-text.sqlite3": "e96c5a6d6cd229ffbb6093bfed18ff09838bfc1b8620b9706909f836913c942f"
+        }
+      },
+      "decisions": [],
+      "capture_journal": [
+        {
+          "attempts": 0,
+          "manual": 0,
+          "discarded": 0,
+          "submitted": 0
+        }
+      ],
+      "known_outcomes": {
+        "no_submission": 1
+      },
+      "duplicate_writes": 0,
+      "requests": {
+        "scan_statuses": {},
+        "scan_http_statuses": {},
+        "write_http_statuses": {},
+        "write_statuses": {}
+      },
+      "episodes": [
+        {
+          "index": 1,
+          "name": "太阳伊布V",
+          "printing_id": "zh-hans/nine-colours-gathering-friend/058",
+          "painting_id": "espeon-v-0m9o",
+          "original_interval_s": [
+            1145.4,
+            1149.9
+          ],
+          "outcome": "no_submission",
+          "requests": 0,
+          "writes": 0,
+          "status_counts": {}
+        }
+      ],
+      "scans": [],
+      "writes": []
+    }
+  }
+}

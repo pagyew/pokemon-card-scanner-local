@@ -1,5 +1,11 @@
 import { chromium } from "@playwright/test";
 import { setTimeout as wait } from "node:timers/promises";
+import { visibleFrame } from "../components/scanner/camera.mjs";
+
+export function cameraViewport(device, orientation = "portrait") {
+  if (device === "desktop") return { width: 1360, height: 900 };
+  return orientation === "landscape" ? { width: 844, height: 390 } : { width: 390, height: 844 };
+}
 
 function observeFrames() {
   const observation = (window.cameraBenchmark = { first: null, edges: [], requests: [] });
@@ -158,6 +164,7 @@ export async function replayCamera({
   desktop,
   phone,
   device,
+  orientation,
   fixture,
   duration,
   sourceStart,
@@ -166,7 +173,7 @@ export async function replayCamera({
 }) {
   const origin = device === "phone" ? phone : desktop;
   const mobile = device === "phone";
-  const viewport = mobile ? { width: 390, height: 844 } : { width: 1360, height: 900 };
+  const viewport = cameraViewport(device, orientation);
   const browser = await chromium.launch({
     ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}),
     args: [
@@ -211,6 +218,17 @@ export async function replayCamera({
       first.viewport.join() !== [viewport.width, viewport.height].join()
     )
       throw Error("Unexpected camera or viewport. The run did not start on the virtual marker.");
+
+    const preview = await page.locator(".scan-frame video").evaluate((video) => ({
+      clientWidth: video.clientWidth,
+      clientHeight: video.clientHeight,
+      videoWidth: video.videoWidth,
+      videoHeight: video.videoHeight,
+      fit: getComputedStyle(video).objectFit,
+    }));
+    const visibleSource = visibleFrame(preview, preview.fit === "cover").map(
+      (number) => Math.round(number * 10) / 10,
+    );
 
     const decisions = [];
     const stopAt = first.epoch + (duration - 0.75) * 1000;
@@ -277,6 +295,12 @@ export async function replayCamera({
       firstClick: decisions[0]?.at,
       browser_version: browser.version(),
       camera_size: first.camera_size,
+      viewport: first.viewport,
+      preview: {
+        box_css_px: [preview.clientWidth, preview.clientHeight],
+        object_fit: preview.fit,
+        visible_source_xywh_px: visibleSource,
+      },
       decisions: decisions.map(({ label, elapsed_ms }) => ({ label, elapsed_ms })),
     };
   } finally {

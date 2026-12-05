@@ -223,13 +223,14 @@ async function main() {
       clip: { type: "string" },
       "data-dir": { type: "string" },
       device: { type: "string", default: "desktop" },
+      orientation: { type: "string" },
       advance: { type: "string", default: "visible" },
       help: { type: "boolean" },
     },
   });
   if (values.help) {
     console.log(
-      "Usage: node scripts/benchmark-camera.mjs --manifest FILE --clip VIDEO --data-dir DIR [--device desktop|phone] [--advance visible|none]",
+      "Usage: node scripts/benchmark-camera.mjs --manifest FILE --clip VIDEO --data-dir DIR [--device desktop|phone] [--orientation portrait|landscape] [--advance visible|none]",
     );
     return;
   }
@@ -243,6 +244,12 @@ async function main() {
     throw Error(
       "Provide --manifest, --clip, --data-dir and optionally --device desktop|phone and --advance visible|none.",
     );
+  if (
+    values.orientation !== undefined &&
+    (values.device !== "phone" || !["portrait", "landscape"].includes(values.orientation))
+  )
+    throw Error("--orientation accepts portrait or landscape and requires --device phone.");
+  const orientation = values.device === "phone" ? (values.orientation ?? "portrait") : null;
   const manifestBytes = await readFile(values.manifest);
   const manifest = parseManifest(JSON.parse(manifestBytes));
   const clip = await realpath(values.clip);
@@ -254,6 +261,7 @@ async function main() {
   const { version } = JSON.parse(await readFile(join(repo, "package.json"), "utf8"));
   const relativePins = [
     "components/scanner/camera-frame.mjs",
+    "components/scanner/camera.mjs",
     "components/scanner/capture-burst.mjs",
     "components/scanner/scan-session.mjs",
     "lib/recognition/index.mjs",
@@ -295,6 +303,7 @@ async function main() {
       ...server,
       fixture: camera,
       device: values.device,
+      orientation,
       advance: values.advance,
       duration: fixture.duration,
       sourceStart: start,
@@ -337,6 +346,9 @@ async function main() {
           manifest_sha256: createHash("sha256").update(manifestBytes).digest("hex"),
           camera: {
             device: values.device,
+            orientation,
+            viewport: result.viewport,
+            preview: result.preview,
             fps,
             fixture_size: fixture.size,
             size: result.camera_size,

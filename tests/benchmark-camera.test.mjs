@@ -88,3 +88,11 @@ test("accepts catalog IDs used for translations, alternates and artwork identifi
   assert.equal(presentations[0].painting_id, "print:" + id);
   assert.equal(presentations[0].name, "リーリエの決心");
 });
+
+test("orientation preserves the existing desktop and mobile viewport defaults", async () => {
+  const { cameraViewport } = await import("../scripts/benchmark-camera-browser.mjs");
+  assert.deepEqual(cameraViewport("desktop"), { width: 1360, height: 900 });
+  assert.deepEqual(cameraViewport("phone"), { width: 390, height: 844 });
+  assert.deepEqual(cameraViewport("phone", "portrait"), { width: 390, height: 844 });
+  assert.deepEqual(cameraViewport("phone", "landscape"), { width: 844, height: 390 });
+});

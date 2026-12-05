@@ -229,6 +229,11 @@ export function ScannerControls({
         <Link href="/binder">Альбомы</Link>
         <Link href="/measure">Замер распознавания</Link>
       </nav>
+      {view.cameraError && (
+        <div className="mt-3">
+          <Notice tone="error">{view.cameraError}</Notice>
+        </div>
+      )}
     </div>
   );
 }

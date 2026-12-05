@@ -8,6 +8,7 @@ const unsupportedConstraints = new Set([
 const denied = new Set(["NotAllowedError", "PermissionDeniedError", "SecurityError"]);
 
 export const cameraUnavailable = "Камере нужен доверенный HTTPS. Открой подключение телефона.";
+export const cameraDenied = "Разреши доступ к камере в настройках браузера и попробуй снова.";
 
 export function createCamera(video, onChange, { onOpen, onStop } = {}) {
   const media = navigator.mediaDevices;
@@ -58,7 +59,11 @@ export function createCamera(video, onChange, { onOpen, onStop } = {}) {
 
   async function open(preferred = device, switching = false) {
     if (!media?.getUserMedia) {
-      onStop?.(cameraUnavailable);
+      onStop?.(
+        globalThis.isSecureContext
+          ? "Этот браузер не предоставляет доступ к камере. Открой сайт в другом браузере или найди карту вручную."
+          : cameraUnavailable,
+      );
       return;
     }
     release();
@@ -104,7 +109,7 @@ export function createCamera(video, onChange, { onOpen, onStop } = {}) {
       if (!stopped && generation === epoch) {
         stop(
           denied.has(error.name)
-            ? "Разреши доступ к камере в настройках браузера и попробуй снова."
+            ? cameraDenied
             : "Камера недоступна. Проверь подключение или найди карту вручную.",
         );
       }

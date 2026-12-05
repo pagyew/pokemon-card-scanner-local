@@ -4,6 +4,7 @@ import { useId, useRef, useState } from "react";
 import { Button } from "@/components/ui";
 import { SearchDialog } from "../CardPicker.jsx";
 import { ScannerAside, ScannerControls, ScannerFrame } from "./ScannerPanels.jsx";
+import { cameraDenied } from "./camera.mjs";
 import "./scan-guide.css";
 
 const leafeon = {
@@ -57,6 +58,7 @@ const scenarios = [
   ["duplicate", "Повтор"],
   ["saving", "Запись в процессе"],
   ["retry", "Сбой соединения"],
+  ["permission", "Доступ к камере"],
 ];
 const exampleDevices = [
   { deviceId: "guide-rear", label: "Задняя камера · пример" },
@@ -70,6 +72,7 @@ const prompts = {
   duplicate: "Реши, добавлять ли повтор",
   saving: "Сохраняем карту…",
   retry: "Ожидаем подтверждения сохранения",
+  permission: "Камера остановлена",
 };
 
 function sampleCopy(id, card, artOnly) {
@@ -136,6 +139,7 @@ export function ScanGuide() {
     saving: scenario === "saving",
     retryCount: scenario === "retry" ? 1 : 0,
     message,
+    cameraError: scenario === "permission" ? cameraDenied : "",
     ...(candidates ? { candidates } : {}),
     duplicate:
       scenario === "duplicate"
@@ -145,7 +149,10 @@ export function ScanGuide() {
   };
   const session = {
     current: {
-      toggleCamera: () => setOverlay((current) => !current),
+      toggleCamera: () => {
+        if (scenario === "permission") show("saved");
+        setOverlay((current) => !current);
+      },
       openManual: (open) => option("manual", open),
       settings: () => option("settings", !options.settings),
       sections: () => option("sections", !options.sections),
@@ -231,6 +238,7 @@ export function ScanGuide() {
                 setOwned((current) => [...current, exampleCopy]);
               }
               if (key === "candidate" || key === "edition") option("language", "");
+              if (key === "permission") setOverlay(false);
               show(key);
               if (key === "saved") setMessage("Экземпляр добавлен.");
               if (key === "art") setMessage("Иллюстрация добавлена.");

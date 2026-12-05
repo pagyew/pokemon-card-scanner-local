@@ -456,6 +456,19 @@ try {
       }
       if (dir && name !== "connect")
         await page.screenshot({ path: path.join(dir, screen + "-" + name + ".png") });
+      if (name === "scan") {
+        await page.evaluate(() => {
+          navigator.mediaDevices.getUserMedia = async () => {
+            throw new DOMException("Permission denied", "NotAllowedError");
+          };
+        });
+        const start = page.getByRole("button", { name: "Включить камеру" });
+        await start.press("Enter");
+        const notice = page.getByRole("alert").filter({ hasText: "Разреши доступ к камере" });
+        await notice.waitFor();
+        assert.ok(await start.isVisible(), "Camera permission errors leave retry available");
+        assert.ok(await page.getByRole("button", { name: "Найти вручную" }).isVisible());
+      }
     }
     await context.close();
   }

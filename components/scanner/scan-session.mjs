@@ -31,6 +31,7 @@ export const initialScan = {
   retryCount: 0,
   prompt: "Помести одну карту в рамку",
   lamp: "Камера выключена",
+  cameraError: "",
   message: "",
 };
 
@@ -114,7 +115,7 @@ export function createScanSession(
     (patch) => {
       if (patch.phase === "opening") {
         cancelFrames();
-        update({ ...patch, lamp: "Подключаем камеру" });
+        update({ ...patch, cameraError: "", lamp: "Подключаем камеру" });
       } else update(patch);
     },
     {
@@ -139,10 +140,16 @@ export function createScanSession(
         });
         void loop(generation);
       },
-      onStop(message = "Камера остановлена") {
+      onStop(error) {
         interruptedWrite ||= copyWriter.busy || copyWriter.waiting;
         cancelFrames();
-        update({ settings: false, sections: false, lamp: "Камера выключена", prompt: message });
+        update({
+          settings: false,
+          sections: false,
+          lamp: "Камера выключена",
+          prompt: "Камера остановлена",
+          cameraError: error || "",
+        });
       },
     },
   );

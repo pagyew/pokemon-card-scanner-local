@@ -19,8 +19,11 @@ export async function api(path, options = {}) {
   }
   const resp = await fetch(path, opts);
   const data = await resp.json().catch(() => ({}));
-  if (!resp.ok)
-    throw new Error(data.error || "Сервер недоступен. Проверь подключение.");
+  if (!resp.ok) {
+    const error = new Error(data.error || "Сервер недоступен. Проверь подключение.");
+    error.status = resp.status;
+    throw error;
+  }
   return data;
 }
 export const post = (path, body = {}) => api(path, { method: "POST", body });

@@ -11,6 +11,11 @@ FORM_CATEGORIES = (
     "regional", "alternate", "cosmetic", "costume", "mega", "primal", "gigantamax", "battle",
 )
 DEFAULT_CATEGORIES = ("regional", "alternate", "mega", "primal", "gigantamax")
+FORM_PROFILES = (
+    {"id": "species", "form_mode": "species", "form_categories": DEFAULT_CATEGORIES},
+    {"id": "visual", "form_mode": "forms", "form_categories": DEFAULT_CATEGORIES},
+    {"id": "all", "form_mode": "forms", "form_categories": FORM_CATEGORIES},
+)
 DEFAULT_THEMATIC_GROUPS = (
     {"id": "garden-eels", "name": "Diglett and Wiglett", "species_ids": [50, 51, 960, 961]},
     {"id": "raikou-paradox", "name": "Raikou and Raging Bolt", "species_ids": [243, 1021]},
@@ -125,8 +130,11 @@ def _select_target(
     favorite = identifier in favorites
     owned_prints = _owned_cards(card_ids, owned)
     artwork = _owned_cards(card_ids, owned_art) if form is None else []
+    preferred_id = preference.get(identifier)
+    if preferred_id not in card_ids:
+        preferred_id = None
     preferred_print = next(
-        (printing for printing in owned_prints if printing["printing_id"] == preference.get(identifier)),
+        (printing for printing in owned_prints if printing["printing_id"] == preferred_id),
         None,
     )
     collected = bool(owned_prints or artwork)
@@ -161,7 +169,7 @@ def _select_target(
         "owned_prints": owned_prints,
         "owned_art": artwork,
         "preferred_print": preferred_print,
-        "preferred_print_id": preferred_print["printing_id"] if preferred_print else None,
+        "preferred_print_id": preferred_id,
         "collected": collected,
         "status": status,
     }
@@ -185,6 +193,7 @@ def get_dex_state(
         return {
             "ready": False, "catalog_mapped": False, "targets": [], "species": [],
             "settings": settings, "form_categories": list(FORM_CATEGORIES),
+            "form_profiles": list(FORM_PROFILES),
             "thematic_groups": settings["thematic_groups"], "unmapped_cards": 0,
             "catalog_languages": [],
         }
@@ -215,25 +224,35 @@ def get_dex_state(
         groups = group_by_species.get(species_id, [])
         overrides = settings["form_overrides"].get(str(species_id), {})
         all_forms = species["forms"]
-        use_forms = len(all_forms) > 1 and (
-            settings["form_mode"] == "forms" or any(overrides.values())
-        )
         forms = []
+        use_forms = False
         for form in all_forms:
             form_id = form["id"]
             form_card_ids = species["form_cards"].get(form_id, [])
-            default = form["category"] == "base" or (
+            base = form["category"] == "base"
+            default = base or (
                 settings["form_mode"] == "forms" and form["category"] in settings["form_categories"]
             )
-            requested = use_forms and overrides.get(form_id, default)
-            included = requested and (bool(form_card_ids) or not settings["known_cards_only"])
-            form_view = {
+            available = bool(form_card_ids) or not settings["known_cards_only"]
+            override = overrides.get(form_id)
+            requested = overrides.get(form_id, default)
+            included = requested and available
+            if included and (not base or override is True):
+                use_forms = True
+            elif override is False and default and (base or available):
+                use_forms = True
+            forms.append({
                 **form, "target_id": f"form:{species_id}:{form_id}", "requested": requested,
                 "included": included, "known_card": bool(form_card_ids), "card_count": len(form_card_ids),
                 "favorite": f"form:{species_id}:{form_id}" in favorite_ids,
-            }
-            forms.append(form_view)
-            if included:
+            })
+
+        # A profile with no selected variants can keep the species slot even
+        # when the catalog only identifies the species on its cards.
+        use_forms = len(all_forms) > 1 and use_forms
+        for form_view in forms:
+            form_view["included"] = form_view["included"] and use_forms
+            if form_view["included"]:
                 targets.append(_select_target(
                     species, form_view, species["form_cards"], groups,
                     owned, owned_art, favorite_ids, preference, catalog_mapped,
@@ -258,6 +277,7 @@ def get_dex_state(
         "species": all_species,
         "settings": settings,
         "form_categories": list(FORM_CATEGORIES),
+        "form_profiles": list(FORM_PROFILES),
         "thematic_groups": settings["thematic_groups"],
         "unmapped_cards": prepared["unmapped_cards"],
     }

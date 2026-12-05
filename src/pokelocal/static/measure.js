@@ -123,9 +123,14 @@ export function renderMeasure(main) {
       }
     }
     const count = sessionRows.length;
+    const cards = sessionRows.filter(row => row.expected).length;
+    const autoCards = sessionRows.filter(row => row.expected && ["exact", "art"].includes(row.observed.status)).length;
+    const asPercent = (n, d) => d ? new Intl.NumberFormat("ru", {style: "percent", maximumFractionDigits: 1}).format(n / d) : "—";
     const time = timing(sessionRows);
     const stats = [
-      el("p", {}, "Автоответы ", el("strong", {}, `${accepted} из ${count}`)),
+      el("p", {}, "Карты, добавленные автоматически ", el("strong", {}, `${autoCards} из ${cards} · ${asPercent(autoCards,cards)}`)),
+      el("p", {}, "Подтверждённая точность автодобавлений ", el("strong", {},
+        `${correctPrint + correctArt} из ${accepted} · ${asPercent(correctPrint + correctArt, accepted)}`)),
       el("p", {}, "Верные выпуски ", el("strong", {}, String(correctPrint)),
         " · верные иллюстрации ", el("strong", {}, String(correctArt))),
       el("p", {}, "Ошибочные автоответы ", el("strong", {}, String(falseAccept))),

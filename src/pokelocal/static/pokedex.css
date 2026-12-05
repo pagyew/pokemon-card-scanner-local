@@ -20,13 +20,14 @@
 .dex-field { gap: .3rem; }
 .dex-field > span { font-size: .9rem; }
 .dex-rules { padding-block-end: .65rem; }
-.dex-rules > .dex-field { justify-self: start; }
 .dex-categories {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.15rem;
   min-width: 0;
 }
+.dex-presets { gap: .45rem; align-items: center; }
+.dex-presets [aria-pressed="true"] { background: var(--ink); color: var(--panel); }
 .dex-screen :is(input:not([type=checkbox]), select),
 .dex-profile select {
   min-height: 44px;

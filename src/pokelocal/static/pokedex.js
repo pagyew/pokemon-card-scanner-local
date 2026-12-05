@@ -9,7 +9,12 @@ const categories = {
   mega: 'Мегаэволюции',
   primal: 'Первобытные',
   gigantamax: 'Гигантамакс',
-  battle: 'Боевые',
+  battle: 'Боевые и игровые',
+}
+const profileNames = {
+  species: 'Одна цель на вид',
+  visual: 'Заметные формы',
+  all: 'Все формы и окрасы',
 }
 const typeNames = {
   normal: 'Обычный', fire: 'Огонь', water: 'Вода', electric: 'Электричество', grass: 'Трава',
@@ -173,17 +178,26 @@ export async function renderPokedex(main) {
 
   function drawSettings() {
     const settings = state.settings
-    const choose = el('select', { 'data-focus': 'form-mode', onchange: e =>
-      save(draft => { draft.form_mode = e.target.value }, 'form-mode') },
-    el('option', { value: 'species', selected: settings.form_mode === 'species' }, 'Одна цель на вид'),
-    el('option', { value: 'forms', selected: settings.form_mode === 'forms' }, 'Отдельные цели для форм'))
+    const profiles = state.form_profiles
+    const selected = profiles.find(profile => profile.form_mode === settings.form_mode
+      && (profile.form_mode === 'species' || (
+        profile.form_categories.length === settings.form_categories.length
+        && profile.form_categories.every(category => settings.form_categories.includes(category)))))
+    const choose = el('fieldset', { class: 'dex-categories dex-presets' }, el('legend', {}, 'Профиль коллекции'),
+      ...profiles.map(profile => button(profileNames[profile.id], () => save(draft => {
+        draft.form_mode = profile.form_mode
+        draft.form_categories = [...profile.form_categories]
+      }, `profile-${profile.id}`), {
+        'data-focus': `profile-${profile.id}`, 'aria-pressed': String(profile.id === selected?.id),
+      })),
+      selected ? null : el('small', { class: 'muted' }, 'Свой набор форм'))
     const formChoices = el('fieldset', { class: 'dex-categories' }, el('legend', {}, 'Какие формы включать'),
       ...state.form_categories.map(id => check(categories[id] || id, settings.form_categories.includes(id), value =>
         save(draft => {
           draft.form_categories = value ? [...draft.form_categories, id] : draft.form_categories.filter(item => item !== id)
         }, `category-${id}`), { 'data-focus': `category-${id}` })))
     settingsPanel.replaceChildren(el('summary', {}, 'Правила коллекции'), el('div', { class: 'dex-rules' },
-      label('Цели коллекции', choose),
+      choose,
       check('Только цели с подтверждёнными картами', settings.known_cards_only, value =>
         save(draft => { draft.known_cards_only = value }, 'known'), { 'data-focus': 'known' }),
       settings.form_mode === 'forms' ? formChoices : null))
@@ -266,6 +280,8 @@ export async function renderPokedex(main) {
       draft.favorite_ids = [...ids]
     }, `favorite-${key}`), { 'data-focus': `favorite-${key}` })
     const prints = target.owned_prints || []
+    const preferredFromCatalog = target.preferred_print_id
+      && !prints.some(item => item.printing_id === target.preferred_print_id)
     const selected = el('select', {
       'data-focus': `print-${key}`, onchange: e => save(draft => {
         const value = e.target.value
@@ -273,6 +289,7 @@ export async function renderPokedex(main) {
         else delete draft.preferred_prints[key]
       }, `print-${key}`),
     }, el('option', { value: '' }, 'Выбрать автоматически'),
+    preferredFromCatalog ? el('option', { value: target.preferred_print_id, selected: true }, 'Выбрана из каталога') : null,
     ...prints.map(item => el('option', {
       value: item.printing_id, selected: target.preferred_print_id === item.printing_id,
     }, printingName(item))))
@@ -281,7 +298,55 @@ export async function renderPokedex(main) {
       el('div', { class: 'dex-target-main' }, el('strong', {}, statusText[target.status] || ''),
         el('small', {}, `Варианты в каталоге · ${nfmt.format(target.card_count ?? target.card_ids.length)}`),
         target.known_card ? favorite : null,
-        prints.length ? label('Карта для альбома', selected) : null))
+        prints.length || preferredFromCatalog ? label('Карта для альбома', selected) : null,
+        target.known_card ? button('Выбрать из каталога', () => choosePrinting(target), {
+          'data-focus': `catalog-${key}`,
+        }) : null))
+  }
+
+  function choosePrinting(target) {
+    const results = el('div', { class: 'search-results', 'aria-live': 'polite' })
+    const pagination = el('div', { class: 'dex-actions' })
+    const input = el('input', { type: 'search', placeholder: 'Имя, номер или выпуск', 'aria-label': 'Поиск по выпускам цели' })
+    const pageSize = 40
+    let offset = 0
+    let ticket = 0
+    let timer
+    function go(next) {
+      offset = next
+      update()
+    }
+    async function update() {
+      const current = ++ticket
+      results.textContent = 'Ищем карты…'
+      pagination.replaceChildren()
+      try {
+        const path = '/api/pokedex/printings?' + new URLSearchParams({
+          target: target.id, q: input.value.trim(), offset: String(offset),
+        })
+        const cards = await api(path)
+        if (current !== ticket || !results.isConnected) return
+        results.replaceChildren(...cards.map(card => button(printingName(card), () => save(draft => {
+          draft.preferred_prints[target.id] = card.printing_id
+        }, `catalog-${target.id}`), { class: 'result-button' })))
+        if (!cards.length) results.textContent = 'Совпадений нет.'
+        if (offset > 0) pagination.append(button('Предыдущие выпуски', () => go(offset - pageSize)))
+        if (cards.length === pageSize) pagination.append(button('Следующие выпуски', () => go(offset + pageSize)))
+      } catch (error) {
+        if (current === ticket) results.textContent = error.message || 'Не удалось открыть выпуски.'
+      }
+    }
+    input.addEventListener('input', () => {
+      ++ticket
+      clearTimeout(timer)
+      offset = 0
+      timer = setTimeout(update, 220)
+    })
+    showDialog('Карта для альбома', el('div', { class: 'search-box' },
+      label('Поиск по выпускам цели', input), results, pagination,
+      button('Назад к виду', () => openProfile(target.species_id, `catalog-${target.id}`))))
+    input.focus()
+    update()
   }
 
   function openProfile(id, focus, error) {

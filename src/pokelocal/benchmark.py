@@ -256,8 +256,11 @@ class Metrics:
             "known_art": c["known_art"],
             "results": {status: c[status] for status in STATUSES},
             "accepted": accepted,
+            "auto_accuracy": rate(c["correct_exact"] + c["correct_art_only"], accepted),
+            "auto_accuracy_denominator": "all accepted, including unresolved labels",
             "coverage": {
                 "auto": rate(accepted, c["samples"]),
+                "auto_on_cards": rate(accepted - c["false_accept_negative"], c["positive"]),
                 "exact": rate(c["exact"], c["samples"]),
                 "art": rate(c["art"], c["samples"]),
             },

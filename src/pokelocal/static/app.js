@@ -4,6 +4,10 @@ import { renderCollection } from "./collection.js";
 
 let dispose = () => {},
   generation = 0;
+document.querySelector(".skip").addEventListener("click", (event) => {
+  event.preventDefault();
+  document.querySelector("main").focus();
+});
 document
   .querySelector("#modal .close")
   .addEventListener("click", () => document.querySelector("#modal").close());

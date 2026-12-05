@@ -61,6 +61,18 @@ class Application:
         return get_dex_state(self.directory, settings, self.store.all())
 
     def feature(self, path, body):
+        if path.startswith("/api/binder"):
+            from .album_state import binder_view, plan, preview_key
+            if path == "/api/binder" and body is None:
+                return binder_view(self, self.store.option("binder"))
+            if path in {"/api/binder/preview", "/api/binder/save"} and body is not None:
+                result = plan(self.dex_state(), body.get("albums"), body.get("mode", "family"))
+                key = preview_key(result)
+                if path.endswith("/save"):
+                    if body.get("preview_key") != key:
+                        raise HTTPError(409, "Раскладка изменилась. Открой новый предпросмотр перед сохранением.")
+                    self.store.put("binder", result)
+                return {"layout": result["layout"], "preview_key": key}
         if path == "/api/pokedex":
             if body is None:
                 state = self.dex_state()
@@ -76,27 +88,35 @@ class Application:
         raise HTTPError(404, "Раздел недоступен.")
 
     def json_api(self, path, query, body):
+        from .album_state import address_copies
         db = self.store
         if path == "/api/status" and body is None:
             return self.state()
+        if path == "/api/pokedex/printings" and body is None:
+            row = next((t for t in self.dex_state()["targets"] if t["id"] == query.get("target")), None)
+            if not row:
+                raise HTTPError(404, "Цель отсутствует в текущем профиле.")
+            return self.catalog.search(query.get("q", ""), printing_ids=row["card_ids"],
+                                       offset=query.get("offset", 0), limit=40)
         if path == "/api/catalog" and body is None:
             return self.catalog.search(query.get("q", ""), language=query.get("language") or None, limit=40)
         if path == "/api/copies":
             if body is None:
-                return db.all()
+                return address_copies(self, db.all())
             card = self.card(body.get("printing_id"))
             if not isinstance(body.get("request_id"), str):
                 raise ValueError("Для добавления нужен идентификатор сканирования.")
             # Populate the reference cache while online so owned cards work offline.
             self.catalog.image(card["printing_id"], allow_download=not self.offline)
-            return db.add(card, bool(body.get("art_only")), body["request_id"])
+            copy = db.add(card, bool(body.get("art_only")), body["request_id"])
+            return address_copies(self, [copy])[0] if copy else None
         if path == "/api/copies/remove" and body is not None:
             return {"removed": bool(db.remove(body.get("id")))}
         if path == "/api/copies/edit" and body is not None:
             if "printing_id" in body:
                 card = self.card(body["printing_id"])
                 self.catalog.image(card["printing_id"], allow_download=not self.offline)
-                return db.change(body["id"], card=card)
+                return address_copies(self, [db.change(body["id"], card=card)])[0]
             group = body.get("painting_id")
             if not isinstance(group, str) or not 1 <= len(group) <= 300:
                 raise ValueError("Выбери стопку.")

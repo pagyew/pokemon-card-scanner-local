@@ -20,7 +20,7 @@ CSV_NAMES = (
 )
 REGIONAL_FORMS = {"alola", "galar", "hisui", "paldea"}
 CATALOG_LANGUAGES = {"en", "ja", "zh-Hans"}
-COSMETIC_SPECIES = {201, 412, 422, 423, 585, 586, 664, 665, 666, 669, 670, 671, 676, 774, 869, 925, 978}
+COSMETIC_SPECIES = {412, 422, 423, 585, 586, 664, 665, 666, 669, 670, 671, 676, 774, 869, 925, 978}
 COSTUME_FORMS = {"cosplay", "rock-star", "belle", "pop-star", "phd", "libre"}
 # The two projects occasionally use different keys for the same form.
 CORPUS_ALIASES = {
@@ -32,10 +32,25 @@ VERIFIED_PRINT_FORMS = {
     # The publisher identifies the foil promo in this product as Midday Form.
     # https://www.pokemon.com/uk/pokemon-tcg/product-gallery/lycanroc-gx-box
     ("english/sm-black-star-promos/sm14", 745): "745:midday",
+    # These two prints explicitly say "Unown [A]" in the printed name.
+    ("english/neo-discovery/14", 201): "201:a",
+    ("english/neo-discovery/33", 201): "201:a",
 }
 FORM_EVIDENCE_CATEGORIES = {
     "mega", "primal", "regional", "costume", "cosmetic", "alternate", "gigantamax",
 }
+
+
+def _collector_category(species_id: int, key: str) -> str | None:
+    if (species_id, key) == (744, "own-tempo"):
+        return "battle"
+    if species_id == 201:
+        # Each Unown letter has its own silhouette.
+        return "alternate"
+    if species_id == 774 and key in {"orange", "yellow", "green", "blue", "indigo", "violet"}:
+        # Core colors share the Red Core silhouette.
+        return "cosmetic"
+    return None
 
 
 def _rows(directory: Path, name: str) -> list[dict[str, str]]:
@@ -68,6 +83,9 @@ def fetch_pokeapi(directory: Path) -> None:
 def _category(species_id: int, key: str, row: dict, is_base: bool) -> str:
     if is_base:
         return "base"
+    collector_category = _collector_category(species_id, key)
+    if collector_category:
+        return collector_category
     if key == "gmax" or key.endswith("-gmax"):
         return "gigantamax"
     if row["is_mega"] == "1":
@@ -231,7 +249,8 @@ def _augment_forms(species: list[dict], corpus_species: Iterable[dict]) -> dict[
                 }
                 forms[key] = form
                 entry["forms"].append(form)
-            elif category in FORM_EVIDENCE_CATEGORIES and forms[key]["category"] != "base":
+            elif (category in FORM_EVIDENCE_CATEGORIES and forms[key]["category"] != "base"
+                  and _collector_category(dex, key) is None):
                 forms[key]["category"] = category
             aliases[source_id] = key
     return aliases

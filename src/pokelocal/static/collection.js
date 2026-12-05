@@ -130,6 +130,7 @@ export async function renderCollection(main) {
                 langName(c.language) +
                   (c.printing_id ? " · " + c.card.number : ""),
               ),
+              c.address ? el("small", {}, c.address) : "",
             ),
           ),
           el(

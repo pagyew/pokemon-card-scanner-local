@@ -188,8 +188,12 @@ class Catalog:
             return []
         return self.search(language=language, set_id=set_id, painting_id=painting_id, limit=limit)
 
-    def search(self, query="", *, language=None, set_id=None, number=None, painting_id=None, limit=20):
+    def search(self, query="", *, language=None, set_id=None, number=None, painting_id=None,
+               printing_ids=None, limit=20, offset=0):
         clauses, values = [], []
+        if printing_ids is not None:
+            clauses.append("printing_id IN (SELECT value FROM json_each(?))")
+            values.append(json.dumps(printing_ids))
         for column, value in (("language", normalize_language(language)), ("set_id", set_id), ("painting_id", painting_id)):
             if value:
                 clauses.append(f"{column} = ?")
@@ -202,9 +206,9 @@ class Catalog:
             clauses.append("instr(search_text, ?) > 0")
             values.append(term)
         where = " AND ".join(clauses) or "1"
-        values.extend((_fold(query), max(1, min(int(limit), 100))))
+        values.extend((_fold(query), max(1, min(int(limit), 100)), max(0, int(offset))))
         return list(self._records(
-            f"SELECT record FROM cards WHERE {where} ORDER BY printing_id != ?, printing_id LIMIT ?", values,
+            f"SELECT record FROM cards WHERE {where} ORDER BY printing_id != ?, printing_id LIMIT ? OFFSET ?", values,
         ))
 
     def image(self, printing_id, *, allow_download=False, variant_id=None):

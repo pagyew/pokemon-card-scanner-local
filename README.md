@@ -72,6 +72,8 @@ python -m pokelocal.prepare --images-only --cache-image english/base-set/58
 
 Для v0.3.0 доступен отдельный [замер с программно наложенным бликом и неизвестной картой](https://github.com/pagyew/pokemon-card-scanner-local/releases/download/v0.3.0/benchmark-v0.3.0.zip).
 
+В v0.4.2 на 18 картах из семи публичных видео сканер автоматически узнал 6 иллюстраций. Ещё для 5 карт верный выпуск был среди предложенных, 7 кадров пришлось пропустить. Если выбран язык стопки, сканер может узнать рисунок через эталон другого языка и предложить выпуск на нужном. [Карты, таймкоды и результаты](docs/video-recognition.md)
+
 ## Источники и лицензии
 
 Код приложения распространяется под Apache-2.0. [CardCorpus](https://github.com/cardcorpus/pokemon-card-dataset) публикует свои метаданные и визуальные отпечатки под CC BY 4.0. Код распознавателя и веса имеют [покомпонентные лицензии](https://huggingface.co/cardcorpus/pokemon-card-scanner/blob/main/LICENSE.md). Built with DINOv3. Иллюстрации и текст карт принадлежат правообладателям Pokémon и не включены в лицензию кода. См. [NOTICE](NOTICE).

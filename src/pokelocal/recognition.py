@@ -171,11 +171,27 @@ class Recognizer:
 
             try:
                 result = scanner.scan(image, languages=mask, on_first=require_single_card)
+                decision = self._interpret(result, selected, set_id)
+                if selected and not set_id and decision["reason"] == "no_confident_match":
+                    result = scanner.scan(image, languages=list(AUTO_LANGUAGES), on_first=require_single_card)
+                    return self._localized_art(result, selected, decision)
             except _MultipleCards:
                 return _result("unknown", reason="multiple_cards")
-        return self._interpret(result, selected, set_id)
+        return decision
 
-    def _interpret(self, result, language, set_id):
+    def _localized_art(self, result, language, initial):
+        # A reference in another language can identify the illustration. It
+        # cannot establish which printing is in front of the camera.
+        artwork = self._interpret(result, None, None, allow_exact=False)
+        if artwork["reason"] == "multiple_cards":
+            return artwork
+        if artwork["status"] == "art":
+            siblings = self.catalog.siblings(artwork["candidates"][0]["painting_id"], language=language)
+            if siblings:
+                return _result("art", siblings, "printing_unconfirmed")
+        return initial
+
+    def _interpret(self, result, language, set_id, *, allow_exact=True):
         cards = [card for card in result.get("cards", ()) if card.get("quality") != "back"]
         if len(cards) != 1:
             if len(cards) > 1:
@@ -205,7 +221,7 @@ class Recognizer:
         language_agrees = not conflict and (
             bool(language) or (guess.get("language") == best["language"] and (guess.get("confidence") or 0) >= 0.85)
         )
-        if (card.get("quality") == "sure" and best["similarity"] >= EXACT_SIMILARITY
+        if (allow_exact and card.get("quality") == "sure" and best["similarity"] >= EXACT_SIMILARITY
                 and language_agrees and _printed_number_agrees(best, card.get("number_read") or {})):
             return _result("exact", candidates)
         if painting and best["similarity"] >= EXACT_SIMILARITY and all(entry["painting_id"] == painting for entry in close):

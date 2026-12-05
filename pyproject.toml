@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pokemon-card-scanner-local"
+version = "0.1.0"
+description = "Private Pokémon TCG scanner, artwork catalog and binder planner"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = ["qrcode>=7.4,<9", "cryptography>=41", "Pillow>=11.3"]
+
+[project.optional-dependencies]
+scanner = ["cardcorpus-scanner @ https://codeload.github.com/cardcorpus/pokemon-card-scanner/tar.gz/f5363cb51363078b3e58a568ddededacec24a820"]
+
+[project.scripts]
+pokelocal = "pokelocal.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pokelocal = ["static/*", "assets/*"]

@@ -1,0 +1,7 @@
+Pokémon Card Scanner Local
+Independent collector software. Pokémon names and card artwork are the property of their respective rights holders.
+Original application code is licensed under Apache-2.0. No rights in Pokémon card images or printed card text are granted by this license.
+
+Catalog and visual reference index: CardCorpus (https://github.com/cardcorpus/pokemon-card-dataset and https://huggingface.co/cardcorpus/pokemon-card-scanner), CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. The application normalizes catalog metadata and presents selected languages. Card artwork is accessed via the upstream image interface.
+Built with DINOv3. Model components retain the licenses listed at https://huggingface.co/cardcorpus/pokemon-card-scanner/blob/main/LICENSE.md.
+Species and evolution data: PokéAPI (https://github.com/PokeAPI/pokeapi).

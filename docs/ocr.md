@@ -6,18 +6,15 @@ Simplified Chinese titles. OCR outputs raw text and uncalibrated confidence
 scores. The scanner still needs independent visual and print evidence before
 recording an exact edition.
 
-Install or refresh the OCR model into the same local data directory used by the
-scanner:
+The Node setup command installs the pinned OCR weights into the same local data directory used by the scanner.
 
 ```sh
-python -m pokelocal.prepare --ocr-only --data-dir /path/to/data
+npm run setup -- --data-dir /path/to/data
 ```
 
-The standard preparation also builds a local printed-text index from the
+The release bundle includes a local printed-text index prepared from the
 [pinned CardCorpus snapshot](https://github.com/cardcorpus/pokemon-card-dataset/tree/28ee9506f4c291c3f219600c0231a0724744f6b3).
-Use `--printed-text-only` in an existing data directory to prepare the OCR
-models and index without rebuilding the card catalog or visual index. It
-reuses the verified snapshot in `sources/cardcorpus.tar.gz` if available.
+Running setup again reuses compatible installed data and verifies the local models.
 
 The index compares the whole title and attack or ability names read from the
 card with the catalog's [printed text](https://www.cardcorpus.com/docs/reference/text).

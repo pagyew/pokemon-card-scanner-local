@@ -1,0 +1,9 @@
+node_modules
+.next
+.venv
+build
+data
+public
+package-lock.json
+lib/preparation/data-node-v1.json
+docs/fixtures

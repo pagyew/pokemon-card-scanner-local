@@ -11,3 +11,7 @@ data/
 certs/
 *.pem
 *.key
+node_modules/
+.next/
+.playwright/
+*.tsbuildinfo

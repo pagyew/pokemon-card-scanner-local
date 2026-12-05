@@ -1,0 +1,565 @@
+.card-desk {
+  display: grid;
+  gap: var(--k-space-4);
+  min-width: 0;
+  color: var(--k-ink);
+}
+.card-desk-heading {
+  margin-bottom: var(--k-space-2);
+}
+.card-desk-heading p {
+  margin-top: var(--k-space-3);
+}
+.card-desk-heading p,
+.card-desk-muted,
+.album-book-heading p {
+  color: var(--k-muted);
+}
+.card-desk .button,
+.card-desk-dialog .button,
+.card-desk .input,
+.card-desk .select select {
+  min-height: 44px;
+}
+.card-desk-panel {
+  border: 1px solid var(--k-line);
+  border-radius: 0.45rem;
+  min-width: 0;
+}
+.card-desk-panel summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.8rem 1rem;
+}
+.card-desk-panel[open] > summary {
+  border-bottom: 1px solid var(--k-line);
+}
+.card-desk-panel-body {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1rem;
+  min-width: 0;
+}
+.card-desk-panel-body > .buttons,
+.album-turnbar .buttons {
+  margin-bottom: 0;
+}
+.card-desk-rules,
+.card-desk-search,
+.album-toolbar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-items: start;
+}
+.card-desk-search {
+  grid-template-columns: minmax(0, 1fr) max-content;
+}
+.card-desk-field {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.card-desk-field > span:first-child,
+.card-desk legend {
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+.card-desk :is(.input, .select select),
+.card-desk-dialog :is(.input, .select select) {
+  font-size: 0.93rem;
+}
+.card-desk legend {
+  padding: 0.1rem 0 0.45rem;
+}
+.card-desk fieldset {
+  min-width: 0;
+}
+.card-desk-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+}
+.card-desk-check {
+  display: block;
+  min-height: 1.75rem;
+}
+.card-desk-theme,
+.card-desk-profile,
+.card-desk-dialog > .card-desk-panel-body {
+  display: grid;
+  gap: 0.85rem;
+}
+.card-desk-theme + .card-desk-theme {
+  border-top: 1px solid var(--k-line);
+  padding-top: 1rem;
+}
+.card-desk-theme > .buttons {
+  margin: 0;
+}
+.card-desk-progress {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) minmax(0, 1.65fr);
+  align-items: center;
+  gap: var(--k-space-6);
+  padding: var(--k-space-6);
+  border-radius: 12px;
+  background: var(--k-soft);
+  font-variant-numeric: tabular-nums;
+}
+.card-desk-progress-total {
+  display: grid;
+  gap: var(--k-space-1);
+}
+.card-desk-progress-total > span,
+.card-desk-progress-total small,
+.card-desk-progress-stats dt {
+  color: var(--k-muted);
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+.card-desk-progress-total > strong {
+  font-size: clamp(1.6rem, 3vw, 2.15rem);
+  line-height: 1.12;
+}
+.card-desk-progress-bar {
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin-top: var(--k-space-2);
+  border: 0;
+  border-radius: 99px;
+  overflow: hidden;
+  accent-color: var(--k-ink);
+}
+.card-desk-progress-bar::-webkit-progress-bar {
+  background: var(--k-line);
+}
+.card-desk-progress-bar::-webkit-progress-value {
+  background: var(--k-ink);
+}
+.card-desk-progress-bar::-moz-progress-bar {
+  background: var(--k-ink);
+}
+.card-desk-progress-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--k-space-4);
+}
+.card-desk-progress-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: var(--k-space-1);
+}
+.card-desk-progress-stats dt {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.card-desk-progress-stats dd {
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 650;
+}
+.card-desk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.6rem), 1fr));
+  gap: 0.6rem;
+}
+.card-desk-tile {
+  position: relative;
+  display: grid;
+  gap: 0.18rem;
+  text-align: left;
+  align-content: start;
+  min-width: 0;
+  padding: 0.65rem;
+  background: #fff;
+  color: inherit;
+  border: 1px solid var(--k-line);
+  border-radius: 0.45rem;
+  cursor: pointer;
+  font: inherit;
+}
+.card-desk-tile:hover,
+.album-pocket button:hover {
+  border-color: var(--k-muted);
+}
+.card-desk-tile small {
+  color: var(--k-muted);
+  font-size: 0.75rem;
+}
+.card-desk-tile-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: var(--k-soft);
+  color: #797974;
+  border-radius: 0.25rem;
+  overflow: hidden;
+}
+.card-desk-tile-art img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 0.35rem;
+}
+.card-desk-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+.card-desk-dialog {
+  background: white;
+  color: var(--k-ink);
+  border: 1px solid var(--k-line);
+  border-radius: 0.65rem;
+  margin: auto;
+  padding: 1.15rem;
+  width: min(91vw, 39rem);
+  max-height: 88dvh;
+  overflow-y: auto;
+}
+.card-desk-dialog::backdrop {
+  background: #2727225c;
+}
+.card-desk-dialog-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.card-desk-dialog-heading .title,
+.card-desk-profile .title {
+  margin: 0;
+}
+.card-desk-dialog .card-desk-panel-body {
+  padding: 0;
+}
+.card-desk-target {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.7rem;
+  border: 1px solid var(--k-line);
+  border-radius: 0.4rem;
+}
+.card-desk-target > div {
+  grid-column: -2 / -1;
+  display: grid;
+  gap: 0.4rem;
+}
+.card-desk-target img {
+  width: clamp(2.75rem, 18vw, 5rem);
+  height: auto;
+  object-fit: contain;
+  align-self: start;
+}
+.card-desk-target .button {
+  justify-self: start;
+}
+.card-desk-list {
+  display: grid;
+  gap: 0.7rem;
+}
+.card-desk-list > li {
+  border-top: 1px solid var(--k-line);
+  padding-top: 0.6rem;
+  display: grid;
+  gap: 0.5rem;
+}
+.card-desk-form-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+}
+.card-desk-print-list {
+  display: grid;
+  gap: 0.35rem;
+}
+.card-desk-print-list .button {
+  min-height: 2rem;
+  height: auto;
+  white-space: normal;
+  text-align: left;
+  justify-content: start;
+}
+.album-config-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+  border-top: 1px solid var(--k-line);
+  padding: 0.5rem 0 0;
+}
+.album-name,
+.album-remove {
+  grid-column: 1 / -1;
+}
+.album-remove {
+  justify-self: start;
+}
+.album-welcome {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(11rem, 0.8fr);
+  align-items: center;
+  gap: var(--k-space-8);
+  padding: clamp(1rem, 4vw, 2.5rem);
+  background: var(--k-soft);
+  border-radius: 12px;
+}
+.album-welcome .title {
+  margin: 0 0 var(--k-space-2);
+  font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+}
+.album-welcome p {
+  max-width: 35ch;
+  color: var(--k-muted);
+}
+.album-welcome .button {
+  margin-top: var(--k-space-6);
+}
+.album-sample {
+  display: grid;
+  gap: var(--k-space-3);
+  width: min(100%, 14.5rem);
+  justify-self: center;
+  text-align: center;
+}
+.album-sample-sheet {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--k-space-2);
+  padding: var(--k-space-3);
+  border: 1px solid var(--k-line);
+  border-radius: var(--k-radius);
+  background: var(--k-paper);
+  box-shadow:
+    0 2px 0 var(--k-line),
+    0 8px 18px #22221f10;
+}
+.album-sample-sheet span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 63 / 88;
+  border: 1px solid var(--k-line);
+  border-radius: 4px;
+  background: var(--k-soft);
+  font-size: 0.77rem;
+  font-weight: 700;
+}
+.album-sample-sheet span:nth-child(5) {
+  border-color: var(--k-ink);
+  background: var(--k-gold);
+}
+.album-sample figcaption {
+  font-size: 0.8rem;
+  color: var(--k-muted);
+}
+.album-book {
+  display: grid;
+  gap: 0.8rem;
+  min-width: 0;
+}
+.album-toolbar {
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, 14rem) auto;
+  align-items: end;
+}
+.album-book-heading h2 {
+  font-size: clamp(1.45rem, 2.7vw, 2rem);
+  font-weight: 680;
+  letter-spacing: -0.035em;
+}
+.album-book-heading p {
+  font-variant-numeric: tabular-nums;
+}
+.album-turnbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+.album-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: min(100%, 36rem);
+  margin-inline: auto;
+  padding: clamp(0.25rem, 1.2vw, 0.65rem);
+  border-radius: 12px;
+  background: var(--k-ink);
+  box-shadow:
+    0 4px 0 #22221f31,
+    0 14px 26px #22221f25;
+}
+.album-facing {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 60rem);
+}
+.album-page {
+  border: 1px solid var(--k-line);
+  padding: clamp(0.2rem, 1vw, 0.75rem);
+  min-width: 0;
+  background: var(--k-soft);
+}
+.album-facing .album-page:first-child {
+  background-image: linear-gradient(to right, transparent calc(100% - 1.1rem), #22221f1c);
+  padding-inline-end: clamp(0.25rem, 1.45vw, 1rem);
+}
+.album-facing .album-page:last-child {
+  background-image: linear-gradient(to left, transparent calc(100% - 1.1rem), #22221f1c);
+  padding-inline-start: clamp(0.25rem, 1.45vw, 1rem);
+}
+.album-page:first-child {
+  border-radius: 0.4rem 0 0 0.4rem;
+}
+.album-page:last-child {
+  border-radius: 0 0.4rem 0.4rem 0;
+}
+.album-page:only-child {
+  border-radius: 0.4rem;
+}
+.album-page header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.3rem;
+  padding: 0.35rem;
+}
+.album-page h2 {
+  font-weight: 600;
+}
+.album-page header span {
+  color: var(--k-muted);
+  font-size: 0.8rem;
+}
+.album-pocket-scroll {
+  overflow-x: auto;
+  padding: 0.12rem;
+}
+.album-pockets {
+  display: grid;
+  list-style: none;
+  grid-template-columns: repeat(var(--columns), minmax(3.05rem, 1fr));
+  gap: clamp(0.13rem, 0.75vw, 0.5rem);
+}
+.album-pocket {
+  min-width: 0;
+}
+.album-pocket button {
+  display: grid;
+  gap: 0.2rem;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  color: inherit;
+  text-align: left;
+  border: 1px solid var(--k-line);
+  border-radius: 0.28rem;
+  padding: 0.22rem;
+  cursor: pointer;
+  overflow: hidden;
+  font: inherit;
+}
+.album-pocket-art {
+  display: grid;
+  aspect-ratio: 63 / 88;
+  background: var(--k-soft);
+  border-radius: 0.2rem;
+  overflow: hidden;
+}
+.album-pocket-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.album-pocket-uncollected .album-pocket-art,
+.album-pocket-wanted .album-pocket-art {
+  opacity: 0.63;
+}
+.album-pocket-label {
+  display: grid;
+  gap: 0.05rem;
+  width: 100%;
+  min-width: 0;
+}
+.album-pocket-label > * {
+  overflow-wrap: anywhere;
+  font-size: 0.75rem;
+}
+.album-pocket-label small {
+  color: var(--k-muted);
+  font-size: 0.66rem;
+}
+.album-pocket-empty button {
+  aspect-ratio: 63 / 88;
+  color: var(--k-muted);
+  border-style: dashed;
+  place-items: center;
+  min-height: 4.25rem;
+  font-size: 0.72rem;
+}
+.album-dialog-art {
+  display: block;
+  max-width: min(100%, 16rem);
+  margin: 1rem auto;
+}
+.card-desk :is(button, input, select, summary):focus-visible,
+.card-desk-dialog :is(button, input, select):focus-visible {
+  outline: 2px solid var(--k-focus);
+  outline-offset: 2px;
+}
+@media (max-width: 640px) {
+  .card-desk-rules,
+  .card-desk-search,
+  .album-toolbar,
+  .album-welcome,
+  .card-desk-progress {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .album-toolbar .button {
+    justify-self: start;
+  }
+  .album-welcome {
+    gap: var(--k-space-6);
+  }
+  .card-desk-progress {
+    padding: var(--k-space-4);
+    gap: var(--k-space-4);
+  }
+  .card-desk-search .select,
+  .card-desk-search select {
+    width: 100%;
+  }
+  .card-desk-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .album-pocket button {
+    padding: 0.13rem;
+  }
+  .album-pockets {
+    grid-template-columns: repeat(var(--columns), minmax(2.4rem, 1fr));
+  }
+  .album-facing .album-pocket-label small:last-child {
+    display: none;
+  }
+  .album-facing .album-pocket-label > strong {
+    font-size: 0.65rem;
+  }
+  .album-config-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.album-print-name,
+.card-desk-dialog-heading .title,
+.card-desk-tile strong,
+.card-desk-print-list .button {
+  overflow-wrap: anywhere;
+}
+.album-print-name {
+  font-weight: 650;
+}

@@ -1,0 +1,11 @@
+{"id":"chinese-binder#02","file":"examples/chinese-binder.jpg","label":"examples/chinese-binder.json","label_index":2,"language":"zh-Hant","expected":{"printing_id":"zh-hant/30th-celebration/094"},"reason":"unsupported_language"}
+{"id":"chinese-binder#07","file":"examples/chinese-binder.jpg","label":"examples/chinese-binder.json","label_index":7,"language":"zh-Hant","expected":{"printing_id":"zh-hant/30th-celebration/067"},"reason":"unsupported_language"}
+{"id":"chinese-binder/cut_off#01","file":"examples/chinese-binder.jpg","label":"examples/chinese-binder.json","reason":"unlabeled_cut_off","upstream_reason":null}
+{"id":"chinese-binder/cut_off#02","file":"examples/chinese-binder.jpg","label":"examples/chinese-binder.json","reason":"unlabeled_cut_off","upstream_reason":null}
+{"id":"chinese-binder/cut_off#03","file":"examples/chinese-binder.jpg","label":"examples/chinese-binder.json","reason":"unlabeled_cut_off","upstream_reason":null}
+{"id":"english-prismatic-evolutions/left_out#01","file":"examples/english-prismatic-evolutions.jpg","label":"examples/english-prismatic-evolutions.json","reason":"unlabeled_left_out","upstream_reason":"unsure"}
+{"id":"english-prismatic-evolutions/left_out#02","file":"examples/english-prismatic-evolutions.jpg","label":"examples/english-prismatic-evolutions.json","reason":"unlabeled_left_out","upstream_reason":"unsure"}
+{"id":"english-prismatic-evolutions/left_out#03","file":"examples/english-prismatic-evolutions.jpg","label":"examples/english-prismatic-evolutions.json","reason":"unlabeled_left_out","upstream_reason":"unsure"}
+{"id":"japanese-modern/left_out#01","file":"examples/japanese-modern.jpg","label":"examples/japanese-modern.json","reason":"unlabeled_left_out","upstream_reason":"unsure"}
+{"id":"japanese-modern/left_out#02","file":"examples/japanese-modern.jpg","label":"examples/japanese-modern.json","reason":"unlabeled_left_out","upstream_reason":"unsure"}
+{"id":"japanese-southern-islands/cut_off#01","file":"examples/japanese-southern-islands.jpg","label":"examples/japanese-southern-islands.json","reason":"unlabeled_cut_off","upstream_reason":null}

@@ -1,0 +1,112 @@
+.design-page {
+  max-width: 940px;
+}
+.design-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 34px;
+}
+.design-header > div {
+  max-width: 580px;
+}
+.design-header p,
+.guide-section > p {
+  color: var(--k-muted);
+  max-width: 66ch;
+}
+.design-header .edition {
+  font-size: 0.8rem;
+  margin-bottom: 15px;
+}
+.design-header .page-title {
+  margin-bottom: 15px;
+}
+.design-header img {
+  width: 24%;
+  height: auto;
+}
+.guide-section {
+  border-top: 1px solid var(--k-line);
+  padding-block: 26px;
+}
+.guide-section h2 {
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  margin-bottom: 14px;
+}
+.guide-section > p,
+.guide-section .button-row {
+  margin-block: 14px;
+}
+.brand-specimen,
+.type-sheet {
+  border-radius: 12px;
+  background: var(--k-soft);
+  padding: clamp(20px, 4vw, 36px);
+}
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+.swatches span {
+  display: block;
+  border: 1px solid var(--k-line);
+  border-radius: 8px;
+  height: 60px;
+}
+.swatches b,
+.swatches code {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.81rem;
+}
+.swatches code,
+.type-sheet code {
+  color: var(--k-muted);
+  background: transparent;
+  padding: 0;
+  font: 500 0.8rem/1.5 var(--k-mono);
+}
+.type-sheet strong {
+  font-size: 1.8rem;
+  letter-spacing: -0.045em;
+}
+.type-sheet p {
+  margin-block: 8px;
+}
+.status-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.status-examples span {
+  background: var(--k-soft);
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 0.85rem;
+}
+.status-examples span:first-child {
+  color: var(--k-success);
+}
+.status-examples span:last-child {
+  color: var(--k-error);
+}
+.guide-foot a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 5px;
+  text-decoration: underline;
+}
+@media (max-width: 620px) {
+  .swatches {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .design-header img {
+    display: none;
+  }
+}

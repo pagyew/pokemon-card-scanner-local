@@ -1,0 +1,83 @@
+.connect-page {
+  max-width: 980px;
+}
+.connect-grid {
+  display: grid;
+  grid-template-columns: minmax(210px, 300px) 1fr;
+  gap: clamp(28px, 6vw, 80px);
+  align-items: start;
+  margin-block: 36px;
+}
+.qr-panel {
+  padding: 24px 12px;
+  text-align: center;
+  border: 1px solid var(--k-line);
+  border-radius: 12px;
+}
+.qr-panel img {
+  margin-inline: auto;
+  display: block;
+}
+.qr-panel p,
+.pair-steps p {
+  color: var(--k-muted);
+  margin-top: 5px;
+}
+.pair-steps {
+  counter-reset: pair;
+  list-style: none;
+  padding: 0;
+}
+.pair-steps li {
+  position: relative;
+  padding-left: 44px;
+  margin-bottom: 26px;
+  counter-increment: pair;
+}
+.pair-steps li::before {
+  content: counter(pair);
+  position: absolute;
+  inset: 0 auto auto 0;
+  border-radius: 50%;
+  background: var(--k-soft);
+  height: 30px;
+  width: 30px;
+  display: grid;
+  place-items: center;
+  font-weight: 650;
+}
+.pair-steps strong {
+  font-size: 1.13rem;
+}
+.pair-steps .button,
+.pair-steps details {
+  margin-top: 12px;
+}
+.pair-steps summary {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.desktop-camera-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  min-height: 44px;
+}
+.desktop-camera-link:hover {
+  text-decoration: underline;
+}
+@media (max-width: 680px) {
+  .connect-grid {
+    grid-template-columns: 1fr;
+    margin-block: 20px;
+    gap: 24px;
+  }
+  .qr-panel {
+    max-width: 260px;
+  }
+  .pair-steps li {
+    padding-left: 38px;
+  }
+}

@@ -1,0 +1,1569 @@
+{
+  "schema_version": 1,
+  "manifest_sha256": "3f0583a46d20183e0490269bf972ddee2aa888613b1a9b4b2ebc44fafde503fc",
+  "versions": {
+    "v0.5.0": {
+      "coverage": "complete",
+      "all": {
+        "total": 27,
+        "exact": 9,
+        "art_only": 11,
+        "no_record": 7,
+        "wrong_slots": 0,
+        "wrong_writes": 0,
+        "extra_writes": 0,
+        "scan_requests": 87,
+        "unscanned_slots": 1,
+        "exact_median_ms": 1644,
+        "exact_p95_ms": 6067,
+        "exact_timing_count": 9
+      },
+      "language": {
+        "en": {
+          "total": 9,
+          "exact": 9,
+          "art_only": 0,
+          "no_record": 0,
+          "wrong_slots": 0,
+          "wrong_writes": 0,
+          "extra_writes": 0,
+          "scan_requests": 58,
+          "unscanned_slots": 0,
+          "exact_median_ms": 1644,
+          "exact_p95_ms": 6067,
+          "exact_timing_count": 9
+        },
+        "ja": {
+          "total": 10,
+          "exact": 0,
+          "art_only": 5,
+          "no_record": 5,
+          "wrong_slots": 0,
+          "wrong_writes": 0,
+          "extra_writes": 0,
+          "scan_requests": 18,
+          "unscanned_slots": 0,
+          "exact_median_ms": null,
+          "exact_p95_ms": null,
+          "exact_timing_count": 0
+        },
+        "zh-Hans": {
+          "total": 8,
+          "exact": 0,
+          "art_only": 6,
+          "no_record": 2,
+          "wrong_slots": 0,
+          "wrong_writes": 0,
+          "extra_writes": 0,
+          "scan_requests": 11,
+          "unscanned_slots": 1,
+          "exact_median_ms": null,
+          "exact_p95_ms": null,
+          "exact_timing_count": 0
+        }
+      },
+      "unattributed_writes": 1
+    },
+    "v0.6.0": {
+      "coverage": "complete",
+      "all": {
+        "total": 27,
+        "exact": 10,
+        "art_only": 8,
+        "no_record": 9,
+        "wrong_slots": 0,
+        "wrong_writes": 1,
+        "extra_writes": 0,
+        "scan_requests": 58,
+        "unscanned_slots": 3,
+        "exact_median_ms": 2816.0,
+        "exact_p95_ms": 6764,
+        "exact_timing_count": 10
+      },
+      "language": {
+        "en": {
+          "total": 9,
+          "exact": 8,
+          "art_only": 0,
+          "no_record": 1,
+          "wrong_slots": 0,
+          "wrong_writes": 1,
+          "extra_writes": 0,
+          "scan_requests": 34,
+          "unscanned_slots": 0,
+          "exact_median_ms": 2816.0,
+          "exact_p95_ms": 6764,
+          "exact_timing_count": 8
+        },
+        "ja": {
+          "total": 10,
+          "exact": 0,
+          "art_only": 5,
+          "no_record": 5,
+          "wrong_slots": 0,
+          "wrong_writes": 0,
+          "extra_writes": 0,
+          "scan_requests": 13,
+          "unscanned_slots": 2,
+          "exact_median_ms": null,
+          "exact_p95_ms": null,
+          "exact_timing_count": 0
+        },
+        "zh-Hans": {
+          "total": 8,
+          "exact": 2,
+          "art_only": 3,
+          "no_record": 3,
+          "wrong_slots": 0,
+          "wrong_writes": 0,
+          "extra_writes": 0,
+          "scan_requests": 11,
+          "unscanned_slots": 1,
+          "exact_median_ms": 3038.5,
+          "exact_p95_ms": 3780,
+          "exact_timing_count": 2
+        }
+      },
+      "unattributed_writes": 0
+    }
+  },
+  "cards": [
+    {
+      "id": "en-pack1-01",
+      "order": 1,
+      "language": "en",
+      "card": "Combee",
+      "source_url": "https://rutube.ru/video/b08bdea919746decd213585d72abd052/",
+      "source_start_s": 186.7,
+      "source_end_s": 199.63,
+      "source_crop_xywh": [
+        690,
+        124,
+        950,
+        950
+      ],
+      "print_id": "english/delta-reign/006",
+      "painting_id": "combee-ag1n",
+      "reference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/dlr_web_cardlist_en.pdf",
+      "evidence": "Printed 006/103; Fade Out and Bug Out.",
+      "versions": {
+        "v0.5.0": {
+          "outcome": "exact",
+          "time_ms": 6067,
+          "first_add_ms": 3486,
+          "exact_time_ms": 6067,
+          "scan_requests": 11,
+          "printing_and_art": [
+            {
+              "printing_id": "english/delta-reign/006",
+              "painting_id": "combee-ag1n",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v0.6.0": {
+          "outcome": "exact",
+          "time_ms": 6764,
+          "first_add_ms": 6764,
+          "exact_time_ms": 6764,
+          "scan_requests": 6,
+          "printing_and_art": [
+            {
+              "printing_id": "english/delta-reign/006",
+              "painting_id": "combee-ag1n",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "en-pack1-02",
+      "order": 2,
+      "language": "en",
+      "card": "Sandslash",
+      "source_url": "https://rutube.ru/video/b08bdea919746decd213585d72abd052/",
+      "source_start_s": 200.0,
+      "source_end_s": 202.49,
+      "source_crop_xywh": [
+        690,
+        124,
+        950,
+        950
+      ],
+      "print_id": "english/delta-reign/050",
+      "painting_id": "sandslash-qc9c",
+      "reference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/dlr_web_cardlist_en.pdf",
+      "evidence": "Printed 050/103; Counterattack Quills.",
+      "versions": {
+        "v0.5.0": {
+          "outcome": "exact",
+          "time_ms": 1860,
+          "first_add_ms": 1860,
+          "exact_time_ms": 1860,
+          "scan_requests": 2,
+          "printing_and_art": [
+            {
+              "printing_id": "english/delta-reign/050",
+              "painting_id": "sandslash-qc9c",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v0.6.0": {
+          "outcome": "exact",
+          "time_ms": 2594,
+          "first_add_ms": 2594,
+          "exact_time_ms": 2594,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": "english/delta-reign/050",
+              "painting_id": "sandslash-qc9c",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "en-pack1-03",
+      "order": 3,
+      "language": "en",
+      "card": "Kecleon",
+      "source_url": "https://rutube.ru/video/b08bdea919746decd213585d72abd052/",
+      "source_start_s": 202.72,
+      "source_end_s": 204.05,
+      "source_crop_xywh": [
+        690,
+        124,
+        950,
+        950
+      ],
+      "print_id": "english/delta-reign/083",
+      "painting_id": "kecleon-o6ld",
+      "reference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/dlr_web_cardlist_en.pdf",
+      "evidence": "Printed 083/103; Colorful Whip and angular chameleon artwork.",
+      "versions": {
+        "v0.5.0": {
+          "outcome": "exact",
+          "time_ms": 1422,
+          "first_add_ms": 1422,
+          "exact_time_ms": 1422,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": "english/delta-reign/083",
+              "painting_id": "kecleon-o6ld",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v0.6.0": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "en-pack1-04",
+      "order": 4,
+      "language": "en",
+      "card": "Pawmi",
+      "source_url": "https://rutube.ru/video/b08bdea919746decd213585d72abd052/",
+      "source_start_s": 204.16,
+      "source_end_s": 206.13,
+      "source_crop_xywh": [
+        690,
+        124,
+        950,
+        950
+      ],
+      "print_id": "english/delta-reign/037",
+      "painting_id": "pawmi-513r",
+      "reference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/dlr_web_cardlist_en.pdf",
+      "evidence": "Printed 037/103; standard bright orange Pawmi.",
+      "versions": {
+        "v0.5.0": {
+          "outcome": "exact",
+          "time_ms": 1644,
+          "first_add_ms": 1644,
+          "exact_time_ms": 1644,
+          "scan_requests": 2,
+          "printing_and_art": [
+            {
+              "printing_id": "english/delta-reign/037",
+              "painting_id": "pawmi-513r",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v0.6.0": {
+          "outcome": "exact",
+          "time_ms": 2540,
+          "first_add_ms": 1240,
+          "exact_time_ms": 2540,
+          "scan_requests": 2,
+          "printing_and_art": [
+            {
+              "printing_id": "english/delta-reign/083",
+              "painting_id": "kecleon-o6ld",
+              "added_in_window": true
+            },
+            {
+              "printing_id": "english/delta-reign/037",
+              "painting_id": "pawmi-513r",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 1,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "en-pack1-05",
+      "order": 5,
+      "language": "en",
+      "card": "Magmar",
+      "source_url": "https://rutube.ru/video/b08bdea919746decd213585d72abd052/",
+      "source_start_s": 206.28,
+      "source_end_s": 211.76,
+      "source_crop_xywh": [
+        690,
+        124,
+        950,
+        950
+      ],
+      "print_id": "english/delta-reign/020",
+      "painting_id": "magmar-phy1",
+      "reference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/dlr_web_cardlist_en.pdf",
+      "evidence": "Printed 020/103; Gather Strength and Combustion.",
+      "versions": {
+        "v0.5.0": {
+          "outcome": "exact",
+          "time_ms": 1785,
+          "first_add_ms": 1785,
+          "exact_time_ms": 1785,
+          "scan_requests": 5,
+          "printing_and_art": [
+            {
+              "printing_id": "english/delta-reign/020",
+              "painting_id": "magmar-phy1",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v0.6.0": {
+          "outcome": "exact",
+          "time_ms": 1870,
+          "first_add_ms": 1870,
+          "exact_time_ms": 1870,
+          "scan_requests": 3,
+          "printing_and_art": [
+            {
+              "printing_id": "english/delta-reign/020",
+              "painting_id": "magmar-phy1",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "en-pack1-06",
+      "order": 6,
+      "language": "en",
+      "card": "Miraidon",
+      "source_url": "https://rutube.ru/video/b08bdea919746decd213585d72abd052/",
+      "source_start_s": 211.97,
+      "source_end_s": 216.14,
+      "source_crop_xywh": [
+        690,
+        124,
+        950,
+        950
+      ],
+      "print_id": "english/delta-reign/042",
+      "painting_id": "miraidon-ozhl",
+      "reference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/dlr_web_cardlist_en.pdf",
+      "evidence": "Printed 042/103; Claw Slash/Flashing Bolt.",
+      "versions": {
+        "v0.5.0": {
+          "outcome": "exact",
+          "time_ms": 1637,
+          "first_add_ms": 1637,
+          "exact_time_ms": 1637,
+          "scan_requests": 4,
+          "printing_and_art": [
+            {
+              "printing_id": "english/delta-reign/042",
+              "painting_id": "miraidon-ozhl",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v0.6.0": {
+          "outcome": "exact",
+          "time_ms": 3302,
+          "first_add_ms": 3302,
+          "exact_time_ms": 3302,
+          "scan_requests": 2,
+          "printing_and_art": [
+            {
+              "printing_id": "english/delta-reign/042",
+              "painting_id": "miraidon-ozhl",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "en-pack1-07",
+      "order": 7,
+      "language": "en",
+      "card": "Tornadus",
+      "source_url": "https://rutube.ru/video/b08bdea919746decd213585d72abd052/",
+      "source_start_s": 216.37,
+      "source_end_s": 220.73,
+      "source_crop_xywh": [
+        690,
+        124,
+        950,
+        950
+      ],
+      "print_id": "english/delta-reign/085",
+      "painting_id": "tornadus-eo76",
+      "reference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/dlr_web_cardlist_en.pdf",
+      "evidence": "Printed 085/103; Incarnate Solidarity.",
+      "versions": {
+        "v0.5.0": {
+          "outcome": "exact",
+          "time_ms": 1582,
+          "first_add_ms": 1582,
+          "exact_time_ms": 1582,
+          "scan_requests": 4,
+          "printing_and_art": [
+            {
+              "printing_id": "english/delta-reign/085",
+              "painting_id": "tornadus-eo76",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v0.6.0": {
+          "outcome": "exact",
+          "time_ms": 3038,
+          "first_add_ms": 3038,
+          "exact_time_ms": 3038,
+          "scan_requests": 3,
+          "printing_and_art": [
+            {
+              "printing_id": "english/delta-reign/085",
+              "painting_id": "tornadus-eo76",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "en-pack1-08",
+      "order": 8,
+      "language": "en",
+      "card": "Kommo-o",
+      "source_url": "https://rutube.ru/video/b08bdea919746decd213585d72abd052/",
+      "source_start_s": 220.88,
+      "source_end_s": 240.07,
+      "source_crop_xywh": [
+        690,
+        124,
+        950,
+        950
+      ],
+      "print_id": "english/delta-reign/075",
+      "painting_id": "kommo-o-15cc",
+      "reference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/dlr_web_cardlist_en.pdf",
+      "evidence": "Printed 075/103; Beat Scales and Hammer In.",
+      "versions": {
+        "v0.5.0": {
+          "outcome": "exact",
+          "time_ms": 867,
+          "first_add_ms": 867,
+          "exact_time_ms": 867,
+          "scan_requests": 25,
+          "printing_and_art": [
+            {
+              "printing_id": "english/delta-reign/075",
+              "painting_id": "kommo-o-15cc",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v0.6.0": {
+          "outcome": "exact",
+          "time_ms": 1660,
+          "first_add_ms": 1660,
+          "exact_time_ms": 1660,
+          "scan_requests": 13,
+          "printing_and_art": [
+            {
+              "printing_id": "english/delta-reign/075",
+              "painting_id": "kommo-o-15cc",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "en-pack1-09",
+      "order": 9,
+      "language": "en",
+      "card": "Mega Golurk ex",
+      "source_url": "https://rutube.ru/video/b08bdea919746decd213585d72abd052/",
+      "source_start_s": 240.26,
+      "source_end_s": 244.45,
+      "source_crop_xywh": [
+        690,
+        124,
+        950,
+        950
+      ],
+      "print_id": "english/delta-reign/137",
+      "painting_id": "mega-golurk-ex-2nr3",
+      "reference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/dlr_web_cardlist_en.pdf",
+      "evidence": "Printed 137/103 on scarlet full illustration, 350 HP.",
+      "versions": {
+        "v0.5.0": {
+          "outcome": "exact",
+          "time_ms": 2185,
+          "first_add_ms": 2185,
+          "exact_time_ms": 2185,
+          "scan_requests": 4,
+          "printing_and_art": [
+            {
+              "printing_id": "english/delta-reign/137",
+              "painting_id": "mega-golurk-ex-2nr3",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v0.6.0": {
+          "outcome": "exact",
+          "time_ms": 3094,
+          "first_add_ms": 3094,
+          "exact_time_ms": 3094,
+          "scan_requests": 3,
+          "printing_and_art": [
+            {
+              "printing_id": "english/delta-reign/137",
+              "painting_id": "mega-golurk-ex-2nr3",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "ja-pack2-01",
+      "order": 1,
+      "language": "ja",
+      "card": "ハーデリア / Herdier",
+      "source_url": "https://rutube.ru/video/1a559a9a662cd74c7591f96016f0e44e/",
+      "source_start_s": 248.27,
+      "source_end_s": 250.22,
+      "source_crop_xywh": [
+        120,
+        0,
+        430,
+        360
+      ],
+      "print_id": "japanese/dream-league/038",
+      "painting_id": "herdier-ugow",
+      "reference": "https://www.pokemimi.com/box/SM11b/",
+      "evidence": "100 HP and blue mountains artwork, not Lillipup.",
+      "versions": {
+        "v0.5.0": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v0.6.0": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "ja-pack2-02",
+      "order": 2,
+      "language": "ja",
+      "card": "マグマッグ / Slugma",
+      "source_url": "https://rutube.ru/video/1a559a9a662cd74c7591f96016f0e44e/",
+      "source_start_s": 250.38,
+      "source_end_s": 252.11,
+      "source_crop_xywh": [
+        120,
+        0,
+        430,
+        360
+      ],
+      "print_id": "japanese/dream-league/004",
+      "painting_id": "slugma-mmmj",
+      "reference": "https://www.pokemimi.com/box/SM11b/",
+      "evidence": "Japanese title and regular red-violet 004 art.",
+      "versions": {
+        "v0.5.0": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v0.6.0": {
+          "outcome": "art",
+          "time_ms": 2600,
+          "first_add_ms": 2600,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "slugma-mmmj",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "ja-pack2-03",
+      "order": 3,
+      "language": "ja",
+      "card": "オニシズクモ / Araquanid",
+      "source_url": "https://rutube.ru/video/1a559a9a662cd74c7591f96016f0e44e/",
+      "source_start_s": 252.27,
+      "source_end_s": 256.06,
+      "source_crop_xywh": [
+        120,
+        0,
+        430,
+        360
+      ],
+      "print_id": "japanese/dream-league/015",
+      "painting_id": "araquanid-0jqq",
+      "reference": "https://www.pokemimi.com/box/SM11b/",
+      "evidence": "100 HP, blue circular spider in orange web, ヘッドバット and アクアブレイク.",
+      "versions": {
+        "v0.5.0": {
+          "outcome": "art",
+          "time_ms": 1582,
+          "first_add_ms": 1582,
+          "exact_time_ms": null,
+          "scan_requests": 3,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "araquanid-0jqq",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v0.6.0": {
+          "outcome": "art",
+          "time_ms": 2255,
+          "first_add_ms": 2255,
+          "exact_time_ms": null,
+          "scan_requests": 2,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "araquanid-0jqq",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "ja-pack2-04",
+      "order": 4,
+      "language": "ja",
+      "card": "エルレイド / Gallade",
+      "source_url": "https://rutube.ru/video/1a559a9a662cd74c7591f96016f0e44e/",
+      "source_start_s": 256.18,
+      "source_end_s": 259.74,
+      "source_crop_xywh": [
+        120,
+        0,
+        430,
+        360
+      ],
+      "print_id": "japanese/dream-league/027",
+      "painting_id": "gallade-znjd",
+      "reference": "https://www.pokemimi.com/box/SM11b/",
+      "evidence": "160 HP regular silver-bordered Gallade with diagonal green rays, distinct from CHR 057.",
+      "versions": {
+        "v0.5.0": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 2,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v0.6.0": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 2,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "ja-pack2-05",
+      "order": 5,
+      "language": "ja",
+      "card": "エンペルト / Empoleon",
+      "source_url": "https://rutube.ru/video/1a559a9a662cd74c7591f96016f0e44e/",
+      "source_start_s": 259.96,
+      "source_end_s": 262.26,
+      "source_crop_xywh": [
+        120,
+        0,
+        430,
+        360
+      ],
+      "print_id": "japanese/dream-league/011",
+      "painting_id": "empoleon-8m4u",
+      "reference": "https://www.pokemimi.com/box/SM11b/",
+      "evidence": "160 HP, blue sweeping illustration and 011 base artwork.",
+      "versions": {
+        "v0.5.0": {
+          "outcome": "art",
+          "time_ms": 2315,
+          "first_add_ms": 2315,
+          "exact_time_ms": null,
+          "scan_requests": 2,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "empoleon-8m4u",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v0.6.0": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 0,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "ja-pack3-01",
+      "order": 1,
+      "language": "ja",
+      "card": "タイプ：ヌル / Type: Null",
+      "source_url": "https://rutube.ru/video/1a559a9a662cd74c7591f96016f0e44e/",
+      "source_start_s": 283.21,
+      "source_end_s": 284.35,
+      "source_crop_xywh": [
+        120,
+        0,
+        430,
+        360
+      ],
+      "print_id": "japanese/dream-league/040",
+      "painting_id": "type-null-e9ag",
+      "reference": "https://www.pokemimi.com/box/SM11b/",
+      "evidence": "110 HP, dark metallic creature against blue cave, エアスラッシュ.",
+      "versions": {
+        "v0.5.0": {
+          "outcome": "art",
+          "time_ms": 1358,
+          "first_add_ms": 1358,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "type-null-e9ag",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v0.6.0": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "ja-pack3-02",
+      "order": 2,
+      "language": "ja",
+      "card": "クサイハナ / Gloom",
+      "source_url": "https://rutube.ru/video/1a559a9a662cd74c7591f96016f0e44e/",
+      "source_start_s": 284.44,
+      "source_end_s": 285.77,
+      "source_crop_xywh": [
+        120,
+        0,
+        430,
+        360
+      ],
+      "print_id": "japanese/dream-league/002",
+      "painting_id": "gloom-zzy1",
+      "reference": "https://www.pokemimi.com/box/SM11b/",
+      "evidence": "80 HP, mossy illustration and ねむりごな.",
+      "versions": {
+        "v0.5.0": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v0.6.0": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 0,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "ja-pack3-03",
+      "order": 3,
+      "language": "ja",
+      "card": "ドリュウズ / Excadrill",
+      "source_url": "https://rutube.ru/video/1a559a9a662cd74c7591f96016f0e44e/",
+      "source_start_s": 285.9,
+      "source_end_s": 292.15,
+      "source_crop_xywh": [
+        120,
+        0,
+        430,
+        360
+      ],
+      "print_id": "japanese/dream-league/059",
+      "painting_id": "excadrill-jx2t",
+      "reference": "https://www.pokemimi.com/box/SM11b/",
+      "evidence": "140 HP, foil full character illustration with Clay, uniquely CHR 059.",
+      "versions": {
+        "v0.5.0": {
+          "outcome": "art",
+          "time_ms": 1950,
+          "first_add_ms": 1950,
+          "exact_time_ms": null,
+          "scan_requests": 5,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "excadrill-jx2t",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v0.6.0": {
+          "outcome": "art",
+          "time_ms": 3170,
+          "first_add_ms": 3170,
+          "exact_time_ms": null,
+          "scan_requests": 4,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "excadrill-jx2t",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "ja-pack3-04",
+      "order": 4,
+      "language": "ja",
+      "card": "ライチュウ / Raichu",
+      "source_url": "https://rutube.ru/video/1a559a9a662cd74c7591f96016f0e44e/",
+      "source_start_s": 292.28,
+      "source_end_s": 294.03,
+      "source_crop_xywh": [
+        120,
+        0,
+        430,
+        360
+      ],
+      "print_id": "japanese/dream-league/017",
+      "painting_id": "raichu-n9e9",
+      "reference": "https://www.pokemimi.com/box/SM11b/",
+      "evidence": "120 HP and orange Raichu leaping amid dark electric streaks.",
+      "versions": {
+        "v0.5.0": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v0.6.0": {
+          "outcome": "art",
+          "time_ms": 2199,
+          "first_add_ms": 2199,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "raichu-n9e9",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "ja-pack3-05",
+      "order": 5,
+      "language": "ja",
+      "card": "Nの覚悟 / N’s Resolve",
+      "source_url": "https://rutube.ru/video/1a559a9a662cd74c7591f96016f0e44e/",
+      "source_start_s": 294.17,
+      "source_end_s": 295.62,
+      "source_crop_xywh": [
+        120,
+        0,
+        430,
+        360
+      ],
+      "print_id": "japanese/dream-league/045",
+      "painting_id": "n-s-resolve-myah",
+      "reference": "https://www.pokemimi.com/box/SM11b/",
+      "evidence": "Standard white Trainer card with purple illustration, distinct from SR 066.",
+      "versions": {
+        "v0.5.0": {
+          "outcome": "art",
+          "time_ms": 1217,
+          "first_add_ms": 1217,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "n-s-resolve-myah",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v0.6.0": {
+          "outcome": "art",
+          "time_ms": 1893,
+          "first_add_ms": 1893,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "n-s-resolve-myah",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "zh-packs3-4-01",
+      "order": 1,
+      "language": "zh-Hans",
+      "card": "盔甲鸟 / Skarmory",
+      "source_url": "https://rutube.ru/video/b354e322bf59d9867e8b2bfff673c5da/",
+      "source_start_s": 40.24,
+      "source_end_s": 42.66,
+      "source_crop_xywh": [
+        275,
+        50,
+        680,
+        654
+      ],
+      "print_id": "zh-hans/gem-pack-volume-5/0701",
+      "painting_id": "skarmory-uy6t",
+      "reference": "https://cncardsupply.com/card-library/simplified-chinese/set-c2a42fcfa7d3db026f84db4e",
+      "evidence": "Printed 0701/07; metal energy emblem finish.",
+      "versions": {
+        "v0.5.0": {
+          "outcome": "art",
+          "time_ms": 2042,
+          "first_add_ms": 2042,
+          "exact_time_ms": null,
+          "scan_requests": 2,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "skarmory-uy6t",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v0.6.0": {
+          "outcome": "exact",
+          "time_ms": 2297,
+          "first_add_ms": 2297,
+          "exact_time_ms": 2297,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": "zh-hans/gem-pack-volume-5/0701",
+              "painting_id": "skarmory-uy6t",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "zh-packs3-4-02",
+      "order": 2,
+      "language": "zh-Hans",
+      "card": "苍炎刃鬼 / Ceruledge",
+      "source_url": "https://rutube.ru/video/b354e322bf59d9867e8b2bfff673c5da/",
+      "source_start_s": 42.83,
+      "source_end_s": 45.68,
+      "source_crop_xywh": [
+        275,
+        50,
+        680,
+        654
+      ],
+      "print_id": "zh-hans/gem-pack-volume-5/2502",
+      "painting_id": "ceruledge-3azz",
+      "reference": "https://cncardsupply.com/card-library/simplified-chinese/set-c2a42fcfa7d3db026f84db4e",
+      "evidence": "Printed 2502/07 and single Poké Ball foil.",
+      "versions": {
+        "v0.5.0": {
+          "outcome": "art",
+          "time_ms": 2027,
+          "first_add_ms": 2027,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "ceruledge-3azz",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v0.6.0": {
+          "outcome": "art",
+          "time_ms": 3305,
+          "first_add_ms": 3305,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "ceruledge-3azz",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "zh-packs3-4-03",
+      "order": 3,
+      "language": "zh-Hans",
+      "card": "勇士雄鹰 / Braviary",
+      "source_url": "https://rutube.ru/video/b354e322bf59d9867e8b2bfff673c5da/",
+      "source_start_s": 45.79,
+      "source_end_s": 46.84,
+      "source_crop_xywh": [
+        275,
+        50,
+        680,
+        654
+      ],
+      "print_id": "zh-hans/gem-pack-volume-5/1706",
+      "painting_id": "braviary-vkqy",
+      "reference": "https://cncardsupply.com/card-library/simplified-chinese/set-c2a42fcfa7d3db026f84db4e",
+      "evidence": "Visible 130 HP, clear store-set stamp on artwork; independent catalogue labels stamped variant as 1706.",
+      "versions": {
+        "v0.5.0": {
+          "outcome": "art",
+          "time_ms": 1451,
+          "first_add_ms": 1451,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "braviary-vkqy",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v0.6.0": {
+          "outcome": "art",
+          "time_ms": 1782,
+          "first_add_ms": 1782,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "braviary-vkqy",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "zh-packs3-4-04",
+      "order": 4,
+      "language": "zh-Hans",
+      "card": "墨海马 / Horsea",
+      "source_url": "https://rutube.ru/video/b354e322bf59d9867e8b2bfff673c5da/",
+      "source_start_s": 46.96,
+      "source_end_s": 51.47,
+      "source_crop_xywh": [
+        275,
+        50,
+        680,
+        654
+      ],
+      "print_id": "zh-hans/gem-pack-volume-5/0504",
+      "painting_id": "horsea-mi1n",
+      "reference": "https://cncardsupply.com/card-library/simplified-chinese/set-c2a42fcfa7d3db026f84db4e",
+      "evidence": "Printed 0504/07; angular rainbow foil across the picture and lower field.",
+      "versions": {
+        "v0.5.0": {
+          "outcome": "art",
+          "time_ms": 2131,
+          "first_add_ms": 2131,
+          "exact_time_ms": null,
+          "scan_requests": 3,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "horsea-mi1n",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v0.6.0": {
+          "outcome": "exact",
+          "time_ms": 3780,
+          "first_add_ms": 2296,
+          "exact_time_ms": 3780,
+          "scan_requests": 3,
+          "printing_and_art": [
+            {
+              "printing_id": "zh-hans/gem-pack-volume-5/0504",
+              "painting_id": "horsea-mi1n",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "zh-packs3-4-05",
+      "order": 5,
+      "language": "zh-Hans",
+      "card": "墨海马 / Horsea",
+      "source_url": "https://rutube.ru/video/b354e322bf59d9867e8b2bfff673c5da/",
+      "source_start_s": 54.05,
+      "source_end_s": 54.95,
+      "source_crop_xywh": [
+        275,
+        50,
+        680,
+        654
+      ],
+      "print_id": "zh-hans/gem-pack-volume-5/0501",
+      "painting_id": "horsea-mi1n",
+      "reference": "https://cncardsupply.com/card-library/simplified-chinese/set-c2a42fcfa7d3db026f84db4e",
+      "evidence": "Printed 0501/07; water energy watermark, newly pulled physical card after opening next pack.",
+      "versions": {
+        "v0.5.0": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 0,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v0.6.0": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 0,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "zh-packs3-4-06",
+      "order": 6,
+      "language": "zh-Hans",
+      "card": "搬运小匠 / Timburr",
+      "source_url": "https://rutube.ru/video/b354e322bf59d9867e8b2bfff673c5da/",
+      "source_start_s": 55.05,
+      "source_end_s": 57.16,
+      "source_crop_xywh": [
+        275,
+        50,
+        680,
+        654
+      ],
+      "print_id": "zh-hans/gem-pack-volume-5/1402",
+      "painting_id": "timburr-yktk",
+      "reference": "https://cncardsupply.com/card-library/simplified-chinese/set-c2a42fcfa7d3db026f84db4e",
+      "evidence": "Timburr picture and single Poké Ball finish; 1402/07 at lower left.",
+      "versions": {
+        "v0.5.0": {
+          "outcome": "art",
+          "time_ms": 2168,
+          "first_add_ms": 2168,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "timburr-yktk",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v0.6.0": {
+          "outcome": "art",
+          "time_ms": 2546,
+          "first_add_ms": 2546,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "timburr-yktk",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "zh-packs3-4-07",
+      "order": 7,
+      "language": "zh-Hans",
+      "card": "盔甲鸟 / Skarmory",
+      "source_url": "https://rutube.ru/video/b354e322bf59d9867e8b2bfff673c5da/",
+      "source_start_s": 57.28,
+      "source_end_s": 60.15,
+      "source_crop_xywh": [
+        275,
+        50,
+        680,
+        654
+      ],
+      "print_id": "zh-hans/gem-pack-volume-5/0704",
+      "painting_id": "skarmory-uy6t",
+      "reference": "https://cncardsupply.com/card-library/simplified-chinese/set-c2a42fcfa7d3db026f84db4e",
+      "evidence": "Printed 0704/07 and angular foil (different physical card from the earlier metal energy stamp).",
+      "versions": {
+        "v0.5.0": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 2,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v0.6.0": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 2,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "zh-packs3-4-08",
+      "order": 8,
+      "language": "zh-Hans",
+      "card": "彩粉蝶 / Vivillon",
+      "source_url": "https://rutube.ru/video/b354e322bf59d9867e8b2bfff673c5da/",
+      "source_start_s": 60.28,
+      "source_end_s": 63.61,
+      "source_crop_xywh": [
+        275,
+        50,
+        680,
+        654
+      ],
+      "print_id": "zh-hans/gem-pack-volume-5/1805",
+      "painting_id": "vivillon-3746",
+      "reference": "https://cncardsupply.com/card-library/simplified-chinese/set-c2a42fcfa7d3db026f84db4e",
+      "evidence": "Printed 1805/07; distinctive Master Ball repeats.",
+      "versions": {
+        "v0.5.0": {
+          "outcome": "art",
+          "time_ms": 2013,
+          "first_add_ms": 2013,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "vivillon-3746",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v0.6.0": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 2,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    }
+  ],
+  "boundary_review": [
+    {
+      "version": "v0.5.0",
+      "clip": "ja-pack2",
+      "reference_window": "ja-pack2-01",
+      "frame_source_s": 250.2485,
+      "offset_after_frozen_window_ms": 28.5,
+      "source_frame_witness": "Herdier's full card is visibly still front-facing at the actual captured frame. The saved artwork matches that card. Kept in the strict aggregate as an unattributed boundary write rather than changing the preregistered window.",
+      "physically_correct_slot": "ja-pack2-01",
+      "strict_slot": null,
+      "resolution": "physically correct artwork of previous front-facing card"
+    },
+    {
+      "version": "v0.6.0",
+      "clip": "en-pack1",
+      "strict_slot": "en-pack1-04",
+      "reference_window": "en-pack1-03",
+      "physically_correct_slot": "en-pack1-03",
+      "frame_source_s": 204.2846,
+      "capture_offset_ms": 19626.75,
+      "offset_after_frozen_window_ms": 234.6,
+      "printing_id": "english/delta-reign/083",
+      "expected_in_strict_slot": "english/delta-reign/037",
+      "resolution": "physically correct exact card in previous slot, earlier start time assigned to next card",
+      "source_frame_witness": "Kecleon is fully visible on top at capture. Only Pawmi's bottom border is visible underneath. The later exact Pawmi write is separate. Keep frozen-window counts and supply the visually verified attribution in parallel."
+    }
+  ],
+  "visually_audited_summary": {
+    "v0.5.0": {
+      "exact": 9,
+      "art_only": 12,
+      "no_record": 6,
+      "wrong_writes": 0,
+      "duplicate_writes": 0
+    },
+    "v0.6.0": {
+      "exact": 11,
+      "art_only": 8,
+      "no_record": 8,
+      "wrong_writes": 0,
+      "duplicate_writes": 0
+    }
+  }
+}

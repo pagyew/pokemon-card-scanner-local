@@ -1,1 +1,0 @@
-"""Local Pokémon TCG collection."""

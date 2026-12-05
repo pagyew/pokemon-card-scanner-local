@@ -1,0 +1,234 @@
+.collection-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-bottom: 32px;
+}
+.collection-count {
+  color: var(--k-muted);
+  margin: 12px 0 20px;
+  font-variant-numeric: tabular-nums;
+}
+.collection-spot {
+  width: clamp(170px, 22%, 275px);
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  margin-right: 3%;
+}
+.collection-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-block: 1px solid var(--k-line);
+  padding: 11px 0;
+  margin-bottom: 24px;
+}
+.display-options,
+.collection-filters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.display-options .button {
+  border: none;
+  background: none;
+  color: var(--k-muted);
+  min-height: 38px;
+  padding: 7px 10px;
+}
+.display-options .button.chosen {
+  color: var(--k-ink);
+  background: var(--k-hover);
+}
+.collection-filters {
+  gap: 20px;
+}
+.collection-filters .search-field {
+  width: min(270px, 32vw);
+}
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  font-size: 0.88rem;
+}
+.art-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(192px, 100%), 1fr));
+  gap: 26px 18px;
+}
+.collection-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  text-align: left;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.card-cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 0.79;
+  background: var(--k-soft);
+  border: 1px solid #e8e8e3;
+  border-radius: 12px;
+  padding: 12px;
+}
+.card-cover > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  min-height: 0;
+  border-radius: 7px;
+}
+.collection-card:hover .card-cover {
+  border-color: #9c9c95;
+}
+.copy-badge {
+  position: absolute;
+  right: 9px;
+  bottom: 9px;
+  padding: 3px 8px;
+  border-radius: 12px;
+  background: #fff;
+  color: #2f2f28;
+  font-size: 0.72rem;
+  font-weight: 650;
+  box-shadow: 0 1px 5px #0002;
+}
+.card-description {
+  display: grid;
+  gap: 3px;
+  padding-top: 10px;
+}
+.card-number {
+  font: 500 0.72rem/1.5 var(--k-mono);
+  color: var(--k-muted);
+}
+.card-description strong {
+  font-size: 1.04rem;
+  letter-spacing: -0.025em;
+}
+.artist {
+  font-size: 0.84rem;
+  color: var(--k-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.art-list .collection-card {
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--k-line);
+}
+.art-list .card-cover {
+  width: 58px;
+  padding: 2px;
+}
+.art-list .copy-badge {
+  bottom: 0;
+  right: -5px;
+  padding: 1px 5px;
+}
+.art-list .card-description {
+  padding: 0;
+}
+.backup-line {
+  margin-top: 32px;
+}
+.dialog-actions {
+  margin-top: 18px;
+}
+.stack-summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.stack-summary img {
+  width: 75px;
+  border-radius: 5px;
+}
+.stack-summary p,
+.copy-row p {
+  color: var(--k-muted);
+  font-size: 0.88rem;
+}
+.copy-row {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--k-line);
+}
+.copy-row .button-row,
+.copy-row form,
+.copy-row .search-field {
+  margin-top: 10px;
+}
+.group-form {
+  display: grid;
+  gap: 8px;
+}
+@media (min-width: 1200px) {
+  .art-grid {
+    grid-template-columns: repeat(auto-fit, minmax(194px, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .collection-toolbar {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .collection-filters {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+  }
+  .collection-filters .search-field {
+    flex: 1;
+    min-width: 0;
+  }
+  .collection-banner {
+    padding-bottom: 18px;
+    gap: 4px;
+  }
+  .collection-spot {
+    width: 22%;
+    margin: 0;
+  }
+  .collection-count {
+    margin: 8px 0 13px;
+  }
+  .art-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 10px;
+  }
+  .card-cover {
+    padding: 6px;
+    border-radius: 8px;
+  }
+  .collection-banner .button {
+    font-size: 0.85rem;
+    padding: 8px 10px;
+  }
+  .collection-banner .button-row {
+    gap: 5px;
+  }
+}
+@media (max-width: 365px) {
+  .collection-spot {
+    display: none;
+  }
+}

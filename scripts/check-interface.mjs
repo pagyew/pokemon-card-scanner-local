@@ -331,6 +331,7 @@ async function checkPickerPages(page, dialog) {
 async function checkCollectionRefinement(page) {
   const [current] = pickerCards;
   const alternate = { ...pickerCards[1], painting_id: current.painting_id, language: "ja" };
+  const moved = pickerCards[2];
   const copies = [
     {
       id: "fixture-copy",
@@ -344,15 +345,23 @@ async function checkCollectionRefinement(page) {
   const routes = new Map([
     ["**/api/copies", (route) => route.fulfill({ json: copies })],
     ["**/api/preferences", (route) => route.fulfill({ json: { split_languages: false } })],
-    ["**/api/catalog?*", (route) => route.fulfill({ json: [current, alternate] })],
+    ["**/api/catalog?*", (route) => route.fulfill({ json: [current, alternate, moved] })],
     ["**/api/catalog/image?*fixture*", (route) => route.fulfill({ status: 404 })],
     [
       "**/api/copies/edit",
       (route) => {
-        edits.push(route.request().postDataJSON());
+        const edit = route.request().postDataJSON();
+        edits.push(edit);
         if (!canSave)
           return route.fulfill({ json: { error: "Не удалось уточнить выпуск." }, status: 409 });
-        copies[0] = { ...copies[0], printing_id: alternate.printing_id, card: alternate };
+        const card = [alternate, moved].find((item) => item.printing_id === edit.printing_id);
+        copies[0] = {
+          ...copies[0],
+          painting_id: card.painting_id,
+          printing_id: card.printing_id,
+          language: card.language,
+          card,
+        };
         return route.fulfill({ json: copies[0] });
       },
     ],
@@ -395,18 +404,37 @@ async function checkCollectionRefinement(page) {
     canSave = true;
     await newEdition.press("Enter");
     await edition.waitFor({ state: "hidden" });
-    await page.getByRole("status").filter({ hasText: "Издание исправлено." }).waitFor();
-    await tile.and(page.locator(":focus")).waitFor();
+    const updatedStack = page.getByRole("dialog", { name: alternate.name, exact: true });
+    await updatedStack.getByRole("status").filter({ hasText: "Издание исправлено." }).waitFor();
+    await updatedStack.getByText("2/9").waitFor();
+    const updatedRefine = updatedStack.getByRole("button", {
+      name: "Уточнить выпуск",
+      exact: true,
+    });
+    await updatedRefine.and(page.locator(":focus")).waitFor();
     assert.deepEqual(
       edits,
       Array(2).fill({ id: copies[0].id, printing_id: alternate.printing_id }),
     );
-    await tile.press("Enter");
-    await page
-      .getByRole("dialog", { name: alternate.name, exact: true })
-      .getByText("2/9")
-      .waitFor();
     await page.keyboard.press("Escape");
+    await tile.and(page.locator(":focus")).waitFor();
+
+    await tile.press("Enter");
+    await updatedRefine.press("Enter");
+    await edition.locator("[data-card-choice]").filter({ hasText: moved.name }).press("Enter");
+    await edition.waitFor({ state: "hidden" });
+    const destination = page.getByRole("dialog", { name: moved.name, exact: true });
+    await destination.getByText("3/9").waitFor();
+    await destination
+      .getByRole("button", { name: "Уточнить выпуск", exact: true })
+      .and(page.locator(":focus"))
+      .waitFor();
+    assert.deepEqual(edits.at(-1), { id: copies[0].id, printing_id: moved.printing_id });
+    await page.keyboard.press("Escape");
+    await page
+      .getByRole("searchbox", { name: "Поиск по коллекции" })
+      .and(page.locator(":focus"))
+      .waitFor();
   } finally {
     for (const [pattern, handler] of routes) await page.unroute(pattern, handler);
   }

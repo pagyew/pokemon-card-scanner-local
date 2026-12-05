@@ -9,6 +9,7 @@ import { CardPicker, CardThumb, CardDescription } from "@/components/CardPicker.
 import { CollectionFilters, CollectionTile } from "@/components/collection/CollectionVisuals.jsx";
 const copyWord = (n) => plural(n, ["экземпляр", "экземпляра", "экземпляров"]),
   artWord = (n) => plural(n, ["иллюстрация", "иллюстрации", "иллюстраций"]);
+const stackKey = (copy, split) => copy.painting_id + (split ? "|" + (copy.language || "?") : "");
 export default function Collection() {
   const [copies, setCopies] = useState(null),
     [split, setSplit] = useState(false),
@@ -17,11 +18,13 @@ export default function Collection() {
     [modal, setModal] = useState(null),
     [current, setCurrent] = useState(null),
     [editing, setEditing] = useState(null),
+    [refinedId, setRefinedId] = useState(null),
     [restore, setRestore] = useState(null),
     [error, setError] = useState(""),
     [notice, setNotice] = useState(""),
     [busy, setBusy] = useState(false);
-  const picker = useRef(null);
+  const picker = useRef(null),
+    collection = useRef(null);
   async function reload() {
     const [rows, prefs] = await Promise.all([api("/api/copies"), api("/api/preferences")]);
     setCopies(rows);
@@ -47,7 +50,7 @@ export default function Collection() {
   const stacks = useMemo(() => {
     const groups = new Map();
     for (const c of copies || []) {
-      const key = c.painting_id + (split ? "|" + (c.language || "?") : "");
+      const key = stackKey(c, split);
       if (!groups.has(key)) groups.set(key, { key, rows: [], card: c.card });
       groups.get(key).rows.push(c);
     }
@@ -65,13 +68,30 @@ export default function Collection() {
   const refining =
     editing?.type === "card" && selected?.rows.find((copy) => copy.id === editing.id);
   const arts = new Set((copies || []).map((c) => c.painting_id)).size;
+  useEffect(() => {
+    if (!refinedId || editing || modal !== "stack") return;
+    const frame = requestAnimationFrame(() => {
+      collection.current?.querySelector(`[data-refine-copy="${CSS.escape(refinedId)}"]`)?.focus();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [refinedId, editing, modal]);
   function close() {
     setModal(null);
     setCurrent(null);
     setEditing(null);
+    setRefinedId(null);
     setRestore(null);
+    if (modal === "stack") {
+      requestAnimationFrame(() => {
+        const page = collection.current;
+        if (page && !page.contains(document.activeElement)) {
+          page.querySelector('input[name="collection-search"]')?.focus({ preventScroll: true });
+        }
+      });
+    }
   }
   function openStack(s) {
+    setRefinedId(null);
     setCurrent(s.key);
     setEditing(null);
     setModal("stack");
@@ -92,7 +112,7 @@ export default function Collection() {
     }
   }
   return (
-    <article className="collection-page">
+    <article className="collection-page" ref={collection}>
       <div className="collection-banner">
         <div>
           <h1 className="page-title">Коллекция</h1>
@@ -262,8 +282,13 @@ export default function Collection() {
                     />
                   </div>
                   {c.address && <p>{c.address}</p>}
+                  {c.id === refinedId && <p role="status">Издание исправлено.</p>}
                   <div className="button-row">
-                    <Button compact onClick={() => setEditing({ id: c.id, type: "card" })}>
+                    <Button
+                      compact
+                      data-refine-copy={c.id}
+                      onClick={() => setEditing({ id: c.id, type: "card" })}
+                    >
                       Уточнить выпуск
                     </Button>
                     <Button
@@ -316,9 +341,14 @@ export default function Collection() {
             disabled={busy}
             onPick={(chosen) =>
               act(async () => {
-                await api("/api/copies/edit", { id: refining.id, printing_id: chosen.printing_id });
-                close();
-                setNotice("Издание исправлено.");
+                const updated = await api("/api/copies/edit", {
+                  id: refining.id,
+                  printing_id: chosen.printing_id,
+                });
+                setCopies((rows) => rows.map((copy) => (copy.id === updated.id ? updated : copy)));
+                setCurrent(stackKey(updated, split));
+                setEditing(null);
+                setRefinedId(updated.id);
               })
             }
           />

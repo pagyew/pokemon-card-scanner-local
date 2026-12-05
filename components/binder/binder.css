@@ -292,8 +292,32 @@
   place-items: center;
 }
 
+@container binder (max-width: 16rem) {
+  .album-spread {
+    --binder-caption-display: none;
+    --binder-compact-display: block;
+  }
+}
+
+.binder-workspace .album-pocket-label {
+  display: var(--binder-caption-display, grid);
+}
+
+.binder-workspace .binder-empty-label {
+  display: var(--binder-caption-display, inline);
+}
+
+.binder-workspace .album-pocket-index,
+.binder-workspace .binder-compact-reserve {
+  display: var(--binder-compact-display, none);
+}
+
 .binder-workspace .album-pocket-index {
-  display: none;
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  text-align: center;
+  white-space: nowrap;
 }
 
 .binder-pocket-placeholder {
@@ -302,11 +326,14 @@
 }
 
 .binder-workspace .album-pocket-art img {
-  position: relative;
+  position: absolute;
+  inset: 0;
   background: var(--k-soft);
 }
 
 .binder-workspace .album-pocket button {
+  position: relative;
+  min-inline-size: 0;
   min-block-size: 44px;
   text-align: start;
 }
@@ -316,6 +343,14 @@
   border-style: solid;
   text-align: center;
   overflow-wrap: anywhere;
+}
+
+.binder-workspace .album-pockets {
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+}
+
+.binder-workspace .album-pocket-scroll {
+  overflow: visible;
 }
 
 .binder-workspace .album-overflow li + li {
@@ -343,28 +378,9 @@
   .binder-workspace .album-facing {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .binder-workspace .album-facing .album-pocket-label {
-    position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  .binder-workspace .album-facing .album-pocket-index {
-    display: block;
-    position: absolute;
-    inset-inline: 1px;
-    inset-block-end: 1px;
-    padding: 1px;
-    border-radius: 2px;
-    background: var(--k-paper);
-    color: var(--k-ink);
-    font-size: 0.6875rem;
-    font-variant-numeric: tabular-nums;
-    line-height: 1.15;
-    text-align: center;
-    overflow-wrap: anywhere;
-    pointer-events: none;
+  .album-facing {
+    --binder-caption-display: none;
+    --binder-compact-display: block;
   }
   .binder-workspace .album-facing .album-page header {
     padding: 2px;
@@ -378,19 +394,8 @@
     font-size: min(var(--k-caption, 0.75rem), 7cqi);
     overflow-wrap: anywhere;
   }
-  .binder-workspace .album-facing .album-pocket-empty button {
-    font-size: var(--k-caption);
-    overflow-wrap: anywhere;
-    line-height: 1.13;
-  }
-  .binder-workspace .album-facing .album-pockets {
-    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
-  }
   .binder-workspace .album-facing .album-page {
     padding: 0.2rem;
-  }
-  .binder-workspace .album-facing .album-pocket-scroll {
-    overflow: visible;
   }
 }
 
@@ -405,6 +410,11 @@
   }
 }
 
+.binder-spread-hint {
+  color: var(--k-muted);
+  font-size: var(--k-small);
+}
+
 .binder-spread-scroll {
   width: 100%;
   min-width: 0;
@@ -412,10 +422,11 @@
   padding-block: 4px 14px;
 }
 .binder-spread-scroll .album-spread {
-  min-width: 0;
+  /* Grow inside the viewport when the artwork and pocket numbers need more room. */
+  min-inline-size: calc(var(--spread-columns) * 2.6rem + 1.5rem);
 }
-.binder-spread-scroll[role="region"] .album-spread {
-  min-width: calc(var(--spread-columns) * 2.45rem + 0.8rem);
+.binder-spread-scroll .album-spread:not(.album-facing) {
+  min-inline-size: calc(var(--spread-columns) * 44px + 24px);
 }
 .binder-workspace .album-book {
   grid-template-columns: minmax(0, 1fr);
@@ -648,5 +659,31 @@
     .album-facing .album-pocket-label > * {
       align-self: start;
     }
+  }
+}
+
+@media (max-width: 680px) {
+  .k-dialog:has(.binder-pocket-address) .modal-card-head,
+  .k-dialog:has(.binder-pocket-address) .modal-card-body {
+    padding-inline: var(--k-space-4);
+  }
+
+  .k-dialog:has(.binder-pocket-address) .modal-card-head {
+    align-items: start;
+    gap: var(--k-space-3);
+    padding-block: max(14px, env(safe-area-inset-top)) 14px;
+  }
+
+  .k-dialog:has(.binder-pocket-address) .modal-card-head h2 {
+    font-size: var(--k-h3);
+  }
+
+  .k-dialog:has(.binder-pocket-address) .modal-card-head .icon-button {
+    flex: none;
+    inline-size: 44px;
+    block-size: 44px;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    padding: 0;
   }
 }

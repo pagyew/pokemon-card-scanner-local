@@ -647,8 +647,9 @@
     gap: 0.45rem;
   }
   .scanner-page.camera-active .scanner-latest-card .scanner-card-thumb {
-    width: 29px;
-    height: 40px;
+    width: clamp(46px, 13vw, 58px);
+    height: auto;
+    aspect-ratio: 63 / 88;
   }
   .scanner-page.camera-active .scanner-last-actions > .button {
     flex: 0 1 auto;
@@ -699,4 +700,65 @@
     > small:not(.card-picker-meta) {
     display: none;
   }
+}
+
+.scan-frame video[data-correct-mirror="false"] {
+  transform: none;
+}
+.scan-frame video[data-correct-mirror="true"] {
+  transform: scaleX(-1);
+}
+.scanner-reference {
+  display: grid;
+  padding: 0;
+  border: 0;
+  border-radius: var(--k-radius);
+  background: transparent;
+  cursor: zoom-in;
+  flex: none;
+}
+.scanner-page .scanner-reference .scanner-card-thumb {
+  width: 3.25rem;
+  height: 4.5rem;
+}
+.scanner-loading {
+  display: inline-block;
+  vertical-align: middle;
+  width: 0.9em;
+  height: 0.9em;
+  margin-inline-end: 0.5em;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: scanner-spin 0.8s linear infinite;
+}
+@keyframes scanner-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scanner-loading {
+    animation: none;
+  }
+}
+.scanner-session-cards {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  list-style: none;
+}
+.scanner-session-cards li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.scanner-session-cards small {
+  color: var(--k-muted);
+}
+.scanner-last-session a {
+  justify-self: start;
+  text-decoration: underline;
 }

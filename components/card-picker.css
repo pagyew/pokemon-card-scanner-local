@@ -107,6 +107,15 @@
   height: 1px;
 }
 
+.card-picker-thumb[data-reference-unavailable] {
+  display: grid;
+  place-items: center;
+}
+
+.card-picker-thumb[data-reference-unavailable] .card-picker-missing {
+  padding: 0;
+}
+
 .k-dialog .card-picker-option .card-picker-missing > span {
   position: static;
   clip-path: none;

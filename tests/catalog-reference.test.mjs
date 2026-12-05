@@ -92,3 +92,25 @@ test("an exact image request never borrows another printing's cache or a default
   assert.equal(await catalog.image(japanese.printing_id, "reverse", true), null);
   assert.equal(await catalog.image(chinese.printing_id, null, true), null);
 });
+
+test("an art reference can reuse a cached printing of the same art, while the requested finish stays exact", async (t) => {
+  const { catalog, cache } = await fixture(t);
+  catalog.download = () => assert.fail("offline and cached art must not invoke the CDN");
+  assert.equal(
+    (await catalog.artReference(english.printing_id, null, null, true)).toString(),
+    "reference b",
+  );
+  assert.equal((await catalog.artReference(null, null, "shared", false)).toString(), "reference b");
+  assert.equal(await catalog.artReference(chinese.printing_id, null, "shared", true), null);
+  assert.equal(await catalog.artReference("unrecognized", null, "shared", true), null);
+  assert.equal(await catalog.artReference(english.printing_id, "unknown-finish", null, true), null);
+  assert.equal(
+    (await catalog.artReference(english.printing_id, "reverse", null, true)).toString(),
+    "reference c",
+  );
+  await cache("a");
+  assert.equal(
+    (await catalog.artReference(english.printing_id, null, null, true)).toString(),
+    "reference a",
+  );
+});

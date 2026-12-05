@@ -17,7 +17,7 @@ function sample(video, source, context) {
   return luma;
 }
 
-function frameQuality(now, previous) {
+export function frameQuality(now, previous) {
   let motion = 0,
     detail = 0;
   let count = 0;

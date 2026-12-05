@@ -102,9 +102,17 @@ test("local scan journal keeps structured feedback and real copies separate from
     (await call(scanPath, Buffer.from("wrong role"), "phone")).data.scan_event_id,
     undefined,
   );
-  const frame = await call(scanPath, Buffer.from("private camera bytes"));
+  const frame = await call(
+    scanPath + "&samples=4&glare=13&peak_glare=612",
+    Buffer.from("private camera bytes"),
+  );
   const scanId = frame.data.scan_event_id;
   assert.ok(Number.isSafeInteger(scanId));
+  const capture = getScanSessions(dir).event(session.id, scanId);
+  assert.deepEqual(
+    [capture.capture_samples, capture.glare_score, capture.peak_glare_score],
+    [4, 13, 612],
+  );
   const busy = await call(scanPath, Buffer.from([0xff]));
   assert.equal(busy.status, 429);
   assert.ok(busy.data.scan_event_id > scanId);
@@ -288,4 +296,33 @@ test("local scan journal keeps structured feedback and real copies separate from
   } finally {
     reopened.close();
   }
+});
+
+test("scanner home reads the last ended stack including empty ones and never offers removed copies", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "kartoteka-session-history-"));
+  const journal = new ScanSessions(dir);
+  t.after(() => {
+    journal.close();
+    rmSync(dir, { recursive: true, force: true });
+  });
+  assert.equal(journal.lastStack(), null);
+  const stack = journal.open("phone", "stack", "test");
+  const kept = { id: randomUUID() },
+    removed = { id: randomUUID() };
+  for (const [kind, copy] of [
+    ["add", kept],
+    ["add", removed],
+    ["remove", removed],
+  ])
+    journal.raw(stack.id, "phone", { kind, copy });
+  journal.end(stack.id, "phone");
+  const single = journal.open("desktop", "single", "test");
+  journal.end(single.id, "desktop");
+  const later = journal.open("desktop", "stack", "test");
+  assert.deepEqual(journal.lastStack().copy_ids, [kept.id]);
+  assert.equal(journal.lastStack("desktop"), null);
+  journal.end(later.id, "desktop");
+  journal.db.prepare("UPDATE sessions SET ended_at_ms=ended_at_ms+1 WHERE id=?").run(later.id);
+  assert.deepEqual(journal.lastStack().copy_ids, []);
+  assert.equal(journal.lastStack("phone").id, stack.id);
 });

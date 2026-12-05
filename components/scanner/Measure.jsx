@@ -7,6 +7,7 @@ import { api } from "@/lib/client.mjs";
 import { confirmablePrinting, measurementStatus } from "@/lib/measure-metrics.mjs";
 import Link from "next/link";
 import { startJournal } from "./scan-journal.mjs";
+import { getCameraFlip, setCameraFlip } from "./orientation.mjs";
 import { createCamera } from "./camera.mjs";
 import { CardDescription, CardThumb, SearchDialog, languages } from "../CardPicker.jsx";
 import { MeasureResults } from "./MeasureResults.jsx";
@@ -28,7 +29,7 @@ function identity(card) {
   };
 }
 
-async function photograph(video) {
+async function photograph(video, flipX) {
   if (!video || video.readyState < 2 || !video.videoWidth || !video.videoHeight) {
     throw new Error("Секунду, камера ещё запускается.");
   }
@@ -37,7 +38,9 @@ async function photograph(video) {
   canvas.width = Math.round(video.videoWidth * scale);
   canvas.height = Math.round(video.videoHeight * scale);
   try {
-    canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+    const context = canvas.getContext("2d");
+    if (flipX) context.setTransform(-1, 0, 0, 1, canvas.width, 0);
+    context.drawImage(video, 0, 0, canvas.width, canvas.height);
     return await new Promise((resolve, reject) =>
       canvas.toBlob(
         (blob) => {
@@ -80,6 +83,8 @@ export default function Measure() {
   const [completedSession, setCompletedSession] = useState(null);
   const [cameraState, setCameraState] = useState({ phase: "idle", devices: [], device: "" });
   const [message, setMessage] = useState("Поднеси карту к камере, затем сними один кадр.");
+  const [flipX, setFlip] = useState(false);
+  useEffect(() => setFlip(getCameraFlip(cameraState.device)), [cameraState.device]);
   const [language, setLanguage] = useState("");
   const [glare, setGlare] = useState(false);
   const [sleeve, setSleeve] = useState(false);
@@ -128,7 +133,7 @@ export default function Measure() {
     let captured = false;
     const owner = journal.current;
     try {
-      const photo = await photograph(video.current);
+      const photo = await photograph(video.current, flipX);
       if (controller.signal.aborted) return;
       captured = true;
       const url = owner ? await owner.path("/api/scan") : "/api/scan";
@@ -196,7 +201,14 @@ export default function Measure() {
       <div className="scanner-workspace">
         <div className="scanner-view">
           <div className={`scan-frame${live ? " scanner-video-live" : ""}`}>
-            <video ref={video} autoPlay playsInline muted aria-label="Изображение с камеры" />
+            <video
+              data-correct-mirror={flipX}
+              ref={video}
+              autoPlay
+              playsInline
+              muted
+              aria-label="Изображение с камеры"
+            />
             <div className="scanner-finder" aria-hidden="true" />
             <div className="scanner-camera-message">
               <div role="status">{measuring ? "Распознаю карту" : message}</div>
@@ -221,6 +233,20 @@ export default function Measure() {
             </Button>
           </div>
           <section className="panel scanner-panel">
+            {live && (
+              <label className="checkbox">
+                <input
+                  type="checkbox"
+                  checked={flipX}
+                  disabled={measuring}
+                  onChange={(event) => {
+                    setCameraFlip(cameraState.device, event.target.checked);
+                    setFlip(event.target.checked);
+                  }}
+                />{" "}
+                Исправить зеркальный сигнал камеры
+              </label>
+            )}
             {cameraState.devices.length > 0 && (
               <div className="field">
                 <label className="label" htmlFor="measure-device">

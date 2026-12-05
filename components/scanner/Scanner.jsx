@@ -44,7 +44,10 @@ export default function Scanner() {
     <section className={`scanner-page${running ? " camera-active" : ""}`}>
       <header className="scanner-heading">
         <h1>Сканер карт</h1>
-        <p>Направь камеру на карту. Как только сканер её узнает, она появится в коллекции.</p>
+        <p>
+          Покажи карту и сверь результат с иллюстрацией. После твоего ответа можно сканировать
+          следующую.
+        </p>
       </header>
       <div className="scanner-workspace">
         <section className="scanner-view" aria-label="Камера сканера">
@@ -60,9 +63,7 @@ export default function Scanner() {
           {!running && (
             <div className="scanner-onboarding">
               <h2>Как сканировать</h2>
-              <p>
-                Покажи одну карту целиком. Если номер не читается, поднеси карту ближе и убери блик.
-              </p>
+              <p>Включи камеру и покажи карту. Сканер сам выберет кадр из короткой серии.</p>
             </div>
           )}
           {view.status?.scanner === false && !running && (

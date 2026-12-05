@@ -8,6 +8,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Layers,
+  LockKeyhole,
   Plus,
   Trash2,
 } from "lucide-react";
@@ -384,7 +385,10 @@ export function BinderPocket({ slot, open }) {
         className={`album-pocket album-pocket-empty${slot.reserved ? " album-pocket-reserved" : ""}`}
       >
         <button type="button" aria-label={`${label}, ${state.toLowerCase()}`} onClick={open}>
-          {state}
+          <span className="binder-empty-label">{slot.reserved ? "Резерв" : state}</span>
+          {slot.reserved && (
+            <LockKeyhole className="binder-compact-reserve" size={16} aria-hidden="true" />
+          )}
         </button>
       </li>
     );
@@ -393,19 +397,23 @@ export function BinderPocket({ slot, open }) {
   const name = targetName(target);
   return (
     <li className={"album-pocket album-pocket-" + state}>
-      <button type="button" title={name} onClick={open}>
-        <span className="is-sr-only">{label}. </span>
+      <button
+        type="button"
+        title={name}
+        aria-label={`${label}. № ${dexNumber(target)}. ${name}. ${states[state]}`}
+        onClick={open}
+      >
         <span className="album-pocket-art">
           <Layers className="binder-pocket-placeholder" size={17} aria-hidden="true" />
           <CardArt target={target} />
-          <span className="album-pocket-index" aria-hidden="true">
-            {dexNumber(target)}
-          </span>
+        </span>
+        <span className="album-pocket-index" aria-hidden="true">
+          {dexNumber(target)}
         </span>
         <span className="album-pocket-label">
           <small>№ {dexNumber(target)} </small>
           <strong>{name} </strong>
-          <small>{states[state]}</small>
+          <small>{state === "uncollected" ? "Резерв" : states[state]}</small>
         </span>
       </button>
     </li>
@@ -419,14 +427,7 @@ export function BinderAlbumPage({ album, page, inspect }) {
         <h2>Страница {page.number}</h2>
         <span>Лист {page.sheet}</span>
       </header>
-      <div
-        className="album-pocket-scroll"
-        tabIndex={page.cols > 4 ? 0 : undefined}
-        role={page.cols > 4 ? "region" : undefined}
-        aria-label={
-          page.cols > 4 ? `Карманов в ряду: ${page.cols}. Область можно прокрутить.` : undefined
-        }
-      >
+      <div className="album-pocket-scroll">
         <ol className="album-pockets" role="list" style={{ "--columns": page.cols }}>
           {page.slots.map((slot) => (
             <BinderPocket
@@ -464,7 +465,7 @@ function PocketDetails({ pocket, onClose }) {
       }
       onClose={onClose}
     >
-      <p className="card-desk-muted">
+      <p className="card-desk-muted binder-pocket-address">
         {pocket.album.name} · страница {pocket.page.number} · ряд {pocket.slot.row}, карман{" "}
         {pocket.slot.col}
       </p>
@@ -646,6 +647,18 @@ function Book({ layout, preview, heading, save, canSave }) {
   const album = layout.albums[selectedAlbum] || layout.albums[0];
   const spread = album.spreads[selectedSpread] || album.spreads[0];
   const displayed = zoom == null ? spread.pages : [zoom];
+  const scrollport = useRef(null);
+  const scrollHint = useId();
+  const [canScroll, setCanScroll] = useState(false);
+  useEffect(() => {
+    const node = scrollport.current;
+    const measure = () => setCanScroll(node.scrollWidth > node.clientWidth + 1);
+    const observer = new ResizeObserver(measure);
+    observer.observe(node);
+    observer.observe(node.firstElementChild);
+    measure();
+    return () => observer.disconnect();
+  }, []);
   function go(value) {
     setSelectedSpread(value);
     setZoom(null);
@@ -668,11 +681,20 @@ function Book({ layout, preview, heading, save, canSave }) {
           go(firstFilledSpread(layout.albums[index]));
         }}
       />
+      {canScroll && (
+        <p id={scrollHint} className="binder-spread-hint">
+          {displayed.length === 2
+            ? "Прокрути вбок или открой одну страницу в меню «Вид»."
+            : "Прокрути вбок, чтобы увидеть остальные карманы."}
+        </p>
+      )}
       <div
+        ref={scrollport}
         className="binder-spread-scroll"
-        role={album.cols > 4 ? "region" : undefined}
-        aria-label={album.cols > 4 ? "Разворот альбома с горизонтальной прокруткой" : undefined}
-        tabIndex={album.cols > 4 ? 0 : undefined}
+        role={canScroll ? "region" : undefined}
+        aria-label={canScroll ? "Страницы альбома" : undefined}
+        aria-describedby={canScroll ? scrollHint : undefined}
+        tabIndex={canScroll ? 0 : undefined}
       >
         <div
           style={{ "--spread-columns": album.cols * displayed.length, "--sheet-rows": album.rows }}

@@ -54,6 +54,7 @@ const scenarios = [
   ["saved", "Добавление"],
   ["art", "Только иллюстрация"],
   ["candidate", "Выбор иллюстрации"],
+  ["unknown", "Карта не определена"],
   ["edition", "Выбор издания"],
   ["duplicate", "Повтор"],
   ["saving", "Запись в процессе"],
@@ -65,9 +66,10 @@ const exampleDevices = [
   { deviceId: "guide-usb", label: "USB-камера · пример" },
 ];
 const prompts = {
-  saved: "Можно поднести следующую карту",
-  art: "Для уточнения издания покажи номер на карте",
-  candidate: "Покажи карту чётче или выбери вариант",
+  saved: "Результат готов · жду твоего выбора",
+  unknown: "Результат готов · жду твоего выбора",
+  art: "Результат готов · жду твоего выбора",
+  candidate: "Результат готов · жду твоего выбора",
   edition: "Выбери издание",
   duplicate: "Реши, добавлять ли повтор",
   saving: "Сохраняем карту…",
@@ -123,11 +125,13 @@ export function ScanGuide() {
     setMessage(artOnly ? "Иллюстрация добавлена." : "Экземпляр добавлен.");
   }
   const candidates =
-    scenario === "candidate"
-      ? { candidates: [leafeon, diglett, articuno] }
-      : scenario === "edition"
-        ? { candidates: leafeonPrintings }
-        : null;
+    scenario === "unknown"
+      ? { status: "unknown", candidates: [] }
+      : scenario === "candidate"
+        ? { candidates: [leafeon, diglett, articuno] }
+        : scenario === "edition"
+          ? { candidates: leafeonPrintings }
+          : null;
   const duplicateCount = owned.filter((item) => item.printing_id === leafeon.printing_id).length;
   const view = {
     ...options,
@@ -137,7 +141,7 @@ export function ScanGuide() {
     devices: exampleDevices,
     owned,
     lastCopy,
-    receiptOpen: true,
+    receiptOpen: Boolean(lastCopy && options.confirmedId !== lastCopy.id),
     saving: scenario === "saving",
     retryCount: scenario === "retry" ? 1 : 0,
     message,
@@ -160,6 +164,11 @@ export function ScanGuide() {
       openManual: (open) => option("manual", open),
       settings: () => option("settings", !options.settings),
       sections: () => option("sections", !options.sections),
+      skipResult: () => {
+        show("saved");
+        focusScenario();
+      },
+      setFlip: (value) => option("flipX", value),
       switchCamera: (device) => option("device", device),
       setLanguage: (language) => option("language", language),
       setDuplicatePolicy: (policy) => option("duplicatePolicy", policy),

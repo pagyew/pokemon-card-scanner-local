@@ -16,9 +16,11 @@ export { langName };
 const empty = [];
 const localImage = "/api/catalog/image?";
 
-export function cardImageUrl(card) {
-  if (!card?.printing_id) return null;
-  const params = new URLSearchParams({ printing_id: card.printing_id });
+export function cardImageUrl(card, reference = false) {
+  if (!card?.printing_id && !(reference && card?.painting_id)) return null;
+  const params = new URLSearchParams(
+    card.printing_id ? { printing_id: card.printing_id } : { painting_id: card.painting_id },
+  );
   if (typeof card.image_url === "string" && card.image_url.startsWith(localImage)) {
     const supplied = new URLSearchParams(card.image_url.slice(localImage.length));
     const variant = supplied.get("variant_id");
@@ -29,19 +31,35 @@ export function cardImageUrl(card) {
     )
       params.set("variant_id", variant);
   }
+  if (reference) params.set("reference", "art");
   return localImage + params;
 }
 
-export function CardThumb({ card, large = false }) {
-  const src = cardImageUrl(card);
+export function CardThumb({ card, large = false, reference = false }) {
+  const src = cardImageUrl(card, reference);
   const [unavailable, setUnavailable] = useState(null);
-  const hasImage = src && card.image_status !== "unavailable" && src !== unavailable;
+  const hasImage = src && (reference || card.image_status !== "unavailable") && src !== unavailable;
+  const missingLabel = reference
+    ? "Эталон рисунка недоступен"
+    : card?.image_status === "unavailable"
+      ? "Нет локального изображения"
+      : "Эталон издания недоступен";
   return (
-    <span className={large ? "card-enlargement" : "card-picker-thumb scanner-card-thumb"}>
+    <span
+      className={large ? "card-enlargement" : "card-picker-thumb scanner-card-thumb"}
+      data-reference-unavailable={!hasImage || undefined}
+      title={
+        !hasImage
+          ? missingLabel
+          : reference
+            ? "Эталон рисунка. Возможно другое издание."
+            : undefined
+      }
+    >
       {hasImage ? (
         <img
           src={src}
-          alt={large ? card.name : ""}
+          alt={large ? (reference ? `Эталон рисунка · ${card.name ?? "Карта"}` : card.name) : ""}
           width={large ? 286 : 46}
           height={large ? 400 : 64}
           loading={large ? "eager" : "lazy"}
@@ -51,11 +69,7 @@ export function CardThumb({ card, large = false }) {
       ) : (
         <span className="card-picker-missing">
           <ImageOff size={large ? 25 : 17} aria-hidden />
-          <span>
-            {card?.image_status === "unavailable"
-              ? "Нет локального изображения"
-              : "Изображение недоступно"}
-          </span>
+          <span>{missingLabel}</span>
         </span>
       )}
     </span>
@@ -86,7 +100,15 @@ export function CardDescription({ card, detail, showArtist = false }) {
   );
 }
 
-export function ChoiceCard({ card, onPick, detail, selected, disabled, compact = false }) {
+export function ChoiceCard({
+  card,
+  onPick,
+  detail,
+  selected,
+  disabled,
+  compact = false,
+  reference = false,
+}) {
   return (
     <Button
       className="card-picker-option"
@@ -95,7 +117,7 @@ export function ChoiceCard({ card, onPick, detail, selected, disabled, compact =
       disabled={disabled}
       onClick={() => onPick(card)}
     >
-      <CardThumb card={card} />
+      <CardThumb card={card} reference={reference} />
       <CardDescription
         card={card}
         showArtist={!compact}
@@ -223,6 +245,7 @@ export function CardPicker({
   disabled,
   autoFocus = false,
   compactArt = false,
+  reference = false,
 }) {
   const [query, setQuery] = useState(initial);
   const [page, setPage] = useState(0);
@@ -467,6 +490,7 @@ export function CardPicker({
                 detail={detailFor?.(card)}
                 disabled={disabled}
                 compact={compactArt}
+                reference={reference}
               />
               <IconButton
                 className="card-zoom"
@@ -571,7 +595,8 @@ export function CardPicker({
                   Выбрать карту
                 </Button>
               </div>
-              <CardThumb card={preview} large />
+              <CardThumb card={preview} large reference={reference} />
+              {reference && <p className="is-size-7">Эталон рисунка. Возможно другое издание.</p>}
             </>
           )}
         </section>

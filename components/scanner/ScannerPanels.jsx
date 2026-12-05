@@ -17,13 +17,34 @@ import {
 import { Button, Dialog, Notice } from "@/components/ui";
 import { ScanPrintingChoices, CardDescription, CardPicker, CardThumb } from "../CardPicker.jsx";
 import { ScanSettings } from "./ScanSettings.jsx";
+import { unknownReasons } from "./scan-session.mjs";
 import { cameraUnavailable } from "./camera.mjs";
 
 const sameLanguage = (card, language) => !language || language === card.language;
 
 export function CandidatePanel({ data, language, session, saving }) {
   const candidates = data.candidates.filter((card) => sameLanguage(card, language));
-  if (!candidates.length) return null;
+  if (data.status === "unknown" || data.status === "error" || !candidates.length)
+    return (
+      <section className="panel scanner-panel scanner-review" data-scan-review>
+        <h2>
+          {data.status === "error"
+            ? "Не удалось получить ответ"
+            : unknownReasons[data.reason] || "Карта не определена"}
+        </h2>
+        <div className="buttons scanner-review-actions">
+          <Button variant="primary" disabled={saving} onClick={() => session.current?.retake()}>
+            Переснять
+          </Button>
+          <Button disabled={saving} onClick={() => session.current?.openManual(true)}>
+            Поиск
+          </Button>
+          <Button variant="quiet" disabled={saving} onClick={() => session.current?.skipResult()}>
+            Пропустить
+          </Button>
+        </div>
+      </section>
+    );
   const best = candidates[0];
   const plausible = candidates.filter(
     (card) =>
@@ -54,6 +75,7 @@ export function CandidatePanel({ data, language, session, saving }) {
           />
         ) : (
           <CardPicker
+            reference
             choices={[...distinctArts.values()].slice(0, 3)}
             detailFor={(card) => (card.painting_id ? "Сохранится иллюстрация" : null)}
             onPick={(card) => choose(card, Boolean(card.painting_id))}
@@ -71,8 +93,15 @@ export function CandidatePanel({ data, language, session, saving }) {
             Без издания
           </Button>
         )}
-        <Button onClick={() => session.current?.retake()}>Переснять</Button>
-        {!sameArt && <Button onClick={() => session.current?.openManual(true)}>Поиск</Button>}
+        <Button disabled={saving} onClick={() => session.current?.retake()}>
+          Переснять
+        </Button>
+        <Button disabled={saving} onClick={() => session.current?.openManual(true)}>
+          Поиск
+        </Button>
+        <Button variant="quiet" disabled={saving} onClick={() => session.current?.skipResult()}>
+          Пропустить
+        </Button>
       </div>
     </section>
   );
@@ -106,6 +135,7 @@ function EditionPicker({ copy, saving, pick }) {
 export function LatestCard({ view, session }) {
   const copy = view.lastCopy;
   const card = copy?.card;
+  const [previewId, setPreviewId] = useState(null);
   const editionOpen = Boolean(card && view.editId === copy.id);
   const count = view.owned.filter((item) =>
     copy?.printing_id
@@ -136,7 +166,15 @@ export function LatestCard({ view, session }) {
       ) : (
         <>
           <div className="scanner-latest-card">
-            <CardThumb card={card} key={card.printing_id} />
+            <button
+              type="button"
+              className="scanner-reference"
+              aria-label={`Увеличить изображение · ${card.name}`}
+              aria-haspopup="dialog"
+              onClick={() => setPreviewId(copy.id)}
+            >
+              <CardThumb card={card} key={card.printing_id} reference={!copy.printing_id} />
+            </button>
             <div className="scanner-receipt-title">
               {copy.printing_id ? (
                 <CardDescription card={card} />
@@ -146,72 +184,79 @@ export function LatestCard({ view, session }) {
                   <small>Издание не выбрано</small>
                 </>
               )}
+              {!view.receiptOpen && confirmed && <small>Подтверждено</small>}
               {copy.address && <small className="scanner-pocket">{copy.address}</small>}
             </div>
-            <div className="scanner-counter" role="group" aria-label="Количество экземпляров">
+            {view.receiptOpen && (
+              <div className="scanner-counter" role="group" aria-label="Количество экземпляров">
+                <Button
+                  variant="quiet"
+                  title="Убрать один экземпляр"
+                  aria-label="Убрать один экземпляр"
+                  disabled={disabled || !count}
+                  onClick={() => session.current?.subtract(copy)}
+                >
+                  <Minus size={16} aria-hidden />
+                </Button>
+                <output aria-label="Экземпляров в коллекции">{count}</output>
+                <Button
+                  variant="quiet"
+                  title="Добавить один экземпляр"
+                  aria-label="Добавить один экземпляр"
+                  disabled={disabled}
+                  onClick={() => session.current?.addOne(copy)}
+                >
+                  <Plus size={16} aria-hidden />
+                </Button>
+              </div>
+            )}
+          </div>
+          {view.receiptOpen && (
+            <div className="buttons scanner-last-actions">
               <Button
-                variant="quiet"
-                title="Убрать один экземпляр"
-                aria-label="Убрать один экземпляр"
-                disabled={disabled || !count}
-                onClick={() => session.current?.subtract(copy)}
+                variant="primary"
+                aria-label={confirmationLabel}
+                disabled={disabled || confirmed}
+                onClick={(event) => {
+                  const button = event.currentTarget;
+                  session.current?.confirm(copy);
+                  returnToCamera(button);
+                }}
               >
-                <Minus size={16} aria-hidden />
+                <Check aria-hidden size={16} />
+                <span>{confirmationLabel}</span>
               </Button>
-              <output aria-label="Экземпляров в коллекции">{count}</output>
+              {card && (
+                <Button
+                  disabled={disabled}
+                  aria-label="Уточнить издание"
+                  aria-haspopup="dialog"
+                  aria-expanded={Boolean(editionOpen)}
+                  onClick={() => session.current?.edit(copy)}
+                >
+                  <span className="receipt-wide-label">Уточнить издание</span>
+                  <span className="receipt-short-label">Уточнить</span>
+                </Button>
+              )}
               <Button
+                className="scanner-undo"
                 variant="quiet"
-                title="Добавить один экземпляр"
-                aria-label="Добавить один экземпляр"
                 disabled={disabled}
-                onClick={() => session.current?.addOne(copy)}
+                title="Отменить добавление"
+                aria-label="Отменить добавление"
+                onClick={() => session.current?.undo(copy)}
               >
-                <Plus size={16} aria-hidden />
+                <Undo2 size={17} aria-hidden />
+                <span>Отменить</span>
               </Button>
             </div>
-          </div>
-          <div className="buttons scanner-last-actions">
-            <Button
-              variant="primary"
-              aria-label={confirmationLabel}
-              disabled={disabled || confirmed}
-              onClick={(event) => {
-                const button = event.currentTarget;
-                session.current?.confirm(copy);
-                returnToCamera(button);
-              }}
-            >
-              <Check aria-hidden size={16} />
-              <span className="receipt-wide-label">{confirmationLabel}</span>
-              <span className="receipt-short-label">
-                {confirmed ? "Верно" : copy.printing_id ? "Верно" : "Рисунок верен"}
-              </span>
-            </Button>
-            {card && (
-              <Button
-                disabled={disabled}
-                aria-label={copy.printing_id ? "Уточнить издание" : "Выбрать издание"}
-                aria-haspopup="dialog"
-                aria-expanded={Boolean(editionOpen)}
-                onClick={() => session.current?.edit(copy)}
-              >
-                <span className="receipt-wide-label">Уточнить издание</span>
-                <span className="receipt-short-label">Уточнить</span>
-              </Button>
-            )}
-            <Button
-              className="scanner-undo"
-              variant="quiet"
-              disabled={disabled}
-              title="Отменить добавление"
-              aria-label="Отменить добавление"
-              onClick={() => session.current?.undo(copy)}
-            >
-              <Undo2 size={17} aria-hidden />
-              <span>Отменить</span>
-            </Button>
-          </div>
+          )}
         </>
+      )}
+      {copy && previewId === copy.id && (
+        <Dialog title={card.name} onClose={() => setPreviewId(null)}>
+          <CardThumb card={card} large reference={!copy.printing_id} />
+        </Dialog>
       )}
       {editionOpen && (
         <Dialog wide title="Уточнить издание" onClose={() => session.current?.edit(copy)}>
@@ -232,6 +277,7 @@ export function DuplicatePanel({ current, saving, session }) {
   return (
     <section className="panel scanner-panel scanner-review" data-scan-review>
       <h2>Добавить повтор?</h2>
+      <CardThumb card={card} reference={current.artOnly} />
       <p>
         {card.name} · уже есть {result.duplicate_count} экз.{" "}
         {result.match === "art" ? "этой иллюстрации" : "этого издания"}.
@@ -278,7 +324,12 @@ export function ScannerControls({
         {running && (
           <Button
             className="scanner-shutter"
-            disabled={view.saving || view.phase !== "live"}
+            disabled={
+              view.saving ||
+              view.phase !== "live" ||
+              view.recognizing ||
+              Boolean(view.receiptOpen || view.candidates || view.duplicate)
+            }
             title="Снять кадр вручную"
             aria-label="Снять кадр вручную"
             onClick={() => session.current?.captureFrame()}
@@ -289,6 +340,7 @@ export function ScannerControls({
         )}
         <Button
           className="scanner-search-toggle"
+          disabled={view.recognizing || Boolean(view.receiptOpen || view.duplicate)}
           title="Найти вручную"
           aria-label="Найти вручную"
           onClick={() => session.current?.openManual(true)}
@@ -322,6 +374,7 @@ export function ScannerControls({
       <ScanSettings
         idPrefix={idPrefix}
         view={view}
+        changeFlip={(value) => session.current?.setFlip(value)}
         changeDevice={(id) => session.current?.switchCamera(id)}
         changeLanguage={(value) => session.current?.setLanguage(value)}
         changeDuplicates={(value) => session.current?.setDuplicatePolicy(value)}
@@ -360,7 +413,16 @@ export function ScannerFrame({ view, video }) {
   const displayedLive = view.phase === "live";
   return (
     <div className={`scan-frame${displayedLive ? " scanner-video-live" : ""}`}>
-      {video && <video ref={video} autoPlay playsInline muted aria-label="Изображение с камеры" />}
+      {video && (
+        <video
+          data-correct-mirror={Boolean(view.flipX)}
+          ref={video}
+          autoPlay
+          playsInline
+          muted
+          aria-label="Изображение с камеры"
+        />
+      )}
       <div className="scanner-finder" aria-hidden="true" />
       {!running && (
         <div className="scanner-placeholder">
@@ -369,10 +431,61 @@ export function ScannerFrame({ view, video }) {
       )}
       <div className="scanner-camera-message">
         <div role="status" aria-atomic="true" tabIndex={-1} data-scan-status>
+          {view.recognizing && <span className="scanner-loading" aria-hidden="true" />}
           {view.message && !view.messageIsReceipt ? view.message : view.prompt}
         </div>
       </div>
     </div>
+  );
+}
+
+function LastSession({ session, owned, error }) {
+  const [expanded, setExpanded] = useState(false);
+  const available = new Map(owned.map((copy) => [copy.id, copy]));
+  const copies = (session?.copy_ids || []).map((id) => available.get(id)).filter(Boolean);
+  return (
+    <section className="panel scanner-panel scanner-last-session">
+      <h2>Последний сеанс</h2>
+      {!session ? (
+        <p>
+          {error
+            ? "Не удалось прочитать историю сеансов."
+            : "Здесь появятся карты после первого завершённого сканирования стопки."}
+        </p>
+      ) : (
+        <>
+          <p className="scanner-small">
+            {new Intl.DateTimeFormat("ru", { dateStyle: "short", timeStyle: "short" }).format(
+              session.ended_at_ms,
+            )}{" "}
+            · {session.device === "phone" ? "Телефон" : "Компьютер"} · {copies.length} экз.
+          </p>
+          {copies.length > 0 ? (
+            <ul className="scanner-session-cards">
+              {(expanded ? copies : copies.slice(0, 4)).map((copy) => (
+                <li key={copy.id}>
+                  <CardThumb card={copy.card} reference={!copy.printing_id} />
+                  <span>
+                    {copy.card?.name}{" "}
+                    <small>{copy.printing_id ? copy.card?.number : "Только иллюстрация"}</small>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>В этом сеансе нет добавленных карт.</p>
+          )}
+          {copies.length > 4 && (
+            <Button variant="quiet" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+              {expanded ? "Свернуть список" : `Показать все · ${copies.length}`}
+            </Button>
+          )}
+          <Link href={"/scan-journal?session=" + encodeURIComponent(session.id)}>
+            Открыть сеанс
+          </Link>
+        </>
+      )}
+    </section>
   );
 }
 
@@ -431,12 +544,17 @@ export function ScannerAside({ view, session }) {
       {!view.retryCount && !view.duplicate && view.candidates && (
         <CandidatePanel
           data={view.candidates}
-          language={view.language}
+          language={view.candidates.language ?? view.language}
           session={session}
           saving={view.saving}
         />
       )}
-      {!reviewing && <LatestCard view={view} session={session} />}
+      {!reviewing && (view.receiptOpen || (view.phase !== "idle" && view.lastCopy)) && (
+        <LatestCard view={view} session={session} />
+      )}
+      {!reviewing && !view.receiptOpen && view.phase === "idle" && (
+        <LastSession session={view.previousSession} owned={view.owned} error={view.historyError} />
+      )}
       {reviewing && view.phase === "idle" && message}
       {view.journalError && view.phase === "idle" && (
         <Notice>Часть данных сеанса не попала в журнал.</Notice>

@@ -43,6 +43,7 @@ async function harness(t, { policy = "all", seed = [], observeSample } = {}) {
     gate,
     view;
   const api = async (path, body) => {
+    if (path === "/api/scanner-history") return { session: null };
     if (path === "/api/status") return { duplicate_policy: policy };
     if (path === "/api/scan?language=") return body;
     if (path === "/api/copies" && !body) return store.all();
@@ -66,6 +67,7 @@ async function harness(t, { policy = "all", seed = [], observeSample } = {}) {
     if (path === "/api/copies/remove") return { removed: store.remove(body.id) };
     throw Error(`Unexpected ${path}`);
   };
+  let probes = 0;
   let savedPresence;
   const presenceFactory = () => {
     let epoch = 0,
@@ -73,6 +75,7 @@ async function harness(t, { policy = "all", seed = [], observeSample } = {}) {
     const state = () => ({ state: key ? "present" : "empty", epoch, card: key });
     return {
       sample() {
+        probes++;
         if (savedPresence) {
           const sample = savedPresence;
           savedPresence = null;
@@ -161,6 +164,9 @@ async function harness(t, { policy = "all", seed = [], observeSample } = {}) {
   await until(() => view?.status, "start fixture");
   return {
     session,
+    get probes() {
+      return probes;
+    },
     store,
     frames,
     writes,
@@ -182,11 +188,17 @@ async function harness(t, { policy = "all", seed = [], observeSample } = {}) {
   };
 }
 
+async function acceptFirst(h) {
+  await until(() => h.view.receiptOpen, "receipt waiting for review");
+  h.session.confirm(h.view.lastCopy);
+}
+
 test("automatic retry replays exactly the committed scan even as the next card is presented", async (t) => {
   const h = await harness(t);
   h.drop(1);
   h.frames.push(scan(first), scan(next));
   h.session.toggleCamera();
+  await acceptFirst(h);
   await until(() => h.view.owned.length === 2, "both physical cards recorded");
   assert.deepEqual(h.writes[0].body, h.writes[1].body);
   assert.notEqual(h.writes[1].body.request_id, h.writes[2].body.request_id);
@@ -205,6 +217,7 @@ test("a prolonged loss holds the original payload for explicit retry after a cam
   h.frames.push(scan(first), scan(next));
   h.session.toggleCamera();
   await h.session.retryCopy();
+  await acceptFirst(h);
   await until(() => h.view.owned.length === 2, "both physical cards and no duplicate");
   assert.equal(h.writes.length, 4);
   assert.deepEqual(h.writes[0].body, h.writes[1].body);
@@ -257,42 +270,51 @@ test("skip disposition remains stable across a lost response", async (t) => {
   assert.equal(h.writes[1].result.disposition, "skipped");
 });
 
-test("an artwork resolution can lose its response without becoming a new copy", async (t) => {
-  const h = await harness(t);
-  h.drop(2, (path) => path.endsWith("/resolve-scan"));
-  h.frames.push({ ...scan(first, "art"), print_evidence: first.printing_id }, scan(first));
-  h.session.toggleCamera();
-  await until(() => h.view.retryCount === 1, "artwork resolution pending");
-  assert.equal(h.store.all()[0].printing_id, first.printing_id);
-  await h.session.retryCopy();
-  assert.equal(h.view.owned[0].printing_id, first.printing_id);
-  assert.equal(h.store.all().length, 1);
-  assert.deepEqual(h.writes[1].body, h.writes[2].body);
-  assert.deepEqual(h.writes[2].body, h.writes[3].body);
-});
-
-test("a second frame with printed evidence can resolve the saved artwork", async (t) => {
+test("receipt with a single printed hint stays artwork until an explicit choice", async (t) => {
   const h = await harness(t);
   const observed = { ...scan(first, "art"), print_evidence: first.printing_id };
   h.frames.push(observed);
   h.session.toggleCamera();
-  await until(() => h.view.lastCopy, "artwork saved");
-  assert.equal(h.view.prompt, "Готов к следующей карте");
-  assert.equal(h.view.message, "Иллюстрация добавлена");
+  await until(() => h.view.receiptOpen, "artwork awaiting choice");
+  const count = h.probes;
+  h.frames.push(scan(next));
+  h.session.captureFrame();
+  await sleep(350);
+  assert.equal(h.probes, count);
   assert.equal(h.view.lastCopy.printing_id, null);
-  const id = h.view.lastCopy.id;
-  h.frames.push(observed);
-  await until(() => h.view.lastCopy.printing_id, "printing corroborated on the next frame");
-  assert.equal(h.view.lastCopy.id, id);
-  assert.equal(h.view.owned.length, 1);
-  assert.equal(h.view.message, "Издание уточнено");
-  assert.equal(h.view.prompt, "Можно поднести следующую карту");
+  assert.equal(h.writes.length, 1);
+  await acceptFirst(h);
+  await until(
+    () => h.view.lastCopy.printing_id === next.printing_id,
+    "next print after confirmation",
+  );
+});
+
+test("ambiguous candidates stay frozen across an empty scene, a replacement and catalogue dismissal", async (t) => {
+  const h = await harness(t);
+  h.frames.push({ ...scan(first), status: "ambiguous", candidates: [first, next] });
+  h.session.toggleCamera();
+  const proposal = await until(() => h.view.candidates, "first candidates");
+  const count = h.probes;
+  h.frames.push(blank, scan(next));
+  h.session.captureFrame();
+  h.session.openManual(true);
+  h.session.openManual(false);
+  await sleep(350);
+  assert.equal(h.probes, count);
+  assert.equal(h.view.candidates, proposal);
+  assert.equal(h.store.all().length, 0);
+  await h.session.chooseCandidate(proposal, first, false);
+  assert.equal(h.view.receiptOpen, false);
+  await until(() => h.view.lastCopy.printing_id === next.printing_id, "next physical card");
+  assert.equal(h.store.all().length, 2);
 });
 
 test("after a real blank, another physically identical card is not collapsed with a completed operation", async (t) => {
   const h = await harness(t);
   h.frames.push(scan(first), blank, blank, scan(first));
   h.session.toggleCamera();
+  await acceptFirst(h);
   await until(() => h.view.owned.length === 2, "different copies with identical printing");
   assert.equal(h.store.all().length, 2);
   assert.notEqual(h.writes[0].body.request_id, h.writes[1].body.request_id);
@@ -361,6 +383,7 @@ test("restarting the camera while the committed response is pending cannot count
   await sleep(145);
   assert.equal(h.frames.length, 2, "the reopened camera waits for the receipt");
   release();
+  await acceptFirst(h);
   await until(() => h.view.owned.length === 2, "camera resumed after the receipt");
   assert.deepEqual(
     h.store
@@ -372,24 +395,20 @@ test("restarting the camera while the committed response is pending cannot count
   assert.equal(h.writes.length, 2);
 });
 
-test("restarting while a lost print clarification is queued retains the existing physical copy", async (t) => {
+test("unknown decision survives a camera switch or stop until skipped or retaken", async (t) => {
   const h = await harness(t);
-  h.drop(2, (path) => path.endsWith("/resolve-scan"));
-  h.frames.push({ ...scan(first, "art"), print_evidence: first.printing_id }, scan(first));
+  h.frames.push({ status: "unknown", reason: "no_confident_match", candidates: [] });
   h.session.toggleCamera();
-  await until(() => h.view.retryCount === 1, "a print clarification awaits retry");
+  const result = await until(() => h.view.candidates, "unknown");
   h.session.toggleCamera();
-  h.frames.push(scan(first), scan(next));
   h.session.toggleCamera();
-  await h.session.retryCopy();
-  await until(() => h.view.owned.length === 2, "next physical card was added");
-  assert.deepEqual(
-    h.store
-      .all()
-      .map((row) => row.printing_id)
-      .sort(),
-    [first.printing_id, next.printing_id],
-  );
+  h.frames.push(scan(next));
+  await sleep(250);
+  assert.equal(h.view.candidates, result);
+  assert.equal(h.store.all().length, 0);
+  h.session.skipResult();
+  await until(() => h.view.receiptOpen, "next decision");
+  assert.equal(h.store.all().length, 1);
 });
 
 test("unconfirmed artwork stays available without continually rereading the camera", async (t) => {
@@ -424,6 +443,7 @@ test("blank preview and a held card do not request the model; a hand-triggered r
   h.frames.push(scan(first));
   await sleep(350);
   assert.equal(calls.length, 1);
+  h.session.confirm(h.view.lastCopy);
   h.session.captureFrame();
   await until(() => calls.length === 2, "one explicit shutter");
   assert.equal(h.writes.length, 1);

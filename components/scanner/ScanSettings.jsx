@@ -6,6 +6,7 @@ export function ScanSettings({
   changeDevice,
   changeLanguage,
   changeDuplicates,
+  changeFlip,
   idPrefix = "scanner",
 }) {
   return (
@@ -31,6 +32,17 @@ export function ScanSettings({
             </select>
           </span>
         </div>
+      )}
+      {view.phase === "live" && (
+        <label className="checkbox">
+          <input
+            type="checkbox"
+            checked={Boolean(view.flipX)}
+            disabled={view.recognizing}
+            onChange={(event) => changeFlip(event.target.checked)}
+          />{" "}
+          Исправить зеркальный сигнал камеры
+        </label>
       )}
       <div className="field">
         <label className="label" htmlFor={`${idPrefix}-language`}>

@@ -194,6 +194,12 @@ function Timeline({ events, filter, setFilter, older, loadOlder, loading, error 
                 <strong>{label ?? "Событие журнала"}</strong>
                 {reason && reason !== label && <p>{reason}</p>}
                 {record && <p className="scan-journal-event-id">{record}</p>}
+                {event.capture_samples != null && (
+                  <small className="scan-journal-muted">
+                    Ракурсов в серии · {event.capture_samples}. Индекс засветки ·{" "}
+                    {event.glare_score} из 1000, максимум в серии · {event.peak_glare_score}.
+                  </small>
+                )}
                 {event.kind === "scan" && event.selected_language && (
                   <p>Язык поиска: {langName(event.selected_language)}</p>
                 )}

@@ -341,10 +341,22 @@ async function checkCollectionRefinement(page) {
     },
   ];
   const edits = [];
+  const artQueries = [];
   let canSave = false;
   const routes = new Map([
     ["**/api/copies", (route) => route.fulfill({ json: copies })],
     ["**/api/preferences", (route) => route.fulfill({ json: { split_languages: false } })],
+    [
+      "**/api/art/printings?*",
+      (route) => {
+        const query = new URL(route.request().url()).searchParams;
+        artQueries.push([query.get("painting"), query.get("q"), query.get("language")]);
+        const art = query.get("painting");
+        return route.fulfill({
+          json: [current, alternate, moved].filter((card) => card.painting_id === art),
+        });
+      },
+    ],
     ["**/api/catalog?*", (route) => route.fulfill({ json: [current, alternate, moved] })],
     ["**/api/catalog/image?*fixture*", (route) => route.fulfill({ status: 404 })],
     [
@@ -377,9 +389,16 @@ async function checkCollectionRefinement(page) {
     const edition = page.getByRole("dialog", { name: "Уточнить выпуск", exact: true });
     const search = edition.getByRole("searchbox");
     await search.and(page.locator(":focus")).waitFor();
+    const sameArt = edition.getByRole("button", { name: "Эта иллюстрация", exact: true });
+    const fullCatalog = edition.getByRole("button", { name: "Весь каталог", exact: true });
+    assert.equal(await sameArt.getAttribute("aria-pressed"), "true");
+    assert.equal(await search.inputValue(), "");
     const selected = edition.locator("[data-card-choice][aria-pressed=true]");
     await selected.waitFor();
     assert.match(await selected.innerText(), /Pikachu 1/);
+    assert.equal(await edition.locator("[data-card-choice]").count(), 2);
+    assert.deepEqual(artQueries[0], [current.painting_id, "", null]);
+    await search.fill(current.name);
 
     const zoom = edition.getByRole("button", { name: /Рассмотреть Pikachu 2/ });
     await zoom.press("Enter");
@@ -397,10 +416,11 @@ async function checkCollectionRefinement(page) {
 
     await tile.press("Enter");
     await refine.press("Enter");
+    assert.equal(await search.inputValue(), "");
     const newEdition = edition.locator("[data-card-choice]").filter({ hasText: alternate.name });
     await newEdition.press("Enter");
     await edition.getByRole("alert").filter({ hasText: "Не удалось уточнить выпуск." }).waitFor();
-    assert.equal(await search.inputValue(), current.name);
+    assert.equal(await search.inputValue(), "");
     canSave = true;
     await newEdition.press("Enter");
     await edition.waitFor({ state: "hidden" });
@@ -421,6 +441,9 @@ async function checkCollectionRefinement(page) {
 
     await tile.press("Enter");
     await updatedRefine.press("Enter");
+    assert.equal(await sameArt.getAttribute("aria-pressed"), "true");
+    await fullCatalog.press("Enter");
+    assert.equal(await fullCatalog.getAttribute("aria-pressed"), "true");
     await edition.locator("[data-card-choice]").filter({ hasText: moved.name }).press("Enter");
     await edition.waitFor({ state: "hidden" });
     const destination = page.getByRole("dialog", { name: moved.name, exact: true });
@@ -435,6 +458,21 @@ async function checkCollectionRefinement(page) {
       .getByRole("searchbox", { name: "Поиск по коллекции" })
       .and(page.locator(":focus"))
       .waitFor();
+
+    copies[0] = {
+      ...copies[0],
+      painting_id: "manual-stack",
+      card: { ...moved, painting_id: null },
+    };
+    const previousArtQueries = artQueries.length;
+    await page.reload();
+    await tile.press("Enter");
+    await destination.getByRole("button", { name: "Уточнить выпуск", exact: true }).press("Enter");
+    await edition.locator("[data-card-choice]").filter({ hasText: moved.name }).waitFor();
+    assert.equal(await sameArt.count(), 0);
+    assert.equal(artQueries.length, previousArtQueries);
+    await page.keyboard.press("Escape");
+    await page.keyboard.press("Escape");
   } finally {
     for (const [pattern, handler] of routes) await page.unroute(pattern, handler);
   }

@@ -67,6 +67,10 @@ export default function Collection() {
   const selected = stacks.find((s) => s.key === current);
   const refining =
     editing?.type === "card" && selected?.rows.find((copy) => copy.id === editing.id);
+  const originalArt =
+    typeof refining?.card.painting_id === "string" ? refining.card.painting_id.trim() : "";
+  const canRefineArt = Boolean(originalArt && !originalArt.startsWith("print:"));
+  const wholeCatalog = !canRefineArt || Boolean(editing?.wholeCatalog);
   const arts = new Set((copies || []).map((c) => c.painting_id)).size;
   useEffect(() => {
     if (!refinedId || editing || modal !== "stack") return;
@@ -335,8 +339,36 @@ export default function Collection() {
             setError("");
           }}
         >
+          {canRefineArt && (
+            <div
+              className="display-options refinement-scope"
+              role="group"
+              aria-label="Область поиска"
+            >
+              <Button
+                variant="quiet"
+                className={!wholeCatalog ? "chosen" : undefined}
+                aria-pressed={!wholeCatalog}
+                disabled={busy}
+                onClick={() => setEditing({ ...editing, wholeCatalog: false })}
+              >
+                Эта иллюстрация
+              </Button>
+              <Button
+                variant="quiet"
+                className={wholeCatalog ? "chosen" : undefined}
+                aria-pressed={wholeCatalog}
+                disabled={busy}
+                onClick={() => setEditing({ ...editing, wholeCatalog: true })}
+              >
+                Весь каталог
+              </Button>
+            </div>
+          )}
           <CardPicker
-            initial={refining.card.english_name || refining.card.name}
+            key={wholeCatalog ? "catalog" : originalArt}
+            painting={wholeCatalog ? undefined : originalArt}
+            initial={wholeCatalog ? refining.card.english_name || refining.card.name : ""}
             selected={refining.printing_id}
             disabled={busy}
             onPick={(chosen) =>

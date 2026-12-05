@@ -47,6 +47,13 @@
   color: var(--k-ink);
   background: var(--k-hover);
 }
+.refinement-scope {
+  margin-bottom: var(--k-space-4);
+}
+.refinement-scope .button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .collection-filters {
   gap: 20px;
 }

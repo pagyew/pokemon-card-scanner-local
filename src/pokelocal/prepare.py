@@ -145,14 +145,17 @@ def prepare_catalog(data_dir, source_archive=None, *, extra_languages=()):
     return build_catalog(data_dir, sources, CATALOG_REVISION, languages=languages)
 
 
-def cache_images(catalog, ids, *, languages=(), limit=None):
+def cache_images(catalog, ids, *, languages=(), limit=None, include_variants=True):
     selected = set(filter(None, (normalize_language(value) for value in languages)))
     keys = set()
     cards = (catalog.get(printing_id) for printing_id in ids) if ids else catalog.iter_cards()
     for card in cards:
         if card is None or (selected and card["language"] not in selected):
             continue
-        keys.update(key for key in [card["image_id"], *(variant["image_id"] for variant in card["variants"])] if key)
+        if card["image_id"]:
+            keys.add(card["image_id"])
+        if include_variants:
+            keys.update(variant["image_id"] for variant in card["variants"] if variant["image_id"])
         if limit is not None and len(keys) >= limit:
             break
     ordered = sorted(keys)
@@ -171,11 +174,14 @@ def main(argv=None):
     parser.add_argument("--data-dir", type=Path, default=default_data_dir())
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--models-only", action="store_true")
+    mode.add_argument("--ocr-only", action="store_true")
+    mode.add_argument("--printed-text-only", action="store_true")
     mode.add_argument("--catalog-only", action="store_true")
     mode.add_argument("--images-only", action="store_true")
     parser.add_argument("--catalog-archive", type=Path)
     parser.add_argument("--include-language", action="append", default=[], metavar="LANGUAGE")
     parser.add_argument("--index-archive", type=Path)
+    parser.add_argument("--cache-owned", action="store_true", help="Cache reference pictures of owned cards and selected illustrations")
     parser.add_argument("--cache-image", action="append", default=[], metavar="PRINTING_ID")
     parser.add_argument("--cache-language", action="append", default=[], metavar="LANGUAGE")
     parser.add_argument("--cache-limit", type=int, metavar="IMAGE_COUNT")
@@ -183,21 +189,48 @@ def main(argv=None):
     args.data_dir = args.data_dir.expanduser()
     if args.cache_limit is not None and args.cache_limit < 1:
         parser.error("--cache-limit must be positive")
-    if args.images_only and not (args.cache_image or args.cache_language or args.cache_limit):
-        parser.error("select images with --cache-image, --cache-language or --cache-limit")
-    if not (args.catalog_only or args.images_only):
+    if args.images_only and not (args.cache_owned or args.cache_image or args.cache_language or args.cache_limit):
+        parser.error("select images with --cache-owned, --cache-image, --cache-language or --cache-limit")
+    if not (args.catalog_only or args.images_only or args.ocr_only or args.printed_text_only):
         prepare_models(args.data_dir / "models", args.index_archive)
         print(f"Verified scanner data {MODEL_REVISION}")
-    if not (args.models_only or args.images_only):
+    if not (args.catalog_only or args.images_only):
+        from .local_ocr import prepare_local_ocr
+        from .printed_text import prepare_printed_text_detector
+
+        prepare_local_ocr(args.data_dir)
+        prepare_printed_text_detector(args.data_dir)
+        print("Verified offline OCR models")
+    if not (args.models_only or args.ocr_only or args.images_only or args.printed_text_only):
         count = prepare_catalog(args.data_dir, args.catalog_archive, extra_languages=args.include_language)
         print(f"Imported {count:,} printings from CardCorpus")
         dex = prepare_dex_from_sources(args.data_dir, cardcorpus_source(args.data_dir))
         print(f"Prepared Pokédex for {len(dex['species']):,} species")
-    if args.cache_image or args.cache_language or args.cache_limit:
+    if not (args.models_only or args.ocr_only or args.images_only):
+        from .printed_text import build_printed_text_index
+
+        build_printed_text_index(args.data_dir, args.catalog_archive)
+        print("Prepared local printed-text index")
+    if args.cache_owned or args.cache_image or args.cache_language or args.cache_limit:
         catalog = Catalog(args.data_dir)
         if not catalog.ready:
             parser.error("prepare the catalog before caching images")
-        cached, total = cache_images(catalog, args.cache_image, languages=args.cache_language, limit=args.cache_limit)
+        ids = list(args.cache_image)
+        if args.cache_owned:
+            from .store import Store
+
+            if (args.data_dir / "collection.sqlite3").is_file():
+                store = Store(args.data_dir)
+                ids.extend(item["card"]["printing_id"] for item in store.all())
+                prefs = store.option("dex", {})
+                ids.extend(prefs.get("preferred_prints", {}).values())
+            if not ids:
+                print("No selected or owned card images to cache")
+                return 0
+        cached, total = cache_images(
+            catalog, dict.fromkeys(ids), languages=args.cache_language,
+            limit=args.cache_limit, include_variants=not args.cache_owned,
+        )
         print(f"Cached {cached:,}/{total:,} reference images")
         return int(cached != total)
     return 0

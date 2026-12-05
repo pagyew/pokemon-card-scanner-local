@@ -21,7 +21,7 @@ async function connect(main, status) {
   }
   const { url } = await api("/api/connect");
   main.replaceChildren(
-    sectionTitle("Домашняя сеть", "Подключить телефон"),
+    sectionTitle("", "Подключить телефон"),
     el(
       "section",
       { class: "stack help-grid" },

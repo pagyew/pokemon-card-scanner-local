@@ -75,7 +75,7 @@ export function renderMeasure(main) {
   const canvas = document.createElement("canvas");
   const lamp = el("span", { class: "frame-top" }, "Камера выключена");
   const message = el("p", { class: "muted", role: "status" });
-  const tally = el("div", { "aria-live": "polite" });
+  const tally = el("div", { class:"measure-tally", "aria-live":"polite" });
   const review = el("section", { class: "panel stack", hidden: true });
   const language = el(
     "select",
@@ -123,22 +123,17 @@ export function renderMeasure(main) {
       }
     }
     const count = sessionRows.length;
-    const cards = sessionRows.filter(row => row.expected).length;
-    const autoCards = sessionRows.filter(row => row.expected && ["exact", "art"].includes(row.observed.status)).length;
-    const asPercent = (n, d) => d ? new Intl.NumberFormat("ru", {style: "percent", maximumFractionDigits: 1}).format(n / d) : "—";
+    const knownPrints = sessionRows.filter(row => row.expected?.printing_id).length;
+    const percent = (n, d) => d ? new Intl.NumberFormat("ru", {style:"percent", maximumFractionDigits:1}).format(n / d) : "—";
+    const metric = (label, value) => el("div", {class:"measure-stat"}, el("span", {}, label), el("strong", {}, value));
     const time = timing(sessionRows);
     const stats = [
-      el("p", {}, "Карты, добавленные автоматически ", el("strong", {}, `${autoCards} из ${cards} · ${asPercent(autoCards,cards)}`)),
-      el("p", {}, "Подтверждённая точность автодобавлений ", el("strong", {},
-        `${correctPrint + correctArt} из ${accepted} · ${asPercent(correctPrint + correctArt, accepted)}`)),
-      el("p", {}, "Верные выпуски ", el("strong", {}, String(correctPrint)),
-        " · верные иллюстрации ", el("strong", {}, String(correctArt))),
-      el("p", {}, "Ошибочные автоответы ", el("strong", {}, String(falseAccept))),
-      errors ? el("p", {}, "Ошибки запроса ", el("strong", {}, String(errors))) : null,
-      time ? el(
-        "p", { class: "mini" },
-        `После прогрева, n=${time.count}: медиана ${Math.round(time.median)} мс · p95 ${Math.round(time.p95)} мс`,
-      ) : null,
+      metric("Точный выпуск без уточнения", knownPrints ? `${correctPrint} из ${knownPrints} · ${percent(correctPrint, knownPrints)}` : "—"),
+      metric("Только верная иллюстрация", String(correctArt)),
+      metric("Ошибочные добавления", String(falseAccept)),
+      metric("Точность всех автодобавлений", percent(correctPrint + correctArt, accepted)),
+      errors ? metric("Ошибки запроса", String(errors)) : null,
+      time ? metric("Медиана после прогрева", `${Math.round(time.median)} мс`) : null,
     ];
     tally.replaceChildren(...stats.filter(Boolean));
     save.disabled = !count;

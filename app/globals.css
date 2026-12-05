@@ -556,8 +556,8 @@ dialog.k-dialog::backdrop {
     margin-bottom: 72px;
   }
   .mobile-nav {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     position: fixed;
     z-index: 20;
     inset: auto 0 0;
@@ -566,6 +566,8 @@ dialog.k-dialog::backdrop {
     padding: 4px 4px max(4px, env(safe-area-inset-bottom));
   }
   .mobile-nav .workspace-tab {
+    flex: 1 0 auto;
+    max-width: 100%;
     flex-direction: column;
     justify-content: center;
     min-height: 48px;
@@ -672,9 +674,6 @@ dialog.k-dialog::backdrop {
   }
   .header-inner .phone-link {
     max-width: 100%;
-  }
-  .mobile-nav {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 4.5rem), 1fr));
   }
   .mobile-nav .workspace-tab {
     white-space: normal;

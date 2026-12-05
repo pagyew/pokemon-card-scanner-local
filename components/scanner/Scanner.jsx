@@ -11,20 +11,25 @@ export default function Scanner() {
   const session = useRef(null);
   const video = useRef(null);
   const mainAction = useRef(null);
+  const settingsAction = useRef(null);
+  const sectionsAction = useRef(null);
 
   useEffect(() => {
     const scanner = createScanSession(video.current, setView);
     session.current = scanner;
     const escape = (event) => {
       if (
-        event.key === "Escape" &&
-        !event.defaultPrevented &&
-        !event.target.closest?.("dialog") &&
-        scanner.closeOverlay()
-      ) {
-        event.preventDefault();
-        mainAction.current?.focus();
-      }
+        event.key !== "Escape" ||
+        event.defaultPrevented ||
+        event.isComposing ||
+        event.target.closest?.("dialog")
+      )
+        return;
+      const closed = scanner.closeOverlay();
+      if (!closed) return;
+      event.preventDefault();
+      const trigger = { settings: settingsAction, sections: sectionsAction, camera: mainAction };
+      trigger[closed].current?.focus({ preventScroll: true });
     };
     document.addEventListener("keydown", escape);
     return () => {
@@ -43,7 +48,13 @@ export default function Scanner() {
       </header>
       <div className="scanner-workspace">
         <section className="scanner-view" aria-label="Камера сканера">
-          <ScannerControls view={view} session={session} mainAction={mainAction} />
+          <ScannerControls
+            view={view}
+            session={session}
+            mainAction={mainAction}
+            settingsAction={settingsAction}
+            sectionsAction={sectionsAction}
+          />
           <ScannerFrame view={view} session={session} video={video} />
 
           {!running && (

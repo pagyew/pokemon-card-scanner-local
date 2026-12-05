@@ -34,6 +34,7 @@ export default function Collection() {
     if (busy) return;
     setBusy(true);
     setError("");
+    setNotice("");
     try {
       await fn();
       await reload();
@@ -110,16 +111,12 @@ export default function Collection() {
         </div>
         <img className="collection-spot" src="/card-spot.webp" width="260" height="173" alt="" />
       </div>
-      {error && (
-        <p role="alert" className="issue">
-          {error}
-        </p>
-      )}
-      {notice && (
-        <p role="status" className="muted">
-          {notice}
-        </p>
-      )}
+      <p role="alert" className={error && !modal ? "issue" : "is-sr-only"}>
+        {!modal && error}
+      </p>
+      <p role="status" className={notice ? "muted" : "is-sr-only"}>
+        {notice}
+      </p>
       <CollectionFilters
         view={view}
         setView={setView}
@@ -312,11 +309,9 @@ export default function Collection() {
               ))}
             </>
           )}
-          {error && (
-            <p role="alert" className="issue">
-              {error}
-            </p>
-          )}
+          <p role="alert" className={error ? "issue" : "is-sr-only"}>
+            {error}
+          </p>
         </Dialog>
       )}
     </article>

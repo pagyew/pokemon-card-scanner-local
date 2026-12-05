@@ -292,6 +292,10 @@
   place-items: center;
 }
 
+.binder-workspace .album-pocket-index {
+  display: none;
+}
+
 .binder-pocket-placeholder {
   position: absolute;
   color: var(--k-muted);
@@ -345,6 +349,22 @@
     block-size: 1px;
     overflow: hidden;
     clip-path: inset(50%);
+  }
+  .binder-workspace .album-facing .album-pocket-index {
+    display: block;
+    position: absolute;
+    inset-inline: 1px;
+    inset-block-end: 1px;
+    padding: 1px;
+    border-radius: 2px;
+    background: var(--k-paper);
+    color: var(--k-ink);
+    font-size: 0.6875rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+    text-align: center;
+    overflow-wrap: anywhere;
+    pointer-events: none;
   }
   .binder-workspace .album-facing .album-page header {
     padding: 2px;

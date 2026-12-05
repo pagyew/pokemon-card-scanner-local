@@ -78,8 +78,6 @@ const targetState = (target) =>
         : target.favorite
           ? "wanted"
           : "uncollected";
-const spreadName = (spread) =>
-  spread.pages.length === 1 ? `Страница ${spread.pages[0]}` : `Страницы ${spread.pages.join("–")}`;
 
 export function BinderNumberField({ title, name, value, max, change, disabled, showErrors }) {
   const id = useId();
@@ -400,6 +398,9 @@ export function BinderPocket({ slot, open }) {
         <span className="album-pocket-art">
           <Layers className="binder-pocket-placeholder" size={17} aria-hidden="true" />
           <CardArt target={target} />
+          <span className="album-pocket-index" aria-hidden="true">
+            {dexNumber(target)}
+          </span>
         </span>
         <span className="album-pocket-label">
           <small>№ {dexNumber(target)} </small>
@@ -576,7 +577,7 @@ function AlbumToolbar({
               >
                 {album.spreads.map((item, index) => (
                   <option value={index} key={index}>
-                    {spreadName(item)}
+                    {item.pages.join("–")}
                   </option>
                 ))}
               </select>

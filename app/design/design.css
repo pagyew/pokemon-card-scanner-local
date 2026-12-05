@@ -13,6 +13,10 @@
 .guide-layout > [role="tabpanel"] {
   min-width: 0;
 }
+.guide-loading {
+  min-block-size: 80svh;
+  color: var(--k-muted);
+}
 .guide-tabs {
   position: sticky;
   top: 1rem;

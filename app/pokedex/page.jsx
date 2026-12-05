@@ -1,7 +1,7 @@
 "use client";
 import { Button } from "@/components/ui";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { CardPicker, CardThumb, CardDescription } from "@/components/CardPicker.jsx";
 import "./printing.css";
 import {
@@ -287,6 +287,8 @@ export default function PokedexPage() {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("");
   const [page, setPage] = useState(0);
+  const firstTile = useRef(null);
+  const focusNewPage = useRef(false);
   const [speciesId, setSpeciesId] = useState(null);
   const [printingTarget, setPrintingTarget] = useState(null);
   useEffect(() => {
@@ -338,6 +340,16 @@ export default function PokedexPage() {
   const species = byId.get(speciesId);
   const active = targets.get(speciesId) || [];
   const searchTarget = active.find((target) => target.id === printingTarget);
+  function turnPage(nextPage) {
+    focusNewPage.current = true;
+    setPage(nextPage);
+  }
+  useLayoutEffect(() => {
+    if (!focusNewPage.current) return;
+    focusNewPage.current = false;
+    firstTile.current?.focus({ preventScroll: true });
+    firstTile.current?.scrollIntoView({ block: "start" });
+  }, [position]);
   return (
     <section className="card-desk">
       <header className="card-desk-heading">
@@ -415,9 +427,10 @@ export default function PokedexPage() {
           />
           {shown.length ? (
             <div className="card-desk-grid">
-              {shown.map((species) => (
+              {shown.map((species, index) => (
                 <DexTile
                   key={species.species_id}
+                  ref={index === 0 ? firstTile : null}
                   species={species}
                   targets={targets.get(species.species_id)}
                   onOpen={() => setSpeciesId(species.species_id)}
@@ -429,13 +442,13 @@ export default function PokedexPage() {
           )}
           {last > 0 && (
             <nav className="card-desk-pagination" aria-label="Страницы списка">
-              <Button compact disabled={!position} onClick={() => setPage(position - 1)}>
+              <Button compact disabled={!position} onClick={() => turnPage(position - 1)}>
                 Назад
               </Button>
               <span aria-live="polite">
                 {position + 1} из {last + 1}
               </span>
-              <Button compact disabled={position === last} onClick={() => setPage(position + 1)}>
+              <Button compact disabled={position === last} onClick={() => turnPage(position + 1)}>
                 Дальше
               </Button>
             </nav>

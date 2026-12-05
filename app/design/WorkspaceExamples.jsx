@@ -5,12 +5,7 @@ import { Button } from "@/components/ui";
 import { DexRules } from "@/components/pokedex/DexRules";
 import { generateLayout } from "@/lib/dex/layout.mjs";
 import { categories, profiles } from "@/lib/dex/profiles.mjs";
-
-export const examplePrintings = [
-  ["english/prismatic-evolutions/005", "Leafeon", 470],
-  ["japanese/double-blaze/043", "Diglett", 50],
-  ["zh-hans/30th-celebration/012", "Articuno", 144],
-];
+import { albumPrintings } from "./examples.mjs";
 
 const sampleSpecies = [
   [50, "Diglett"],
@@ -101,7 +96,7 @@ export function AlbumExample() {
     const targets =
       example === "line"
         ? regionalLine
-        : examplePrintings.map(([printing_id, name, dex_number]) => ({
+        : albumPrintings.map(([printing_id, name, dex_number]) => ({
             id: `species:${dex_number}`,
             name,
             dex_number,

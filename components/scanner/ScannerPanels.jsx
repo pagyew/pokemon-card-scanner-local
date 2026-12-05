@@ -161,6 +161,8 @@ export function ScannerControls({
   view,
   session,
   mainAction,
+  settingsAction,
+  sectionsAction,
   idPrefix = "scanner",
   startLabel = "Включить камеру",
   stopLabel = "Остановить",
@@ -187,6 +189,7 @@ export function ScannerControls({
           <span>Найти вручную</span>
         </Button>
         <Button
+          ref={settingsAction}
           className="scanner-settings-toggle"
           title="Настройки"
           aria-label="Настройки"
@@ -198,6 +201,7 @@ export function ScannerControls({
           <span>Настройки</span>
         </Button>
         <Button
+          ref={sectionsAction}
           className="scanner-sections-toggle"
           aria-label="Разделы"
           aria-controls={`${idPrefix}-sections`}
@@ -275,12 +279,23 @@ export function ScannerHistory({ owned }) {
 
 export function ScannerAside({ view, session }) {
   const reviewing = Boolean(view.retryCount || view.duplicate || view.candidates);
+  const retryMessage = "Ответ о сохранении не получен.";
+  const message = view.message && (
+    <div aria-hidden="true">
+      <Notice>{view.message}</Notice>
+    </div>
+  );
   return (
     <aside className={`scanner-aside${reviewing ? " scanner-aside-reviewing" : ""}`}>
-      {!reviewing && view.message && <Notice>{view.message}</Notice>}
+      <div role="status" className="is-sr-only">
+        {[view.retryCount ? retryMessage : "", view.message].filter(Boolean).join(" ")}
+      </div>
+      {!reviewing && message}
       {view.retryCount > 0 && (
         <section className="panel scanner-panel" aria-label="Восстановление сохранения">
-          <Notice>Ответ о сохранении не получен.</Notice>
+          <div aria-hidden="true">
+            <Notice>{retryMessage}</Notice>
+          </div>
           <div className="buttons">
             <Button disabled={view.saving} onClick={() => session.current?.retryCopy()}>
               Повторить сохранение{view.retryCount > 1 ? ` · ${view.retryCount}` : ""}
@@ -300,7 +315,7 @@ export function ScannerAside({ view, session }) {
         />
       )}
       {!reviewing && <LatestCard view={view} session={session} />}
-      {reviewing && view.message && <Notice>{view.message}</Notice>}
+      {reviewing && message}
       <ScannerHistory owned={view.owned} />
     </aside>
   );

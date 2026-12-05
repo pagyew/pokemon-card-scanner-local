@@ -355,7 +355,7 @@
 }
 .print-comparison-pair {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
   gap: var(--k-space-3);
 }
 .print-specimen {
@@ -379,12 +379,6 @@
   width: 100%;
   object-fit: contain;
 }
-@container gallery (max-width: 18rem) {
-  .print-comparison-pair {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 .print-comparison-credit {
   font-size: var(--k-small);
   color: var(--k-muted);

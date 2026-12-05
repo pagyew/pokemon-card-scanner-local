@@ -426,10 +426,15 @@ export function createScanSession(
       update({ sections: !view.sections, settings: false });
     },
     closeOverlay() {
-      if (view.manual || camera.phase === "idle") return false;
-      if (view.sections || view.settings) update({ sections: false, settings: false });
-      else camera.stop();
-      return true;
+      if (view.manual) return null;
+      if (view.sections || view.settings) {
+        const closed = view.sections ? "sections" : "settings";
+        update({ sections: false, settings: false });
+        return closed;
+      }
+      if (camera.phase === "idle") return null;
+      camera.stop();
+      return "camera";
     },
     setLanguage(value) {
       invalidateDecision();

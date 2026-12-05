@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import {
   ScanLine,
   Trash2,
@@ -15,7 +15,8 @@ import {
 import { Button, IconButton, Dialog, Notice } from "@/components/ui";
 import { NavItem } from "@/components/workspace";
 import { StackPicker } from "@/components/collection/StackPicker";
-import { AlbumExample, RulesExample, examplePrintings } from "./WorkspaceExamples";
+import { AlbumExample, RulesExample } from "./WorkspaceExamples";
+import { comparisonPrintings } from "./examples.mjs";
 import { ScanGuide } from "@/components/scanner/ScanGuide";
 import { ScanSettings } from "@/components/scanner/ScanSettings";
 import { MeasureResults } from "@/components/scanner/MeasureResults";
@@ -25,7 +26,6 @@ import { CollectionTile, CollectionFilters } from "@/components/collection/Colle
 import { DexFilters, DexTile } from "@/components/pokedex/DexVisuals";
 import { BinderAlbumPage, BinderNumberField } from "@/components/binder/Binder";
 import { SelectField, CheckField } from "@/lib/dex/client";
-import { api } from "@/lib/client.mjs";
 const chapters = [
   ["actions", "Кнопки"],
   ["forms", "Поля и фильтры"],
@@ -50,10 +50,7 @@ const sampleMeasurements = [
   },
   { expected: null, observed: { status: "unknown", warm: true, latency_ms: 340 } },
 ];
-const comparisonExamples = [
-  ["english/swsh-black-star-promos/swsh139", "Pikachu", 25],
-  ["zh-hans/swsh-chinese-promos/109", "Pikachu", 25],
-];
+const isChapter = (value) => chapters.some(([id]) => id === value);
 const variants = [
   ["primary", "Основная", "Сканировать", ScanLine],
   ["secondary", "Вторичная", "Добавить карту", Plus],
@@ -203,9 +200,9 @@ function Fields() {
     </>
   );
 }
-function GuideCards({ cards, choose, onInspect, loadError }) {
+function GuideCards({ cards, loadError, onInspect }) {
   const [selected, setSelected] = useState("");
-  const sameArt = comparisonExamples.map(([id]) => cards.find((card) => card.printing_id === id));
+  const sameArt = comparisonPrintings.map(([id]) => cards.find((card) => card.printing_id === id));
   const first = cards[0];
   const target = first
     ? {
@@ -242,7 +239,7 @@ function GuideCards({ cards, choose, onInspect, loadError }) {
             onPick={(c) => setSelected(c.printing_id)}
           />
         ) : (
-          <p role="status">{loadError || "Загружаем эталоны из локального каталога…"}</p>
+          <p role="status">{loadError || "Чтобы увидеть эталоны, подготовь локальный каталог."}</p>
         )}
       </Part>
       {first && (
@@ -444,49 +441,27 @@ function Brand() {
     </>
   );
 }
-export default function Guide() {
-  const [tab, setTab] = useState("actions"),
+export default function Guide({ cards, loadError, section }) {
+  const [tab, setTab] = useState(isChapter(section) ? section : null),
     [modal, setModal] = useState(""),
-    [inspected, setInspected] = useState(""),
-    [cards, setCards] = useState([]),
-    [loadError, setLoadError] = useState("");
+    [inspected, setInspected] = useState("");
   const tabs = useRef(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const pick = () => {
       const id = location.hash.slice(1);
-      setTab(chapters.some(([key]) => key === id) ? id : "actions");
+      const query = new URLSearchParams(location.search).get("section");
+      setTab(isChapter(id) ? id : isChapter(query) ? query : "actions");
     };
     pick();
     window.addEventListener("hashchange", pick);
     return () => window.removeEventListener("hashchange", pick);
   }, []);
-  useEffect(() => {
-    if (tab !== "cards" || cards.length) return;
-    const ctrl = new AbortController();
-    Promise.all(
-      [...examplePrintings, ...comparisonExamples].map(async ([id, name, no]) => {
-        const rows = await api("/api/catalog?" + new URLSearchParams({ q: id, limit: "1" }), null, {
-          signal: ctrl.signal,
-        });
-        const c = rows.find((x) => x.printing_id === id);
-        return c && { ...c, speciesName: name, dex_number: no };
-      }),
-    )
-      .then((rows) => {
-        if (!ctrl.signal.aborted) {
-          const found = rows.filter(Boolean);
-          setCards(found);
-          if (!found.length) setLoadError("Чтобы увидеть эталоны, подготовь локальный каталог.");
-        }
-      })
-      .catch(() => {
-        if (!ctrl.signal.aborted) setLoadError("Каталог недоступен. Проверь подготовку данных.");
-      });
-    return () => ctrl.abort();
-  }, [tab, cards.length]);
   const activate = (id) => {
     setTab(id);
-    history.replaceState(null, "", "#" + id);
+    const url = new URL(location.href);
+    url.searchParams.set("section", id);
+    url.hash = id;
+    history.replaceState(history.state, "", url);
   };
   const inspect = (text) => {
     setInspected(text);
@@ -531,6 +506,11 @@ export default function Guide() {
             ))}
           </div>
         </nav>
+        {!tab && (
+          <p className="guide-loading" role="status">
+            Открываем справочник…
+          </p>
+        )}
         {chapters.map(([id]) => (
           <div
             role="tabpanel"
@@ -546,7 +526,7 @@ export default function Guide() {
               ) : id === "forms" ? (
                 <Fields />
               ) : id === "cards" ? (
-                <GuideCards cards={cards} onInspect={inspect} loadError={loadError} />
+                <GuideCards cards={cards} loadError={loadError} onInspect={inspect} />
               ) : id === "scanner" ? (
                 <>
                   <ScanGuide />

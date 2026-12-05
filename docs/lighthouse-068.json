@@ -1,0 +1,164 @@
+{
+  "lighthouse": "13.7.0",
+  "chrome_version": "158.0.8127.108",
+  "emulation": {
+    "formFactor": "mobile",
+    "screenEmulation": {
+      "mobile": true,
+      "width": 412,
+      "height": 823,
+      "deviceScaleFactor": 1.75,
+      "disabled": false
+    },
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    }
+  },
+  "runs": {
+    "0.6.7": [
+      {
+        "path": "/design#cards",
+        "trial": 1,
+        "fcp_ms": 1658.966,
+        "lcp_ms": 4142.933,
+        "tbt_ms": 5.5,
+        "cls": 0.525,
+        "speed_index_ms": 2278.603
+      },
+      {
+        "path": "/scan",
+        "trial": 1,
+        "fcp_ms": 1508.946,
+        "lcp_ms": 2261.183,
+        "tbt_ms": 6.5,
+        "cls": 0.005,
+        "speed_index_ms": 1508.946
+      },
+      {
+        "path": "/scan",
+        "trial": 2,
+        "fcp_ms": 1509.983,
+        "lcp_ms": 2184.983,
+        "tbt_ms": 6.5,
+        "cls": 0.003,
+        "speed_index_ms": 1509.983
+      },
+      {
+        "path": "/design#cards",
+        "trial": 2,
+        "fcp_ms": 1666.865,
+        "lcp_ms": 3933.73,
+        "tbt_ms": 12.5,
+        "cls": 0.064,
+        "speed_index_ms": 1666.865
+      },
+      {
+        "path": "/design#cards",
+        "trial": 3,
+        "fcp_ms": 1659.942,
+        "lcp_ms": 4144.884,
+        "tbt_ms": 5,
+        "cls": 0.525,
+        "speed_index_ms": 1659.942
+      },
+      {
+        "path": "/scan",
+        "trial": 3,
+        "fcp_ms": 1507.255,
+        "lcp_ms": 2032.255,
+        "tbt_ms": 6.5,
+        "cls": 0.005,
+        "speed_index_ms": 1507.255
+      }
+    ],
+    "0.6.8": [
+      {
+        "path": "/design#cards",
+        "trial": 1,
+        "fcp_ms": 1661.036,
+        "lcp_ms": 3472.072,
+        "tbt_ms": 12.5,
+        "cls": 0,
+        "speed_index_ms": 1661.036
+      },
+      {
+        "path": "/scan",
+        "trial": 1,
+        "fcp_ms": 1507.345,
+        "lcp_ms": 2182.345,
+        "tbt_ms": 6,
+        "cls": 0.005,
+        "speed_index_ms": 1507.345
+      },
+      {
+        "path": "/scan",
+        "trial": 2,
+        "fcp_ms": 1507.102,
+        "lcp_ms": 2258.878,
+        "tbt_ms": 6.5,
+        "cls": 0.005,
+        "speed_index_ms": 1507.102
+      },
+      {
+        "path": "/design#cards",
+        "trial": 2,
+        "fcp_ms": 1657.331,
+        "lcp_ms": 3389.662,
+        "tbt_ms": 7,
+        "cls": 0,
+        "speed_index_ms": 1657.331
+      },
+      {
+        "path": "/design#cards",
+        "trial": 3,
+        "fcp_ms": 1990.225,
+        "lcp_ms": 3917.633,
+        "tbt_ms": 9,
+        "cls": 0,
+        "speed_index_ms": 1990.225
+      },
+      {
+        "path": "/scan",
+        "trial": 3,
+        "fcp_ms": 1506.396,
+        "lcp_ms": 2181.396,
+        "tbt_ms": 7.5,
+        "cls": 0.005,
+        "speed_index_ms": 1506.396
+      },
+      {
+        "path": "/design?section=cards#cards",
+        "trial": 1,
+        "fcp_ms": 1656.847,
+        "lcp_ms": 2336.983,
+        "tbt_ms": 4,
+        "cls": 0.022,
+        "speed_index_ms": 1656.847
+      },
+      {
+        "path": "/design?section=cards#cards",
+        "trial": 2,
+        "fcp_ms": 2018.676,
+        "lcp_ms": 2519.069,
+        "tbt_ms": 19,
+        "cls": 0.022,
+        "speed_index_ms": 2018.676
+      },
+      {
+        "path": "/design?section=cards#cards",
+        "trial": 3,
+        "fcp_ms": 2019.119,
+        "lcp_ms": 2518.826,
+        "tbt_ms": 20,
+        "cls": 0.022,
+        "speed_index_ms": 2019.119
+      }
+    ]
+  }
+}

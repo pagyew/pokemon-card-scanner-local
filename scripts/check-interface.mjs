@@ -369,8 +369,32 @@ try {
         await page.waitForFunction(
           () => !document.querySelector(".collection-count")?.textContent.includes("Загрузка"),
         );
-      if (name === "pokedex")
+      if (name === "pokedex") {
         await page.locator("main button").first().waitFor({ state: "attached" });
+        const nextPage = page
+          .getByRole("navigation", { name: "Страницы списка" })
+          .getByRole("button", { name: "Дальше" });
+        if (width <= 390 && (await nextPage.isVisible())) {
+          await nextPage.press("Enter");
+          await page.locator(".card-desk-grid button:first-child:focus").waitFor();
+          const first = await page.locator(".card-desk-grid button").first().boundingBox();
+          assert.ok(
+            first.y >= 0 && first.y < height / 2,
+            "New page starts with its first species in view",
+          );
+        }
+      }
+      if (name === "collection" && width === 320) {
+        const labels = await page
+          .locator(".mobile-nav .workspace-tab span")
+          .evaluateAll((spans) =>
+            spans.map((span) => span.offsetHeight / parseFloat(getComputedStyle(span).lineHeight)),
+          );
+        assert.ok(
+          labels.length === 4 && labels.every((lines) => lines < 1.1),
+          "Each section name fits on one line",
+        );
+      }
       await page.locator("main img").evaluateAll(async (images) => {
         const visible = images.filter((image) => {
           const box = image.getBoundingClientRect();

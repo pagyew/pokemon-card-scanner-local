@@ -179,6 +179,7 @@ export function CardPicker({
   const effectiveLanguage = language || filter;
   const [result, setResult] = useState(null);
   const input = useRef(null);
+  const resultsHeading = useRef(null);
   const pageSize = target ? 40 : 12;
   const term = query.trim();
   const search = !choices;
@@ -204,7 +205,7 @@ export function CardPicker({
       async () => {
         const params = new URLSearchParams({
           q: term,
-          limit: String(pageSize),
+          limit: String(pageSize + 1),
           offset: String(page * pageSize),
         });
         if (effectiveLanguage) params.set("language", effectiveLanguage);
@@ -278,7 +279,8 @@ export function CardPicker({
     (!painting || card.painting_id === painting) &&
     (!effectiveLanguage || card.language === effectiveLanguage);
   const fallback = !page && !term && !localOnly ? leads : empty;
-  const cards = (choices || current?.cards || fallback).filter(eligible);
+  const hasNext = (current?.cards?.length ?? 0) > pageSize;
+  const cards = (choices || current?.cards?.slice(0, pageSize) || fallback).filter(eligible);
   const results = [...new Map(cards.map((card) => [card.printing_id, card])).values()];
   const previewIndex = preview
     ? results.findIndex((card) => card.printing_id === preview.printing_id)
@@ -296,7 +298,8 @@ export function CardPicker({
   function changePage(next) {
     setResult(null);
     setPage(next);
-    input.current?.focus();
+    resultsHeading.current?.focus();
+    resultsHeading.current?.scrollIntoView({ block: "start" });
   }
   return (
     <div className="card-picker">
@@ -353,7 +356,7 @@ export function CardPicker({
             </label>
           </div>
         )}
-        <p className="card-picker-status" role="status">
+        <p className="card-picker-status" ref={resultsHeading} role="status" tabIndex={-1}>
           {status}
         </p>
         <ul className="card-picker-results" aria-label="Карточки" onKeyDown={focusChoice}>
@@ -376,16 +379,13 @@ export function CardPicker({
             </li>
           ))}
         </ul>
-        {!!(page || current?.cards?.length === pageSize) && (
+        {!!(page || hasNext) && (
           <nav className="buttons card-picker-pages" aria-label="Страницы карточек">
             <Button disabled={!page || disabled} onClick={() => changePage(page - 1)}>
               Назад
             </Button>
             <span>Страница {page + 1}</span>
-            <Button
-              disabled={current?.cards?.length !== pageSize || disabled}
-              onClick={() => changePage(page + 1)}
-            >
+            <Button disabled={!hasNext || disabled} onClick={() => changePage(page + 1)}>
               Дальше
             </Button>
           </nav>

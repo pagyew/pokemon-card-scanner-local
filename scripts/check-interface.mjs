@@ -18,6 +18,61 @@ const pickerCards = Array.from({ length: 9 }, (_, i) => ({
   set_name: "Fixture",
 }));
 
+async function checkBinderSpread(page, zoomed) {
+  await page.getByRole("tab", { name: "Альбом", exact: true }).click();
+  assert.equal(new URL(page.url()).hash, "#binder");
+  const spread = page.locator(".album-spread.album-facing");
+  const pocket = spread.getByRole("button", { name: /Wugtrio/ });
+  await pocket.waitFor();
+  assert.equal(await spread.locator(".album-page").count(), 2);
+
+  if (!zoomed) {
+    const pockets = await spread
+      .locator(".album-pocket:not(.album-pocket-empty)")
+      .evaluateAll((cells) =>
+        cells.map((cell) => {
+          const label = cell.querySelector(".album-pocket-label");
+          const [number, name, status] = label.children;
+          const art = cell.querySelector(".album-pocket-art");
+          return {
+            caption: name.textContent.trim(),
+            nameHeight: name.getBoundingClientRect().height,
+            edges: [art, number, name, status].map((node) => node.getBoundingClientRect().top),
+          };
+        }),
+      );
+    assert.equal(pockets.length, 6);
+    for (const cell of pockets.slice(1)) {
+      cell.edges.forEach((value, i) =>
+        assert.ok(Math.abs(value - pockets[0].edges[i]) < 0.25, "Pocket field across the spine"),
+      );
+    }
+    const longName = pockets.find((cell) => cell.caption === "Dugtrio · Алола");
+    assert.ok(longName?.nameHeight > pockets[0].nameHeight * 1.5, "The longer name wraps");
+    return;
+  }
+
+  const largeText = await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+  const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
+  try {
+    assert.equal(await fits(), true, "The narrow album example fits at 200% text");
+    const chooser = page.locator(".album-chooser summary");
+    await chooser.click();
+    assert.equal(await fits(), true, "The open list of albums fits at 200% text");
+    await chooser.click();
+    await pocket.focus();
+    await pocket.press("Enter");
+    const details = page.getByRole("dialog");
+    await details.waitFor();
+    await details.getByText("Wugtrio", { exact: true }).first().waitFor();
+    await page.keyboard.press("Escape");
+    await details.waitFor({ state: "hidden" });
+    assert.equal(await pocket.evaluate((node) => document.activeElement === node), true);
+  } finally {
+    await largeText.evaluate((node) => node.remove());
+  }
+}
+
 async function checkWorkspaceExamples(page) {
   const writes = [];
   const observe = (request) => {
@@ -145,6 +200,40 @@ async function checkPicker(page, dialog) {
   assert.equal(await search.inputValue(), "Pikachu");
 }
 
+async function checkPickerPages(page, dialog) {
+  const fullPages = Array.from({ length: 24 }, (_, i) => ({
+    ...pickerCards[0],
+    printing_id: "fixture/pages/" + i,
+    name: "Eevee " + (i + 1),
+  }));
+  const search = dialog.getByRole("searchbox");
+  const handler = (route) => {
+    const params = new URL(route.request().url()).searchParams;
+    if (params.get("q") !== "Eevee") return route.fallback();
+    const offset = Number(params.get("offset"));
+    return route.fulfill({ json: fullPages.slice(offset, offset + Number(params.get("limit"))) });
+  };
+  const path = /\/api\/catalog\?/;
+  await page.route(path, handler);
+  try {
+    await search.fill("Eevee");
+    const next = dialog.getByRole("button", { name: "Дальше", exact: true });
+    const first = dialog.locator("[data-card-choice]").first();
+    await next.click();
+    await first.getByText("Eevee 13", { exact: true }).waitFor();
+    assert.equal(await next.isDisabled(), true);
+    assert.equal(await dialog.locator("[data-card-choice]").count(), 12);
+    const status = dialog.locator(".card-picker-status");
+    assert.ok(await status.evaluate((node) => node === document.activeElement));
+    await page.keyboard.press("Tab");
+    assert.ok(await first.evaluate((node) => node === document.activeElement));
+    await dialog.getByRole("button", { name: "Назад", exact: true }).click();
+    await first.getByText("Eevee 1", { exact: true }).waitFor();
+  } finally {
+    await page.unroute(path, handler);
+  }
+}
+
 try {
   for (const [screen, width, height] of [
     ["desktop", 1360, 900],
@@ -232,6 +321,7 @@ try {
         const dialog = page.getByRole("dialog", { name: "Выбор из каталога" });
         await dialog.waitFor();
         await checkPicker(page, dialog);
+        await checkPickerPages(page, dialog);
         await page.keyboard.press("Escape");
         await dialog.waitFor({ state: "hidden", timeout: 2000 });
         assert.equal(await opener.evaluate((e) => e === document.activeElement), true);
@@ -240,6 +330,9 @@ try {
         await page.unroute(/\/api\/catalog\/image\?.*fixture/);
         if (screen === "mobile") {
           await checkWorkspaceExamples(page);
+          await page.getByRole("tab", { name: "Кнопки", exact: true }).click();
+        } else {
+          await checkBinderSpread(page, screen === "narrow");
           await page.getByRole("tab", { name: "Кнопки", exact: true }).click();
         }
       }

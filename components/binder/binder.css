@@ -357,11 +357,6 @@
 .binder-workspace .album-book {
   grid-template-columns: minmax(0, 1fr);
 }
-.binder-workspace .album-chooser button {
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-
 .binder-workspace .album-toolbar {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -440,11 +435,13 @@
   padding: var(--k-space-2) 0 0;
 }
 
-.album-chooser ul .button {
+.binder-workspace .album-chooser ul .button {
   justify-content: flex-start;
   inline-size: 100%;
   min-block-size: 44px;
   text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .album-chooser .button[aria-current] {
@@ -542,5 +539,49 @@
   }
   .album-facing .album-pockets {
     grid-row: 1 / -1;
+  }
+
+  @container binder (width > 37rem) {
+    .album-facing {
+      --album-pocket-gap: clamp(0.13rem, 0.75vw, 0.5rem);
+      /* Artwork, number, name and state share tracks across both pages. */
+      grid-template-rows: auto repeat(var(--sheet-rows), auto auto auto auto);
+      row-gap: 0;
+    }
+
+    .album-facing .album-page header {
+      margin-block-end: var(--album-pocket-gap);
+    }
+
+    .album-facing .album-pocket {
+      grid-row: span 4;
+      margin-block-end: var(--album-pocket-gap);
+    }
+
+    .album-facing .album-pocket:not(.album-pocket-empty),
+    .album-facing .album-pocket:not(.album-pocket-empty) > button,
+    .album-facing .album-pocket-label {
+      display: grid;
+      grid-template-rows: subgrid;
+      row-gap: inherit;
+    }
+
+    .album-facing .album-pocket:not(.album-pocket-empty) > button {
+      grid-row: 1 / -1;
+    }
+
+    .album-facing .album-pocket-art {
+      grid-row: 1;
+      align-self: start;
+      margin-block-end: 0.2rem;
+    }
+
+    .album-facing .album-pocket-label {
+      grid-row: 2 / span 3;
+    }
+
+    .album-facing .album-pocket-label > * {
+      align-self: start;
+    }
   }
 }

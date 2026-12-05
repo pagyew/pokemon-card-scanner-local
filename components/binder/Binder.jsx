@@ -23,6 +23,7 @@ import {
   statusLabels,
   targetPrinting,
 } from "../../lib/dex/client.jsx";
+import { pocketWord, targetGenitive, targetWord } from "../../lib/dex/binder-copy.mjs";
 import "../../app/pocket-workspace.css";
 import "./binder.css";
 
@@ -263,7 +264,7 @@ function AlbumFormat({ album, capacity, perPage }) {
         />
       )}
       <p>
-        <strong>{capacity > 0 ? format(capacity) : "—"}</strong> карманов в альбоме
+        <strong>{capacity > 0 ? format(capacity) : "—"}</strong> {pocketWord(capacity)} в альбоме
         {valid && <small>{format(perPage)} на странице</small>}
       </p>
     </div>
@@ -430,9 +431,11 @@ function AlbumToolbar({
             {preview ? "Предпросмотр" : "Сохранённая раскладка"}
           </h2>
           <p>
-            {format(layout.counts.placed)} из {format(layout.counts.targets)} целей ·{" "}
-            {format(layout.counts.capacity)} карманов
-            {layout.reserved > 0 && ` · ${format(layout.reserved)} зарезервировано`}
+            {format(layout.counts.placed)} из {format(layout.counts.targets)}{" "}
+            {targetGenitive(layout.counts.targets)} · {format(layout.counts.capacity)}{" "}
+            {pocketWord(layout.counts.capacity)}
+            {layout.reserved > 0 &&
+              ` · в резерве ${format(layout.reserved)} ${pocketWord(layout.reserved)}`}
           </p>
         </div>
         {preview && (
@@ -609,7 +612,8 @@ function Book({ layout, preview, heading, save, canSave }) {
           <ul className="card-desk-panel-body album-overflow">
             {layout.theme_warnings.map((warning) => (
               <li key={warning.group_ids.join("|")}>
-                {warning.group_names.join(", ")} · {format(warning.target_count)}
+                {warning.group_names.join(", ")} · {format(warning.target_count)}{" "}
+                {targetWord(warning.target_count)}
                 <small>Тема не помещается на одной линии. Семейства размещены целиком.</small>
               </li>
             ))}
@@ -618,7 +622,9 @@ function Book({ layout, preview, heading, save, canSave }) {
       )}
       {layout.overflow.length > 0 && (
         <details className="card-desk-panel">
-          <summary>Не поместилось · {format(layout.overflow.length)}</summary>
+          <summary>
+            Не поместилось · {format(layout.overflow.length)} {targetWord(layout.overflow.length)}
+          </summary>
           <ul className="card-desk-panel-body album-overflow">
             {layout.overflow.map((target) => (
               <li key={target.id}>

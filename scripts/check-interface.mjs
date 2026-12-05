@@ -61,14 +61,27 @@ async function checkFirstAlbum(page) {
       const ratio = Math.abs(first.width / first.height - 63 / 88) < 0.035;
       return { paper, fits, copy, cells, ratio, edgeInsets: [left, right, top, bottom] };
     });
-    if (zoomStyle) await zoomStyle.evaluate((node) => node.remove());
+    if (zoomStyle) {
+      const captionFits = await caption.evaluate((node) => {
+        const label = node.lastElementChild;
+        const text = label.textContent;
+        label.textContent = "Sammelkartenaufbewahrungsbeispiel · ряд 2 · карман 2";
+        const fits =
+          node.getBoundingClientRect().width <= node.parentElement.clientWidth + 1 &&
+          label.scrollWidth <= label.clientWidth + 1;
+        label.textContent = text;
+        return fits;
+      });
+      assert.ok(captionFits, "Long first album caption fits at 200% text");
+      await zoomStyle.evaluate((node) => node.remove());
+    }
     const { edgeInsets, ...checks } = geometry;
     assert.ok(
       Object.values(checks).every(Boolean),
       `First album at ${zoom}%: ${JSON.stringify(checks)}; insets ${edgeInsets}`,
     );
   }
-  await example.getByRole("button", { name: "Задать размеры альбома", exact: true }).press("Enter");
+  await example.getByRole("button", { name: "Задать размеры", exact: true }).press("Enter");
   await page.locator(".binder-editor [data-album-name]:focus").waitFor();
 }
 
@@ -268,10 +281,17 @@ async function checkWorkspaceExamples(page) {
         assert.match(await pocket.ariaSnapshot(), /button "Ряд 1,/);
     }
     await page.getByRole("tab", { name: "Сканер", exact: true }).click();
+    await page.getByRole("button", { name: "Несколько карт в кадре", exact: true }).click();
+    const multi = page.locator("[data-scan-review]");
+    await multi.getByRole("heading", { name: "Какую карту из кадра сохранить?" }).waitFor();
+    assert.equal(await multi.locator("[data-card-choice]").count(), 2);
+    assert.equal(await multi.locator(".card-picker-meta").count(), 0);
+    await multi.getByRole("button", { name: /Рассмотреть рисунок ディグダ/ }).click();
+    await multi.getByRole("button", { name: "Сохранить иллюстрацию", exact: true }).click();
     await page.getByRole("button", { name: "Повтор", exact: true }).click();
     await page.getByRole("button", { name: "Пропустить", exact: true }).click();
     await page.getByRole("button", { name: "Только иллюстрация", exact: true }).click();
-    const editionAction = page.getByRole("button", { name: "Выбрать издание", exact: true });
+    const editionAction = page.getByRole("button", { name: "Уточнить издание", exact: true });
     await editionAction.press("Enter");
     const editions = page.getByRole("dialog", { name: "Уточнить издание" });
     await editions.waitFor();

@@ -310,6 +310,37 @@ test("ambiguous candidates stay frozen across an empty scene, a replacement and 
   assert.equal(h.store.all().length, 2);
 });
 
+test("multiple visible cards require a decision and the selected picture never claims an edition", async (t) => {
+  const events = [];
+  const journal = {
+    path: async (url) => url,
+    event: (...args) => events.push(args),
+    end: async () => ({ session: null }),
+  };
+  const h = await harness(t, { journal });
+  h.frames.push({
+    status: "ambiguous",
+    reason: "multiple_cards",
+    candidates: [first, next],
+    scan_event_id: 8,
+  });
+  h.session.toggleCamera();
+  const proposal = await until(() => h.view.candidates, "multiple pictures");
+  const probes = h.probes;
+  await sleep(250);
+  assert.equal(h.probes, probes);
+  assert.equal(h.store.all().length, 0);
+  await h.session.chooseCandidate(proposal, next, false);
+  const [copy] = h.store.all();
+  assert.equal(copy.painting_id, next.painting_id);
+  assert.equal(copy.printing_id, null);
+  assert.equal(copy.language, null);
+  assert.equal(h.view.receiptOpen, false);
+  assert.deepEqual(events, [
+    ["choose_art", 8, { printing_id: undefined, painting_id: next.painting_id }],
+  ]);
+});
+
 test("after a real blank, another physically identical card is not collapsed with a completed operation", async (t) => {
   const h = await harness(t);
   h.frames.push(scan(first), blank, blank, scan(first));

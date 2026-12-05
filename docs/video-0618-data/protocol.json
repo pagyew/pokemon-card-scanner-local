@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "builds": {
+    "0.6.17": {
+      "next_build_id_sha256": "3ac9f3c0d18954cf87daa8de9138252ffab382502baac87d75bdd286a330397c",
+      "snapshot_source_map_sha256": "1cf2951e342b593057175ceebb764a06d78c77548c0a9cddcf2189e3924876ea",
+      "changed_source_sha256": {
+        "app/scan-journal/ScanJournal.jsx": "2a154b74b1f4c23b42112cdca64af5dc4d02b15e456882958629e59e6cc89378",
+        "components/CardPicker.jsx": "7a59fee0eb2e936b1ceb1d8d27fb706c15cced566d06171735ca6c06b1e7a82d",
+        "components/scanner/ScanGuide.jsx": "487ba0680ea3f4cb72882b5db2752fe1f643549cb194eb59aef594f952f2b07a",
+        "components/scanner/ScannerPanels.jsx": "03dd4d92a2a89931af58b6720b1b1c56ded916c53b15eba4073f47135ff49297",
+        "components/scanner/scan-session.mjs": "35fcd2b77a31c7b7dcbd2740a0d8e377791d5a1ceec519b7c9bb6f3413e9e03b",
+        "lib/recognition/index.mjs": "ab47096d96dd9f8ad206e1555d7cdfc1dd6a042bf8291ab9a7d0a98a53e87f96",
+        "lib/server/scan-review.mjs": "b5a9d50726da2f2d50ba38e8e1b2613fb30211e798745f25f409be3011962781",
+        "lib/server/scan-sessions.mjs": "f2bff6a9f8599d576c8d7e985fb9c924cfb43fedb72189fa1b11f91e272db0a0",
+        "package.json": "e3643958ffaf9a5e00e1205dc017883e3db0c94c6813ac6dfb65cc4c88f1c2d5",
+        "scripts/check-interface.mjs": "939dc402198881c315b98d729529960c1f9a6dd724f7e959c560e18db10ae5cb",
+        "scripts/scan-review.mjs": "58090c578c1369c357a3069ff791b7acb439897b6e5605e0b3cf98a40b0adafa"
+      }
+    },
+    "0.6.18": {
+      "next_build_id_sha256": "1705e1c501777c73f62053f30d130e416853ece8a372fcfd615503d107edaf3e",
+      "snapshot_source_map_sha256": "f23d85ddf3bce0f44db56b1d3b514fed79f84b83ef1259d760db3d8dda6a5c5b",
+      "changed_source_sha256": {
+        "app/scan-journal/ScanJournal.jsx": "d8d81dbac2af5fbdfdc84dcea5fb0db4ad3c75d74a0938b72985c53ae60d51ef",
+        "components/CardPicker.jsx": "7a4b2b5fa07faf10f22b9403349f87c2de36467f8a059275a06792c7842da5b7",
+        "components/scanner/ScanGuide.jsx": "7cf8c4b159dd5bf644f631de9fdd31ed06fa197fb5bac434737079d25419d334",
+        "components/scanner/ScannerPanels.jsx": "bbfc2f4f03b67e6dbc8a274549250756581e5b54ddd1b5428a33bc763a2ecacb",
+        "components/scanner/scan-session.mjs": "93ecb6363b2e61af2152753747b8ca5d4a7f25353a333455678bc4de4436d30b",
+        "lib/recognition/index.mjs": "e4ca32e39a1673a3c7257fa8067a9503041573c8ba0f3838e0b67893cbc42dc9",
+        "lib/server/scan-review.mjs": "686982ed9e561662d18eec77ddc6ae946d417fcbef472d986a2d69fb8e4b2c91",
+        "lib/server/scan-sessions.mjs": "9ee313e51c82ec90972b3349b8ae2f7a32d97b4afe0ac29833031bfaa58b4539",
+        "package.json": "3d59e933bda2f8cb4f8c4999b4dafb4f41753e00a508e3dce6296b1d15289ce1",
+        "scripts/check-interface.mjs": "0d18d1f59a8da2a1bae2a8da3d07dbb23c506d2401007d53736811fc0d06be0b",
+        "scripts/scan-review.mjs": "4e4c6addb0bf20bc434821385bc9f6e0a8d8696059d71e2947a827f4bb6204bb"
+      }
+    }
+  },
+  "camera": {
+    "frames_per_second": 15,
+    "desktop_viewport": [1360, 900],
+    "phone_viewport": [390, 844],
+    "language_filter": null,
+    "duplicate_policy": "all"
+  }
+}

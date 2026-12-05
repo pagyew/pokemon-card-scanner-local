@@ -1,0 +1,469 @@
+{
+  "source": {
+    "language": "zh-Hans",
+    "url": "https://www.douyin.com/video/7302345598873767179",
+    "title": "宝可梦5.0简中洪荒演武肥包激盒开盒实录",
+    "creator": "Ptcg小小夏爱开卡",
+    "original_interval_s": [48.33, 62.796667],
+    "manifest_sha256": "7ac284eb1f1f53c3dbb4c563ebdd08f74c3e4227160bf22f3fae87a102740ec0",
+    "clip_sha256": "5613b646c441c5761270afb7836b4bc429f56a7e84f68be47045760ae7baa80f"
+  },
+  "presentations": [
+    {
+      "index": 1,
+      "name": "伦琴猫",
+      "printing_id": "zh-hans/primordial-arts-torrent/050",
+      "painting_id": "luxray-rvmo",
+      "printed_number": "050/122",
+      "original_interval_s": [48.33, 49.41],
+      "witness_s": 48.7
+    },
+    {
+      "index": 2,
+      "name": "捷拉奥拉V",
+      "printing_id": "zh-hans/primordial-arts-torrent/055",
+      "painting_id": "zeraora-v-yhnx",
+      "printed_number": "055/122",
+      "original_interval_s": [49.83, 52.33],
+      "witness_s": 50.85
+    },
+    {
+      "index": 3,
+      "name": "列阵兵",
+      "printing_id": "zh-hans/primordial-arts-torrent/126",
+      "painting_id": "falinks-5jig",
+      "printed_number": "126/122",
+      "original_interval_s": [52.56, 61.1],
+      "witness_s": 59.2
+    },
+    {
+      "index": 4,
+      "name": "可尔妮的气势",
+      "printing_id": "zh-hans/primordial-arts-torrent/114",
+      "painting_id": "korrina-s-focus-033c",
+      "printed_number": "114/122",
+      "original_interval_s": [61.68, 62.73],
+      "witness_s": 62.07
+    }
+  ],
+  "runs": {
+    "desktop": {
+      "0.6.17": {
+        "browser_version": "158.0.8127.108",
+        "known_outcomes": {
+          "no_submission": 2,
+          "correct_art": 1,
+          "correct_exact": 1
+        },
+        "all_outcomes": {
+          "no_submission": 2,
+          "correct_art": 1,
+          "correct_exact": 1
+        },
+        "write_outcomes": {
+          "correct_art": 1,
+          "correct_exact": 1
+        },
+        "duplicate_writes": 0,
+        "advances": {
+          "Рисунок верен": 1,
+          "Карта верна": 1
+        },
+        "p50_correct_capture_to_save_ms": 1941,
+        "p50_http_scan_ms": 2248.0,
+        "episodes": [
+          {
+            "index": 1,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 2,
+            "outcome": "correct_art",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "art": 1
+            }
+          },
+          {
+            "index": 3,
+            "outcome": "correct_exact",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "exact": 1
+            }
+          },
+          {
+            "index": 4,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          }
+        ],
+        "scans": [
+          {
+            "response": "art",
+            "reason": "printing_unconfirmed",
+            "best": "zh-hans/primordial-arts-torrent/055",
+            "paint": "zeraora-v-yhnx",
+            "http_ms": 2853,
+            "original_s": 50.643,
+            "window": 2,
+            "submitted_jpeg_sha256": "44bfa5b8d96f411274cd951d7bc5843f04c4d53d91061ac0373df9003f6c36ae"
+          },
+          {
+            "response": "exact",
+            "reason": null,
+            "best": "zh-hans/primordial-arts-torrent/126",
+            "paint": "falinks-5jig",
+            "http_ms": 1643,
+            "original_s": 57.466,
+            "window": 3,
+            "submitted_jpeg_sha256": "1c4ec0befb7fec9e06f76ec00ff81e4999f9c761e02d36308c6c573ddd70e80d"
+          }
+        ],
+        "writes": [
+          {
+            "printing_id": null,
+            "painting_id": "zeraora-v-yhnx",
+            "capture_to_save_ms": 3021,
+            "before_first_click": true,
+            "verdict": "correct_art",
+            "original_s": 50.643,
+            "window": 2
+          },
+          {
+            "printing_id": "zh-hans/primordial-arts-torrent/126",
+            "painting_id": "falinks-5jig",
+            "capture_to_save_ms": 1941,
+            "before_first_click": false,
+            "verdict": "correct_exact",
+            "original_s": 57.466,
+            "window": 3
+          }
+        ]
+      },
+      "0.6.18": {
+        "browser_version": "158.0.8127.108",
+        "known_outcomes": {
+          "no_submission": 2,
+          "correct_art": 1,
+          "correct_exact": 1
+        },
+        "all_outcomes": {
+          "no_submission": 2,
+          "correct_art": 1,
+          "correct_exact": 1
+        },
+        "write_outcomes": {
+          "correct_art": 1,
+          "correct_exact": 1
+        },
+        "duplicate_writes": 0,
+        "advances": {
+          "Рисунок верен": 1,
+          "Карта верна": 1
+        },
+        "p50_correct_capture_to_save_ms": 2216,
+        "p50_http_scan_ms": 2363.5,
+        "episodes": [
+          {
+            "index": 1,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 2,
+            "outcome": "correct_art",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "art": 1
+            }
+          },
+          {
+            "index": 3,
+            "outcome": "correct_exact",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "exact": 1
+            }
+          },
+          {
+            "index": 4,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          }
+        ],
+        "scans": [
+          {
+            "response": "art",
+            "reason": "printing_unconfirmed",
+            "best": "zh-hans/primordial-arts-torrent/055",
+            "paint": "zeraora-v-yhnx",
+            "http_ms": 2822,
+            "original_s": 50.613,
+            "window": 2,
+            "submitted_jpeg_sha256": "44bfa5b8d96f411274cd951d7bc5843f04c4d53d91061ac0373df9003f6c36ae"
+          },
+          {
+            "response": "exact",
+            "reason": null,
+            "best": "zh-hans/primordial-arts-torrent/126",
+            "paint": "falinks-5jig",
+            "http_ms": 1905,
+            "original_s": 60.782,
+            "window": 3,
+            "submitted_jpeg_sha256": "36fbd66a877f88a6e0ae454fb85a3cddb5c3ea9895fbfe4bc84fa05909efd226"
+          }
+        ],
+        "writes": [
+          {
+            "printing_id": null,
+            "painting_id": "zeraora-v-yhnx",
+            "capture_to_save_ms": 2977,
+            "before_first_click": true,
+            "verdict": "correct_art",
+            "original_s": 50.613,
+            "window": 2
+          },
+          {
+            "printing_id": "zh-hans/primordial-arts-torrent/126",
+            "painting_id": "falinks-5jig",
+            "capture_to_save_ms": 2216,
+            "before_first_click": false,
+            "verdict": "correct_exact",
+            "original_s": 60.782,
+            "window": 3
+          }
+        ]
+      }
+    },
+    "phone": {
+      "0.6.17": {
+        "browser_version": "158.0.8127.108",
+        "known_outcomes": {
+          "correct_exact": 2,
+          "no_submission": 2
+        },
+        "all_outcomes": {
+          "correct_exact": 2,
+          "no_submission": 2
+        },
+        "write_outcomes": {
+          "correct_exact": 2
+        },
+        "duplicate_writes": 0,
+        "advances": {
+          "Карта верна": 2
+        },
+        "p50_correct_capture_to_save_ms": 2068.0,
+        "p50_http_scan_ms": 1744.5,
+        "episodes": [
+          {
+            "index": 1,
+            "outcome": "correct_exact",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "exact": 1
+            }
+          },
+          {
+            "index": 2,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 3,
+            "outcome": "correct_exact",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "exact": 1
+            }
+          },
+          {
+            "index": 4,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          }
+        ],
+        "scans": [
+          {
+            "response": "exact",
+            "reason": null,
+            "best": "zh-hans/primordial-arts-torrent/050",
+            "paint": "luxray-rvmo",
+            "http_ms": 1941,
+            "original_s": 48.751,
+            "window": 1,
+            "submitted_jpeg_sha256": "bf8ddda91a47b843d6179eacb5af5eee07886c0b477349fa303aef7f1e38d954"
+          },
+          {
+            "response": "exact",
+            "reason": null,
+            "best": "zh-hans/primordial-arts-torrent/126",
+            "paint": "falinks-5jig",
+            "http_ms": 1548,
+            "original_s": 55.434,
+            "window": 3,
+            "submitted_jpeg_sha256": "2e440b248c05d754ca682b76ce6d62396b576d703bb23cad47230ac557f29cb1"
+          }
+        ],
+        "writes": [
+          {
+            "printing_id": "zh-hans/primordial-arts-torrent/050",
+            "painting_id": "luxray-rvmo",
+            "capture_to_save_ms": 2271,
+            "before_first_click": true,
+            "verdict": "correct_exact",
+            "original_s": 48.751,
+            "window": 1
+          },
+          {
+            "printing_id": "zh-hans/primordial-arts-torrent/126",
+            "painting_id": "falinks-5jig",
+            "capture_to_save_ms": 1865,
+            "before_first_click": false,
+            "verdict": "correct_exact",
+            "original_s": 55.434,
+            "window": 3
+          }
+        ]
+      },
+      "0.6.18": {
+        "browser_version": "158.0.8127.108",
+        "known_outcomes": {
+          "correct_exact": 2,
+          "no_submission": 2
+        },
+        "all_outcomes": {
+          "correct_exact": 2,
+          "no_submission": 2
+        },
+        "write_outcomes": {
+          "correct_exact": 2,
+          "correct_art": 1
+        },
+        "duplicate_writes": 1,
+        "advances": {
+          "Карта верна": 2,
+          "Рисунок верен": 1
+        },
+        "p50_correct_capture_to_save_ms": 2191.5,
+        "p50_http_scan_ms": 1538,
+        "episodes": [
+          {
+            "index": 1,
+            "outcome": "correct_exact",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "exact": 1
+            }
+          },
+          {
+            "index": 2,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 3,
+            "outcome": "correct_exact",
+            "submissions": 2,
+            "additions": 2,
+            "statuses": {
+              "exact": 1,
+              "art": 1
+            }
+          },
+          {
+            "index": 4,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          }
+        ],
+        "scans": [
+          {
+            "response": "exact",
+            "reason": null,
+            "best": "zh-hans/primordial-arts-torrent/050",
+            "paint": "luxray-rvmo",
+            "http_ms": 2208,
+            "original_s": 48.735,
+            "window": 1,
+            "submitted_jpeg_sha256": "bf8ddda91a47b843d6179eacb5af5eee07886c0b477349fa303aef7f1e38d954"
+          },
+          {
+            "response": "exact",
+            "reason": null,
+            "best": "zh-hans/primordial-arts-torrent/126",
+            "paint": "falinks-5jig",
+            "http_ms": 1538,
+            "original_s": 55.42,
+            "window": 3,
+            "submitted_jpeg_sha256": "2e440b248c05d754ca682b76ce6d62396b576d703bb23cad47230ac557f29cb1"
+          },
+          {
+            "response": "art",
+            "reason": "printing_unconfirmed",
+            "best": "zh-hans/primordial-arts-torrent/126",
+            "paint": "falinks-5jig",
+            "http_ms": 1477,
+            "original_s": 60.492,
+            "window": 3,
+            "submitted_jpeg_sha256": "c4135ff3af2ee52a8882fdbdd62180a77a99b056b2468ecbe21ec1de59a3355c"
+          }
+        ],
+        "writes": [
+          {
+            "printing_id": "zh-hans/primordial-arts-torrent/050",
+            "painting_id": "luxray-rvmo",
+            "capture_to_save_ms": 2528,
+            "before_first_click": true,
+            "verdict": "correct_exact",
+            "original_s": 48.735,
+            "window": 1
+          },
+          {
+            "printing_id": "zh-hans/primordial-arts-torrent/126",
+            "painting_id": "falinks-5jig",
+            "capture_to_save_ms": 1855,
+            "before_first_click": false,
+            "verdict": "correct_exact",
+            "original_s": 55.42,
+            "window": 3
+          },
+          {
+            "printing_id": null,
+            "painting_id": "falinks-5jig",
+            "capture_to_save_ms": 1636,
+            "before_first_click": false,
+            "verdict": "correct_art",
+            "original_s": 60.492,
+            "window": 3
+          }
+        ]
+      }
+    }
+  }
+}

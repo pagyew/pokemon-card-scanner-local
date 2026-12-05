@@ -361,7 +361,7 @@ function FirstAlbum({ configure, action }) {
         <h2 className="title is-4">Первый альбом</h2>
         <p>Укажи число листов, рядов и колонок. Покедекс распределит карты по карманам.</p>
         <Button variant="primary" ref={action} onClick={configure}>
-          Задать размеры альбома
+          Задать размеры
         </Button>
       </div>
       <figure className="album-sample">

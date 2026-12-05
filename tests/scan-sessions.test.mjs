@@ -188,6 +188,12 @@ test("local scan journal keeps structured feedback and real copies separate from
   const { data: first } = await call(detail + "/events", confirm);
   const { data: second } = await call(detail + "/events", confirm);
   assert.equal(first.event.id, second.event.id);
+  const artChoice = { kind: "choose_art", scan_event_id: scanId, painting_id: card.painting_id };
+  assert.equal((await call(detail + "/events", artChoice)).status, 201);
+  assert.equal(
+    (await call(detail + "/events", { ...artChoice, printing_id: card.printing_id })).status,
+    400,
+  );
   for (const kind of ["choose_printing", "undo", "minus", "unsupported"])
     assert.equal(
       (
@@ -232,6 +238,7 @@ test("local scan journal keeps structured feedback and real copies separate from
   assert.equal(data.summary.scans.busy, 1);
   assert.equal(data.summary.latency_ms.count, 1);
   assert.equal(data.summary.actions.confirm, 1);
+  assert.equal(data.summary.actions.choose_art, 1);
   assert.equal(data.summary.actions.add, 3);
   assert.deepEqual(data.summary.reviews, {
     manual_choice_requests: 1,

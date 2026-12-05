@@ -608,13 +608,25 @@ export function createScanSession(
     chooseCandidate: (data, card, artOnly) =>
       withSave(async () => {
         if (view.candidates !== data) return;
+        if (data.reason === "multiple_cards") {
+          if (
+            !card.painting_id ||
+            !data.candidates.some(
+              (item) =>
+                item.printing_id === card.printing_id && item.painting_id === card.painting_id,
+            )
+          )
+            return;
+          artOnly = true;
+        }
         const identity = captureState(card, artOnly);
         const ref = observation;
         await add(card, artOnly, {
           ref,
           onAdded: (copy) => {
             identity.copyId = copy.id;
-            if (!artOnly) feedback("choose_printing", ref, card);
+            if (artOnly) feedback("choose_art", ref, { painting_id: card.painting_id });
+            else feedback("choose_printing", ref, card);
           },
           onSettled: (result) => {
             holding = identity;

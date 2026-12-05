@@ -1,0 +1,908 @@
+{
+  "source": {
+    "language": "en",
+    "url": "https://rutube.ru/shorts/112f05bdb34b9a96d345ee024689c5da/",
+    "title": "Pokemon Booster bundle Shrouded Fable 2/6",
+    "creator": "Покемон Фан Лига",
+    "original_interval_s": [17, 37.5],
+    "manifest_sha256": "1a5c2d2a5db79f0c958f93d123cc682a2d29e8ea511f3512d73057a8e668ab33",
+    "clip_sha256": "6fbe463cec46f0e69c725612f293c84aa3a191cb23710361cb007c2a5eaa821d"
+  },
+  "presentations": [
+    {
+      "index": 1,
+      "name": "Absol",
+      "printing_id": "english/shrouded-fable/030",
+      "painting_id": "absol-vty5",
+      "printed_number": "030/064",
+      "original_interval_s": [18.12, 20.37],
+      "witness_s": 19.4
+    },
+    {
+      "index": 2,
+      "name": "Fraxure",
+      "printing_id": "english/shrouded-fable/045",
+      "painting_id": "fraxure-gwly",
+      "printed_number": "045/064",
+      "original_interval_s": [20.58, 21.58],
+      "witness_s": 21.1
+    },
+    {
+      "index": 3,
+      "name": "Duskull",
+      "printing_id": "english/shrouded-fable/018",
+      "painting_id": "duskull-xq0e",
+      "printed_number": "018/064",
+      "original_interval_s": [21.76, 23.17],
+      "witness_s": 22.5
+    },
+    {
+      "index": 4,
+      "name": "Toxicroak",
+      "printing_id": "english/shrouded-fable/024",
+      "painting_id": "toxicroak-kfo5",
+      "printed_number": "024/064",
+      "original_interval_s": [23.36, 24.36],
+      "witness_s": 23.91
+    },
+    {
+      "index": 5,
+      "name": "Galvantula",
+      "printing_id": "english/shrouded-fable/002",
+      "painting_id": "galvantula-xxcz",
+      "printed_number": "002/064",
+      "original_interval_s": [24.54, 25.56],
+      "witness_s": 25.22
+    },
+    {
+      "index": 6,
+      "name": "Malamar",
+      "printing_id": "english/shrouded-fable/034",
+      "painting_id": "malamar-sl5m",
+      "printed_number": "034/064",
+      "original_interval_s": [25.78, 27.4],
+      "witness_s": 26.5
+    },
+    {
+      "index": 7,
+      "name": "Genesect",
+      "printing_id": "english/shrouded-fable/040",
+      "painting_id": "genesect-d844",
+      "printed_number": "040/064",
+      "original_interval_s": [27.54, 28.86],
+      "witness_s": 28.14
+    },
+    {
+      "index": 8,
+      "name": "Varoom",
+      "printing_id": "english/shrouded-fable/043",
+      "painting_id": "varoom-8z37",
+      "printed_number": "043/064",
+      "original_interval_s": [29.13, 30.39],
+      "witness_s": 29.84
+    },
+    {
+      "index": 9,
+      "name": "Dartrix",
+      "printing_id": "english/shrouded-fable/004",
+      "painting_id": "dartrix-xli5",
+      "printed_number": "004/064",
+      "original_interval_s": [30.56, 31.95],
+      "witness_s": 31.29
+    },
+    {
+      "index": 10,
+      "name": "Bloodmoon Ursaluna",
+      "printing_id": "english/shrouded-fable/025",
+      "painting_id": "bloodmoon-ursaluna-vo6t",
+      "printed_number": "025/064",
+      "original_interval_s": [32.16, 33.4],
+      "witness_s": 32.64
+    },
+    {
+      "index": 11,
+      "name": "Basic Lightning Energy",
+      "printing_id": null,
+      "painting_id": null,
+      "printed_number": null,
+      "original_interval_s": [33.59, 37.49],
+      "witness_s": 35.65
+    }
+  ],
+  "runs": {
+    "desktop": {
+      "0.6.17": {
+        "browser_version": "158.0.8127.108",
+        "known_outcomes": {
+          "correct_exact": 3,
+          "no_submission": 6,
+          "correct_art": 1
+        },
+        "all_outcomes": {
+          "correct_exact": 3,
+          "no_submission": 6,
+          "correct_art": 1,
+          "unlabelled": 1
+        },
+        "write_outcomes": {
+          "correct_exact": 3,
+          "correct_art": 1,
+          "unlabelled": 1
+        },
+        "duplicate_writes": 0,
+        "advances": {
+          "Карта верна": 3,
+          "Рисунок верен": 2
+        },
+        "p50_correct_capture_to_save_ms": 1380,
+        "p50_http_scan_ms": 1292,
+        "episodes": [
+          {
+            "index": 1,
+            "outcome": "correct_exact",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "exact": 1
+            }
+          },
+          {
+            "index": 2,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 3,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 4,
+            "outcome": "correct_exact",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "exact": 1
+            }
+          },
+          {
+            "index": 5,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 6,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 7,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 8,
+            "outcome": "correct_exact",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "exact": 1
+            }
+          },
+          {
+            "index": 9,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 10,
+            "outcome": "correct_art",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "art": 1
+            }
+          },
+          {
+            "index": 11,
+            "outcome": "unlabelled",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "art": 1
+            }
+          }
+        ],
+        "scans": [
+          {
+            "response": "exact",
+            "reason": null,
+            "best": "english/shrouded-fable/030",
+            "paint": "absol-vty5",
+            "http_ms": 1108,
+            "original_s": 18.456,
+            "window": 1,
+            "submitted_jpeg_sha256": "f603b22d84a53c592d08ce17605716d318d7a03c5c0cf0e5e1091b30b3844312"
+          },
+          {
+            "response": "exact",
+            "reason": null,
+            "best": "english/shrouded-fable/024",
+            "paint": "toxicroak-kfo5",
+            "http_ms": 1049,
+            "original_s": 23.605,
+            "window": 4,
+            "submitted_jpeg_sha256": "07a3a6fb3329619053c2134eb7d259ae6e77e57cc899aa2d9823262bddcfd7c6"
+          },
+          {
+            "response": "exact",
+            "reason": null,
+            "best": "english/shrouded-fable/043",
+            "paint": "varoom-8z37",
+            "http_ms": 1292,
+            "original_s": 30.065,
+            "window": 8,
+            "submitted_jpeg_sha256": "a25f15d1a7bbc9388363979431a1702ae30c76469231a25d461cc936f6a7860f"
+          },
+          {
+            "response": "art",
+            "reason": "printing_unconfirmed",
+            "best": "english/shrouded-fable/025",
+            "paint": "bloodmoon-ursaluna-vo6t",
+            "http_ms": 2191,
+            "original_s": 32.31,
+            "window": 10,
+            "submitted_jpeg_sha256": "ab6cbd18e8fc4cf473f1efc04dfd809a6ee251057ff764af678eca112cf4d3c0"
+          },
+          {
+            "response": "art",
+            "reason": "printing_unconfirmed",
+            "best": "zh-hans/happy-set-decidueye-melmetal-koraidon-miraidon/lig",
+            "paint": "basic-lightning-energy-7zz6",
+            "http_ms": 1366,
+            "original_s": 35.463,
+            "window": 11,
+            "submitted_jpeg_sha256": "1868ab21f4c3d21b4000eede5fec3da53231ed63dca32ddf517d5a6ddd5f6ceb"
+          }
+        ],
+        "writes": [
+          {
+            "printing_id": "english/shrouded-fable/030",
+            "painting_id": "absol-vty5",
+            "capture_to_save_ms": 1426,
+            "before_first_click": true,
+            "verdict": "correct_exact",
+            "original_s": 18.456,
+            "window": 1
+          },
+          {
+            "printing_id": "english/shrouded-fable/024",
+            "painting_id": "toxicroak-kfo5",
+            "capture_to_save_ms": 1215,
+            "before_first_click": false,
+            "verdict": "correct_exact",
+            "original_s": 23.605,
+            "window": 4
+          },
+          {
+            "printing_id": "english/shrouded-fable/043",
+            "painting_id": "varoom-8z37",
+            "capture_to_save_ms": 1380,
+            "before_first_click": false,
+            "verdict": "correct_exact",
+            "original_s": 30.065,
+            "window": 8
+          },
+          {
+            "printing_id": null,
+            "painting_id": "bloodmoon-ursaluna-vo6t",
+            "capture_to_save_ms": 2496,
+            "before_first_click": false,
+            "verdict": "correct_art",
+            "original_s": 32.31,
+            "window": 10
+          },
+          {
+            "printing_id": null,
+            "painting_id": "basic-lightning-energy-7zz6",
+            "capture_to_save_ms": 1665,
+            "before_first_click": false,
+            "verdict": "unlabelled",
+            "original_s": 35.463,
+            "window": 11
+          }
+        ]
+      },
+      "0.6.18": {
+        "browser_version": "158.0.8127.108",
+        "known_outcomes": {
+          "correct_exact": 4,
+          "no_submission": 6
+        },
+        "all_outcomes": {
+          "correct_exact": 4,
+          "no_submission": 6,
+          "unlabelled": 1
+        },
+        "write_outcomes": {
+          "correct_exact": 4,
+          "unlabelled": 1
+        },
+        "duplicate_writes": 0,
+        "advances": {
+          "Карта верна": 4,
+          "Рисунок верен": 1
+        },
+        "p50_correct_capture_to_save_ms": 1310.0,
+        "p50_http_scan_ms": 1106,
+        "episodes": [
+          {
+            "index": 1,
+            "outcome": "correct_exact",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "exact": 1
+            }
+          },
+          {
+            "index": 2,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 3,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 4,
+            "outcome": "correct_exact",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "exact": 1
+            }
+          },
+          {
+            "index": 5,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 6,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 7,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 8,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 9,
+            "outcome": "correct_exact",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "exact": 1
+            }
+          },
+          {
+            "index": 10,
+            "outcome": "correct_exact",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "exact": 1
+            }
+          },
+          {
+            "index": 11,
+            "outcome": "unlabelled",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "art": 1
+            }
+          }
+        ],
+        "scans": [
+          {
+            "response": "exact",
+            "reason": null,
+            "best": "english/shrouded-fable/030",
+            "paint": "absol-vty5",
+            "http_ms": 1045,
+            "original_s": 18.574,
+            "window": 1,
+            "submitted_jpeg_sha256": "609d7328bb4410db194bf01f5b363f86eebc8f98c20fa081008702839961118e"
+          },
+          {
+            "response": "exact",
+            "reason": null,
+            "best": "english/shrouded-fable/024",
+            "paint": "toxicroak-kfo5",
+            "http_ms": 1106,
+            "original_s": 23.596,
+            "window": 4,
+            "submitted_jpeg_sha256": "07a3a6fb3329619053c2134eb7d259ae6e77e57cc899aa2d9823262bddcfd7c6"
+          },
+          {
+            "response": "exact",
+            "reason": null,
+            "best": "english/shrouded-fable/004",
+            "paint": "dartrix-xli5",
+            "http_ms": 1056,
+            "original_s": 31.326,
+            "window": 9,
+            "submitted_jpeg_sha256": "9632bd4c0003029f0c4674e83073a30eb40f704e2eca09d8ba13626ad7045417"
+          },
+          {
+            "response": "exact",
+            "reason": null,
+            "best": "english/shrouded-fable/025",
+            "paint": "bloodmoon-ursaluna-vo6t",
+            "http_ms": 1123,
+            "original_s": 33.009,
+            "window": 10,
+            "submitted_jpeg_sha256": "923939d3c49d32ce931a202c9f1d9db7fd5fbb9a67c6a25acb3cb671fb5e5dc4"
+          },
+          {
+            "response": "art",
+            "reason": "check_language",
+            "best": "zh-hans/happy-set-decidueye-melmetal-koraidon-miraidon/lig",
+            "paint": "basic-lightning-energy-7zz6",
+            "http_ms": 1707,
+            "original_s": 35.0,
+            "window": 11,
+            "submitted_jpeg_sha256": "34653e91f51b5dbef9f35576ad70fa871edc6d2983d82fe2a32ab037812027e4"
+          }
+        ],
+        "writes": [
+          {
+            "printing_id": "english/shrouded-fable/030",
+            "painting_id": "absol-vty5",
+            "capture_to_save_ms": 1363,
+            "before_first_click": true,
+            "verdict": "correct_exact",
+            "original_s": 18.574,
+            "window": 1
+          },
+          {
+            "printing_id": "english/shrouded-fable/024",
+            "painting_id": "toxicroak-kfo5",
+            "capture_to_save_ms": 1263,
+            "before_first_click": false,
+            "verdict": "correct_exact",
+            "original_s": 23.596,
+            "window": 4
+          },
+          {
+            "printing_id": "english/shrouded-fable/004",
+            "painting_id": "dartrix-xli5",
+            "capture_to_save_ms": 1223,
+            "before_first_click": false,
+            "verdict": "correct_exact",
+            "original_s": 31.326,
+            "window": 9
+          },
+          {
+            "printing_id": "english/shrouded-fable/025",
+            "painting_id": "bloodmoon-ursaluna-vo6t",
+            "capture_to_save_ms": 1357,
+            "before_first_click": false,
+            "verdict": "correct_exact",
+            "original_s": 33.009,
+            "window": 10
+          },
+          {
+            "printing_id": null,
+            "painting_id": "basic-lightning-energy-7zz6",
+            "capture_to_save_ms": 2002,
+            "before_first_click": false,
+            "verdict": "unlabelled",
+            "original_s": 35.0,
+            "window": 11
+          }
+        ]
+      }
+    },
+    "phone": {
+      "0.6.17": {
+        "browser_version": "158.0.8127.108",
+        "known_outcomes": {
+          "no_submission": 7,
+          "correct_exact": 2,
+          "correct_art": 1
+        },
+        "all_outcomes": {
+          "no_submission": 7,
+          "correct_exact": 2,
+          "correct_art": 1,
+          "unlabelled": 1
+        },
+        "write_outcomes": {
+          "correct_exact": 2,
+          "correct_art": 1,
+          "unlabelled": 1
+        },
+        "duplicate_writes": 0,
+        "advances": {
+          "Карта верна": 2,
+          "Рисунок верен": 2
+        },
+        "p50_correct_capture_to_save_ms": 1327.5,
+        "p50_http_scan_ms": 1179.5,
+        "episodes": [
+          {
+            "index": 1,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 2,
+            "outcome": "correct_exact",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "exact": 1
+            }
+          },
+          {
+            "index": 3,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 4,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 5,
+            "outcome": "correct_art",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "art": 1
+            }
+          },
+          {
+            "index": 6,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 7,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 8,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 9,
+            "outcome": "correct_exact",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "exact": 1
+            }
+          },
+          {
+            "index": 10,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 11,
+            "outcome": "unlabelled",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "art": 1
+            }
+          }
+        ],
+        "scans": [
+          {
+            "response": "exact",
+            "reason": null,
+            "best": "english/shrouded-fable/045",
+            "paint": "fraxure-gwly",
+            "http_ms": 1033,
+            "original_s": 20.726,
+            "window": 2,
+            "submitted_jpeg_sha256": "649c587a72fa3afa22d0dda5b49d1fc3aabc9fffec698442537f7f3ab3905abd"
+          },
+          {
+            "response": "art",
+            "reason": "printing_unconfirmed",
+            "best": "english/shrouded-fable/002",
+            "paint": "galvantula-xxcz",
+            "http_ms": 1351,
+            "original_s": 25.364,
+            "window": 5,
+            "submitted_jpeg_sha256": "e0fff86ed3c62ca4224d5bd6711c7ab39d07c3d8fd379535816509dd8ca1eda4"
+          },
+          {
+            "response": "exact",
+            "reason": null,
+            "best": "english/shrouded-fable/004",
+            "paint": "dartrix-xli5",
+            "http_ms": 1021,
+            "original_s": 31.196,
+            "window": 9,
+            "submitted_jpeg_sha256": "8b2240e28ca93fbf41a9b0f760b20228d49532bed9df5b1c2928c98036a55203"
+          },
+          {
+            "response": "art",
+            "reason": "check_language",
+            "best": "zh-hans/happy-set-decidueye-melmetal-koraidon-miraidon/lig",
+            "paint": "basic-lightning-energy-7zz6",
+            "http_ms": 1326,
+            "original_s": 34.066,
+            "window": 11,
+            "submitted_jpeg_sha256": "ad0c8c7f3d9e57faeb10253058d588cf807f3e7e3d28c0da81aa3bfdd47dde56"
+          }
+        ],
+        "writes": [
+          {
+            "printing_id": "english/shrouded-fable/045",
+            "painting_id": "fraxure-gwly",
+            "capture_to_save_ms": 1336,
+            "before_first_click": true,
+            "verdict": "correct_exact",
+            "original_s": 20.726,
+            "window": 2
+          },
+          {
+            "printing_id": null,
+            "painting_id": "galvantula-xxcz",
+            "capture_to_save_ms": 1594,
+            "before_first_click": false,
+            "verdict": "correct_art",
+            "original_s": 25.364,
+            "window": 5
+          },
+          {
+            "printing_id": "english/shrouded-fable/004",
+            "painting_id": "dartrix-xli5",
+            "capture_to_save_ms": 1319,
+            "before_first_click": false,
+            "verdict": "correct_exact",
+            "original_s": 31.196,
+            "window": 9
+          },
+          {
+            "printing_id": null,
+            "painting_id": "basic-lightning-energy-7zz6",
+            "capture_to_save_ms": 1621,
+            "before_first_click": false,
+            "verdict": "unlabelled",
+            "original_s": 34.066,
+            "window": 11
+          }
+        ]
+      },
+      "0.6.18": {
+        "browser_version": "158.0.8127.108",
+        "known_outcomes": {
+          "no_submission": 8,
+          "correct_exact": 1,
+          "correct_art": 1
+        },
+        "all_outcomes": {
+          "no_submission": 8,
+          "correct_exact": 1,
+          "correct_art": 1,
+          "unlabelled": 1
+        },
+        "write_outcomes": {
+          "correct_exact": 1,
+          "correct_art": 1,
+          "unlabelled": 1
+        },
+        "duplicate_writes": 0,
+        "advances": {
+          "Карта верна": 1,
+          "Рисунок верен": 2
+        },
+        "p50_correct_capture_to_save_ms": 1433,
+        "p50_http_scan_ms": 1250,
+        "episodes": [
+          {
+            "index": 1,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 2,
+            "outcome": "correct_exact",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "exact": 1
+            }
+          },
+          {
+            "index": 3,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 4,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 5,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 6,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 7,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 8,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 9,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 10,
+            "outcome": "correct_art",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "art": 1
+            }
+          },
+          {
+            "index": 11,
+            "outcome": "unlabelled",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "art": 1
+            }
+          }
+        ],
+        "scans": [
+          {
+            "response": "exact",
+            "reason": null,
+            "best": "english/shrouded-fable/045",
+            "paint": "fraxure-gwly",
+            "http_ms": 1136,
+            "original_s": 20.734,
+            "window": 2,
+            "submitted_jpeg_sha256": "649c587a72fa3afa22d0dda5b49d1fc3aabc9fffec698442537f7f3ab3905abd"
+          },
+          {
+            "response": "art",
+            "reason": "printing_unconfirmed",
+            "best": "english/shrouded-fable/025",
+            "paint": "bloodmoon-ursaluna-vo6t",
+            "http_ms": 2361,
+            "original_s": 32.234,
+            "window": 10,
+            "submitted_jpeg_sha256": "54848aef7b79aacae816f7c761f773bc7e76c7689dacfa8fc143b8e785b689f7"
+          },
+          {
+            "response": "art",
+            "reason": "check_language",
+            "best": "zh-hans/happy-set-decidueye-melmetal-koraidon-miraidon/lig",
+            "paint": "basic-lightning-energy-7zz6",
+            "http_ms": 1250,
+            "original_s": 35.858,
+            "window": 11,
+            "submitted_jpeg_sha256": "2eb6dca5cd1c2acf1c2a05e87e67b8d96c5d512a61f210c6db43647b6ffb3c70"
+          }
+        ],
+        "writes": [
+          {
+            "printing_id": "english/shrouded-fable/045",
+            "painting_id": "fraxure-gwly",
+            "capture_to_save_ms": 1433,
+            "before_first_click": true,
+            "verdict": "correct_exact",
+            "original_s": 20.734,
+            "window": 2
+          },
+          {
+            "printing_id": null,
+            "painting_id": "bloodmoon-ursaluna-vo6t",
+            "capture_to_save_ms": 2662,
+            "before_first_click": false,
+            "verdict": "correct_art",
+            "original_s": 32.234,
+            "window": 10
+          },
+          {
+            "printing_id": null,
+            "painting_id": "basic-lightning-energy-7zz6",
+            "capture_to_save_ms": 1486,
+            "before_first_click": false,
+            "verdict": "unlabelled",
+            "original_s": 35.858,
+            "window": 11
+          }
+        ]
+      }
+    }
+  }
+}

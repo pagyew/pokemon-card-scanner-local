@@ -76,7 +76,7 @@ export function CardThumb({ card, large = false, reference = false }) {
   );
 }
 
-export function CardDescription({ card, detail, showArtist = false }) {
+export function CardDescription({ card, detail, showArtist = false, artworkOnly = false }) {
   return (
     <span className="card-picker-description">
       <strong
@@ -89,11 +89,15 @@ export function CardDescription({ card, detail, showArtist = false }) {
       >
         {card.name || "Карта без названия"}
       </strong>
-      <small className="card-picker-meta">
-        {card.number && <bdi className="card-picker-number">{card.number}</bdi>}
-        <span>{langName(card.language)}</span>
-      </small>
-      {(card.set_name || card.set_code) && <small>{card.set_name || card.set_code}</small>}
+      {!artworkOnly && (
+        <small className="card-picker-meta">
+          {card.number && <bdi className="card-picker-number">{card.number}</bdi>}
+          <span>{langName(card.language)}</span>
+        </small>
+      )}
+      {!artworkOnly && (card.set_name || card.set_code) && (
+        <small>{card.set_name || card.set_code}</small>
+      )}
       {showArtist && card.illustrator && <small>Худ. {card.illustrator}</small>}
       {detail && <small className="card-picker-detail">{detail}</small>}
     </span>
@@ -108,6 +112,7 @@ export function ChoiceCard({
   disabled,
   compact = false,
   reference = false,
+  artworkOnly = false,
 }) {
   return (
     <Button
@@ -120,6 +125,7 @@ export function ChoiceCard({
       <CardThumb card={card} reference={reference} />
       <CardDescription
         card={card}
+        artworkOnly={artworkOnly}
         showArtist={!compact}
         detail={selected ? ["Выбрана", detail].filter(Boolean).join(" · ") : detail}
       />
@@ -246,6 +252,7 @@ export function CardPicker({
   autoFocus = false,
   compactArt = false,
   reference = false,
+  artworkOnly = false,
 }) {
   const [query, setQuery] = useState(initial);
   const [page, setPage] = useState(0);
@@ -491,10 +498,15 @@ export function CardPicker({
                 disabled={disabled}
                 compact={compactArt}
                 reference={reference}
+                artworkOnly={artworkOnly}
               />
               <IconButton
                 className="card-zoom"
-                label={"Рассмотреть " + card.name + " · " + card.number}
+                label={
+                  artworkOnly
+                    ? "Рассмотреть рисунок " + card.name
+                    : "Рассмотреть " + card.name + " · " + card.number
+                }
                 onClick={(event) => openPreview(event.currentTarget, card)}
               >
                 <ZoomIn aria-hidden size={17} />
@@ -520,7 +532,7 @@ export function CardPicker({
             <Button onClick={() => setPreview(null)}>
               <ChevronLeft size={18} aria-hidden />К результатам
             </Button>
-            {!!alternatives.length && (
+            {!artworkOnly && !!alternatives.length && (
               <Button
                 ref={comparisonToggle}
                 aria-pressed={Boolean(comparison)}
@@ -534,9 +546,13 @@ export function CardPicker({
               </Button>
             )}
             {!comparison && previewIndex !== -1 && results.length > 1 && (
-              <div className="card-preview-navigation" role="group" aria-label="Просмотр выпусков">
+              <div
+                className="card-preview-navigation"
+                role="group"
+                aria-label={artworkOnly ? "Просмотр иллюстраций" : "Просмотр выпусков"}
+              >
                 <IconButton
-                  label="Предыдущий выпуск"
+                  label={artworkOnly ? "Предыдущая иллюстрация" : "Предыдущий выпуск"}
                   disabled={previewIndex === 0}
                   onClick={() => setPreview(results[previewIndex - 1])}
                 >
@@ -546,7 +562,7 @@ export function CardPicker({
                   {previewIndex + 1} из {results.length}
                 </span>
                 <IconButton
-                  label="Следующий выпуск"
+                  label={artworkOnly ? "Следующая иллюстрация" : "Следующий выпуск"}
                   disabled={previewIndex === results.length - 1}
                   onClick={() => setPreview(results[previewIndex + 1])}
                 >
@@ -576,15 +592,17 @@ export function CardPicker({
                   <h3 id={previewTitleId} ref={previewHeading} tabIndex={-1}>
                     {preview.name}
                   </h3>
-                  <p>
-                    {[
-                      preview.number,
-                      langName(preview.language),
-                      preview.set_name || preview.set_code,
-                    ]
-                      .filter(Boolean)
-                      .join(" · ")}
-                  </p>
+                  {!artworkOnly && (
+                    <p>
+                      {[
+                        preview.number,
+                        langName(preview.language),
+                        preview.set_name || preview.set_code,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </p>
+                  )}
                   {preview.illustrator && <p>Худ. {preview.illustrator}</p>}
                 </div>
                 <Button
@@ -592,7 +610,7 @@ export function CardPicker({
                   disabled={disabled}
                   onClick={() => selectPreview(preview)}
                 >
-                  Выбрать карту
+                  {artworkOnly ? "Сохранить иллюстрацию" : "Выбрать карту"}
                 </Button>
               </div>
               <CardThumb card={preview} large reference={reference} />

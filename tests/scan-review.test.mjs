@@ -60,6 +60,7 @@ test("review separates actual linked corrections, manual choices, and raw gaps",
     feedback("choose_printing", scan("art"), other);
     feedback("unsupported", scan("exact"));
     feedback("choose_printing", scan("ambiguous", "choose_printing"), other);
+    feedback("choose_art", scan("ambiguous", "multiple_cards"), { painting_id: "other" });
     feedback("skip", scan("unknown", "no_card", null));
     for (let i = 0; i < 5; i++) scan("busy", "busy", null, 429);
     scan("error", "unavailable", null, 503);
@@ -75,10 +76,17 @@ test("review separates actual linked corrections, manual choices, and raw gaps",
   const report = reviewScans(dir);
   assert.equal(report.source, "ready");
   assert.equal(report.completed_sessions, 1);
-  assert.equal(report.scans, 14);
+  assert.equal(report.scans, 15);
   assert.deepEqual(
     report.reviewed.map(({ category }) => category),
-    ["manual_choice", "unsupported_identification", "art_corrected", "art_resolved", "wrong_exact"],
+    [
+      "manual_art",
+      "manual_choice",
+      "unsupported_identification",
+      "art_corrected",
+      "art_resolved",
+      "wrong_exact",
+    ],
   );
   assert.equal(
     report.reviewed.find(({ category }) => category === "art_resolved").choice.printing_id,

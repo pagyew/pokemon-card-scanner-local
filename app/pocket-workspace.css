@@ -303,6 +303,8 @@
 .album-welcome .button {
   margin-top: var(--k-space-6);
   max-inline-size: 100%;
+  padding-inline: var(--k-space-4);
+  text-align: center;
   white-space: normal;
   overflow-wrap: anywhere;
 }
@@ -342,7 +344,9 @@
 }
 .album-sample figcaption {
   display: grid;
+  max-inline-size: 100%;
   gap: var(--k-space-1);
+  overflow-wrap: anywhere;
   font-size: var(--k-caption);
   color: var(--k-muted);
 }

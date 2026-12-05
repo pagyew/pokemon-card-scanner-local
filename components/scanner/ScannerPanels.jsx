@@ -54,7 +54,9 @@ export function CandidatePanel({ data, language, session, saving }) {
       best.similarity - card.similarity < 0.06,
   );
   const painting = best.painting_id;
-  const sameArt = painting && plausible.every((card) => card.painting_id === painting);
+  const multipleCards = data.reason === "multiple_cards";
+  const sameArt =
+    !multipleCards && painting && plausible.every((card) => card.painting_id === painting);
   const distinctArts = new Map();
   for (const card of candidates) {
     const key = card.painting_id || card.printing_id;
@@ -64,7 +66,13 @@ export function CandidatePanel({ data, language, session, saving }) {
   return (
     <section className="panel scanner-panel scanner-review" data-scan-review>
       <div className="scanner-review-choices">
-        <h2>{sameArt ? "Выбери издание" : "Какая это иллюстрация?"}</h2>
+        <h2>
+          {multipleCards
+            ? "Какую карту из кадра сохранить?"
+            : sameArt
+              ? "Выбери издание"
+              : "Какая это иллюстрация?"}
+        </h2>
         {sameArt ? (
           <ScanPrintingChoices
             painting={painting}
@@ -76,6 +84,7 @@ export function CandidatePanel({ data, language, session, saving }) {
         ) : (
           <CardPicker
             reference
+            artworkOnly={multipleCards}
             choices={[...distinctArts.values()].slice(0, 3)}
             detailFor={(card) => (card.painting_id ? "Сохранится иллюстрация" : null)}
             onPick={(card) => choose(card, Boolean(card.painting_id))}

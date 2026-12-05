@@ -41,6 +41,7 @@ const reasonText = {
 const actionText = {
   confirm: "Подтверждена карта",
   choose_printing: "Выпуск выбран вручную",
+  choose_art: "Иллюстрация выбрана вручную",
   skip: "Карта пропущена",
   plus: "Запрошен ещё один экземпляр",
   minus: "Запрошено удаление экземпляра",
@@ -143,6 +144,7 @@ export function ScanJournalSummary({ summary }) {
           items={[
             ["Подтверждённые или уточнённые ответы", reviews?.confirmed_requests ?? "—"],
             ["Выбор выпуска вручную", reviews?.manual_choice_requests ?? "—"],
+            ["Выбор иллюстрации вручную", actions.choose_art ?? 0],
             ["Выбор без привязки к ответу", reviews?.unlinked_choices ?? "—"],
             ["Добавления в коллекцию", actions.add ?? 0],
             ["Уточнения в коллекции", actions.resolve ?? 0],

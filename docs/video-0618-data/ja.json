@@ -1,0 +1,485 @@
+{
+  "source": {
+    "language": "ja",
+    "url": "https://www.dailymotion.com/video/x9qi1ji",
+    "title": "Display Pokémon - Mega Brave #1",
+    "creator": "Tengu Musashi",
+    "original_interval_s": [67, 80.8],
+    "manifest_sha256": "aace3cdd10c6411fbe0b250df620db2f7bef01eb1a1598f2db1e317fc506ca8b",
+    "clip_sha256": "b8cd8ed945a486693bd1d93617e3994cd4a94c71c8881ed0710099bc459a1a85"
+  },
+  "presentations": [
+    {
+      "index": 1,
+      "name": "タマタマ",
+      "printing_id": "japanese/mega-brave/004",
+      "painting_id": "exeggcute-rjq7",
+      "printed_number": "004/063",
+      "original_interval_s": [68.9, 71.2],
+      "witness_s": 70.17
+    },
+    {
+      "index": 2,
+      "name": "クスネ",
+      "printing_id": "japanese/mega-brave/041",
+      "painting_id": "nickit-6wek",
+      "printed_number": "041/063",
+      "original_interval_s": [71.42, 73.19],
+      "witness_s": 72.05
+    },
+    {
+      "index": 3,
+      "name": "イワーク",
+      "printing_id": "japanese/mega-brave/022",
+      "painting_id": "onix-91ey",
+      "printed_number": "022/063",
+      "original_interval_s": [73.45, 75.27],
+      "witness_s": 74.1
+    },
+    {
+      "index": 4,
+      "name": "サーフゴー",
+      "printing_id": "japanese/mega-brave/051",
+      "painting_id": "gholdengo-x0ce",
+      "printed_number": "051/063",
+      "original_interval_s": [75.52, 77.86],
+      "witness_s": 76.6
+    },
+    {
+      "index": 5,
+      "name": "ミカルゲ",
+      "printing_id": "japanese/mega-brave/039",
+      "painting_id": "spiritomb-0zbb",
+      "printed_number": "039/063",
+      "original_interval_s": [78.07, 79.67],
+      "witness_s": 78.92
+    }
+  ],
+  "runs": {
+    "desktop": {
+      "0.6.17": {
+        "browser_version": "158.0.8127.108",
+        "known_outcomes": {
+          "correct_exact": 2,
+          "no_submission": 3
+        },
+        "all_outcomes": {
+          "correct_exact": 2,
+          "no_submission": 3
+        },
+        "write_outcomes": {
+          "correct_exact": 2
+        },
+        "duplicate_writes": 0,
+        "advances": {
+          "Карта верна": 2
+        },
+        "p50_correct_capture_to_save_ms": 2243.0,
+        "p50_http_scan_ms": 2149.5,
+        "episodes": [
+          {
+            "index": 1,
+            "outcome": "correct_exact",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "exact": 1
+            }
+          },
+          {
+            "index": 2,
+            "outcome": "correct_exact",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "exact": 1
+            }
+          },
+          {
+            "index": 3,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 4,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 5,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          }
+        ],
+        "scans": [
+          {
+            "response": "exact",
+            "reason": null,
+            "best": "japanese/mega-brave/004",
+            "paint": "exeggcute-rjq7",
+            "http_ms": 1988,
+            "original_s": 69.418,
+            "window": 1,
+            "submitted_jpeg_sha256": "0cd65f09409514498b18d1834f3eb2a3da2afb1f552feaf33aa71f5c6fdb7196"
+          },
+          {
+            "response": "exact",
+            "reason": null,
+            "best": "japanese/mega-brave/041",
+            "paint": "nickit-6wek",
+            "http_ms": 2311,
+            "original_s": 72.965,
+            "window": 2,
+            "submitted_jpeg_sha256": "98a0ead086c4a236f37a92ba0aa53aeea719214fc40f6365fe4a62dddc53f44a"
+          }
+        ],
+        "writes": [
+          {
+            "printing_id": "japanese/mega-brave/004",
+            "painting_id": "exeggcute-rjq7",
+            "capture_to_save_ms": 2084,
+            "before_first_click": true,
+            "verdict": "correct_exact",
+            "original_s": 69.418,
+            "window": 1
+          },
+          {
+            "printing_id": "japanese/mega-brave/041",
+            "painting_id": "nickit-6wek",
+            "capture_to_save_ms": 2402,
+            "before_first_click": false,
+            "verdict": "correct_exact",
+            "original_s": 72.965,
+            "window": 2
+          }
+        ]
+      },
+      "0.6.18": {
+        "browser_version": "158.0.8127.108",
+        "known_outcomes": {
+          "correct_exact": 2,
+          "no_submission": 3
+        },
+        "all_outcomes": {
+          "correct_exact": 2,
+          "no_submission": 3
+        },
+        "write_outcomes": {
+          "correct_exact": 2
+        },
+        "duplicate_writes": 0,
+        "advances": {
+          "Карта верна": 2
+        },
+        "p50_correct_capture_to_save_ms": 2510.5,
+        "p50_http_scan_ms": 2272.0,
+        "episodes": [
+          {
+            "index": 1,
+            "outcome": "correct_exact",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "exact": 1
+            }
+          },
+          {
+            "index": 2,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 3,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 4,
+            "outcome": "correct_exact",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "exact": 1
+            }
+          },
+          {
+            "index": 5,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          }
+        ],
+        "scans": [
+          {
+            "response": "exact",
+            "reason": null,
+            "best": "japanese/mega-brave/004",
+            "paint": "exeggcute-rjq7",
+            "http_ms": 2394,
+            "original_s": 69.472,
+            "window": 1,
+            "submitted_jpeg_sha256": "0cd65f09409514498b18d1834f3eb2a3da2afb1f552feaf33aa71f5c6fdb7196"
+          },
+          {
+            "response": "exact",
+            "reason": null,
+            "best": "japanese/mega-brave/051",
+            "paint": "gholdengo-x0ce",
+            "http_ms": 2150,
+            "original_s": 75.728,
+            "window": 4,
+            "submitted_jpeg_sha256": "97ec3c504c1d0cdad59df67a76ca86f665d7b93ece8c9b74ea4b7c72b49bcfd5"
+          }
+        ],
+        "writes": [
+          {
+            "printing_id": "japanese/mega-brave/004",
+            "painting_id": "exeggcute-rjq7",
+            "capture_to_save_ms": 2568,
+            "before_first_click": true,
+            "verdict": "correct_exact",
+            "original_s": 69.472,
+            "window": 1
+          },
+          {
+            "printing_id": "japanese/mega-brave/051",
+            "painting_id": "gholdengo-x0ce",
+            "capture_to_save_ms": 2453,
+            "before_first_click": false,
+            "verdict": "correct_exact",
+            "original_s": 75.728,
+            "window": 4
+          }
+        ]
+      }
+    },
+    "phone": {
+      "0.6.17": {
+        "browser_version": "158.0.8127.108",
+        "known_outcomes": {
+          "rejected": 1,
+          "correct_exact": 2,
+          "no_submission": 2
+        },
+        "all_outcomes": {
+          "rejected": 1,
+          "correct_exact": 2,
+          "no_submission": 2
+        },
+        "write_outcomes": {
+          "correct_exact": 2
+        },
+        "duplicate_writes": 0,
+        "advances": {
+          "Пропустить": 1,
+          "Карта верна": 2
+        },
+        "p50_correct_capture_to_save_ms": 1880.5,
+        "p50_http_scan_ms": 1333,
+        "episodes": [
+          {
+            "index": 1,
+            "outcome": "rejected",
+            "submissions": 1,
+            "additions": 0,
+            "statuses": {
+              "unknown": 1
+            }
+          },
+          {
+            "index": 2,
+            "outcome": "correct_exact",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "exact": 1
+            }
+          },
+          {
+            "index": 3,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 4,
+            "outcome": "correct_exact",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "exact": 1
+            }
+          },
+          {
+            "index": 5,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          }
+        ],
+        "scans": [
+          {
+            "response": "unknown",
+            "reason": "multiple_cards",
+            "best": null,
+            "paint": null,
+            "http_ms": 670,
+            "original_s": 70.083,
+            "window": 1,
+            "submitted_jpeg_sha256": "4478e4fb2dbe6567e5938a89d1fc3725e919a7850f0f221740859a30e593d2e3"
+          },
+          {
+            "response": "exact",
+            "reason": null,
+            "best": "japanese/mega-brave/041",
+            "paint": "nickit-6wek",
+            "http_ms": 1889,
+            "original_s": 72.283,
+            "window": 2,
+            "submitted_jpeg_sha256": "855c1f9d4a9ef41ec2b466a4992742438a88656b517456ad93d667bd4196bcf3"
+          },
+          {
+            "response": "exact",
+            "reason": null,
+            "best": "japanese/mega-brave/051",
+            "paint": "gholdengo-x0ce",
+            "http_ms": 1333,
+            "original_s": 75.675,
+            "window": 4,
+            "submitted_jpeg_sha256": "213b5a58b23885dc3cacafb8d33ba70eed7f742fdafc741695a876f8b7398670"
+          }
+        ],
+        "writes": [
+          {
+            "printing_id": "japanese/mega-brave/041",
+            "painting_id": "nickit-6wek",
+            "capture_to_save_ms": 2126,
+            "before_first_click": false,
+            "verdict": "correct_exact",
+            "original_s": 72.283,
+            "window": 2
+          },
+          {
+            "printing_id": "japanese/mega-brave/051",
+            "painting_id": "gholdengo-x0ce",
+            "capture_to_save_ms": 1635,
+            "before_first_click": false,
+            "verdict": "correct_exact",
+            "original_s": 75.675,
+            "window": 4
+          }
+        ]
+      },
+      "0.6.18": {
+        "browser_version": "158.0.8127.108",
+        "known_outcomes": {
+          "offered": 1,
+          "correct_exact": 1,
+          "no_submission": 3
+        },
+        "all_outcomes": {
+          "offered": 1,
+          "correct_exact": 1,
+          "no_submission": 3
+        },
+        "write_outcomes": {
+          "correct_exact": 1
+        },
+        "duplicate_writes": 0,
+        "advances": {
+          "Пропустить": 1,
+          "Карта верна": 1
+        },
+        "p50_correct_capture_to_save_ms": 2100,
+        "p50_http_scan_ms": 1298.0,
+        "episodes": [
+          {
+            "index": 1,
+            "outcome": "offered",
+            "submissions": 1,
+            "additions": 0,
+            "statuses": {
+              "ambiguous": 1
+            }
+          },
+          {
+            "index": 2,
+            "outcome": "correct_exact",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "exact": 1
+            }
+          },
+          {
+            "index": 3,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 4,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          },
+          {
+            "index": 5,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {}
+          }
+        ],
+        "scans": [
+          {
+            "response": "ambiguous",
+            "reason": "multiple_cards",
+            "best": "japanese/mega-brave/004",
+            "paint": "exeggcute-rjq7",
+            "http_ms": 720,
+            "original_s": 69.573,
+            "window": 1,
+            "submitted_jpeg_sha256": "25e3ad5cac7915baa0b754ba797b12a9c04a922562473890ed4c4230bb09538c"
+          },
+          {
+            "response": "exact",
+            "reason": null,
+            "best": "japanese/mega-brave/041",
+            "paint": "nickit-6wek",
+            "http_ms": 1876,
+            "original_s": 72.28,
+            "window": 2,
+            "submitted_jpeg_sha256": "855c1f9d4a9ef41ec2b466a4992742438a88656b517456ad93d667bd4196bcf3"
+          }
+        ],
+        "writes": [
+          {
+            "printing_id": "japanese/mega-brave/041",
+            "painting_id": "nickit-6wek",
+            "capture_to_save_ms": 2100,
+            "before_first_click": false,
+            "verdict": "correct_exact",
+            "original_s": 72.28,
+            "window": 2
+          }
+        ]
+      }
+    }
+  }
+}

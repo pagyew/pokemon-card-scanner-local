@@ -54,6 +54,7 @@ const scenarios = [
   ["saved", "Добавление"],
   ["art", "Только иллюстрация"],
   ["candidate", "Выбор иллюстрации"],
+  ["multiple", "Несколько карт в кадре"],
   ["unknown", "Карта не определена"],
   ["edition", "Выбор издания"],
   ["duplicate", "Повтор"],
@@ -70,6 +71,7 @@ const prompts = {
   unknown: "Результат готов · жду твоего выбора",
   art: "Результат готов · жду твоего выбора",
   candidate: "Результат готов · жду твоего выбора",
+  multiple: "Результат готов · жду твоего выбора",
   edition: "Выбери издание",
   duplicate: "Реши, добавлять ли повтор",
   saving: "Сохраняем карту…",
@@ -129,9 +131,11 @@ export function ScanGuide() {
       ? { status: "unknown", candidates: [] }
       : scenario === "candidate"
         ? { candidates: [leafeon, diglett, articuno] }
-        : scenario === "edition"
-          ? { candidates: leafeonPrintings }
-          : null;
+        : scenario === "multiple"
+          ? { status: "ambiguous", reason: "multiple_cards", candidates: [leafeon, diglett] }
+          : scenario === "edition"
+            ? { candidates: leafeonPrintings }
+            : null;
   const duplicateCount = owned.filter((item) => item.printing_id === leafeon.printing_id).length;
   const view = {
     ...options,

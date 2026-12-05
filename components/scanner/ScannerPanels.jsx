@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ChevronDown, CircleStop, ScanLine, Search, Settings2 } from "lucide-react";
-import { Notice } from "@/components/ui";
+import { Button, Notice } from "@/components/ui";
 import { ScanPrintingChoices, CardDescription, CardPicker, CardThumb } from "../CardPicker.jsx";
 import { ScanSettings } from "./ScanSettings.jsx";
 
@@ -48,27 +48,12 @@ export function CandidatePanel({ data, language, session, saving }) {
       )}
       <div className="buttons">
         {sameArt && (
-          <button
-            className="button"
-            type="button"
-            disabled={saving}
-            onClick={() => choose(best, true)}
-          >
+          <Button disabled={saving} onClick={() => choose(best, true)}>
             Сохранить только иллюстрацию
-          </button>
+          </Button>
         )}
-        <button className="button" type="button" onClick={() => session.current?.retake()}>
-          Переснять
-        </button>
-        {!sameArt && (
-          <button
-            className="button"
-            type="button"
-            onClick={() => session.current?.openManual(true)}
-          >
-            Поиск
-          </button>
-        )}
+        <Button onClick={() => session.current?.retake()}>Переснять</Button>
+        {!sameArt && <Button onClick={() => session.current?.openManual(true)}>Поиск</Button>}
       </div>
     </section>
   );
@@ -102,9 +87,7 @@ export function LatestCard({ view, session }) {
           </div>
           <div className="buttons">
             {card.painting_id && (
-              <button
-                className="button"
-                type="button"
+              <Button
                 aria-expanded={Boolean(editionOpen)}
                 onClick={() => session.current?.edit(copy)}
               >
@@ -113,24 +96,14 @@ export function LatestCard({ view, session }) {
                   : copy.printing_id
                     ? "Уточнить издание"
                     : "Выбрать издание"}
-              </button>
+              </Button>
             )}
-            <button
-              className="button"
-              type="button"
-              disabled={view.saving}
-              onClick={() => session.current?.addOne(copy)}
-            >
+            <Button disabled={view.saving} onClick={() => session.current?.addOne(copy)}>
               Ещё одна · +1
-            </button>
-            <button
-              className="button"
-              type="button"
-              disabled={view.saving}
-              onClick={() => session.current?.undo(copy)}
-            >
+            </Button>
+            <Button disabled={view.saving} onClick={() => session.current?.undo(copy)}>
               Отменить
-            </button>
+            </Button>
           </div>
           {editionOpen && (
             <div data-scan-review className="scanner-editions">
@@ -159,22 +132,17 @@ export function DuplicatePanel({ current, saving, session }) {
         {result.match === "art" ? "этой иллюстрации" : "этого издания"}.
       </p>
       <div className="buttons">
-        <button
-          className="button is-primary"
-          type="button"
+        <Button
+          variant="primary"
+
           disabled={saving}
           onClick={() => session.current?.resolveDuplicate(true)}
         >
           Добавить экземпляр
-        </button>
-        <button
-          className="button"
-          type="button"
-          disabled={saving}
-          onClick={() => session.current?.resolveDuplicate(false)}
-        >
+        </Button>
+        <Button disabled={saving} onClick={() => session.current?.resolveDuplicate(false)}>
           Пропустить
-        </button>
+        </Button>
       </div>
     </section>
   );
@@ -192,28 +160,25 @@ export function ScannerControls({
   return (
     <div className="scanner-toolbar">
       <div className="buttons">
-        <button
-          type="button"
+        <Button
           ref={mainAction}
-          className={`button ${running ? "" : "is-primary"}`}
+          variant={running ? "secondary" : "primary"}
           onClick={() => session.current?.toggleCamera()}
         >
           {running ? <CircleStop size={18} aria-hidden /> : <ScanLine size={18} aria-hidden />}
           <span>{running ? stopLabel : startLabel}</span>
-        </button>
-        <button
-          type="button"
-          className="button scanner-search-toggle"
+        </Button>
+        <Button
+          className="scanner-search-toggle"
           title="Найти вручную"
           aria-label="Найти вручную"
           onClick={() => session.current?.openManual(true)}
         >
           <Search size={18} aria-hidden />
           <span>Найти вручную</span>
-        </button>
-        <button
-          type="button"
-          className="button scanner-settings-toggle"
+        </Button>
+        <Button
+          className="scanner-settings-toggle"
           title="Настройки"
           aria-label="Настройки"
           aria-expanded={view.settings}
@@ -222,17 +187,16 @@ export function ScannerControls({
         >
           <Settings2 size={18} aria-hidden />
           <span>Настройки</span>
-        </button>
-        <button
-          type="button"
-          className="button scanner-sections-toggle"
+        </Button>
+        <Button
+          className="scanner-sections-toggle"
           aria-label="Разделы"
           aria-controls={`${idPrefix}-sections`}
           aria-expanded={view.sections}
           onClick={() => session.current?.sections()}
         >
           <ChevronDown size={20} aria-hidden />
-        </button>
+        </Button>
       </div>
       <ScanSettings
         idPrefix={idPrefix}
@@ -272,15 +236,14 @@ export function ScannerFrame({ view, session, video }) {
         <div className="scanner-lamp">{view.lamp}</div>
         <div role="status">{view.prompt}</div>
         {view.quickCopy && (
-          <button
-            type="button"
-            className="button scanner-quick"
+          <Button
+            className="scanner-quick"
             disabled={view.saving}
             aria-label={`Добавить ещё один экземпляр: ${view.quickCopy.card.name} · ${view.quickCopy.card.number}`}
             onClick={() => session.current?.addOne(view.quickCopy)}
           >
             +1
-          </button>
+          </Button>
         )}
       </div>
     </div>

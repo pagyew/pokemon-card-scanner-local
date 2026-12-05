@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Layers, Plus, Trash2 } from "lucide-react";
-import { Button } from "../ui.jsx";
+import { ChevronDown, ChevronLeft, ChevronRight, Layers, Plus, Trash2 } from "lucide-react";
+import { Button, IconButton } from "../ui.jsx";
 import {
   CardArt,
   DeskDialog,
@@ -99,11 +99,8 @@ function AlbumEditor({ albums, mode, onChange, onMode, onAdd, onRemove, apply, b
         {albums.map((album, index) => {
           const field = (name, value) => onChange(album.id, name, value);
           const title = `Альбом ${index + 1}`;
-          const capacity =
-            Number(album.sheet_count) *
-            Number(album.sides) *
-            Number(album.rows) *
-            Number(album.cols);
+          const perPage = Number(album.rows) * Number(album.cols);
+          const capacity = Number(album.sheet_count) * Number(album.sides) * perPage;
           return (
             <fieldset className="binder-config" key={album.id}>
               <legend>{title}</legend>
@@ -111,67 +108,69 @@ function AlbumEditor({ albums, mode, onChange, onMode, onAdd, onRemove, apply, b
                 <label className="field binder-field">
                   <span className="label">Название альбома</span>
                   <span className="control">
-                    <input
-                      className="input"
-                      type="text"
+                    <textarea
+                      className="textarea binder-album-name"
                       name="name"
                       data-album-name
                       disabled={busy}
                       value={album.name}
+                      rows={2}
                       maxLength={100}
-                      onChange={(event) => field("name", event.target.value)}
+                      onChange={(event) =>
+                        field("name", event.target.value.replace(/[\r\n]+/g, " "))
+                      }
                     />
                   </span>
                 </label>
-                <div className="binder-dimensions">
-                  <fieldset>
-                    <legend>Листы</legend>
-                    <div className="binder-paired-fields">
-                      <BinderNumberField
-                        title="Количество листов"
-                        name="sheet_count"
-                        value={album.sheet_count}
-                        max={200}
-                        disabled={busy}
-                        change={field}
-                      />
-                      <SelectField
-                        title="Сторон листа"
-                        value={album.sides}
-                        disabled={busy}
-                        onChange={(value) => field("sides", value)}
-                      >
-                        <option value={2}>Две</option>
-                        <option value={1}>Одна</option>
-                      </SelectField>
-                    </div>
-                  </fieldset>
-                  <fieldset>
-                    <legend>Карманы на странице</legend>
-                    <div className="binder-paired-fields">
-                      <BinderNumberField
-                        title="Рядов"
-                        name="rows"
-                        value={album.rows}
-                        max={10}
-                        disabled={busy}
-                        change={field}
-                      />
-                      <BinderNumberField
-                        title="Колонок"
-                        name="cols"
-                        value={album.cols}
-                        max={10}
-                        disabled={busy}
-                        change={field}
-                      />
-                    </div>
-                  </fieldset>
+                <div className="binder-format">
+                  <div className="binder-dimensions">
+                    <fieldset>
+                      <legend>Листы</legend>
+                      <div className="binder-paired-fields">
+                        <BinderNumberField
+                          title="Листов"
+                          name="sheet_count"
+                          value={album.sheet_count}
+                          max={200}
+                          disabled={busy}
+                          change={field}
+                        />
+                        <SelectField
+                          title="Сторон"
+                          value={album.sides}
+                          disabled={busy}
+                          onChange={(value) => field("sides", value)}
+                        >
+                          <option value={2}>Две</option>
+                          <option value={1}>Одна</option>
+                        </SelectField>
+                      </div>
+                    </fieldset>
+                    <fieldset>
+                      <legend>Карманы на странице</legend>
+                      <div className="binder-paired-fields">
+                        <BinderNumberField
+                          title="Рядов"
+                          name="rows"
+                          value={album.rows}
+                          max={10}
+                          disabled={busy}
+                          change={field}
+                        />
+                        <BinderNumberField
+                          title="Колонок"
+                          name="cols"
+                          value={album.cols}
+                          max={10}
+                          disabled={busy}
+                          change={field}
+                        />
+                      </div>
+                    </fieldset>
+                  </div>
+                  <AlbumFormat album={album} capacity={capacity} perPage={perPage} />
                 </div>
                 <div className="binder-config-footer">
-                  <p>
-                    Карманов в альбоме <strong>{capacity > 0 ? format(capacity) : "—"}</strong>
-                  </p>
                   <Button
                     variant="danger"
                     disabled={busy}
@@ -197,6 +196,27 @@ function AlbumEditor({ albums, mode, onChange, onMode, onAdd, onRemove, apply, b
         </Button>
       </div>
     </form>
+  );
+}
+
+function AlbumFormat({ album, capacity, perPage }) {
+  const { rows, cols } = album;
+  const valid =
+    rows >= 1 && rows <= 10 && cols >= 1 && cols <= 10 && /^\d+$/.test(rows) && /^\d+$/.test(cols);
+  return (
+    <div className="binder-format-summary">
+      {valid && (
+        <div
+          className="binder-format-sheet"
+          style={{ "--format-rows": rows, "--format-cols": cols }}
+          aria-hidden="true"
+        />
+      )}
+      <p>
+        <strong>{capacity > 0 ? format(capacity) : "—"}</strong> карманов в альбоме
+        {valid && <small>{format(perPage)} на странице</small>}
+      </p>
+    </div>
   );
 }
 
@@ -329,23 +349,36 @@ function PocketDetails({ pocket, onClose }) {
   );
 }
 
-function Book({ layout, preview, heading, save, canSave }) {
-  const [selectedAlbum, setSelectedAlbum] = useState(0);
-  const [selectedSpread, setSelectedSpread] = useState(0);
-  const [zoom, setZoom] = useState(null);
-  const [pocket, inspect] = useState(null);
-  const selectRef = useRef(null);
+function AlbumToolbar({
+  layout,
+  heading,
+  preview,
+  canSave,
+  save,
+  selectedAlbum,
+  selectedSpread,
+  zoom,
+  changeAlbum,
+  go,
+  setZoom,
+}) {
   const album = layout.albums[selectedAlbum] || layout.albums[0];
   const spread = album.spreads[selectedSpread] || album.spreads[0];
-  const displayed = zoom == null ? spread.pages : [zoom];
-  function go(value, button) {
-    setSelectedSpread(value);
-    setZoom(null);
-    if (button && (value === 0 || value === album.spreads.length - 1)) selectRef.current.focus();
+  const choices = useRef(null);
+  const albumTrigger = useRef(null);
+  const spreadSelect = useRef(null);
+  function closeChoices() {
+    choices.current.open = false;
+    albumTrigger.current.focus();
   }
+  function step(next) {
+    go(next);
+    if (next === 0 || next === album.spreads.length - 1) spreadSelect.current.focus();
+  }
+
   return (
-    <div className="album-book">
-      <div className="album-toolbar">
+    <div className="album-toolbar">
+      <div className="album-toolbar-heading">
         <div className="album-book-heading">
           <h2 tabIndex={-1} ref={heading}>
             {preview ? "Предпросмотр" : "Сохранённая раскладка"}
@@ -356,73 +389,143 @@ function Book({ layout, preview, heading, save, canSave }) {
             {layout.reserved > 0 && ` · ${format(layout.reserved)} зарезервировано`}
           </p>
         </div>
-        <SelectField
-          title="Альбом"
-          value={selectedAlbum}
-          onChange={(value) => {
-            setSelectedAlbum(Number(value));
-            go(0);
-          }}
-        >
-          {layout.albums.map((item, index) => (
-            <option key={item.id} value={index}>
-              {item.name}
-            </option>
-          ))}
-        </SelectField>
         {preview && (
           <Button variant="primary" disabled={!canSave} onClick={save}>
             Сохранить раскладку
           </Button>
         )}
       </div>
-      <div className="album-turnbar">
-        <nav className="card-desk-pagination" aria-label="Страницы альбома">
-          <Button
-            compact
-            disabled={selectedSpread === 0}
-            onClick={() => go(selectedSpread - 1, true)}
-          >
-            Назад
-          </Button>
-          <div className="select is-small">
-            <select
-              ref={selectRef}
-              value={selectedSpread}
-              aria-label="Открытые страницы"
-              onChange={(event) => go(Number(event.target.value))}
+      <div className="album-toolbar-controls">
+        <div className="album-identity">
+          <h3>{album.name}</h3>
+          {layout.albums.length > 1 && (
+            <details
+              className="album-chooser"
+              ref={choices}
+              onKeyDown={(event) => {
+                if (event.key !== "Escape" || !choices.current.open) return;
+                event.preventDefault();
+                closeChoices();
+              }}
             >
-              {album.spreads.map((item, index) => (
-                <option value={index} key={index}>
-                  {spreadName(item)}
-                </option>
-              ))}
-            </select>
-          </div>
-          <Button
-            compact
-            disabled={selectedSpread === album.spreads.length - 1}
-            onClick={() => go(selectedSpread + 1, true)}
-          >
-            Дальше
-          </Button>
-        </nav>
-        {spread.pages.length === 2 && (
-          <div className="buttons" role="group" aria-label="Вид альбома">
-            {[null, ...spread.pages].map((number) => (
-              <Button
-                key={number ?? "overview"}
-                compact
-                variant={zoom === number ? "soft" : "secondary"}
-                aria-pressed={zoom === number}
-                onClick={() => setZoom(number)}
+              <summary ref={albumTrigger}>
+                Выбрать альбом
+                <ChevronDown size={16} aria-hidden="true" />
+              </summary>
+              <ul>
+                {layout.albums.map((item, index) => (
+                  <li key={item.id}>
+                    <Button
+                      variant="quiet"
+                      aria-current={index === selectedAlbum || undefined}
+                      onClick={() => {
+                        changeAlbum(index);
+                        closeChoices();
+                      }}
+                    >
+                      {item.name}
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </div>
+        <nav className="album-page-controls" aria-label="Страницы альбома">
+          <label className="album-view-field">
+            <span>Страницы</span>
+            <span className="select is-fullwidth">
+              <select
+                ref={spreadSelect}
+                value={selectedSpread}
+                aria-label="Открытые страницы"
+                disabled={album.spreads.length === 1}
+                onChange={(event) => go(Number(event.target.value))}
               >
-                {number ? `Стр. ${number}` : "Разворот"}
-              </Button>
-            ))}
-          </div>
-        )}
+                {album.spreads.map((item, index) => (
+                  <option value={index} key={index}>
+                    {spreadName(item)}
+                  </option>
+                ))}
+              </select>
+            </span>
+          </label>
+          <IconButton
+            label="Предыдущие страницы"
+            variant="secondary"
+            disabled={selectedSpread === 0}
+            onClick={() => step(selectedSpread - 1)}
+          >
+            <ChevronLeft size={20} aria-hidden="true" />
+          </IconButton>
+          <IconButton
+            label="Следующие страницы"
+            variant="secondary"
+            disabled={selectedSpread === album.spreads.length - 1}
+            onClick={() => step(selectedSpread + 1)}
+          >
+            <ChevronRight size={20} aria-hidden="true" />
+          </IconButton>
+        </nav>
+        <label className="album-view-field">
+          <span>Вид</span>
+          <span className="select is-fullwidth">
+            <select
+              value={zoom ?? ""}
+              aria-label="Вид"
+              disabled={spread.pages.length === 1}
+              onChange={(event) => setZoom(event.target.value ? Number(event.target.value) : null)}
+            >
+              {spread.pages.length === 1 ? (
+                <option value="">Одна страница</option>
+              ) : (
+                <>
+                  <option value="">Разворот</option>
+                  {spread.pages.map((number) => (
+                    <option value={number} key={number}>
+                      Страница {number}
+                    </option>
+                  ))}
+                </>
+              )}
+            </select>
+          </span>
+        </label>
       </div>
+    </div>
+  );
+}
+
+function Book({ layout, preview, heading, save, canSave }) {
+  const [selectedAlbum, setSelectedAlbum] = useState(0);
+  const [selectedSpread, setSelectedSpread] = useState(0);
+  const [zoom, setZoom] = useState(null);
+  const [pocket, inspect] = useState(null);
+  const album = layout.albums[selectedAlbum] || layout.albums[0];
+  const spread = album.spreads[selectedSpread] || album.spreads[0];
+  const displayed = zoom == null ? spread.pages : [zoom];
+  function go(value) {
+    setSelectedSpread(value);
+    setZoom(null);
+  }
+  return (
+    <div className="album-book">
+      <AlbumToolbar
+        layout={layout}
+        preview={preview}
+        heading={heading}
+        save={save}
+        canSave={canSave}
+        selectedAlbum={selectedAlbum}
+        selectedSpread={selectedSpread}
+        zoom={zoom}
+        go={go}
+        setZoom={setZoom}
+        changeAlbum={(index) => {
+          setSelectedAlbum(index);
+          go(0);
+        }}
+      />
       <div
         className="binder-spread-scroll"
         role={album.cols > 4 ? "region" : undefined}

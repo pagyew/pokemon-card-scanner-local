@@ -40,9 +40,10 @@ async function checkWorkspaceExamples(page) {
     await form.getByRole("button", { name: "Добавить группу" }).click();
     await page.locator(".theme-group > summary").filter({ hasText: "Легендарная пара" }).waitFor();
     await page.getByRole("tab", { name: "Альбом", exact: true }).click();
+    await page.getByRole("button", { name: "Настройка размеров" }).click();
     await page.getByRole("button", { name: "Открыть предпросмотр" }).click();
     await page.getByRole("heading", { name: "Предпросмотр", exact: true }).waitFor();
-    await page.getByRole("button", { name: "Дальше", exact: true }).click();
+    await page.getByRole("button", { name: "Следующие страницы", exact: true }).click();
     assert.equal(await page.locator(".album-spread .album-page").count(), 2);
     await page.getByRole("button", { name: "Сохранить раскладку" }).click();
     await page.getByRole("heading", { name: "Сохранённая раскладка" }).waitFor();
@@ -105,8 +106,13 @@ async function checkPicker(page, dialog) {
   await page.keyboard.press("Enter");
   const enlargement = page.getByRole("dialog", { name: "Pikachu 1", exact: true });
   await enlargement.waitFor();
+  await enlargement.getByRole("button", { name: "Следующий выпуск" }).click();
+  const next = page.getByRole("dialog", { name: "Pikachu 2", exact: true });
+  await next.getByText("2 из 9").waitFor();
+  await page.keyboard.press("Enter");
+  await page.getByRole("dialog", { name: "Pikachu 3", exact: true }).waitFor();
   await page.keyboard.press("Escape");
-  await enlargement.waitFor({ state: "hidden" });
+  await page.getByRole("dialog", { name: "Pikachu 3", exact: true }).waitFor({ state: "hidden" });
   assert.equal(await zooms.first().evaluate((e) => e === document.activeElement), true);
   assert.equal(await search.inputValue(), "Pikachu");
 }

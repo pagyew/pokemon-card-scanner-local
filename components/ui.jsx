@@ -68,6 +68,7 @@ export function Dialog({
   footer,
   wide = false,
   initialFocus,
+  focusScope = title,
   description,
 }) {
   const ref = useRef(null),
@@ -90,7 +91,7 @@ export function Dialog({
     const target = initialFocus ? node.querySelector(initialFocus) : null;
     (target || heading.current)?.focus({ preventScroll: true });
     node.querySelector(".modal-card-body")?.scrollTo(0, 0);
-  }, [title, initialFocus]);
+  }, [focusScope, initialFocus]);
   return (
     <dialog
       ref={ref}

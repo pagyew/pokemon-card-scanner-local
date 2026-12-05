@@ -1,9 +1,16 @@
 "use client";
 import { useMemo, useState } from "react";
 import BinderPage from "@/components/binder/Binder";
+import { Button } from "@/components/ui";
 import { DexRules } from "@/components/pokedex/DexRules";
 import { generateLayout } from "@/lib/dex/layout.mjs";
 import { categories, profiles } from "@/lib/dex/profiles.mjs";
+
+export const examplePrintings = [
+  ["english/prismatic-evolutions/005", "Leafeon", 470],
+  ["japanese/double-blaze/043", "Diglett", 50],
+  ["zh-hans/30th-celebration/012", "Articuno", 144],
+];
 
 const sampleSpecies = [
   [50, "Diglett"],
@@ -51,30 +58,61 @@ export function RulesExample() {
   );
 }
 
-export function AlbumExample({ cards }) {
+export function AlbumExample() {
+  const [example, setExample] = useState("book");
   const source = useMemo(() => {
     const album = {
       id: "example",
-      name: "Карманный альбом",
+      name: "Альбом для японских выпусков и любимых иллюстраций",
       sheet_count: 2,
       sides: 2,
       rows: 3,
       cols: 3,
     };
-    const targets = cards.map((c) => ({
-      id: `species:${c.dex_number}`,
-      name: c.speciesName,
-      dex_number: c.dex_number,
-      species_id: c.dex_number,
-      printing_id: c.printing_id,
+    const targets = examplePrintings.map(([printing_id, name, dex_number]) => ({
+      id: `species:${dex_number}`,
+      name,
+      dex_number,
+      species_id: dex_number,
+      printing_id,
       collected: true,
     }));
-    const load = async () => ({ albums: [album], mode: "family", layout: null });
+    const albums =
+      example === "empty"
+        ? []
+        : example === "editor"
+          ? [album]
+          : [album, { ...album, id: "another", name: "Промо и особые издания", sides: 1 }];
+    const load = async () => ({
+      albums,
+      mode: "family",
+      layout: example === "book" ? generateLayout(targets, albums, "family") : null,
+    });
     const preview = async ({ albums, mode }) => ({
       layout: generateLayout(targets, albums, mode),
       preview_key: "example",
     });
     return { load, preview, save: preview };
-  }, [cards]);
-  return <BinderPage source={source} embedded />;
+  }, [example]);
+  return (
+    <>
+      <div className="buttons" role="group" aria-label="Сценарий альбома">
+        {[
+          ["book", "Готовая раскладка"],
+          ["editor", "Настройка размеров"],
+          ["empty", "Пустой альбом"],
+        ].map(([id, label]) => (
+          <Button
+            key={id}
+            variant={example === id ? "soft" : "secondary"}
+            aria-pressed={example === id}
+            onClick={() => setExample(id)}
+          >
+            {label}
+          </Button>
+        ))}
+      </div>
+      <BinderPage key={example} source={source} embedded />
+    </>
+  );
 }

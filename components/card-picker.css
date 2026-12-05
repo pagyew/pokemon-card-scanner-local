@@ -88,11 +88,26 @@
   font-size: var(--k-small, 0.875rem);
 }
 
-.card-picker-description small > span + span::before {
-  content: " · ";
+.card-picker-description strong {
+  font-size: var(--k-control);
+  font-weight: 650;
+}
+.card-picker-description small {
+  font-weight: 400;
+  line-height: 1.4;
+}
+.card-picker-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--k-space-2);
 }
 
 .card-picker-number {
+  display: inline-block;
+  max-width: 100%;
+  color: var(--k-ink);
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
@@ -198,5 +213,42 @@
     min-height: 36px;
     height: 36px;
     inset: 7px 7px auto auto;
+  }
+}
+
+.card-preview-actions,
+.card-preview-navigation {
+  display: flex;
+  align-items: center;
+  gap: var(--k-space-2);
+}
+.card-preview-actions {
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--k-space-3);
+}
+.card-preview-navigation {
+  margin-inline-end: auto;
+  font-size: var(--k-small);
+  font-variant-numeric: tabular-nums;
+}
+.card-preview-navigation .icon-button {
+  background: var(--k-soft);
+}
+.card-enlargement {
+  padding: var(--k-space-3);
+  border-radius: var(--k-radius);
+  background: var(--k-soft);
+}
+.k-dialog .card-picker {
+  container: gallery / inline-size;
+}
+@container gallery (max-width: 13.75rem) {
+  .k-dialog .card-picker-results {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .card-picker-tools {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

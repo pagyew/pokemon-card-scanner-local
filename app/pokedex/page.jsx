@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@/components/ui";
 
 import { useEffect, useState } from "react";
 import { CardPicker, CardThumb, CardDescription } from "@/components/CardPicker.jsx";
@@ -52,22 +53,12 @@ function PrintingSearch({ target, onPick, onBack, busy }) {
     <div className="card-desk-panel-body dex-printing-picker">
       {!!owned.length && (
         <div className="buttons" role="group" aria-label="Источник карты">
-          <button
-            type="button"
-            className="button"
-            aria-pressed={!inventory}
-            onClick={() => setInventory(false)}
-          >
+          <Button aria-pressed={!inventory} onClick={() => setInventory(false)}>
             Весь каталог
-          </button>
-          <button
-            type="button"
-            className="button"
-            aria-pressed={inventory}
-            onClick={() => setInventory(true)}
-          >
+          </Button>
+          <Button aria-pressed={inventory} onClick={() => setInventory(true)}>
             Из коллекции
-          </button>
+          </Button>
         </div>
       )}
       {inventory ? (
@@ -82,9 +73,7 @@ function PrintingSearch({ target, onPick, onBack, busy }) {
         />
       )}
       <div className="buttons">
-        <button type="button" className="button" onClick={onBack}>
-          Назад к виду
-        </button>
+        <Button onClick={onBack}>Назад к виду</Button>
       </div>
     </div>
   );
@@ -147,19 +136,15 @@ function TargetChoices({ target, save, busy, showPrintings }) {
         {picked && <PreferredPrinting printingId={picked} owned={preferred} />}
         {target.known_card && (
           <div className="buttons dex-printing-actions">
-            <button
-              type="button"
-              className="button"
+            <Button
               disabled={busy}
               aria-label={`Выбрать карту для альбома: ${targetName}`}
               onClick={() => showPrintings(target.id)}
             >
               Выбрать карту для альбома
-            </button>
+            </Button>
             {picked && (
-              <button
-                type="button"
-                className="button"
+              <Button
                 disabled={busy}
                 onClick={() =>
                   save((draft) => {
@@ -168,7 +153,7 @@ function TargetChoices({ target, save, busy, showPrintings }) {
                 }
               >
                 Выбирать автоматически
-              </button>
+              </Button>
             )}
           </div>
         )}
@@ -366,15 +351,14 @@ export default function PokedexPage() {
       )}
       {!dex ? (
         error ? (
-          <button
-            className="button"
+          <Button
             onClick={() => {
               setError("");
               retry(reload + 1);
             }}
           >
             Повторить
-          </button>
+          </Button>
         ) : (
           <p role="status">Открываем покедекс…</p>
         )
@@ -445,25 +429,15 @@ export default function PokedexPage() {
           )}
           {last > 0 && (
             <nav className="card-desk-pagination" aria-label="Страницы списка">
-              <button
-                type="button"
-                className="button is-small"
-                disabled={!position}
-                onClick={() => setPage(position - 1)}
-              >
+              <Button compact disabled={!position} onClick={() => setPage(position - 1)}>
                 Назад
-              </button>
+              </Button>
               <span aria-live="polite">
                 {position + 1} из {last + 1}
               </span>
-              <button
-                type="button"
-                className="button is-small"
-                disabled={position === last}
-                onClick={() => setPage(position + 1)}
-              >
+              <Button compact disabled={position === last} onClick={() => setPage(position + 1)}>
                 Дальше
-              </button>
+              </Button>
             </nav>
           )}
         </>

@@ -15,7 +15,7 @@ import {
 import { Button, IconButton, Dialog, Notice } from "@/components/ui";
 import { NavItem } from "@/components/workspace";
 import { StackPicker } from "@/components/collection/StackPicker";
-import { AlbumExample, RulesExample } from "./WorkspaceExamples";
+import { AlbumExample, RulesExample, examplePrintings } from "./WorkspaceExamples";
 import { ScanGuide } from "@/components/scanner/ScanGuide";
 import { ScanSettings } from "@/components/scanner/ScanSettings";
 import { CardPicker } from "@/components/CardPicker";
@@ -39,11 +39,6 @@ const variants = [
   ["soft", "С подложкой", "Скачать копию", ArrowDownToLine],
   ["quiet", "Без обводки", "Отменить", null],
   ["danger", "Удаление", "Убрать альбом", Trash2],
-];
-const samples = [
-  ["english/prismatic-evolutions/005", "Leafeon", 470],
-  ["japanese/double-blaze/043", "Diglett", 50],
-  ["zh-hans/30th-celebration/012", "Articuno", 144],
 ];
 function Part({ title, children }) {
   return (
@@ -385,10 +380,10 @@ export default function Guide() {
     return () => window.removeEventListener("hashchange", pick);
   }, []);
   useEffect(() => {
-    if (!["binder", "cards"].includes(tab) || cards.length) return;
+    if (tab !== "cards" || cards.length) return;
     const ctrl = new AbortController();
     Promise.all(
-      samples.map(async ([id, name, no]) => {
+      examplePrintings.map(async ([id, name, no]) => {
         const rows = await api("/api/catalog?" + new URLSearchParams({ q: id, limit: "1" }), null, {
           signal: ctrl.signal,
         });
@@ -474,7 +469,7 @@ export default function Guide() {
             ) : id === "binder" ? (
               <Part title="Редактор и предпросмотр альбома">
                 <p className="example-note">Настройки этого альбома действуют только в примере.</p>
-                <AlbumExample cards={cards} />
+                <AlbumExample />
               </Part>
             ) : id === "states" ? (
               <States choose={setModal} />

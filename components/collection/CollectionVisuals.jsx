@@ -1,7 +1,7 @@
 "use client";
 
 import { LayoutGrid, List, Search } from "lucide-react";
-import { ArtImage } from "@/components/ui";
+import { ArtImage, Button } from "@/components/ui";
 import { langName } from "@/lib/client.mjs";
 import "@/app/collection/collection.css";
 
@@ -36,16 +36,16 @@ export function CollectionFilters({ view, setView, query, setQuery, split, setSp
           ["grid", LayoutGrid, "Галерея"],
           ["list", List, "Список"],
         ].map(([mode, Icon, name]) => (
-          <button
+          <Button
             key={mode}
-            type="button"
+            variant="quiet"
             onClick={() => setView(mode)}
-            className={`button ${view === mode ? "chosen" : ""}`}
+            className={view === mode ? "chosen" : undefined}
             aria-pressed={view === mode}
           >
             <Icon aria-hidden="true" size={16} />
             {name}
-          </button>
+          </Button>
         ))}
       </div>
       <div className="collection-filters">

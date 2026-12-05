@@ -1,0 +1,154 @@
+{
+  "manifest_sha256": "c9fce1cae47884538457cff969faed2c7a4e4972951ed7a62bdf06645b53685d",
+  "runs": {
+    "063": {
+      "strict": {
+        "exact": 17,
+        "no_add": 9,
+        "art_only": 2
+      },
+      "reviewed": {
+        "exact": 17,
+        "no_add": 9,
+        "art_only": 2
+      },
+      "strict_exact_median_ms": 1755,
+      "clips": {
+        "en-151": {
+          "language": "en",
+          "strict": {
+            "exact": 9,
+            "no_add": 1
+          },
+          "reviewed": {
+            "exact": 9,
+            "no_add": 1
+          },
+          "unmatched_strict": 0,
+          "wrong_writes": 0,
+          "duplicate_writes": 0,
+          "samples_without_request": 1,
+          "observed_writes": 9,
+          "strict_exact_median_ms": 1709
+        },
+        "ja-two-packs": {
+          "language": "ja",
+          "strict": {
+            "no_add": 8,
+            "art_only": 2
+          },
+          "reviewed": {
+            "no_add": 8,
+            "art_only": 2
+          },
+          "unmatched_strict": 0,
+          "wrong_writes": 0,
+          "duplicate_writes": 0,
+          "samples_without_request": 3,
+          "observed_writes": 2,
+          "strict_exact_median_ms": null
+        },
+        "zh-terastal": {
+          "language": "zh-Hans",
+          "strict": {
+            "exact": 8
+          },
+          "reviewed": {
+            "exact": 8
+          },
+          "unmatched_strict": 0,
+          "wrong_writes": 0,
+          "duplicate_writes": 0,
+          "samples_without_request": 0,
+          "observed_writes": 8,
+          "strict_exact_median_ms": 1808.0
+        }
+      }
+    },
+    "064": {
+      "strict": {
+        "exact": 20,
+        "art_only": 2,
+        "no_add": 6
+      },
+      "reviewed": {
+        "exact": 21,
+        "art_only": 2,
+        "no_add": 5
+      },
+      "strict_exact_median_ms": 1384.0,
+      "clips": {
+        "en-151": {
+          "language": "en",
+          "strict": {
+            "exact": 9,
+            "art_only": 1
+          },
+          "reviewed": {
+            "exact": 9,
+            "art_only": 1
+          },
+          "unmatched_strict": 0,
+          "wrong_writes": 0,
+          "duplicate_writes": 0,
+          "samples_without_request": 0,
+          "observed_writes": 10,
+          "strict_exact_median_ms": 1378
+        },
+        "ja-two-packs": {
+          "language": "ja",
+          "strict": {
+            "no_add": 6,
+            "art_only": 1,
+            "exact": 3
+          },
+          "reviewed": {
+            "no_add": 5,
+            "art_only": 1,
+            "exact": 4
+          },
+          "unmatched_strict": 1,
+          "wrong_writes": 0,
+          "duplicate_writes": 0,
+          "samples_without_request": 5,
+          "observed_writes": 5,
+          "strict_exact_median_ms": 1309
+        },
+        "zh-terastal": {
+          "language": "zh-Hans",
+          "strict": {
+            "exact": 8
+          },
+          "reviewed": {
+            "exact": 8
+          },
+          "unmatched_strict": 0,
+          "wrong_writes": 0,
+          "duplicate_writes": 0,
+          "samples_without_request": 0,
+          "observed_writes": 8,
+          "strict_exact_median_ms": 1501.0
+        }
+      }
+    }
+  },
+  "common_strict_exact": {
+    "cards": 17,
+    "baseline_median_ms": 1755,
+    "candidate_median_ms": 1390,
+    "paired_delta_median_ms": -225
+  },
+  "manual_boundary_adjudication": [
+    {
+      "run": "064",
+      "clip": "ja-two-packs",
+      "row": "ja-two-packs-write-01",
+      "sample": "ja-two-packs-04",
+      "verified_outcome": "exact",
+      "observed_s": 11.749894,
+      "frozen_start_s": 11.77,
+      "submitted_sha256": "267b0880b260ba9f12a052b3f58f94b2b604263bc4832ad1bb0d73ade5a1950f",
+      "explanation": "Actual submitted image shows the front card's Japanese name and 093/100 in full. Komala is blurred in the process of leaving frame. The new card is already the dominant face 20 ms before the conservative boundary."
+    }
+  ]
+}

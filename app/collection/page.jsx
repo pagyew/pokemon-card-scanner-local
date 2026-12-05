@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowDownToLine, ArrowUpFromLine, Plus, ScanLine, FolderOpen } from "lucide-react";
 import { api, plural } from "@/lib/client.mjs";
 import { StackPicker } from "@/components/collection/StackPicker";
-import { Dialog, ArtImage } from "@/components/ui";
+import { Button, Dialog, ArtImage } from "@/components/ui";
 import { CardPicker, CardThumb, CardDescription } from "@/components/CardPicker.jsx";
 import { CollectionFilters, CollectionTile } from "@/components/collection/CollectionVisuals.jsx";
 const copyWord = (n) => plural(n, ["экземпляр", "экземпляра", "экземпляров"]),
@@ -102,10 +102,10 @@ export default function Collection() {
             <Link className="button is-primary" href="/scan">
               <ScanLine size={17} /> Сканировать
             </Link>
-            <button className="button" onClick={() => setModal("add")}>
+            <Button onClick={() => setModal("add")}>
               <Plus size={16} />
               Из каталога
-            </button>
+            </Button>
           </div>
         </div>
         <img className="collection-spot" src="/card-spot.webp" width="260" height="173" alt="" />
@@ -155,9 +155,9 @@ export default function Collection() {
         </div>
       )}
       <div className="backup-line">
-        <button className="button is-light" onClick={() => setModal("backup")}>
+        <Button variant="soft" onClick={() => setModal("backup")}>
           <ArrowDownToLine size={16} /> Резервная копия
-        </button>
+        </Button>
         <input ref={picker} type="file" accept=".json,application/json" hidden onChange={file} />
       </div>
       {modal && (
@@ -201,10 +201,10 @@ export default function Collection() {
                   <ArrowDownToLine size={16} />
                   Скачать JSON
                 </a>
-                <button className="button" onClick={() => picker.current?.click()}>
+                <Button onClick={() => picker.current?.click()}>
                   <ArrowUpFromLine size={16} />
                   Восстановить из файла
-                </button>
+                </Button>
               </div>
             </>
           )}
@@ -216,8 +216,8 @@ export default function Collection() {
                 раскладку.
               </p>
               <div className="button-row dialog-actions">
-                <button
-                  className="button is-primary"
+                <Button
+                  variant="primary"
                   disabled={busy}
                   onClick={() =>
                     act(async () => {
@@ -228,10 +228,8 @@ export default function Collection() {
                   }
                 >
                   Восстановить
-                </button>
-                <button className="button" onClick={close}>
-                  Отмена
-                </button>
+                </Button>
+                <Button onClick={close}>Отмена</Button>
               </div>
             </>
           )}
@@ -266,20 +264,17 @@ export default function Collection() {
                   </div>
                   {c.address && <p>{c.address}</p>}
                   <div className="button-row">
-                    <button
-                      className="button is-small"
-                      onClick={() => setEditing({ id: c.id, type: "card" })}
-                    >
+                    <Button compact onClick={() => setEditing({ id: c.id, type: "card" })}>
                       Уточнить выпуск
-                    </button>
-                    <button
-                      className="button is-small"
+                    </Button>
+                    <Button
+                      compact
                       onClick={() => {
                         setEditing({ id: c.id, type: "group" });
                       }}
                     >
                       Изменить стопку
-                    </button>
+                    </Button>
                   </div>
                   {editing?.id === c.id &&
                     (editing.type === "card" ? (

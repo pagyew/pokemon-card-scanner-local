@@ -49,7 +49,7 @@
 }
 
 .binder-order {
-  width: min(100%, 24rem);
+  width: min(100%, 27rem);
 }
 
 .binder-order-help {
@@ -84,8 +84,51 @@
   background: var(--k-soft);
 }
 
-.binder-config-body > .binder-field {
-  width: min(100%, 32rem);
+.binder-format {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, 0.4fr);
+  gap: var(--k-space-6);
+  align-items: stretch;
+}
+
+.binder-format-summary {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  gap: var(--k-space-3);
+  align-items: center;
+  align-content: center;
+  color: var(--k-muted);
+  font-size: var(--k-small);
+  overflow-wrap: anywhere;
+}
+
+.binder-format-summary strong {
+  display: block;
+  color: var(--k-ink);
+  font-size: var(--k-h3);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.binder-format-summary small {
+  display: block;
+  font-size: inherit;
+}
+
+.binder-format-summary > p:only-child {
+  grid-column: 1 / -1;
+}
+
+.binder-format-sheet {
+  aspect-ratio: 5 / 7;
+  border: 1px solid var(--k-line);
+  border-radius: 0.2rem;
+  background:
+    linear-gradient(to right, transparent calc(100% - 1px), var(--k-line) calc(100% - 1px)) 0 0 /
+      calc(100% / var(--format-cols)) 100%,
+    linear-gradient(to bottom, transparent calc(100% - 1px), var(--k-line) calc(100% - 1px)) 0 0 /
+      100% calc(100% / var(--format-rows)),
+    var(--k-paper);
 }
 
 .binder-workspace .binder-field {
@@ -102,9 +145,27 @@
   font-weight: 600;
 }
 
-.binder-workspace .binder-editor :is(input, select) {
-  font-size: 1rem;
+.binder-workspace .binder-editor :is(input, select),
+.binder-workspace .album-toolbar select {
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  font-size: var(--k-control);
   background: var(--k-paper);
+}
+
+.binder-workspace .binder-album-name {
+  field-sizing: content;
+  min-block-size: 44px;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  resize: vertical;
+  font-size: var(--k-control);
+  background: var(--k-paper);
+}
+
+.binder-workspace .binder-album-name:focus-visible {
+  outline: 2px solid var(--k-focus);
+  outline-offset: 2px;
 }
 
 .binder-dimensions,
@@ -115,7 +176,7 @@
 }
 
 .binder-dimensions {
-  gap: var(--k-space-6);
+  gap: var(--k-space-4);
 }
 
 .binder-workspace .binder-dimensions legend {
@@ -139,14 +200,8 @@
   gap: var(--k-space-3);
 }
 
-.binder-config-footer p {
-  color: var(--k-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.binder-config-footer p strong {
-  margin-inline-start: var(--k-space-1);
-  color: var(--k-ink);
+.binder-config-footer {
+  justify-content: flex-end;
 }
 
 .binder-editor :is(.button, .select),
@@ -203,18 +258,8 @@
   color: var(--k-muted);
 }
 
-@container binder (max-width: 47rem) {
-  .binder-workspace .album-toolbar {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: end;
-  }
-
-  .binder-workspace .album-book-heading {
-    grid-column: 1 / -1;
-  }
-}
-
 @container binder (max-width: 37rem) {
+  .binder-format,
   .binder-dimensions {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--k-space-4);
@@ -255,12 +300,8 @@
 }
 
 @container binder (max-width: 22rem) {
-  .binder-workspace .album-toolbar {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .binder-editor-actions .button,
-  .binder-workspace .album-toolbar .button {
+  .binder-workspace .album-toolbar-heading > .button {
     width: 100%;
   }
 
@@ -288,12 +329,135 @@
   white-space: normal;
   overflow-wrap: anywhere;
 }
-.binder-workspace .album-book :is(.album-turnbar > *, .select, select) {
-  min-inline-size: 0;
-  max-inline-size: 100%;
+
+.binder-workspace .album-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--k-space-4);
 }
+
+.album-toolbar-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--k-space-3);
+}
+
 .binder-workspace .album-book-heading h2 {
   width: fit-content;
   max-width: 100%;
   overflow-wrap: anywhere;
+}
+
+.album-toolbar-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 0.85fr) minmax(8.5rem, 0.45fr);
+  align-items: start;
+  gap: var(--k-space-3) var(--k-space-4);
+  padding: var(--k-space-4);
+  border: 1px solid var(--k-line);
+  border-radius: var(--k-radius);
+  background: var(--k-paper);
+}
+
+.album-identity {
+  min-width: 0;
+  display: grid;
+  gap: var(--k-space-2);
+}
+
+.album-identity h3 {
+  font-size: var(--k-h3);
+  font-weight: 680;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.album-chooser {
+  display: grid;
+  min-width: 0;
+}
+
+.album-chooser summary {
+  display: flex;
+  gap: var(--k-space-2);
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  min-block-size: 44px;
+  padding-inline: var(--k-space-3);
+  border: 1px solid var(--k-control-line, var(--k-line));
+  border-radius: var(--k-radius);
+  cursor: pointer;
+}
+
+.album-chooser summary::-webkit-details-marker {
+  display: none;
+}
+
+.album-chooser summary svg {
+  flex: none;
+}
+
+.album-chooser[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.album-chooser ul {
+  padding: var(--k-space-2) 0 0;
+}
+
+.album-chooser ul .button {
+  justify-content: flex-start;
+  inline-size: 100%;
+  min-block-size: 44px;
+  text-align: start;
+}
+
+.album-chooser .button[aria-current] {
+  background: var(--k-soft);
+  font-weight: 700;
+}
+
+.album-page-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: end;
+  gap: var(--k-space-2);
+  min-width: 0;
+}
+
+.album-page-controls .icon-button {
+  inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0;
+}
+
+.album-view-field {
+  min-width: 0;
+  display: grid;
+  gap: var(--k-space-2);
+  font-size: var(--k-small);
+  font-weight: 600;
+}
+
+.binder-workspace .album-toolbar select {
+  color: var(--k-ink);
+}
+
+@container binder (max-width: 47rem) {
+  .album-toolbar-controls {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.65fr);
+  }
+
+  .album-identity {
+    grid-column: 1 / -1;
+  }
+}
+
+@container binder (max-width: 29rem) {
+  .album-toolbar-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

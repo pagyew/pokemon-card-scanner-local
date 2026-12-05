@@ -1,0 +1,665 @@
+[
+  {
+    "clip": "en-151",
+    "clock_ms_per_media_second": 1000.1923076923077,
+    "scans": 35,
+    "writes": [
+      {
+        "id": "en-151-write-01",
+        "source_s": 209.670224,
+        "outcome": "exact",
+        "sample": "en-151-01",
+        "printing": "english/scarlet-violet-151/056",
+        "painting": "mankey-vli5",
+        "printed_in_same_window": "english/scarlet-violet-151/056",
+        "art_in_same_window": "mankey-vli5",
+        "late_mutation": false,
+        "write_epoch": 3650,
+        "submitted_frame": "candidate/submitted/en-151/011.jpg",
+        "submitted_sha256": "64b5c985eef87400fcf06233e5c1744c27f5462b37be444c60c021bccef57413",
+        "candidate_printing": "english/scarlet-violet-151/056",
+        "candidates": [
+          "en-151-01"
+        ],
+        "events": [
+          {
+            "kind": "write",
+            "at": 3650,
+            "source_s": 209.670224,
+            "printing": "english/scarlet-violet-151/056",
+            "painting": "mankey-vli5"
+          }
+        ]
+      },
+      {
+        "id": "en-151-write-02",
+        "source_s": 213.79446299999998,
+        "outcome": "exact",
+        "sample": "en-151-02",
+        "printing": "english/scarlet-violet-151/052",
+        "painting": "meowth-pu83",
+        "printed_in_same_window": "english/scarlet-violet-151/052",
+        "art_in_same_window": "meowth-pu83",
+        "late_mutation": false,
+        "write_epoch": 7832,
+        "submitted_frame": "candidate/submitted/en-151/016.jpg",
+        "submitted_sha256": "014746e0f1ec2f207f5505202461ee23da8e833f8b46c4dae3b11207b050c3c6",
+        "candidate_printing": "english/scarlet-violet-151/052",
+        "candidates": [
+          "en-151-01",
+          "en-151-02",
+          "en-151-03"
+        ],
+        "events": [
+          {
+            "kind": "write",
+            "at": 7832,
+            "source_s": 213.79446299999998,
+            "printing": "english/scarlet-violet-151/052",
+            "painting": "meowth-pu83"
+          }
+        ]
+      },
+      {
+        "id": "en-151-write-03",
+        "source_s": 214.75775199999998,
+        "outcome": "exact",
+        "sample": "en-151-03",
+        "printing": "english/scarlet-violet-151/102",
+        "painting": "exeggcute-t022",
+        "printed_in_same_window": "english/scarlet-violet-151/102",
+        "art_in_same_window": "exeggcute-t022",
+        "late_mutation": false,
+        "write_epoch": 8751,
+        "submitted_frame": "candidate/submitted/en-151/017.jpg",
+        "submitted_sha256": "27782124f388c71b4adf26b8002dac0e770f2aa427045c088978e17ea8a1c43b",
+        "candidate_printing": "english/scarlet-violet-151/102",
+        "candidates": [
+          "en-151-03",
+          "en-151-04"
+        ],
+        "events": [
+          {
+            "kind": "write",
+            "at": 8751,
+            "source_s": 214.75775199999998,
+            "printing": "english/scarlet-violet-151/102",
+            "painting": "exeggcute-t022"
+          }
+        ]
+      },
+      {
+        "id": "en-151-write-04",
+        "source_s": 215.54451899999998,
+        "outcome": "exact",
+        "sample": "en-151-04",
+        "printing": "english/scarlet-violet-151/035",
+        "painting": "clefairy-rvwo",
+        "printed_in_same_window": "english/scarlet-violet-151/035",
+        "art_in_same_window": "clefairy-rvwo",
+        "late_mutation": false,
+        "write_epoch": 9630,
+        "submitted_frame": "candidate/submitted/en-151/018.jpg",
+        "submitted_sha256": "9301837cc445c6bde36e69557c1c7289dc9e4c0bb9f660fb3fef655d537eb10a",
+        "candidate_printing": "english/scarlet-violet-151/035",
+        "candidates": [
+          "en-151-03",
+          "en-151-04"
+        ],
+        "events": [
+          {
+            "kind": "write",
+            "at": 9630,
+            "source_s": 215.54451899999998,
+            "printing": "english/scarlet-violet-151/035",
+            "painting": "clefairy-rvwo"
+          }
+        ]
+      },
+      {
+        "id": "en-151-write-05",
+        "source_s": 216.53118099999998,
+        "outcome": "exact",
+        "sample": "en-151-05",
+        "printing": "english/scarlet-violet-151/099",
+        "painting": "kingler-tbw1",
+        "printed_in_same_window": "english/scarlet-violet-151/099",
+        "art_in_same_window": "kingler-tbw1",
+        "late_mutation": false,
+        "write_epoch": 10436,
+        "submitted_frame": "candidate/submitted/en-151/019.jpg",
+        "submitted_sha256": "341fd5f6fd0bd2c0cca61257197a16d8ee1bbbd43baf5c95fd5443f1afd0c23b",
+        "candidate_printing": "english/scarlet-violet-151/099",
+        "candidates": [
+          "en-151-04",
+          "en-151-05"
+        ],
+        "events": [
+          {
+            "kind": "write",
+            "at": 10436,
+            "source_s": 216.53118099999998,
+            "printing": "english/scarlet-violet-151/099",
+            "painting": "kingler-tbw1"
+          }
+        ]
+      },
+      {
+        "id": "en-151-write-06",
+        "source_s": 217.88092899999998,
+        "outcome": "exact",
+        "sample": "en-151-06",
+        "printing": "english/scarlet-violet-151/143",
+        "painting": "snorlax-8u96",
+        "printed_in_same_window": "english/scarlet-violet-151/143",
+        "art_in_same_window": "snorlax-8u96",
+        "late_mutation": false,
+        "write_epoch": 11986,
+        "submitted_frame": "candidate/submitted/en-151/021.jpg",
+        "submitted_sha256": "53b18261c5d822f023fb1cc258504aa191e6c2bba31083a66a32359a430ef166",
+        "candidate_printing": "english/scarlet-violet-151/143",
+        "candidates": [
+          "en-151-05",
+          "en-151-06"
+        ],
+        "events": [
+          {
+            "kind": "write",
+            "at": 11986,
+            "source_s": 217.88092899999998,
+            "printing": "english/scarlet-violet-151/143",
+            "painting": "snorlax-8u96"
+          }
+        ]
+      },
+      {
+        "id": "en-151-write-07",
+        "source_s": 218.849627,
+        "outcome": "exact",
+        "sample": "en-151-07",
+        "printing": "english/scarlet-violet-151/028",
+        "painting": "sandslash-iwsr",
+        "printed_in_same_window": "english/scarlet-violet-151/028",
+        "art_in_same_window": "sandslash-iwsr",
+        "late_mutation": false,
+        "write_epoch": 12810,
+        "submitted_frame": "candidate/submitted/en-151/022.jpg",
+        "submitted_sha256": "f3f48d727888f29609e1262d6510e1cec11490a20d1bcdd87fb0019843ae1061",
+        "candidate_printing": "english/scarlet-violet-151/028",
+        "candidates": [
+          "en-151-07",
+          "en-151-08"
+        ],
+        "events": [
+          {
+            "kind": "write",
+            "at": 12810,
+            "source_s": 218.849627,
+            "printing": "english/scarlet-violet-151/028",
+            "painting": "sandslash-iwsr"
+          }
+        ]
+      },
+      {
+        "id": "en-151-write-08",
+        "source_s": 219.624225,
+        "outcome": "art_only",
+        "sample": "en-151-08",
+        "printing": null,
+        "painting": "machop-xwjy",
+        "printed_in_same_window": null,
+        "art_in_same_window": "machop-xwjy",
+        "late_mutation": false,
+        "write_epoch": 13949,
+        "submitted_frame": "candidate/submitted/en-151/023.jpg",
+        "submitted_sha256": "1d95cc2f827e87198aef93d62de7d4123c71b68349054938f74d0ddadc54837e",
+        "candidate_printing": "english/scarlet-violet-151/066",
+        "candidates": [
+          "en-151-07",
+          "en-151-08"
+        ],
+        "events": [
+          {
+            "kind": "write",
+            "at": 13949,
+            "source_s": 219.624225,
+            "printing": null,
+            "painting": "machop-xwjy"
+          }
+        ]
+      },
+      {
+        "id": "en-151-write-09",
+        "source_s": 220.805806,
+        "outcome": "exact",
+        "sample": "en-151-09",
+        "printing": "english/scarlet-violet-151/084",
+        "painting": "doduo-8pvu",
+        "printed_in_same_window": "english/scarlet-violet-151/084",
+        "art_in_same_window": "doduo-8pvu",
+        "late_mutation": false,
+        "write_epoch": 14753,
+        "submitted_frame": "candidate/submitted/en-151/024.jpg",
+        "submitted_sha256": "7d4d73959d066d20c172f6d4e3bddb4c5610cdb8feb1505019e0f29f9a130d8a",
+        "candidate_printing": "english/scarlet-violet-151/084",
+        "candidates": [
+          "en-151-09"
+        ],
+        "events": [
+          {
+            "kind": "write",
+            "at": 14753,
+            "source_s": 220.805806,
+            "printing": "english/scarlet-violet-151/084",
+            "painting": "doduo-8pvu"
+          }
+        ]
+      },
+      {
+        "id": "en-151-write-10",
+        "source_s": 221.59041599999998,
+        "outcome": "exact",
+        "sample": "en-151-10",
+        "printing": "english/scarlet-violet-151/184",
+        "painting": "blastoise-ex-2n6i",
+        "printed_in_same_window": "english/scarlet-violet-151/184",
+        "art_in_same_window": "blastoise-ex-2n6i",
+        "late_mutation": false,
+        "write_epoch": 15585,
+        "submitted_frame": "candidate/submitted/en-151/025.jpg",
+        "submitted_sha256": "3a8754d8b4d4284bc0aa7206f205b3ebac7b20e7a2ae37560ef76af3a5cc8e68",
+        "candidate_printing": "english/scarlet-violet-151/184",
+        "candidates": [
+          "en-151-09",
+          "en-151-10"
+        ],
+        "events": [
+          {
+            "kind": "write",
+            "at": 15585,
+            "source_s": 221.59041599999998,
+            "printing": "english/scarlet-violet-151/184",
+            "painting": "blastoise-ex-2n6i"
+          }
+        ]
+      }
+    ],
+    "requests_inside_windows": 18,
+    "requests_outside_windows": 17
+  },
+  {
+    "clip": "ja-two-packs",
+    "clock_ms_per_media_second": 1000.5660377358491,
+    "scans": 35,
+    "writes": [
+      {
+        "id": "ja-two-packs-write-01",
+        "source_s": 11.749894000000001,
+        "outcome": "transition",
+        "sample": null,
+        "printing": "japanese/battle-partners/093",
+        "painting": "lillie-s-pearl-b7os",
+        "printed_in_same_window": "japanese/battle-partners/093",
+        "art_in_same_window": "lillie-s-pearl-b7os",
+        "late_mutation": false,
+        "write_epoch": 6356,
+        "submitted_frame": "candidate/submitted/ja-two-packs/016.jpg",
+        "submitted_sha256": "267b0880b260ba9f12a052b3f58f94b2b604263bc4832ad1bb0d73ade5a1950f",
+        "candidate_printing": "japanese/battle-partners/093",
+        "candidates": [
+          "ja-two-packs-03",
+          "ja-two-packs-04"
+        ],
+        "events": [
+          {
+            "kind": "write",
+            "at": 6356,
+            "source_s": 11.749894000000001,
+            "printing": "japanese/battle-partners/093",
+            "painting": "lillie-s-pearl-b7os"
+          }
+        ]
+      },
+      {
+        "id": "ja-two-packs-write-02",
+        "source_s": 15.80227,
+        "outcome": "art_only",
+        "sample": "ja-two-packs-06",
+        "printing": null,
+        "painting": "tangela-3sn1",
+        "printed_in_same_window": null,
+        "art_in_same_window": "tangela-3sn1",
+        "late_mutation": false,
+        "write_epoch": 9344,
+        "submitted_frame": "candidate/submitted/ja-two-packs/019.jpg",
+        "submitted_sha256": "ad20588987730beb349bf1a8dc9f196f6b1e62823d5ab09478c39a08e82b7a07",
+        "candidate_printing": "japanese/mega-symphonia/001",
+        "candidates": [
+          "ja-two-packs-06"
+        ],
+        "events": [
+          {
+            "kind": "write",
+            "at": 9344,
+            "source_s": 15.80227,
+            "printing": null,
+            "painting": "tangela-3sn1"
+          }
+        ]
+      },
+      {
+        "id": "ja-two-packs-write-03",
+        "source_s": 17.372788,
+        "outcome": "exact",
+        "sample": "ja-two-packs-08",
+        "printing": "japanese/mega-symphonia/053",
+        "painting": "buneary-25oo",
+        "printed_in_same_window": "japanese/mega-symphonia/053",
+        "art_in_same_window": "buneary-25oo",
+        "late_mutation": false,
+        "write_epoch": 10865,
+        "submitted_frame": "candidate/submitted/ja-two-packs/021.jpg",
+        "submitted_sha256": "21f0dd5e4873de3986f6b1be51bea4f25092cf735a6161bcdc792d6bb76393fb",
+        "candidate_printing": "japanese/mega-symphonia/053",
+        "candidates": [
+          "ja-two-packs-07",
+          "ja-two-packs-08"
+        ],
+        "events": [
+          {
+            "kind": "write",
+            "at": 10865,
+            "source_s": 17.372788,
+            "printing": "japanese/mega-symphonia/053",
+            "painting": "buneary-25oo"
+          }
+        ]
+      },
+      {
+        "id": "ja-two-packs-write-04",
+        "source_s": 18.343555000000002,
+        "outcome": "exact",
+        "sample": "ja-two-packs-09",
+        "printing": "japanese/mega-symphonia/016",
+        "painting": "kyogre-z5vo",
+        "printed_in_same_window": "japanese/mega-symphonia/016",
+        "art_in_same_window": "kyogre-z5vo",
+        "late_mutation": false,
+        "write_epoch": 11963,
+        "submitted_frame": "candidate/submitted/ja-two-packs/022.jpg",
+        "submitted_sha256": "16330be0fcf68d5cc8eebcd09b91b718a13818e06a9258ce57f2e8802f42b705",
+        "candidate_printing": "japanese/mega-symphonia/016",
+        "candidates": [
+          "ja-two-packs-08",
+          "ja-two-packs-09"
+        ],
+        "events": [
+          {
+            "kind": "write",
+            "at": 11963,
+            "source_s": 18.343555000000002,
+            "printing": "japanese/mega-symphonia/016",
+            "painting": "kyogre-z5vo"
+          }
+        ]
+      },
+      {
+        "id": "ja-two-packs-write-05",
+        "source_s": 19.534694000000002,
+        "outcome": "exact",
+        "sample": "ja-two-packs-10",
+        "printing": "japanese/mega-symphonia/013",
+        "painting": "centiskorch-5mbi",
+        "printed_in_same_window": "japanese/mega-symphonia/013",
+        "art_in_same_window": "centiskorch-5mbi",
+        "late_mutation": false,
+        "write_epoch": 12795,
+        "submitted_frame": "candidate/submitted/ja-two-packs/023.jpg",
+        "submitted_sha256": "070c0f5662b3f780eac0858bac574a1c9a2c9ca3217bedcc1dffb84af3da0db6",
+        "candidate_printing": "japanese/mega-symphonia/013",
+        "candidates": [
+          "ja-two-packs-09",
+          "ja-two-packs-10"
+        ],
+        "events": [
+          {
+            "kind": "write",
+            "at": 12795,
+            "source_s": 19.534694000000002,
+            "printing": "japanese/mega-symphonia/013",
+            "painting": "centiskorch-5mbi"
+          }
+        ]
+      }
+    ],
+    "requests_inside_windows": 6,
+    "requests_outside_windows": 29
+  },
+  {
+    "clip": "zh-terastal",
+    "clock_ms_per_media_second": 999.912,
+    "scans": 55,
+    "writes": [
+      {
+        "id": "zh-terastal-write-01",
+        "source_s": 235.952506,
+        "outcome": "exact",
+        "sample": "zh-terastal-01",
+        "printing": "zh-hans/terastal-gathering/067",
+        "painting": "espeon-s8fc",
+        "printed_in_same_window": "zh-hans/terastal-gathering/067",
+        "art_in_same_window": "espeon-s8fc",
+        "late_mutation": false,
+        "write_epoch": 3349,
+        "submitted_frame": "candidate/submitted/zh-terastal/011.jpg",
+        "submitted_sha256": "ee3ec2e2deb4405ec8e06fdba6081e15f9e096b5e76f0e4c11ac8b5de59cb232",
+        "candidate_printing": "zh-hans/terastal-gathering/067",
+        "candidates": [
+          "zh-terastal-01"
+        ],
+        "events": [
+          {
+            "kind": "write",
+            "at": 3349,
+            "source_s": 235.952506,
+            "printing": "zh-hans/terastal-gathering/067",
+            "painting": "espeon-s8fc"
+          }
+        ]
+      },
+      {
+        "id": "zh-terastal-write-02",
+        "source_s": 242.06289900000002,
+        "outcome": "exact",
+        "sample": "zh-terastal-02",
+        "printing": "zh-hans/terastal-gathering/092",
+        "painting": "hippopotas-mj28",
+        "printed_in_same_window": "zh-hans/terastal-gathering/092",
+        "art_in_same_window": "hippopotas-mj28",
+        "late_mutation": false,
+        "write_epoch": 9564,
+        "submitted_frame": "candidate/submitted/zh-terastal/017.jpg",
+        "submitted_sha256": "bac50e8690239b70eac33a351eec9835112ada493ed9628de7284578e772d7a4",
+        "candidate_printing": "zh-hans/terastal-gathering/092",
+        "candidates": [
+          "zh-terastal-02"
+        ],
+        "events": [
+          {
+            "kind": "write",
+            "at": 9564,
+            "source_s": 242.06289900000002,
+            "printing": "zh-hans/terastal-gathering/092",
+            "painting": "hippopotas-mj28"
+          }
+        ]
+      },
+      {
+        "id": "zh-terastal-write-03",
+        "source_s": 247.05853100000002,
+        "outcome": "exact",
+        "sample": "zh-terastal-03",
+        "printing": "zh-hans/terastal-gathering/128",
+        "painting": "varoom-8z37",
+        "printed_in_same_window": "zh-hans/terastal-gathering/128",
+        "art_in_same_window": "varoom-8z37",
+        "late_mutation": false,
+        "write_epoch": 14472,
+        "submitted_frame": "candidate/submitted/zh-terastal/021.jpg",
+        "submitted_sha256": "6837056e849d1fb18086c7f3d55e43d94a98060b4f1ecf0f8067dc79b4425328",
+        "candidate_printing": "zh-hans/terastal-gathering/128",
+        "candidates": [
+          "zh-terastal-03"
+        ],
+        "events": [
+          {
+            "kind": "write",
+            "at": 14472,
+            "source_s": 247.05853100000002,
+            "printing": "zh-hans/terastal-gathering/128",
+            "painting": "varoom-8z37"
+          }
+        ]
+      },
+      {
+        "id": "zh-terastal-write-04",
+        "source_s": 249.682355,
+        "outcome": "exact",
+        "sample": "zh-terastal-04",
+        "printing": "zh-hans/terastal-gathering/080",
+        "painting": "gimmighoul-midq",
+        "printed_in_same_window": "zh-hans/terastal-gathering/080",
+        "art_in_same_window": "gimmighoul-midq",
+        "late_mutation": false,
+        "write_epoch": 17246,
+        "submitted_frame": "candidate/submitted/zh-terastal/024.jpg",
+        "submitted_sha256": "fffd72cef62780fce8e5e2813b52da0cabafb2fc67aaf074932ef94dafe4cc48",
+        "candidate_printing": "zh-hans/terastal-gathering/080",
+        "candidates": [
+          "zh-terastal-03",
+          "zh-terastal-04"
+        ],
+        "events": [
+          {
+            "kind": "write",
+            "at": 17246,
+            "source_s": 249.682355,
+            "printing": "zh-hans/terastal-gathering/080",
+            "painting": "gimmighoul-midq"
+          }
+        ]
+      },
+      {
+        "id": "zh-terastal-write-05",
+        "source_s": 252.650371,
+        "outcome": "exact",
+        "sample": "zh-terastal-05",
+        "printing": "zh-hans/terastal-gathering/061",
+        "painting": "iron-thorns-kf7x",
+        "printed_in_same_window": "zh-hans/terastal-gathering/061",
+        "art_in_same_window": "iron-thorns-kf7x",
+        "late_mutation": false,
+        "write_epoch": 20371,
+        "submitted_frame": "candidate/submitted/zh-terastal/027.jpg",
+        "submitted_sha256": "c1b0992d7db9d50c3a5a0103d153ff1dd59a28b1afd6bf0133d59c225ca08318",
+        "candidate_printing": "zh-hans/terastal-gathering/061",
+        "candidates": [
+          "zh-terastal-04",
+          "zh-terastal-05"
+        ],
+        "events": [
+          {
+            "kind": "write",
+            "at": 20371,
+            "source_s": 252.650371,
+            "printing": "zh-hans/terastal-gathering/061",
+            "painting": "iron-thorns-kf7x"
+          }
+        ]
+      },
+      {
+        "id": "zh-terastal-write-06",
+        "source_s": 259.603142,
+        "outcome": "exact",
+        "sample": "zh-terastal-06",
+        "printing": "zh-hans/terastal-gathering/101",
+        "painting": "okidogi-fhxn",
+        "printed_in_same_window": "zh-hans/terastal-gathering/101",
+        "art_in_same_window": "okidogi-fhxn",
+        "late_mutation": false,
+        "write_epoch": 27329,
+        "submitted_frame": "candidate/submitted/zh-terastal/033.jpg",
+        "submitted_sha256": "4d6d6b08efb55c665860d7de25514f44793e5673c05d062620868752a6447ff7",
+        "candidate_printing": "zh-hans/terastal-gathering/101",
+        "candidates": [
+          "zh-terastal-06"
+        ],
+        "events": [
+          {
+            "kind": "write",
+            "at": 27329,
+            "source_s": 259.603142,
+            "printing": "zh-hans/terastal-gathering/101",
+            "painting": "okidogi-fhxn"
+          }
+        ]
+      },
+      {
+        "id": "zh-terastal-write-07",
+        "source_s": 264.359613,
+        "outcome": "exact",
+        "sample": "zh-terastal-07",
+        "printing": "zh-hans/terastal-gathering/134",
+        "painting": "dragapult-ex-5cjo",
+        "printed_in_same_window": "zh-hans/terastal-gathering/134",
+        "art_in_same_window": "dragapult-ex-5cjo",
+        "late_mutation": false,
+        "write_epoch": 32073,
+        "submitted_frame": "candidate/submitted/zh-terastal/037.jpg",
+        "submitted_sha256": "5fca5fa614d09d342e19343b40db77807c1232c3c520e28b72f6d455c81a8a57",
+        "candidate_printing": "zh-hans/terastal-gathering/134",
+        "candidates": [
+          "zh-terastal-07"
+        ],
+        "events": [
+          {
+            "kind": "write",
+            "at": 32073,
+            "source_s": 264.359613,
+            "printing": "zh-hans/terastal-gathering/134",
+            "painting": "dragapult-ex-5cjo"
+          }
+        ]
+      },
+      {
+        "id": "zh-terastal-write-08",
+        "source_s": 270.984342,
+        "outcome": "exact",
+        "sample": "zh-terastal-08",
+        "printing": "zh-hans/terastal-gathering/240",
+        "painting": "roaring-moon-ex-e0e5",
+        "printed_in_same_window": "zh-hans/terastal-gathering/240",
+        "art_in_same_window": "roaring-moon-ex-e0e5",
+        "late_mutation": false,
+        "write_epoch": 38668,
+        "submitted_frame": "candidate/submitted/zh-terastal/043.jpg",
+        "submitted_sha256": "f5b2c9208ec5d56f190c43be541075c06f54a7d7c9e21e61815cf3e75ed462f8",
+        "candidate_printing": "zh-hans/terastal-gathering/240",
+        "candidates": [
+          "zh-terastal-08"
+        ],
+        "events": [
+          {
+            "kind": "write",
+            "at": 38668,
+            "source_s": 270.984342,
+            "printing": "zh-hans/terastal-gathering/240",
+            "painting": "roaring-moon-ex-e0e5"
+          }
+        ]
+      }
+    ],
+    "requests_inside_windows": 38,
+    "requests_outside_windows": 17
+  }
+]

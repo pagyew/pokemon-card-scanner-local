@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ImageOff, ZoomIn } from "lucide-react";
+import { ChevronLeft, ChevronRight, ImageOff, ZoomIn } from "lucide-react";
 import { api, langName } from "@/lib/client.mjs";
 import { Button, Dialog, IconButton, ArtImage } from "@/components/ui";
 import "./card-picker.css";
@@ -60,9 +60,9 @@ export function CardDescription({ card, detail }) {
       >
         {card.name || "Карта без названия"}
       </strong>
-      <small>
+      <small className="card-picker-meta">
+        {card.number && <bdi className="card-picker-number">{card.number}</bdi>}
         <span>{langName(card.language)}</span>
-        {card.number && <span className="card-picker-number">{card.number}</span>}
       </small>
       {(card.set_name || card.set_code) && <small>{card.set_name || card.set_code}</small>}
       {detail && <small className="card-picker-detail">{detail}</small>}
@@ -210,6 +210,9 @@ export function CardPicker({
   const fallback = !page && !term ? leads : empty;
   const cards = (choices || current?.cards || fallback).filter(eligible);
   const results = [...new Map(cards.map((card) => [card.printing_id, card])).values()];
+  const previewIndex = preview
+    ? results.findIndex((card) => card.printing_id === preview.printing_id)
+    : -1;
   const status = !canSearch
     ? search
       ? "Введи название или номер карты"
@@ -298,21 +301,49 @@ export function CardPicker({
       {preview && (
         <Dialog
           title={preview.name}
+          focusScope="enlargement"
           onClose={() => setPreview(null)}
           description={[langName(preview.language), preview.set_name, preview.number]
             .filter(Boolean)
             .join(" · ")}
           footer={
-            <Button
-              variant="primary"
-              disabled={disabled}
-              onClick={() => {
-                setPreview(null);
-                onPick(preview);
-              }}
-            >
-              Выбрать карту
-            </Button>
+            <div className="card-preview-actions">
+              {previewIndex !== -1 && results.length > 1 && (
+                <div
+                  className="card-preview-navigation"
+                  role="group"
+                  aria-label="Просмотр выпусков"
+                >
+                  <IconButton
+                    label="Предыдущий выпуск"
+                    disabled={previewIndex === 0}
+                    onClick={() => setPreview(results[previewIndex - 1])}
+                  >
+                    <ChevronLeft size={20} aria-hidden />
+                  </IconButton>
+                  <span aria-live="polite">
+                    {previewIndex + 1} из {results.length}
+                  </span>
+                  <IconButton
+                    label="Следующий выпуск"
+                    disabled={previewIndex === results.length - 1}
+                    onClick={() => setPreview(results[previewIndex + 1])}
+                  >
+                    <ChevronRight size={20} aria-hidden />
+                  </IconButton>
+                </div>
+              )}
+              <Button
+                variant="primary"
+                disabled={disabled}
+                onClick={() => {
+                  setPreview(null);
+                  onPick(preview);
+                }}
+              >
+                Выбрать карту
+              </Button>
+            </div>
           }
         >
           <div className="card-enlargement">

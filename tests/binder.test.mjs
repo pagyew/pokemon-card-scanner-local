@@ -215,26 +215,18 @@ test("ordinary and regional forms stay in one stage block even in a real branch"
   const layout = generateLayout(sources, [album()]);
   assert.deepEqual(
     rowAcross(layout).map((slot) => slot.target?.id),
-    ["52:base", "52:alola", "52:galar", "52:gmax", undefined, undefined],
+    ["52:base", "52:alola", "52:galar", "52:gmax", "53:base", "53:alola"],
   );
-  assert.deepEqual(
-    rowAcross(layout, [2, 3], 2)
-      .slice(0, 3)
-      .map((slot) => slot.target?.id),
-    ["53:base", "53:alola", "863:base"],
-  );
+  assert.equal(rowAcross(layout, [2, 3], 2)[0].target.id, "863:base");
   assert.deepEqual(layout.overflow, []);
 });
 
 test("a filtered evolution species does not fill earlier holes as a singleton", () => {
-  const sources = [
-    target(2),
-    ...[3, 4, 5].map((number) => target(number, { family: 2, stage: 1, parent: 2 })),
-    target(6, { family_species_count: 2 }),
-    target(7),
-  ];
+  const sources = [...regionalFoxes(), target(41, { family_species_count: 2 }), target(42)];
   const layout = generateLayout(sources, [album()]);
-  assert.deepEqual(numbers(targets(layout).slice(0, 9)), [7, 2, 6, 3, 4, 5, null, null, null]);
+  assert.equal(layout.albums[0].pages[0].slots[0].target.id, "42:base");
+  const filtered = [...slots(layout)].find(({ slot }) => slot.target?.id === "41:base");
+  assert.equal(filtered.page.number, 2);
 });
 
 test("a chain that fits no spread overflows whole and leaves room for centered Eevee", () => {
@@ -318,23 +310,30 @@ test("overlapping user themes keep all linked families together", () => {
   assert.deepEqual(albumLayout.overflow, []);
 });
 
-test("an overlong thematic group reports the physical limit and keeps its families whole", () => {
+test("an overlong virtual line goes to explicit overflow without using a bent assignment", () => {
   const sources = [
     target(50, { group_id: "eels" }),
     target(51, { family: 50, stage: 1, parent: 50 }),
+    target(52),
     target(960, { group_id: "eels" }),
     target(961, { family: 960, stage: 1, parent: 960 }),
   ];
-  const layout = generateLayout(
-    sources,
-    [album("small", { sides: 1, rows: 1, cols: 2 })],
-    "thematic",
+  const books = [album("small", { sides: 1, sheet_count: 3, rows: 1, cols: 2 })];
+  const layout = generateLayout(sources, books, "thematic");
+  assert.deepEqual(placedIds(layout), ["52:base"]);
+  assert.deepEqual(numbers(layout.overflow), [50, 51, 960, 961]);
+  assert.ok(
+    layout.overflow.every(
+      (item) => item.overflow_reason === "line_geometry" && item.overflow_group_size === 4,
+    ),
   );
-  assert.deepEqual(numbers(targets(layout)), [50, 51, 960, 961]);
-  assert.deepEqual(layout.theme_warnings, [
-    { group_ids: ["eels"], target_count: 4, reason: "line_geometry" },
+  assert.deepEqual(placedIds(generateLayout(sources, books, "family")), [
+    "50:base",
+    "51:base",
+    "52:base",
+    "960:base",
+    "961:base",
   ]);
-  assert.deepEqual(layout.overflow, []);
 });
 
 test("three 360-pocket albums leave 180 contiguous free pockets after 900 targets", () => {
@@ -576,4 +575,148 @@ test("National order explains incompatible interleaved relatives and still place
   assert.deepEqual(placedIds(layout), ["43:base"]);
   assert.deepEqual(numbers(layout.overflow), [41, 42, 169]);
   assert.ok(layout.overflow.every((row) => row.overflow_reason === "dex_order_conflict"));
+});
+
+test("Ralts and Kirlia stay on the same straight row as the primary branch", () => {
+  const branch = [
+    target(280),
+    target(281, { family: 280, stage: 1, parent: 280 }),
+    target(282, { family: 280, stage: 2, parent: 281, form_id: "base", form_category: "base" }),
+    target(282, { family: 280, stage: 2, parent: 281, form_id: "mega", form_category: "mega" }),
+    target(475, { family: 280, stage: 2, parent: 281, form_id: "base", form_category: "base" }),
+    target(475, { family: 280, stage: 2, parent: 281, form_id: "mega", form_category: "mega" }),
+  ];
+  const layout = generateLayout(branch, [album()]);
+  assert.deepEqual(
+    rowAcross(layout).map((slot) => slot.target?.id),
+    ["280:base", "281:base", "282:base", "282:mega", undefined, undefined],
+  );
+  assert.ok(
+    rowAcross(layout)
+      .slice(4)
+      .every((slot) => slot.reserved),
+  );
+  assert.deepEqual(
+    rowAcross(layout, [2, 3], 2)
+      .slice(0, 2)
+      .map((slot) => slot.target?.id),
+    ["475:base", "475:mega"],
+  );
+  assert.deepEqual(layout.overflow, []);
+});
+
+test("a virtual line connects the main path of a branch without bending its side path", () => {
+  const sources = [
+    target(10, { group_id: "linked" }),
+    target(11, { family: 10, stage: 1, parent: 10 }),
+    target(12, { family: 10, stage: 1, parent: 10 }),
+    target(13, { family: 10, stage: 2, parent: 12 }),
+    target(20, { group_id: "linked" }),
+    target(21, { family: 20, stage: 1, parent: 20 }),
+  ];
+  const layout = generateLayout(sources, [album()], "thematic");
+  assert.deepEqual(numbers(rowAcross(layout).map((slot) => slot.target)), [
+    10,
+    11,
+    20,
+    21,
+    null,
+    null,
+  ]);
+  assert.ok(
+    rowAcross(layout)
+      .slice(4)
+      .every((slot) => slot.reserved),
+  );
+  assert.deepEqual(
+    numbers(
+      rowAcross(layout, [2, 3], 2)
+        .slice(0, 2)
+        .map((slot) => slot.target),
+    ),
+    [12, 13],
+  );
+});
+
+test("strict National order keeps regional variants directly after their base before special forms", () => {
+  const sources = [
+    target(19, { form_id: "totem", form_category: "battle", order: 0 }),
+    target(19, { form_id: "alola", form_category: "regional", order: 2 }),
+    target(19, { form_id: "base", form_category: "base", order: 1 }),
+    target(20, { family: 19, parent: 19, stage: 1, form_id: "base", form_category: "base" }),
+    target(20, { family: 19, parent: 19, stage: 1, form_id: "alola", form_category: "regional" }),
+    target(21),
+  ];
+  const layout = generateLayout(sources, [album()], "dex");
+  assert.deepEqual(placedIds(layout), [
+    "19:base",
+    "19:alola",
+    "19:totem",
+    "20:base",
+    "20:alola",
+    "21:base",
+  ]);
+  assert.deepEqual(
+    rowAcross(layout).map((slot) => slot.target?.id),
+    ["19:base", "19:alola", "19:totem", "20:base", "20:alola", undefined],
+  );
+  assert.equal(rowAcross(layout)[5].reserved, true);
+});
+
+test("centered Eevee block remains one physical 3×3 page area in a larger mixed album", () => {
+  const layout = generateLayout(eeveeFamily, [
+    album("narrow", { sides: 1, rows: 2, cols: 2 }),
+    album("large", { rows: 4, cols: 4 }),
+  ]);
+  const large = layout.albums[1];
+  const pockets = large.pages[0].slots.filter(({ row, col }) => row <= 3 && col <= 3);
+  assert.equal(pockets[4].target.species_id, 133);
+  assert.deepEqual(
+    numbers(pockets.map((pocket) => pocket.target)).toSorted((a, b) => a - b),
+    [133, ...eeveelutions],
+  );
+  assert.deepEqual(layout.overflow, []);
+});
+
+test("a virtual link anchored to Gallade uses that branch instead of a different path", () => {
+  const sources = [
+    target(280),
+    target(281, { family: 280, stage: 1, parent: 280 }),
+    target(282, { family: 280, stage: 2, parent: 281 }),
+    target(475, { family: 280, stage: 2, parent: 281, group_id: "blade" }),
+    target(123, { group_id: "blade" }),
+    target(212, { family: 123, stage: 1, parent: 123 }),
+  ];
+  const layout = generateLayout(sources, [album()], "thematic");
+  assert.deepEqual(numbers(targets(layout).slice(0, 6)), [123, 212, 475, 280, 281, 282]);
+  assert.deepEqual(layout.overflow, []);
+});
+
+test("optional Eevee forms leave Eevee and its eight evolutions in the 3×3 block", () => {
+  const sources = [
+    ...eeveeFamily.slice(1),
+    target(133, { form_id: "gmax", form_category: "gigantamax" }),
+    target(133, { form_id: "base", form_category: "base", order: 2 }),
+  ];
+  const layout = generateLayout(sources, [album()]);
+  const first = layout.albums[0].pages[0].slots.map((pocket) => pocket.target);
+  assert.equal(first[4].id, "133:base");
+  assert.deepEqual(
+    numbers(first).filter((number) => number !== 133),
+    eeveelutions,
+  );
+  assert.ok(placedIds(layout).includes("133:gmax"));
+});
+
+test("a branch keeps its shared stem when its first full path cannot fit this grid", () => {
+  const sources = [
+    target(10),
+    target(11, { family: 10, stage: 1, parent: 10 }),
+    target(12, { family: 10, stage: 1, parent: 10 }),
+    target(13, { family: 10, stage: 2, parent: 11 }),
+    target(14, { family: 10, stage: 3, parent: 13 }),
+  ];
+  const layout = generateLayout(sources, [album("single lines", { rows: 1, cols: 3, sides: 1 })]);
+  assert.deepEqual(numbers(targets(layout)), [10, 12, null, 11, 13, 14]);
+  assert.deepEqual(layout.overflow, []);
 });

@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@/components/ui";
 
 import { Camera, Download, ScanLine } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -233,25 +234,22 @@ export default function Measure() {
             </div>
           </div>
           <div className="buttons">
-            <button
-              type="button"
-              className="button is-primary"
+            <Button
+              variant="primary"
               onClick={capture}
               disabled={!live || measuring || Boolean(pending)}
             >
               <ScanLine size={18} aria-hidden />
               Снять один кадр
-            </button>
-            <button
-              type="button"
-              className="button"
+            </Button>
+            <Button
               onClick={() =>
                 cameraState.phase === "idle" ? camera.current?.open() : camera.current?.stop()
               }
             >
               <Camera size={18} aria-hidden />
               {cameraState.phase === "idle" ? "Включить камеру" : "Остановить"}
-            </button>
+            </Button>
           </div>
           <section className="panel scanner-panel">
             {cameraState.devices.length > 0 && (
@@ -338,9 +336,9 @@ export default function Measure() {
               </p>
               <div className="buttons">
                 {card?.printing_id && (
-                  <button
-                    className="button is-primary"
-                    type="button"
+                  <Button
+                    variant="primary"
+
                     onClick={() => {
                       if (language && language !== card.language)
                         setMessage("Язык отличается. Выбери фактическую карту через поиск.");
@@ -348,33 +346,23 @@ export default function Measure() {
                     }}
                   >
                     Выпуск верен
-                  </button>
+                  </Button>
                 )}
                 {card?.painting_id && (
-                  <button
-                    className="button"
-                    type="button"
-                    onClick={() => record({ painting_id: card.painting_id }, language)}
-                  >
+                  <Button onClick={() => record({ painting_id: card.painting_id }, language)}>
                     Подтвердить только арт
-                  </button>
+                  </Button>
                 )}
-                <button type="button" className="button" onClick={() => setManual(true)}>
-                  Указать верную карту
-                </button>
-                <button type="button" className="button" onClick={() => record(null)}>
-                  Нет поддерживаемой карты
-                </button>
-                <button
-                  type="button"
-                  className="button"
+                <Button onClick={() => setManual(true)}>Указать верную карту</Button>
+                <Button onClick={() => record(null)}>Нет поддерживаемой карты</Button>
+                <Button
                   onClick={() => {
                     setPending(null);
                     setMessage("Этот кадр пропущен.");
                   }}
                 >
                   Пропустить замер
-                </button>
+                </Button>
               </div>
             </section>
           )}
@@ -390,18 +378,11 @@ export default function Measure() {
             ))}
           </dl>
           <div className="buttons">
-            <button
-              type="button"
-              className="button is-primary"
-              disabled={!rows.length}
-              onClick={() => downloadRows(rows)}
-            >
+            <Button variant="primary" disabled={!rows.length} onClick={() => downloadRows(rows)}>
               <Download size={18} aria-hidden />
               Скачать JSONL
-            </button>
-            <button
-              type="button"
-              className="button"
+            </Button>
+            <Button
               disabled={!rows.length}
               onClick={() => {
                 sessionRows.pop();
@@ -410,7 +391,7 @@ export default function Measure() {
               }}
             >
               Отменить последний
-            </button>
+            </Button>
           </div>
           <p className="scanner-small">
             В файле только разметка и задержки. Скачай его перед перезагрузкой страницы.

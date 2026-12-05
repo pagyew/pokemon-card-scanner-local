@@ -205,7 +205,10 @@ async function checkWorkspaceExamples(page) {
     await page.keyboard.press("Escape");
     await editions.waitFor({ state: "hidden" });
     assert.equal(await editionAction.evaluate((button) => button === document.activeElement), true);
-    assert.equal(await page.getByRole("button", { name: /^Ещё одна/ }).count(), 1);
+    assert.equal(
+      await page.getByRole("button", { name: "Добавить один экземпляр", exact: true }).count(),
+      1,
+    );
     assert.equal(await page.locator("video").count(), 0);
     assert.deepEqual(writes, [], "The design guide must not write to the collection");
   } finally {

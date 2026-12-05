@@ -5,6 +5,8 @@ import { Camera, Download, ScanLine } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { api } from "@/lib/client.mjs";
 import { confirmablePrinting, measurementStatus } from "@/lib/measure-metrics.mjs";
+import Link from "next/link";
+import { startJournal } from "./scan-journal.mjs";
 import { createCamera } from "./camera.mjs";
 import { CardDescription, CardThumb, SearchDialog, languages } from "../CardPicker.jsx";
 import { MeasureResults } from "./MeasureResults.jsx";
@@ -73,6 +75,9 @@ export default function Measure() {
   const request = useRef(null);
   const camera = useRef(null);
   const frames = useRef(0);
+  const journal = useRef(null);
+  const [journalError, setJournalError] = useState(false);
+  const [completedSession, setCompletedSession] = useState(null);
   const [cameraState, setCameraState] = useState({ phase: "idle", devices: [], device: "" });
   const [message, setMessage] = useState("Поднеси карту к камере, затем сними один кадр.");
   const [language, setLanguage] = useState("");
@@ -86,15 +91,29 @@ export default function Measure() {
 
   useEffect(() => {
     const current = createCamera(video.current, setCameraState, {
-      onOpen: () => setMessage("Помести одну карту в рамку и сними кадр."),
+      onOpen: () => {
+        journal.current ??= startJournal(api, "single", () => setJournalError(true));
+        setMessage("Готов к съёмке.");
+      },
       onStop: (text) => {
         request.current?.abort();
+        const finished = journal.current?.end();
+        if (finished)
+          void finished.then((result) => {
+            if (result?.session) setCompletedSession(result.session.id);
+          });
+        journal.current = null;
         setMessage(text || "Камера остановлена.");
       },
     });
     camera.current = current;
+    const pageExit = () => current.stop();
+    window.addEventListener("pagehide", pageExit);
     return () => {
+      window.removeEventListener("pagehide", pageExit);
       request.current?.abort();
+      void journal.current?.end();
+      journal.current = null;
       current.dispose();
       if (camera.current === current) camera.current = null;
     };
@@ -107,16 +126,20 @@ export default function Measure() {
     setMeasuring(true);
     const started = performance.now();
     let captured = false;
+    const owner = journal.current;
     try {
       const photo = await photograph(video.current);
       if (controller.signal.aborted) return;
       captured = true;
-      const result = await api("/api/scan", photo, { signal: controller.signal });
+      const url = owner ? await owner.path("/api/scan") : "/api/scan";
+      const result = await api(url, photo, { signal: controller.signal });
       if (controller.signal.aborted) return;
       const card = result.candidates?.[0];
       const observedIdentity = identity(card);
       setPending({
         card,
+        journal: owner,
+        event: result.scan_event_id,
         observed: {
           status: measurementStatus({ status: result.status, ...observedIdentity }),
           ...observedIdentity,
@@ -131,7 +154,11 @@ export default function Measure() {
       if (controller.signal.aborted) return;
       setMessage(error.message);
       if (captured) {
-        setPending({ observed: { status: "error", latency_ms: performance.now() - started } });
+        setPending({
+          journal: owner,
+          event: error.scan_event_id,
+          observed: { status: "error", latency_ms: performance.now() - started },
+        });
         setWarm(false);
       }
     } finally {
@@ -140,7 +167,7 @@ export default function Measure() {
     }
   }
 
-  function record(expected, code) {
+  function record(expected, code, kind = "confirm") {
     if (!pending) return;
     if (expected && !supported.has(code)) {
       setMessage("Выбери фактический язык карты.");
@@ -150,6 +177,7 @@ export default function Measure() {
     const subsets = [expected ? code : "unknown"];
     if (glare) subsets.push("glare");
     if (sleeve) subsets.push("sleeve");
+    void pending.journal?.event(expected ? kind : "unsupported", pending.event, expected);
     sessionRows.push({ expected, subsets, observed: { ...pending.observed, warm } });
     setRows([...sessionRows]);
     setPending(null);
@@ -171,15 +199,7 @@ export default function Measure() {
             <video ref={video} autoPlay playsInline muted aria-label="Изображение с камеры" />
             <div className="scanner-finder" aria-hidden="true" />
             <div className="scanner-camera-message">
-              <div className="scanner-lamp">
-                {measuring
-                  ? "Распознавание"
-                  : live
-                    ? "Камера включена"
-                    : cameraState.phase === "opening"
-                      ? "Подключаем камеру"
-                      : "Камера выключена"}
-              </div>
+              <div role="status">{measuring ? "Распознаю карту" : message}</div>
             </div>
           </div>
           <div className="buttons">
@@ -269,7 +289,6 @@ export default function Measure() {
                 После прогрева
               </label>
             </div>
-            <p role="status">{message}</p>
           </section>
           {pending && (
             <section className="panel scanner-panel">
@@ -305,6 +324,7 @@ export default function Measure() {
                 <Button onClick={() => record(null)}>Нет поддерживаемой карты</Button>
                 <Button
                   onClick={() => {
+                    void pending.journal?.event("skip", pending.event);
                     setPending(null);
                     setMessage("Этот кадр пропущен.");
                   }}
@@ -316,6 +336,16 @@ export default function Measure() {
           )}
         </div>
         <MeasureResults rows={rows}>
+          <Link
+            href={
+              completedSession
+                ? "/scan-journal?session=" + encodeURIComponent(completedSession)
+                : "/scan-journal"
+            }
+          >
+            {completedSession ? "Разбор последнего сеанса" : "Журнал сканирований"}
+          </Link>
+          {journalError && <p>Часть данных сеанса не попала в журнал.</p>}
           <div className="buttons">
             <Button variant="primary" disabled={!rows.length} onClick={() => downloadRows(rows)}>
               <Download size={18} aria-hidden />
@@ -345,7 +375,7 @@ export default function Measure() {
           if (!supported.has(actual.language)) {
             setManual(false);
             setMessage("Для карты на другом языке выбери «Нет поддерживаемой карты».");
-          } else record(identity(actual), actual.language);
+          } else record(identity(actual), actual.language, "choose_printing");
         }}
       />
     </section>

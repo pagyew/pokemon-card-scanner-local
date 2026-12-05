@@ -598,11 +598,105 @@
   }
 }
 
-@container camera-panel (max-width: 17rem) {
-  .scanner-last-actions > .button > span {
+.scanner-counter {
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  margin-inline-start: auto;
+  border: 1px solid var(--k-line);
+  border-radius: var(--k-radius);
+  background: var(--k-paper);
+  flex-shrink: 0;
+}
+.scanner-counter .button {
+  inline-size: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+}
+.scanner-counter output {
+  min-width: 1.4em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.scanner-page .scanner-last-actions {
+  align-items: center;
+}
+.scanner-page .scanner-last-actions .button {
+  white-space: nowrap;
+  min-height: 44px;
+}
+.scanner-page .scanner-latest-card .scanner-counter {
+  overflow: visible;
+}
+.scanner-receipt-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+@media (max-width: 800px), (max-height: 560px) and (pointer: coarse) {
+  .scanner-page.camera-active .scanner-latest:not(.has-receipt) {
     display: none;
   }
-  .scanner-last-actions .scanner-last-icon {
-    display: block;
+  .scanner-page.camera-active .scanner-latest.has-receipt {
+    grid-template-rows: auto auto;
+    max-height: none;
+    padding: 0.38rem 0.55rem;
+    gap: 0.3rem;
+  }
+  .scanner-page.camera-active .scanner-latest-card {
+    gap: 0.45rem;
+  }
+  .scanner-page.camera-active .scanner-latest-card .scanner-card-thumb {
+    width: 29px;
+    height: 40px;
+  }
+  .scanner-page.camera-active .scanner-last-actions > .button {
+    flex: 0 1 auto;
+  }
+  .scanner-page.camera-active .scanner-last-actions .scanner-undo {
+    margin-inline-start: auto;
+    width: 44px;
+  }
+  .scanner-page.camera-active .scanner-undo span {
+    display: none;
+  }
+  .scanner-page.camera-active .scanner-pocket {
+    display: none;
+  }
+}
+
+@media (max-width: 800px), (max-height: 560px) and (pointer: coarse) {
+  .scanner-page.camera-active .scanner-shutter span {
+    display: none;
+  }
+}
+.scanner-aside {
+  container: camera-panel / inline-size;
+}
+.receipt-short-label {
+  display: none;
+}
+@container camera-panel (max-width:29rem) {
+  .scanner-last-actions .receipt-wide-label,
+  .scanner-last-actions .scanner-undo span {
+    display: none;
+  }
+  .scanner-last-actions .receipt-short-label {
+    display: inline;
+  }
+  .scanner-last-actions .scanner-undo {
+    width: 44px;
+    margin-inline-start: auto;
+  }
+}
+@media (max-width: 800px), (max-height: 560px) and (pointer: coarse) {
+  .scanner-page.camera-active .scanner-last-actions .button {
+    padding-inline: 0.5rem;
+  }
+  .scanner-page.camera-active
+    .scanner-receipt-title
+    .card-picker-description
+    > small:not(.card-picker-meta) {
+    display: none;
   }
 }

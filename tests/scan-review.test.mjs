@@ -1,0 +1,96 @@
+import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { DatabaseSync } from "node:sqlite";
+import { test } from "node:test";
+import { reviewScans } from "../lib/server/scan-review.mjs";
+import { ScanSessions } from "../lib/server/scan-sessions.mjs";
+
+function fixture(t) {
+  const dir = mkdtempSync(join(tmpdir(), "kartoteka-review-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  return { dir, file: join(dir, "scan-sessions.sqlite3") };
+}
+
+test("unstarted or legacy data remains byte-for-byte unchanged", (t) => {
+  const { dir, file } = fixture(t);
+  const old = join(dir, "legacy-data");
+  mkdirSync(old);
+  assert.equal(reviewScans(old).source, "missing");
+  assert.deepEqual(readdirSync(old), []);
+  const legacy = new DatabaseSync(file);
+  legacy.exec("CREATE TABLE sessions (id TEXT); CREATE TABLE events (id INTEGER);");
+  legacy.close();
+  const before = readFileSync(file);
+  assert.equal(reviewScans(dir).source, "legacy");
+  assert.deepEqual(readdirSync(dir).sort(), ["legacy-data", "scan-sessions.sqlite3"]);
+  assert.deepEqual(readFileSync(file), before);
+});
+
+test("review separates actual linked corrections, manual choices, and raw gaps", (t) => {
+  const { dir, file } = fixture(t);
+  const journal = new ScanSessions(dir);
+  const session = journal.open("desktop", "stack", "0.6.13").id;
+  const active = journal.open("phone", "single", "0.6.13").id;
+  const portrait = { printing_id: "english/set/007", painting_id: "portrait" };
+  const localized = { ...portrait, printing_id: "zh-hans/deck/皮卡丘" };
+  const other = { printing_id: "english/set/008", painting_id: "other" };
+  const verify = () => true;
+  function scan(status, reason = null, card = portrait, httpStatus = 200, id = session) {
+    return journal.raw(id, id === session ? "desktop" : "phone", {
+      kind: "scan",
+      result: { status, reason, candidates: card ? [card] : [] },
+      http_status: httpStatus,
+      selected_language: "en",
+      elapsed_ms: 50,
+    });
+  }
+  function feedback(kind, id, card) {
+    return journal.feedback(session, "desktop", { kind, scan_event_id: id, ...card }, verify);
+  }
+  try {
+    const correct = scan("exact");
+    feedback("choose_printing", correct, portrait);
+    const wrong = scan("exact");
+    feedback("choose_printing", wrong, other);
+    feedback("confirm", wrong, other);
+    const artwork = scan("art");
+    feedback("choose_printing", artwork, localized);
+    feedback("choose_printing", scan("art"), other);
+    feedback("unsupported", scan("exact"));
+    feedback("choose_printing", scan("ambiguous", "choose_printing"), other);
+    feedback("skip", scan("unknown", "no_card", null));
+    for (let i = 0; i < 5; i++) scan("busy", "busy", null, 429);
+    scan("error", "unavailable", null, 503);
+    scan("cancelled", "cancelled", null, 499);
+    scan("exact", null, other, 200, active);
+    feedback("choose_printing", null, other);
+    journal.end(session, "desktop");
+  } finally {
+    journal.close();
+  }
+
+  const bytes = readFileSync(file);
+  const report = reviewScans(dir);
+  assert.equal(report.source, "ready");
+  assert.equal(report.completed_sessions, 1);
+  assert.equal(report.scans, 14);
+  assert.deepEqual(
+    report.reviewed.map(({ category }) => category),
+    ["manual_choice", "unsupported_identification", "art_corrected", "art_resolved", "wrong_exact"],
+  );
+  assert.equal(
+    report.reviewed.find(({ category }) => category === "art_resolved").choice.printing_id,
+    "zh-hans/deck/皮卡丘",
+  );
+  const groups = Object.fromEntries(report.groups.map((group) => [group.category, group]));
+  assert.equal(groups.busy.http_status, 429);
+  assert.equal(groups.busy.count, 5);
+  assert.equal(groups.busy.examples.length, 3);
+  assert.equal(groups.unknown.reason, "no_card");
+  assert.equal(groups.manual_skip.count, 1);
+  assert.equal(groups.error.http_status, 503);
+  assert.equal(groups.cancelled.count, 1);
+  assert.deepEqual(readFileSync(file), bytes);
+});

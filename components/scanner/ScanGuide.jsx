@@ -108,6 +108,7 @@ export function ScanGuide() {
   const option = (key, value) => setOptions((current) => ({ ...current, [key]: value }));
   function show(next) {
     setScenario(next);
+    option("confirmedId", null);
     setMessage("");
     option("editId", null);
   }
@@ -136,6 +137,7 @@ export function ScanGuide() {
     devices: exampleDevices,
     owned,
     lastCopy,
+    receiptOpen: true,
     saving: scenario === "saving",
     retryCount: scenario === "retry" ? 1 : 0,
     message,
@@ -177,6 +179,15 @@ export function ScanGuide() {
         show("saved");
         setMessage("Покажи карту ещё раз.");
         focusScenario();
+      },
+      confirm: (copy) => {
+        option("confirmedId", copy.id);
+        setMessage("");
+      },
+      subtract: (copy) => {
+        const remaining = owned.filter((item) => item.id !== copy.id);
+        setOwned(remaining);
+        setLastCopy(remaining.at(-1) ?? null);
       },
       addOne: (copy) => record(copy.card, !copy.printing_id),
       retryCopy: () => {

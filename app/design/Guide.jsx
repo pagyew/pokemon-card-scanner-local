@@ -20,6 +20,8 @@ import { comparisonPrintings } from "./examples.mjs";
 import { ScanGuide } from "@/components/scanner/ScanGuide";
 import { ScanSettings } from "@/components/scanner/ScanSettings";
 import { MeasureResults } from "@/components/scanner/MeasureResults";
+import { ScanJournalSummary } from "../scan-journal/ScanJournal.jsx";
+import "../scan-journal/scan-journal.css";
 import { ConnectedPhone } from "../connect/ConnectedPhone.jsx";
 import { CardPicker, ComparePrintings } from "@/components/CardPicker";
 import { CollectionTile, CollectionFilters } from "@/components/collection/CollectionVisuals";
@@ -50,6 +52,13 @@ const sampleMeasurements = [
   },
   { expected: null, observed: { status: "unknown", warm: true, latency_ms: 340 } },
 ];
+const sampleScanSummary = {
+  scans: { total: 9, exact: 3, art: 2, ambiguous: 1, unknown: 2, busy: 1 },
+  actions: { add: 3, resolve: 1 },
+  reviews: { confirmed_requests: 2, manual_choice_requests: 1, unlinked_choices: 0 },
+  reasons: { no_card: 2, printing_unconfirmed: 2, choose_printing: 1, busy: 1 },
+  latency_ms: { count: 8, p50: 680, p95: 1350 },
+};
 const isChapter = (value) => chapters.some(([id]) => id === value);
 const variants = [
   ["primary", "Основная", "Сканировать", ScanLine],
@@ -544,6 +553,12 @@ export default function Guide({ cards, loadError, section }) {
                   <Part title="Результаты замера">
                     <p className="example-note">Пример на вымышленных наблюдениях.</p>
                     <MeasureResults heading="h3" rows={sampleMeasurements} />
+                  </Part>
+                  <Part title="Сводка сеанса">
+                    <p className="example-note">Пример завершённого сеанса с ручным выбором.</p>
+                    <div className="scan-journal">
+                      <ScanJournalSummary summary={sampleScanSummary} />
+                    </div>
                   </Part>
                 </>
               ) : id === "binder" ? (

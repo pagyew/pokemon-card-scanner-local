@@ -1,0 +1,253 @@
+import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+import { mkdtempSync, rmSync, existsSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { DatabaseSync } from "node:sqlite";
+import { test } from "node:test";
+import { dispatch } from "../lib/server/api.mjs";
+import { Catalog } from "../lib/server/catalog.mjs";
+import { Store } from "../lib/server/store.mjs";
+import { getScanSessions, ScanSessions } from "../lib/server/scan-sessions.mjs";
+
+test("local scan journal keeps structured feedback and real copies separate from collection backup", async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "kartoteka-scan-journal-"));
+  const catalogDB = new DatabaseSync(join(dir, "catalog.sqlite3"));
+  const card = { printing_id: "zh-hans/deck/皮卡丘", painting_id: "test-art", language: "zh-Hans" };
+  const secret = randomUUID();
+  const phoneCookie = randomUUID();
+  catalogDB.exec("CREATE TABLE cards(printing_id TEXT PRIMARY KEY,painting_id TEXT,record TEXT);");
+  catalogDB
+    .prepare("INSERT INTO cards VALUES(?,?,?)")
+    .run(card.printing_id, card.painting_id, JSON.stringify(card));
+  catalogDB.close();
+  const catalog = new Catalog(dir);
+  const store = new Store(dir);
+  const context = Symbol.for("kartoteka.server");
+  const journal = Symbol.for("pokelocal.scan-sessions");
+  const env = {
+    POKELOCAL_DATA: dir,
+    POKELOCAL_INTERNAL: secret,
+    POKELOCAL_SESSION: phoneCookie,
+    POKELOCAL_OFFLINE: "1",
+  };
+  const old = Object.fromEntries(Object.keys(env).map((key) => [key, process.env[key]]));
+  Object.assign(process.env, env);
+  globalThis[context] = {
+    dataDir: dir,
+    store,
+    catalog,
+    card: () => card,
+    cacheReference() {},
+    scanner: {
+      async run(bytes) {
+        if (bytes[0] === 0xff) throw Object.assign(Error("busy"), { status: 429 });
+        return {
+          status: "art",
+          reason: "printing_unconfirmed",
+          candidates: [
+            {
+              ...card,
+              image_url: "https://private.example/camera?token=" + secret,
+            },
+          ],
+          capture_raw: bytes.toString(),
+        };
+      },
+    },
+  };
+  t.after(() => {
+    globalThis[journal]?.journal.close();
+    delete globalThis[journal];
+    delete globalThis[context];
+    catalog.connection?.close();
+    store.db.close();
+    rmSync(dir, { recursive: true, force: true });
+    for (const [key, value] of Object.entries(old)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  });
+  async function call(path, body, device = "desktop") {
+    const headers = { "x-pokelocal-internal": secret };
+    if (device === "desktop") headers["x-pokelocal-device"] = "desktop";
+    if (device === "phone") headers.cookie = "device=" + phoneCookie;
+    const jpeg = Buffer.isBuffer(body);
+    if (body !== undefined) headers["content-type"] = jpeg ? "image/jpeg" : "application/json";
+    const response = await dispatch(
+      new Request("http://local.invalid/api" + path, {
+        method: body === undefined ? "GET" : "POST",
+        headers,
+        body: body === undefined || jpeg ? body : JSON.stringify(body),
+      }),
+    );
+    return { status: response.status, data: await response.json(), headers: response.headers };
+  }
+  assert.equal((await call("/scan-sessions", undefined, "unpaired")).status, 401);
+  assert.equal((await call("/scan", Buffer.from("untracked photo"))).data.scan_event_id, undefined);
+  assert.equal(existsSync(join(dir, "scan-sessions.sqlite3")), false);
+  assert.equal((await call("/scan-sessions", { mode: "single", extra: "arbitrary" })).status, 400);
+  const {
+    data: { session },
+    status,
+  } = await call("/scan-sessions", { mode: "single" });
+  assert.equal(status, 201);
+  assert.equal(session.mode, "single");
+  assert.equal(session.device, "desktop");
+  const detail = "/scan-sessions/" + session.id;
+  const scanPath = "/scan?language=zh-Hans&scan_session=" + session.id;
+  assert.equal(
+    (await call(scanPath, Buffer.from("wrong role"), "phone")).data.scan_event_id,
+    undefined,
+  );
+  const frame = await call(scanPath, Buffer.from("private camera bytes"));
+  const scanId = frame.data.scan_event_id;
+  assert.ok(Number.isSafeInteger(scanId));
+  const busy = await call(scanPath, Buffer.from([0xff]));
+  assert.equal(busy.status, 429);
+  assert.ok(busy.data.scan_event_id > scanId);
+  const testCopy = { request_id: randomUUID(), printing_id: card.printing_id, art_only: true };
+  const query = "?scan_session=" + session.id + "&scan_event_id=" + scanId;
+  const { data: copy } = await call("/copies" + query, testCopy);
+  assert.equal(copy.id, (await call("/copies" + query, testCopy)).data.id);
+  assert.equal(copy.printing_id, null);
+  const { data: printed } = await call("/copies/resolve-scan" + query, {
+    id: copy.id,
+    printing_id: card.printing_id,
+  });
+  assert.equal(printed.printing_id, card.printing_id);
+  assert.equal((await call("/copies/remove" + query, { id: copy.id })).data.removed, true);
+  assert.deepEqual((await call("/export")).data.copies, []);
+  assert.equal((await call(detail + "/end", {}, "phone")).status, 403);
+  assert.equal(
+    (
+      await call(detail + "/end", {
+        preview: { empty: 9, settling: 2, presentations: 1, extra: "x" },
+      })
+    ).status,
+    400,
+  );
+  const preview = { empty: 9, settling: 2, presentations: 1 };
+  const receiptRequest = { request_id: randomUUID(), printing_id: card.printing_id };
+  const receipt = (await call("/copies" + query, receiptRequest)).data;
+  assert.equal((await call(detail + "/end", { preview })).data.session.state, "completed");
+  // A committed HTTP response can be lost before the browser stops the session.
+  const recovered = (await call("/copies" + query, receiptRequest)).data;
+  assert.equal(recovered.id, receipt.id);
+  assert.equal(store.all().length, 1);
+  // A planned first copy write may also arrive after /end. Its original frame remains valid.
+  const delayed = { request_id: randomUUID(), printing_id: card.printing_id };
+  const lateReceipt = (await call("/copies" + query, delayed)).data;
+  assert.notEqual(lateReceipt.id, receipt.id);
+  assert.equal((await call("/copies" + query, delayed)).data.id, lateReceipt.id);
+  assert.equal(store.all().length, 2);
+
+  assert.equal((await call(scanPath, Buffer.from("after closing"))).data.scan_event_id, undefined);
+  assert.equal((await call(detail + "/events", { kind: "confirm" })).status, 409);
+  assert.equal(
+    (await call(detail + "/events", { kind: "confirm", scan_event_id: 999999 })).status,
+    400,
+  );
+  assert.equal(
+    (
+      await call(detail + "/events", {
+        kind: "confirm",
+        scan_event_id: scanId,
+        url: "https://private.example/",
+      })
+    ).status,
+    400,
+  );
+  assert.equal(
+    (
+      await call(detail + "/events", {
+        kind: "confirm",
+        scan_event_id: scanId,
+        printing_id: "https://private.example/",
+      })
+    ).status,
+    400,
+  );
+  const confirm = {
+    kind: "confirm",
+    scan_event_id: scanId,
+    request_id: randomUUID(),
+    painting_id: card.painting_id,
+  };
+  assert.equal((await call(detail + "/events", confirm, "phone")).status, 403);
+  const { data: first } = await call(detail + "/events", confirm);
+  const { data: second } = await call(detail + "/events", confirm);
+  assert.equal(first.event.id, second.event.id);
+  for (const kind of ["choose_printing", "undo", "minus", "unsupported"])
+    assert.equal(
+      (
+        await call(detail + "/events", {
+          kind,
+          scan_event_id: scanId,
+          printing_id: card.printing_id,
+        })
+      ).status,
+      201,
+    );
+  const {
+    data: { session: another },
+  } = await call("/scan-sessions", { mode: "stack" }, "phone");
+  assert.equal(
+    (
+      await call(
+        "/scan-sessions/" + another.id + "/events",
+        { kind: "skip", scan_event_id: scanId },
+        "phone",
+      )
+    ).status,
+    400,
+  );
+  const { data: list } = await call("/scan-sessions?limit=1");
+  assert.equal(list.sessions[0].state, "active");
+  assert.equal(
+    (await call("/scan-sessions?limit=1&before=" + list.next_before)).data.sessions[0].id,
+    session.id,
+  );
+  const { data: page } = await call(detail + "?limit=1");
+  assert.equal(page.events.length, 1);
+  assert.ok(
+    (await call(detail + "?before=" + page.next_before)).data.events[0].id < page.next_before,
+  );
+  const { data, headers } = await call(detail + "/export", undefined, "phone");
+  assert.equal(data.schema, "kartoteka-scan-session-v1");
+  assert.match(headers.get("content-disposition"), /attachment/u);
+  assert.deepEqual(data.summary.preview, preview);
+  assert.equal(data.summary.scans.total, 2);
+  assert.equal(data.summary.scans.art, 1);
+  assert.equal(data.summary.scans.busy, 1);
+  assert.equal(data.summary.latency_ms.count, 1);
+  assert.equal(data.summary.actions.confirm, 1);
+  assert.equal(data.summary.actions.add, 3);
+  assert.deepEqual(data.summary.reviews, {
+    manual_choice_requests: 1,
+    confirmed_requests: 1,
+    unlinked_choices: 0,
+  });
+  assert.deepEqual(data.summary.reasons, { busy: 1, printing_unconfirmed: 1 });
+  assert.equal(data.summary.actions.resolve, 1);
+  assert.equal(data.summary.actions.remove, 1);
+  assert.ok(
+    [
+      secret,
+      phoneCookie,
+      "private camera bytes",
+      "private.example",
+      "capture_raw",
+      confirm.request_id,
+    ].every((value) => !JSON.stringify(data).includes(value)),
+  );
+  assert.equal(data.events.find((event) => event.id === scanId).printing_id, card.printing_id);
+  getScanSessions(dir).close();
+  delete globalThis[journal];
+  const reopened = new ScanSessions(dir);
+  try {
+    assert.equal(reopened.details(session.id, { full: true }).events.length, data.events.length);
+  } finally {
+    reopened.close();
+  }
+});

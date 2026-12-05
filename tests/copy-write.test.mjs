@@ -66,10 +66,40 @@ async function harness(t, { policy = "all", seed = [], observeSample } = {}) {
     if (path === "/api/copies/remove") return { removed: store.remove(body.id) };
     throw Error(`Unexpected ${path}`);
   };
+  let savedPresence;
+  const presenceFactory = () => {
+    let epoch = 0,
+      key = null;
+    const state = () => ({ state: key ? "present" : "empty", epoch, card: key });
+    return {
+      sample() {
+        if (savedPresence) {
+          const sample = savedPresence;
+          savedPresence = null;
+          return sample;
+        }
+        const next = frames[0];
+        if (next === blank) {
+          frames.shift();
+          key = null;
+        } else if (next) {
+          const identity = next.candidates?.[0]?.painting_id || "unknown";
+          if (key !== identity) {
+            key = identity;
+            epoch++;
+          }
+        }
+        return state();
+      },
+      snapshot: state,
+    };
+  };
+  let localProbe;
   const createFrameSampler = () => {
     const sample = async (_video, _source, _current, stableView) => {
       if (!frames.length) return null;
       const frame = frames.shift();
+      savedPresence = localProbe.snapshot();
       observeSample?.(stableView);
       return { blob: frame, pixels: {} };
     };
@@ -114,6 +144,8 @@ async function harness(t, { policy = "all", seed = [], observeSample } = {}) {
       api,
       cameraFactory: createCamera,
       frameSampler: createFrameSampler,
+      presenceFactory: () => (localProbe = presenceFactory()),
+      journalFactory: () => null,
       retryWait: async () => {},
     },
   );
@@ -228,7 +260,7 @@ test("skip disposition remains stable across a lost response", async (t) => {
 test("an artwork resolution can lose its response without becoming a new copy", async (t) => {
   const h = await harness(t);
   h.drop(2, (path) => path.endsWith("/resolve-scan"));
-  h.frames.push(scan(first, "art"), scan(first));
+  h.frames.push({ ...scan(first, "art"), print_evidence: first.printing_id }, scan(first));
   h.session.toggleCamera();
   await until(() => h.view.retryCount === 1, "artwork resolution pending");
   assert.equal(h.store.all()[0].printing_id, first.printing_id);
@@ -239,13 +271,13 @@ test("an artwork resolution can lose its response without becoming a new copy", 
   assert.deepEqual(h.writes[2].body, h.writes[3].body);
 });
 
-test("the camera asks for the printed number until this artwork's edition is saved", async (t) => {
+test("a second frame with printed evidence can resolve the saved artwork", async (t) => {
   const h = await harness(t);
   const observed = { ...scan(first, "art"), print_evidence: first.printing_id };
   h.frames.push(observed);
   h.session.toggleCamera();
   await until(() => h.view.lastCopy, "artwork saved");
-  assert.equal(h.view.prompt, "Для уточнения издания покажи номер на карте");
+  assert.equal(h.view.prompt, "Готов к следующей карте");
   assert.equal(h.view.message, "Иллюстрация добавлена");
   assert.equal(h.view.lastCopy.printing_id, null);
   const id = h.view.lastCopy.id;
@@ -343,7 +375,7 @@ test("restarting the camera while the committed response is pending cannot count
 test("restarting while a lost print clarification is queued retains the existing physical copy", async (t) => {
   const h = await harness(t);
   h.drop(2, (path) => path.endsWith("/resolve-scan"));
-  h.frames.push(scan(first, "art"), scan(first));
+  h.frames.push({ ...scan(first, "art"), print_evidence: first.printing_id }, scan(first));
   h.session.toggleCamera();
   await until(() => h.view.retryCount === 1, "a print clarification awaits retry");
   h.session.toggleCamera();
@@ -360,37 +392,39 @@ test("restarting while a lost print clarification is queued retains the existing
   );
 });
 
-test("capture guidance follows the current view of an unresolved physical copy", async (t) => {
-  const h = await harness(t);
-  const art = scan(first, "art");
-  const small = { ...art, capture_hint: "card_too_small" };
-  h.frames.push(small);
+test("unconfirmed artwork stays available without continually rereading the camera", async (t) => {
+  const hints = [];
+  const h = await harness(t, { observeSample: () => hints.push(1) });
+  h.frames.push(scan(first, "art"));
   h.session.toggleCamera();
   await until(() => h.view.lastCopy, "artwork added");
-  const id = h.view.lastCopy.id;
-  assert.match(h.view.prompt, /Поднеси карту ближе/);
-  h.frames.push(art);
-  await until(() => h.view.prompt.includes("покажи номер"), "closer view");
-  h.frames.push(small);
-  await until(() => h.view.prompt.includes("Поднеси карту ближе"), "card moved away again");
   h.frames.push(scan(first));
-  await until(() => h.view.lastCopy.printing_id, "copy updated in place");
-  assert.equal(h.view.lastCopy.id, id);
-  assert.equal(h.store.all().length, 1);
+  await sleep(350);
+  assert.equal(hints.length, 1);
+  assert.equal(h.view.lastCopy.printing_id, null);
+  await h.session.confirm(h.view.lastCopy);
+  assert.equal(h.view.receiptOpen, false);
+  assert.equal(h.view.prompt, "Готов к следующей карте");
+  await h.session.addOne(h.view.lastCopy);
+  assert.equal(h.view.owned.length, 2);
+  await h.session.subtract(h.view.lastCopy);
+  assert.equal(h.view.owned.length, 1);
+  assert.equal(h.view.lastCopy.painting_id, first.painting_id);
 });
 
-test("two empty frames back off; uncertain card and camera restart clear that reference", async (t) => {
-  const hints = [];
-  const h = await harness(t, { observeSample: (hint) => hints.push(hint) });
-  const uncertain = { status: "unknown", candidates: [], reason: "no_confident_match" };
-  h.frames.push(blank, blank, uncertain, blank, blank);
+test("blank preview and a held card do not request the model; a hand-triggered retry still works", async (t) => {
+  const calls = [];
+  const h = await harness(t, { observeSample: () => calls.push(1) });
+  h.frames.push(blank, blank);
   h.session.toggleCamera();
-  await until(() => hints.length === 5, "empty and changed scenes");
-  assert.deepEqual(hints.map(Boolean), [false, false, true, false, false]);
-  assert.ok(hints[2].until > performance.now() - 900);
-  h.session.toggleCamera();
+  await sleep(330);
+  assert.equal(calls.length, 0);
   h.frames.push(scan(first));
-  h.session.toggleCamera();
-  await until(() => h.store.all().length === 1, "new camera records the visible card");
-  assert.equal(Boolean(hints[5]), false);
+  await until(() => h.view.lastCopy, "card entered");
+  h.frames.push(scan(first));
+  await sleep(350);
+  assert.equal(calls.length, 1);
+  h.session.captureFrame();
+  await until(() => calls.length === 2, "one explicit shutter");
+  assert.equal(h.writes.length, 1);
 });

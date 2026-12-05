@@ -1,0 +1,1084 @@
+{
+  "manifest_sha256": "9ab5e0b5af44bbfa6a63ccda96c821fdafa372b02e2b96952d00ede2c743acf5",
+  "base_commit": "9711acf7e0fd1701030f89baba382bf216301ec0",
+  "code_sha256": {
+    "fused": "04153edbebbb9770a157965e41657b067c4110d79e641e222fd2bed4d8a186ec",
+    "fair": "59986a8ad4a15718ee7fa3a1016fd5b33c33d95490629216ddfa063331e6ff3e"
+  },
+  "protocol": {
+    "engine": "0.6.11 plus fused number reader",
+    "fair_changes": "role fairness and idle camera scheduler",
+    "native_camera_api": "Chrome on Mac, fake video device, no human choices after enabling capture",
+    "phone_viewport": [
+      390,
+      844
+    ],
+    "camera_frame": [
+      720,
+      1280
+    ],
+    "camera_fps": 15,
+    "language": "auto",
+    "unsupported_languages": [
+      "fr",
+      "de"
+    ],
+    "warning": "One replay per clip and arm, no population-level accuracy claim"
+  },
+  "arms": {
+    "fused": [
+      {
+        "clip_id": "fr-plasma",
+        "source": "https://www.dailymotion.com/video/x4tp0n2",
+        "language": "fr",
+        "source_sha256": "85c5e2786adb9d0f94025c79ccbd89ec9f6d4e2512f1f8d49dfe3500611f3f8c",
+        "checklist": "https://assets.pokemon.com/assets/cms2-fr-fr/pdf/trading-card-game/checklist/bw8_web_cardlist_fr.pdf",
+        "timing": {
+          "source_start_s": 60.4,
+          "source_end_s": 74.9,
+          "requested_source_seek_s": 40,
+          "crop_xywh": [
+            304,
+            0,
+            500,
+            480
+          ]
+        },
+        "chromium": "158.0.8127.108",
+        "summary": {
+          "language": "fr",
+          "presentations": 10,
+          "status": {
+            "correct_art_only": 8,
+            "no_write": 2
+          },
+          "calls": 33,
+          "no_frame": 1,
+          "saved": 8,
+          "writes": {
+            "correct_art_only": 8
+          },
+          "doubles": 0,
+          "scope_response_latency": {
+            "n": 12,
+            "p50_ms": 931.5,
+            "p95_ms": 1345
+          },
+          "exact_save_internal_latency": null
+        },
+        "samples": [
+          {
+            "id": "fr-plasma-01",
+            "start_s": 61.1,
+            "end_s": 62.25,
+            "card_number": "109/135",
+            "expected_printing_id": "french/plasma-storm/109",
+            "expected_painting_id": "skitty-g1i0",
+            "outcome": "correct_art_only",
+            "scans": 2,
+            "extra_writes": 0,
+            "records": [
+              {
+                "printing_id": null,
+                "painting_id": "skitty-g1i0",
+                "outcome": "correct_art_only",
+                "source_s": 62.20576,
+                "exact_save_ms": null,
+                "window_match": "strict"
+              }
+            ]
+          },
+          {
+            "id": "fr-plasma-02",
+            "start_s": 62.6,
+            "end_s": 63.4,
+            "card_number": "40/135",
+            "expected_printing_id": "french/plasma-storm/40",
+            "expected_painting_id": "cubchoo-hp0w",
+            "outcome": "correct_art_only",
+            "scans": 1,
+            "extra_writes": 0,
+            "records": [
+              {
+                "printing_id": null,
+                "painting_id": "cubchoo-hp0w",
+                "outcome": "correct_art_only",
+                "source_s": 63.0846,
+                "exact_save_ms": null,
+                "window_match": "strict"
+              }
+            ]
+          },
+          {
+            "id": "fr-plasma-03",
+            "start_s": 63.6,
+            "end_s": 64.2,
+            "card_number": "85/135",
+            "expected_printing_id": "french/plasma-storm/85",
+            "expected_painting_id": "scraggy-717h",
+            "outcome": "correct_art_only",
+            "scans": 1,
+            "extra_writes": 0,
+            "records": [
+              {
+                "printing_id": null,
+                "painting_id": "scraggy-717h",
+                "outcome": "correct_art_only",
+                "source_s": 64.03338,
+                "exact_save_ms": null,
+                "window_match": "strict"
+              }
+            ]
+          },
+          {
+            "id": "fr-plasma-04",
+            "start_s": 64.55,
+            "end_s": 65.35,
+            "card_number": "65/135",
+            "expected_printing_id": "french/plasma-storm/65",
+            "expected_painting_id": "trubbish-uzda",
+            "outcome": "correct_art_only",
+            "scans": 1,
+            "extra_writes": 0,
+            "records": [
+              {
+                "printing_id": null,
+                "painting_id": "trubbish-uzda",
+                "outcome": "correct_art_only",
+                "source_s": 65.20029,
+                "exact_save_ms": null,
+                "window_match": "strict"
+              }
+            ]
+          },
+          {
+            "id": "fr-plasma-05",
+            "start_s": 65.8,
+            "end_s": 66.45,
+            "card_number": "111/135",
+            "expected_printing_id": "french/plasma-storm/111",
+            "expected_painting_id": "patrat-r8mg",
+            "outcome": "correct_art_only",
+            "scans": 1,
+            "extra_writes": 0,
+            "records": [
+              {
+                "printing_id": null,
+                "painting_id": "patrat-r8mg",
+                "outcome": "correct_art_only",
+                "source_s": 66.06105,
+                "exact_save_ms": null,
+                "window_match": "strict"
+              }
+            ]
+          },
+          {
+            "id": "fr-plasma-06",
+            "start_s": 66.8,
+            "end_s": 67.4,
+            "card_number": "123/135",
+            "expected_printing_id": "french/plasma-storm/123",
+            "expected_painting_id": "hypnotoxic-laser-4hvv",
+            "outcome": "correct_art_only",
+            "scans": 1,
+            "extra_writes": 0,
+            "records": [
+              {
+                "printing_id": null,
+                "painting_id": "hypnotoxic-laser-4hvv",
+                "outcome": "correct_art_only",
+                "source_s": 67.25463,
+                "exact_save_ms": null,
+                "window_match": "strict"
+              }
+            ]
+          },
+          {
+            "id": "fr-plasma-07",
+            "start_s": 67.8,
+            "end_s": 68.45,
+            "card_number": "120/135",
+            "expected_printing_id": "french/plasma-storm/120",
+            "expected_painting_id": "escape-rope-rgxx",
+            "outcome": "no_write",
+            "scans": 0,
+            "extra_writes": 0,
+            "records": []
+          },
+          {
+            "id": "fr-plasma-08",
+            "start_s": 68.7,
+            "end_s": 69.55,
+            "card_number": "80/135",
+            "expected_printing_id": "french/plasma-storm/80",
+            "expected_painting_id": "gurdurr-4v61",
+            "outcome": "correct_art_only",
+            "scans": 1,
+            "extra_writes": 0,
+            "records": [
+              {
+                "printing_id": null,
+                "painting_id": "gurdurr-4v61",
+                "outcome": "correct_art_only",
+                "source_s": 68.80441,
+                "exact_save_ms": null,
+                "window_match": "strict"
+              }
+            ]
+          },
+          {
+            "id": "fr-plasma-09",
+            "start_s": 70.25,
+            "end_s": 71.8,
+            "card_number": "79/135",
+            "expected_printing_id": "french/plasma-storm/79",
+            "expected_painting_id": "timburr-jhw0",
+            "outcome": "no_write",
+            "scans": 2,
+            "extra_writes": 0,
+            "records": []
+          },
+          {
+            "id": "fr-plasma-10",
+            "start_s": 72.4,
+            "end_s": 74.9,
+            "card_number": "95/135",
+            "expected_printing_id": "french/plasma-storm/95",
+            "expected_painting_id": "black-kyurem-ex-h408",
+            "outcome": "correct_art_only",
+            "scans": 2,
+            "extra_writes": 0,
+            "records": [
+              {
+                "printing_id": null,
+                "painting_id": "black-kyurem-ex-h408",
+                "outcome": "correct_art_only",
+                "source_s": 72.3076,
+                "exact_save_ms": null,
+                "window_match": "visually_reviewed"
+              }
+            ]
+          }
+        ],
+        "outside_confirmed_windows": []
+      }
+    ],
+    "fair": [
+      {
+        "clip_id": "ja-151",
+        "source": "https://rutube.ru/video/7ff93f13f31063cb8958a9326b008a79/",
+        "language": "ja",
+        "source_sha256": "4905bd1a6bbf99e774d558887c6a0979e0392c80c19736755706a979900374ad",
+        "checklist": "https://www.pokemon-card.com/ex/sv2a/",
+        "timing": {
+          "source_start_s": 4.5,
+          "source_end_s": 82.0,
+          "requested_source_seek_s": 65,
+          "crop_xywh": [
+            310,
+            0,
+            974,
+            1080
+          ]
+        },
+        "chromium": "158.0.8127.108",
+        "summary": {
+          "language": "ja",
+          "presentations": 7,
+          "status": {
+            "exact": 7
+          },
+          "calls": 98,
+          "no_frame": 0,
+          "saved": 8,
+          "writes": {
+            "exact": 8
+          },
+          "doubles": 1,
+          "scope_response_latency": {
+            "n": 78,
+            "p50_ms": 850.5,
+            "p95_ms": 1539
+          },
+          "exact_save_internal_latency": {
+            "n": 3,
+            "p50_ms": 1417,
+            "p95_ms": 1682
+          }
+        },
+        "samples": [
+          {
+            "id": "ja-151-01",
+            "start_s": 7.6,
+            "end_s": 24.2,
+            "card_number": "138/165",
+            "expected_printing_id": "japanese/pokemon-card-151/138",
+            "expected_painting_id": "omanyte-xuhs",
+            "outcome": "exact",
+            "scans": 18,
+            "extra_writes": 0,
+            "records": [
+              {
+                "printing_id": "japanese/pokemon-card-151/138",
+                "painting_id": "omanyte-xuhs",
+                "outcome": "exact",
+                "source_s": 7.92162,
+                "exact_save_ms": 1682,
+                "window_match": "strict"
+              }
+            ]
+          },
+          {
+            "id": "ja-151-02",
+            "start_s": 24.9,
+            "end_s": 30.65,
+            "card_number": "044/165",
+            "expected_printing_id": "japanese/pokemon-card-151/044",
+            "expected_painting_id": "gloom-v4nw",
+            "outcome": "exact",
+            "scans": 5,
+            "extra_writes": 0,
+            "records": [
+              {
+                "printing_id": "japanese/pokemon-card-151/044",
+                "painting_id": "gloom-v4nw",
+                "outcome": "exact",
+                "source_s": 23.775,
+                "exact_save_ms": null,
+                "window_match": "visually_reviewed"
+              }
+            ]
+          },
+          {
+            "id": "ja-151-03",
+            "start_s": 31.5,
+            "end_s": 35.65,
+            "card_number": "041/165",
+            "expected_printing_id": "japanese/pokemon-card-151/041",
+            "expected_painting_id": "zubat-vxsr",
+            "outcome": "exact",
+            "scans": 4,
+            "extra_writes": 0,
+            "records": [
+              {
+                "printing_id": "japanese/pokemon-card-151/041",
+                "painting_id": "zubat-vxsr",
+                "outcome": "exact",
+                "source_s": 31.23941,
+                "exact_save_ms": null,
+                "window_match": "visually_reviewed"
+              }
+            ]
+          },
+          {
+            "id": "ja-151-04",
+            "start_s": 36.2,
+            "end_s": 43.6,
+            "card_number": "092/165",
+            "expected_printing_id": "japanese/pokemon-card-151/092",
+            "expected_painting_id": "gastly-eccq",
+            "outcome": "exact",
+            "scans": 7,
+            "extra_writes": 0,
+            "records": [
+              {
+                "printing_id": "japanese/pokemon-card-151/092",
+                "painting_id": "gastly-eccq",
+                "outcome": "exact",
+                "source_s": 35.98841,
+                "exact_save_ms": null,
+                "window_match": "visually_reviewed"
+              }
+            ]
+          },
+          {
+            "id": "ja-151-05",
+            "start_s": 44.25,
+            "end_s": 50,
+            "card_number": "125/165",
+            "expected_printing_id": "japanese/pokemon-card-151/125",
+            "expected_painting_id": "electabuzz-eauj",
+            "outcome": "exact",
+            "scans": 6,
+            "extra_writes": 0,
+            "records": [
+              {
+                "printing_id": "japanese/pokemon-card-151/125",
+                "painting_id": "electabuzz-eauj",
+                "outcome": "exact",
+                "source_s": 44.65273,
+                "exact_save_ms": 1417,
+                "window_match": "strict"
+              }
+            ]
+          },
+          {
+            "id": "ja-151-06",
+            "start_s": 50.75,
+            "end_s": 60.4,
+            "card_number": "128/165",
+            "expected_printing_id": "japanese/pokemon-card-151/128",
+            "expected_painting_id": "tauros-x8tv",
+            "outcome": "exact",
+            "scans": 12,
+            "extra_writes": 0,
+            "records": [
+              {
+                "printing_id": "japanese/pokemon-card-151/128",
+                "painting_id": "tauros-x8tv",
+                "outcome": "exact",
+                "source_s": 50.75355,
+                "exact_save_ms": 1004,
+                "window_match": "strict"
+              }
+            ]
+          },
+          {
+            "id": "ja-151-07",
+            "start_s": 61.9,
+            "end_s": 79.8,
+            "card_number": "006/165",
+            "expected_printing_id": "japanese/pokemon-card-151/006",
+            "expected_painting_id": "charizard-ex-omex",
+            "outcome": "exact",
+            "scans": 26,
+            "extra_writes": 1,
+            "records": [
+              {
+                "printing_id": "japanese/pokemon-card-151/006",
+                "painting_id": "charizard-ex-omex",
+                "outcome": "exact",
+                "source_s": 61.8798,
+                "exact_save_ms": null,
+                "window_match": "visually_reviewed"
+              },
+              {
+                "printing_id": "japanese/pokemon-card-151/006",
+                "painting_id": "charizard-ex-omex",
+                "outcome": "exact",
+                "source_s": 80.19167,
+                "exact_save_ms": null,
+                "window_match": "visually_reviewed"
+              }
+            ]
+          }
+        ],
+        "outside_confirmed_windows": []
+      },
+      {
+        "clip_id": "zh-russian-later",
+        "source": "https://rutube.ru/video/aba77950c241e9c7e0969e38ec39335e/",
+        "language": "zh-Hans",
+        "source_sha256": "55f4348287dc9af72ece7767b7792ac1250aa6bdd062491e4bb8cbda8fbe24bb",
+        "checklist": "https://www.pokemon.cn/tcg/product/15955.html",
+        "timing": {
+          "source_start_s": 19.9,
+          "source_end_s": 61.05,
+          "requested_source_seek_s": 205,
+          "crop_xywh": [
+            500,
+            90,
+            970,
+            990
+          ]
+        },
+        "chromium": "158.0.8127.108",
+        "summary": {
+          "language": "zh-Hans",
+          "presentations": 23,
+          "status": {
+            "exact": 2,
+            "correct_art_only": 7,
+            "no_write": 14
+          },
+          "calls": 59,
+          "no_frame": 1,
+          "saved": 9,
+          "writes": {
+            "exact": 2,
+            "correct_art_only": 7
+          },
+          "doubles": 0,
+          "scope_response_latency": {
+            "n": 40,
+            "p50_ms": 642.5,
+            "p95_ms": 1478
+          },
+          "exact_save_internal_latency": {
+            "n": 2,
+            "p50_ms": 2835.5,
+            "p95_ms": 3870
+          }
+        },
+        "samples": [
+          {
+            "id": "zh-russian-later-01",
+            "start_s": 20.8,
+            "end_s": 21.95,
+            "card_number": "111/132",
+            "expected_printing_id": "zh-hans/nine-colours-gathering-origin/111",
+            "expected_painting_id": "diggersby-qzig",
+            "outcome": "exact",
+            "scans": 1,
+            "extra_writes": 0,
+            "records": [
+              {
+                "printing_id": "zh-hans/nine-colours-gathering-origin/111",
+                "painting_id": "diggersby-qzig",
+                "outcome": "exact",
+                "source_s": 21.25856,
+                "exact_save_ms": 1801,
+                "window_match": "strict"
+              }
+            ]
+          },
+          {
+            "id": "zh-russian-later-02",
+            "start_s": 22.45,
+            "end_s": 24.5,
+            "card_number": "099/132",
+            "expected_printing_id": "zh-hans/nine-colours-gathering-origin/099",
+            "expected_painting_id": "druddigon-erff",
+            "outcome": "correct_art_only",
+            "scans": 3,
+            "extra_writes": 0,
+            "records": [
+              {
+                "printing_id": null,
+                "painting_id": "druddigon-erff",
+                "outcome": "correct_art_only",
+                "source_s": 24.10857,
+                "exact_save_ms": null,
+                "window_match": "strict"
+              }
+            ]
+          },
+          {
+            "id": "zh-russian-later-03",
+            "start_s": 25.0,
+            "end_s": 26.35,
+            "card_number": "109/132",
+            "expected_printing_id": "zh-hans/nine-colours-gathering-origin/109",
+            "expected_painting_id": "swablu-ne66",
+            "outcome": "no_write",
+            "scans": 2,
+            "extra_writes": 0,
+            "records": []
+          },
+          {
+            "id": "zh-russian-later-04",
+            "start_s": 26.9,
+            "end_s": 27.85,
+            "card_number": "069/132",
+            "expected_printing_id": "zh-hans/nine-colours-gathering-origin/069",
+            "expected_painting_id": "stufful-dl23",
+            "outcome": "no_write",
+            "scans": 2,
+            "extra_writes": 0,
+            "records": []
+          },
+          {
+            "id": "zh-russian-later-05",
+            "start_s": 28.35,
+            "end_s": 29.4,
+            "card_number": "080/132",
+            "expected_printing_id": "zh-hans/nine-colours-gathering-origin/080",
+            "expected_painting_id": "nickit-mwkt",
+            "outcome": "no_write",
+            "scans": 1,
+            "extra_writes": 0,
+            "records": []
+          },
+          {
+            "id": "zh-russian-later-06",
+            "start_s": 29.85,
+            "end_s": 31.0,
+            "card_number": "066/132",
+            "expected_printing_id": "zh-hans/nine-colours-gathering-origin/066",
+            "expected_painting_id": "pancham-b725",
+            "outcome": "correct_art_only",
+            "scans": 2,
+            "extra_writes": 0,
+            "records": [
+              {
+                "printing_id": null,
+                "painting_id": "pancham-b725",
+                "outcome": "correct_art_only",
+                "source_s": 30.53528,
+                "exact_save_ms": null,
+                "window_match": "strict"
+              }
+            ]
+          },
+          {
+            "id": "zh-russian-later-07",
+            "start_s": 31.5,
+            "end_s": 34.35,
+            "card_number": "017/132",
+            "expected_printing_id": "zh-hans/nine-colours-gathering-origin/017",
+            "expected_painting_id": "magcargo-7j2l",
+            "outcome": "exact",
+            "scans": 2,
+            "extra_writes": 0,
+            "records": [
+              {
+                "printing_id": "zh-hans/nine-colours-gathering-origin/017",
+                "painting_id": "magcargo-7j2l",
+                "outcome": "exact",
+                "source_s": 32.98851,
+                "exact_save_ms": 3870,
+                "window_match": "strict"
+              }
+            ]
+          },
+          {
+            "id": "zh-russian-later-08",
+            "start_s": 34.9,
+            "end_s": 35.85,
+            "card_number": "038/132",
+            "expected_printing_id": "zh-hans/nine-colours-gathering-origin/038",
+            "expected_painting_id": "mareep-s0dd",
+            "outcome": "no_write",
+            "scans": 2,
+            "extra_writes": 0,
+            "records": []
+          },
+          {
+            "id": "zh-russian-later-09",
+            "start_s": 36.65,
+            "end_s": 37.75,
+            "card_number": "016/132",
+            "expected_printing_id": "zh-hans/nine-colours-gathering-origin/016",
+            "expected_painting_id": "slugma-lgyb",
+            "outcome": "correct_art_only",
+            "scans": 2,
+            "extra_writes": 0,
+            "records": [
+              {
+                "printing_id": null,
+                "painting_id": "slugma-lgyb",
+                "outcome": "correct_art_only",
+                "source_s": 37.34989,
+                "exact_save_ms": null,
+                "window_match": "strict"
+              }
+            ]
+          },
+          {
+            "id": "zh-russian-later-10",
+            "start_s": 38.5,
+            "end_s": 39.6,
+            "card_number": "021/132",
+            "expected_printing_id": "zh-hans/nine-colours-gathering-origin/021",
+            "expected_painting_id": "shellder-oglv",
+            "outcome": "correct_art_only",
+            "scans": 0,
+            "extra_writes": 0,
+            "records": [
+              {
+                "printing_id": null,
+                "painting_id": "shellder-oglv",
+                "outcome": "correct_art_only",
+                "source_s": 38.44518,
+                "exact_save_ms": null,
+                "window_match": "visually_reviewed"
+              }
+            ]
+          },
+          {
+            "id": "zh-russian-later-11",
+            "start_s": 39.9,
+            "end_s": 41.05,
+            "card_number": "012/132",
+            "expected_printing_id": "zh-hans/nine-colours-gathering-origin/012",
+            "expected_painting_id": "araquanid-jn94",
+            "outcome": "correct_art_only",
+            "scans": 2,
+            "extra_writes": 0,
+            "records": [
+              {
+                "printing_id": null,
+                "painting_id": "araquanid-jn94",
+                "outcome": "correct_art_only",
+                "source_s": 39.92589,
+                "exact_save_ms": null,
+                "window_match": "strict"
+              }
+            ]
+          },
+          {
+            "id": "zh-russian-later-12",
+            "start_s": 41.77,
+            "end_s": 42.82,
+            "card_number": "033/132",
+            "expected_printing_id": "zh-hans/nine-colours-gathering-origin/033",
+            "expected_painting_id": "galarian-darumaka-9du9",
+            "outcome": "no_write",
+            "scans": 1,
+            "extra_writes": 0,
+            "records": []
+          },
+          {
+            "id": "zh-russian-later-13",
+            "start_s": 43.2,
+            "end_s": 44.0,
+            "card_number": "004/132",
+            "expected_printing_id": "zh-hans/nine-colours-gathering-origin/004",
+            "expected_painting_id": "sewaddle-tnfo",
+            "outcome": "correct_art_only",
+            "scans": 1,
+            "extra_writes": 0,
+            "records": [
+              {
+                "printing_id": null,
+                "painting_id": "sewaddle-tnfo",
+                "outcome": "correct_art_only",
+                "source_s": 42.88991,
+                "exact_save_ms": null,
+                "window_match": "visually_reviewed"
+              }
+            ]
+          },
+          {
+            "id": "zh-russian-later-14",
+            "start_s": 44.52,
+            "end_s": 45.55,
+            "card_number": "122/132",
+            "expected_printing_id": "zh-hans/nine-colours-gathering-origin/122",
+            "expected_painting_id": "rapid-strike-scroll-of-the-flying-dragon-oasp",
+            "outcome": "no_write",
+            "scans": 2,
+            "extra_writes": 0,
+            "records": []
+          },
+          {
+            "id": "zh-russian-later-15",
+            "start_s": 46.06,
+            "end_s": 46.95,
+            "card_number": "119/132",
+            "expected_printing_id": "zh-hans/nine-colours-gathering-origin/119",
+            "expected_painting_id": "cleansing-gloves-0wfz",
+            "outcome": "no_write",
+            "scans": 2,
+            "extra_writes": 0,
+            "records": []
+          },
+          {
+            "id": "zh-russian-later-16",
+            "start_s": 47.2,
+            "end_s": 48.15,
+            "card_number": "129/132",
+            "expected_printing_id": "zh-hans/nine-colours-gathering-origin/129",
+            "expected_painting_id": "chili-cilan-cress-x4dj",
+            "outcome": "no_write",
+            "scans": 2,
+            "extra_writes": 0,
+            "records": []
+          },
+          {
+            "id": "zh-russian-later-17",
+            "start_s": 48.75,
+            "end_s": 50.1,
+            "card_number": "057/132",
+            "expected_printing_id": "zh-hans/nine-colours-gathering-origin/057",
+            "expected_painting_id": "drakloak-nj2q",
+            "outcome": "no_write",
+            "scans": 2,
+            "extra_writes": 0,
+            "records": []
+          },
+          {
+            "id": "zh-russian-later-18",
+            "start_s": 50.35,
+            "end_s": 51.35,
+            "card_number": "031/132",
+            "expected_printing_id": "zh-hans/nine-colours-gathering-origin/031",
+            "expected_painting_id": "huntail-rpaa",
+            "outcome": "no_write",
+            "scans": 1,
+            "extra_writes": 0,
+            "records": []
+          },
+          {
+            "id": "zh-russian-later-19",
+            "start_s": 51.95,
+            "end_s": 53.45,
+            "card_number": "075/132",
+            "expected_printing_id": "zh-hans/nine-colours-gathering-origin/075",
+            "expected_painting_id": "galarian-linoone-j7xv",
+            "outcome": "no_write",
+            "scans": 2,
+            "extra_writes": 0,
+            "records": []
+          },
+          {
+            "id": "zh-russian-later-20",
+            "start_s": 53.8,
+            "end_s": 54.55,
+            "card_number": "088/132",
+            "expected_printing_id": "zh-hans/nine-colours-gathering-origin/088",
+            "expected_painting_id": "corviknight-5nq7",
+            "outcome": "no_write",
+            "scans": 1,
+            "extra_writes": 0,
+            "records": []
+          },
+          {
+            "id": "zh-russian-later-21",
+            "start_s": 55.0,
+            "end_s": 57.45,
+            "card_number": "003/132",
+            "expected_printing_id": "zh-hans/nine-colours-gathering-origin/003",
+            "expected_painting_id": "jumpluff-79z9",
+            "outcome": "correct_art_only",
+            "scans": 3,
+            "extra_writes": 0,
+            "records": [
+              {
+                "printing_id": null,
+                "painting_id": "jumpluff-79z9",
+                "outcome": "correct_art_only",
+                "source_s": 56.28074,
+                "exact_save_ms": null,
+                "window_match": "strict"
+              }
+            ]
+          },
+          {
+            "id": "zh-russian-later-22",
+            "start_s": 57.65,
+            "end_s": 59.15,
+            "card_number": "062/132",
+            "expected_printing_id": "zh-hans/nine-colours-gathering-origin/062",
+            "expected_painting_id": "galarian-zapdos-nd6i",
+            "outcome": "no_write",
+            "scans": 2,
+            "extra_writes": 0,
+            "records": []
+          },
+          {
+            "id": "zh-russian-later-23",
+            "start_s": 60.1,
+            "end_s": 61.05,
+            "card_number": "025/132",
+            "expected_printing_id": "zh-hans/nine-colours-gathering-origin/025",
+            "expected_painting_id": "gyarados-v-92b8",
+            "outcome": "no_write",
+            "scans": 2,
+            "extra_writes": 0,
+            "records": []
+          }
+        ],
+        "outside_confirmed_windows": []
+      },
+      {
+        "clip_id": "en-anniversary",
+        "source": "https://rutube.ru/video/15ebd25d8022d120db1501870a484b22/",
+        "language": "en",
+        "source_sha256": "acd307a58edf925064bc76ea7264601746ec10b73b351bb7d97d03dd1ef0dcea",
+        "checklist": "https://www.pokemon.com/uk/pokemon-news/get-ready-for-pokemon-tcg-30th-celebration",
+        "timing": {
+          "source_start_s": 12.15,
+          "source_end_s": 43.35,
+          "requested_source_seek_s": 140,
+          "crop_xywh": [
+            510,
+            316,
+            570,
+            404
+          ]
+        },
+        "chromium": "158.0.8127.108",
+        "summary": {
+          "language": "en",
+          "presentations": 10,
+          "status": {
+            "correct_art_only": 5,
+            "no_write": 5
+          },
+          "calls": 42,
+          "no_frame": 2,
+          "saved": 5,
+          "writes": {
+            "correct_art_only": 5
+          },
+          "doubles": 0,
+          "scope_response_latency": {
+            "n": 12,
+            "p50_ms": 715.0,
+            "p95_ms": 1066
+          },
+          "exact_save_internal_latency": null
+        },
+        "samples": [
+          {
+            "id": "en-anniversary-01",
+            "start_s": 14.85,
+            "end_s": 16.05,
+            "card_number": "072/128",
+            "expected_printing_id": "english/30th-celebration/072",
+            "expected_painting_id": "unown-h6vg",
+            "outcome": "correct_art_only",
+            "scans": 2,
+            "extra_writes": 0,
+            "records": [
+              {
+                "printing_id": null,
+                "painting_id": "unown-h6vg",
+                "outcome": "correct_art_only",
+                "source_s": 15.538,
+                "exact_save_ms": null,
+                "window_match": "strict"
+              }
+            ]
+          },
+          {
+            "id": "en-anniversary-02",
+            "start_s": 16.5,
+            "end_s": 17.55,
+            "card_number": "001/128",
+            "expected_printing_id": "english/30th-celebration/001",
+            "expected_painting_id": "exeggcute-hclu",
+            "outcome": "correct_art_only",
+            "scans": 2,
+            "extra_writes": 0,
+            "records": [
+              {
+                "printing_id": null,
+                "painting_id": "exeggcute-hclu",
+                "outcome": "correct_art_only",
+                "source_s": 16.69403,
+                "exact_save_ms": null,
+                "window_match": "strict"
+              }
+            ]
+          },
+          {
+            "id": "en-anniversary-03",
+            "start_s": 18.0,
+            "end_s": 19.05,
+            "card_number": "084/128",
+            "expected_printing_id": "english/30th-celebration/084",
+            "expected_painting_id": "seismitoad-y0nf",
+            "outcome": "correct_art_only",
+            "scans": 2,
+            "extra_writes": 0,
+            "records": [
+              {
+                "printing_id": null,
+                "painting_id": "seismitoad-y0nf",
+                "outcome": "correct_art_only",
+                "source_s": 18.14027,
+                "exact_save_ms": null,
+                "window_match": "strict"
+              }
+            ]
+          },
+          {
+            "id": "en-anniversary-04",
+            "start_s": 19.55,
+            "end_s": 21.1,
+            "card_number": "090/128",
+            "expected_printing_id": "english/30th-celebration/090",
+            "expected_painting_id": "gengar-ex-m48q",
+            "outcome": "correct_art_only",
+            "scans": 2,
+            "extra_writes": 0,
+            "records": [
+              {
+                "printing_id": null,
+                "painting_id": "gengar-ex-m48q",
+                "outcome": "correct_art_only",
+                "source_s": 19.66011,
+                "exact_save_ms": null,
+                "window_match": "strict"
+              }
+            ]
+          },
+          {
+            "id": "en-anniversary-05",
+            "start_s": 21.62,
+            "end_s": 22.72,
+            "card_number": "051/128",
+            "expected_printing_id": "english/30th-celebration/051",
+            "expected_painting_id": "pikachu-h490",
+            "outcome": "no_write",
+            "scans": 1,
+            "extra_writes": 0,
+            "records": []
+          },
+          {
+            "id": "en-anniversary-06",
+            "start_s": 37.05,
+            "end_s": 37.95,
+            "card_number": "097/128",
+            "expected_printing_id": "english/30th-celebration/097",
+            "expected_painting_id": "deino-9lhh",
+            "outcome": "no_write",
+            "scans": 1,
+            "extra_writes": 0,
+            "records": []
+          },
+          {
+            "id": "en-anniversary-07",
+            "start_s": 38.32,
+            "end_s": 39.16,
+            "card_number": "081/128",
+            "expected_printing_id": "english/30th-celebration/081",
+            "expected_painting_id": "gimmighoul-uc0u",
+            "outcome": "correct_art_only",
+            "scans": 0,
+            "extra_writes": 0,
+            "records": [
+              {
+                "printing_id": null,
+                "painting_id": "gimmighoul-uc0u",
+                "outcome": "correct_art_only",
+                "source_s": 38.0635,
+                "exact_save_ms": null,
+                "window_match": "visually_reviewed"
+              }
+            ]
+          },
+          {
+            "id": "en-anniversary-08",
+            "start_s": 39.62,
+            "end_s": 40.5,
+            "card_number": "016/128",
+            "expected_printing_id": "english/30th-celebration/016-slowpoke",
+            "expected_painting_id": "slowpoke-xuqk",
+            "outcome": "no_write",
+            "scans": 0,
+            "extra_writes": 0,
+            "records": []
+          },
+          {
+            "id": "en-anniversary-09",
+            "start_s": 40.95,
+            "end_s": 41.65,
+            "card_number": "056/128",
+            "expected_printing_id": "english/30th-celebration/056",
+            "expected_painting_id": "zekrom-r93t",
+            "outcome": "no_write",
+            "scans": 1,
+            "extra_writes": 0,
+            "records": []
+          },
+          {
+            "id": "en-anniversary-10",
+            "start_s": 42.1,
+            "end_s": 42.8,
+            "card_number": "033/128",
+            "expected_printing_id": "english/30th-celebration/033",
+            "expected_painting_id": "pikachu-qmlw",
+            "outcome": "no_write",
+            "scans": 1,
+            "extra_writes": 0,
+            "records": []
+          }
+        ],
+        "outside_confirmed_windows": []
+      }
+    ]
+  }
+}

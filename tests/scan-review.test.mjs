@@ -126,3 +126,35 @@ test("capture counters preserve older sessions and distinguish unavailable data 
   assert.deepEqual({ ...journal.summary(next).preview.capture }, capture);
   assert.deepEqual(reviewScans(dir).capture, { sessions: 1, ...capture });
 });
+
+test("capture triggers count only completed stacks, including journals created before trigger logging", (t) => {
+  const { dir, file } = fixture(t);
+  const journal = new ScanSessions(dir);
+  try {
+    for (const [mode, complete, entries] of [
+      ["stack", true, ["first", "contour", "contour", "unrecognised"]],
+      ["stack", false, ["visible_gap"]],
+      ["single", true, ["manual"]],
+    ]) {
+      const { id } = journal.open("desktop", mode, "0.6.19");
+      for (const entry of entries)
+        journal.raw(id, "desktop", {
+          kind: "scan",
+          result: { status: "art" },
+          elapsed_ms: 20,
+          http_status: 200,
+          capture: { entry },
+        });
+      if (complete) journal.end(id, "desktop");
+    }
+  } finally {
+    journal.close();
+  }
+  assert.deepEqual(reviewScans(dir).capture_entries, { first: 1, contour: 2 });
+  const legacy = new DatabaseSync(file);
+  legacy.exec("DROP TABLE scan_entry");
+  legacy.close();
+  const before = readFileSync(file);
+  assert.equal(reviewScans(dir).capture_entries, undefined);
+  assert.deepEqual(readFileSync(file), before);
+});

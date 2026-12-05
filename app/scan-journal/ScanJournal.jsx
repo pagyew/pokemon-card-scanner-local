@@ -1,4 +1,6 @@
 "use client";
+
+import { captureEntryLabels } from "@/lib/capture-entry.mjs";
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -213,6 +215,7 @@ function Timeline({ events, filter, setFilter, older, loadOlder, loading, error 
                 <strong>{label ?? "Событие журнала"}</strong>
                 {reason && reason !== label && <p>{reason}</p>}
                 {record && <p className="scan-journal-event-id">{record}</p>}
+                {event.capture_entry && <p>{captureEntryLabels[event.capture_entry]}</p>}
                 {event.capture_samples != null && (
                   <small className="scan-journal-muted">
                     Ракурсов в серии · {event.capture_samples}. Индекс засветки ·{" "}

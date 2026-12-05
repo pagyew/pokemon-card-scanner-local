@@ -335,9 +335,27 @@ function nearbyAgreement(a, b) {
   return best;
 }
 
+function clearView({ luma, width, height }) {
+  if (!(luma instanceof Uint8Array) || luma.length !== width * height || width < 32 || height < 32)
+    return false;
+  let low = 255,
+    high = 0;
+  for (let y = 2; y < height - 2; y += 3)
+    for (let x = 2; x < width - 2; x += 3) {
+      const tone = luma[y * width + x];
+      low = Math.min(low, tone);
+      high = Math.max(high, tone);
+      if (high - low > 32) return false;
+    }
+  // A featureless, lit surface is a stronger signal than a missing outline.
+  // Do not count black frames or a blown-out camera as a visible gap.
+  return low >= 20 && high <= 235;
+}
+
 export function createCardPresenceGate() {
   let state, epoch, contour, seen, absent, lastFrame, previous;
   let appearance, appearanceContour, replacement;
+  let clearFrames, clearFrame, clearSinceEntry, entry;
   function reset() {
     state = "empty";
     epoch = 0;
@@ -345,7 +363,11 @@ export function createCardPresenceGate() {
     seen = absent = 0;
     lastFrame = undefined;
     appearance = appearanceContour = replacement = null;
-    previous = { state, epoch, transition: null, card: null };
+    clearFrames = 0;
+    clearFrame = null;
+    clearSinceEntry = false;
+    entry = null;
+    previous = { state, epoch, transition: null, card: null, clearFrame, entry };
   }
   reset();
   return {
@@ -359,11 +381,14 @@ export function createCardPresenceGate() {
       let transition = null;
       if (card) {
         absent = 0;
+        clearFrames = 0;
         const content = fingerprint(frame, card);
         if (state !== "present") {
           seen = contour && stable(contour, card) ? seen + 1 : 1;
           state = seen >= STABLE_FRAMES ? "present" : "settling";
           if (state === "present") {
+            entry = epoch > 0 && clearSinceEntry ? "visible_gap" : "contour";
+            clearSinceEntry = false;
             epoch++;
             transition = "entered";
             appearance = content;
@@ -379,6 +404,7 @@ export function createCardPresenceGate() {
           nearbyAgreement(appearance, content) < 0.54
         ) {
           if (replacement && agreement(replacement, content) >= 0.86) {
+            entry = "texture";
             epoch++;
             transition = "entered";
             appearance = content;
@@ -400,13 +426,18 @@ export function createCardPresenceGate() {
         contour = null;
         replacement = null;
         absent++;
+        clearFrames = clearView(frame) ? clearFrames + 1 : 0;
+        if (clearFrames === EMPTY_FRAMES) {
+          clearFrame = frameId ?? null;
+          clearSinceEntry = true;
+        }
         if (state !== "present" || absent >= EMPTY_FRAMES) {
           if (state === "present") transition = "removed";
           state = "empty";
           appearance = appearanceContour = null;
         }
       }
-      previous = { state, epoch, transition, card };
+      previous = { state, epoch, transition, card, clearFrame, entry };
       return previous;
     },
   };

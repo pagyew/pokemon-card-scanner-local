@@ -103,7 +103,7 @@ test("local scan journal keeps structured feedback and real copies separate from
     undefined,
   );
   const frame = await call(
-    scanPath + "&samples=4&glare=13&peak_glare=612",
+    scanPath + "&samples=4&glare=13&peak_glare=612&entry=visible_gap",
     Buffer.from("private camera bytes"),
   );
   const scanId = frame.data.scan_event_id;
@@ -113,9 +113,11 @@ test("local scan journal keeps structured feedback and real copies separate from
     [capture.capture_samples, capture.glare_score, capture.peak_glare_score],
     [4, 13, 612],
   );
-  const busy = await call(scanPath, Buffer.from([0xff]));
+  assert.equal(capture.capture_entry, "visible_gap");
+  const busy = await call(scanPath + "&entry=arbitrary-private-text", Buffer.from([0xff]));
   assert.equal(busy.status, 429);
   assert.ok(busy.data.scan_event_id > scanId);
+  assert.equal(getScanSessions(dir).event(session.id, busy.data.scan_event_id).capture_entry, null);
   const testCopy = { request_id: randomUUID(), printing_id: card.printing_id, art_only: true };
   const query = "?scan_session=" + session.id + "&scan_event_id=" + scanId;
   const { data: copy } = await call("/copies" + query, testCopy);

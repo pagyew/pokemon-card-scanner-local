@@ -1,0 +1,546 @@
+{
+  "source": {
+    "language": "zh-Hans",
+    "url": "https://www.douyin.com/video/7276101790137863464",
+    "title": "价值两万左右的宝可梦卡册里面都有哪些卡？",
+    "creator": "子页",
+    "official_catalog": "https://www.pokemon.cn/special-tcg-sun_moon",
+    "original_interval_s": [72.5, 82.7],
+    "manifest_sha256": "15f373b2aaa2eeeb399a815718bde9b67f9210ce53df009aa1f87d2c92a2520a",
+    "clip_sha256": "3d9aef414bc9e46f6ca7dcdcfd3f13f9da4f03a12408d861308bc6a4adf4e601",
+    "frame_size": [576, 1024],
+    "source_fps": "30/1",
+    "method": "Continuous close-up from a collector's physical binder review, native tempo and full framing. The author holds on one sleeved rainbow Lillie for the duration, points to it and slightly pans; the pocket, changing reflections, neighboring physical cards and hand remain visible. Card face is centered, sizable and mostly unobstructed. Finger touches the lower right; glare intensifies over the lower body in places. This is a binder scenario with other cards at the periphery, not an isolated single card on a blank table. Captions below the focus card are retained. The model was not consulted."
+  },
+  "presentations": [
+    {
+      "name": "莉莉艾",
+      "printing_id": "zh-hans/storming-emergence-verdant/181",
+      "painting_id": "lillie-k9bm",
+      "printed_number": "181/151",
+      "note": "Printed simplified Chinese body text and footer 181/151 at source 76 s, plus the rainbow full art of Lillie in her big white hat. Nearby binder cards are not newly presented targets.",
+      "index": 1,
+      "original_interval_s": [72.5, 82.65],
+      "witness_s": 76.0
+    }
+  ],
+  "runs": {
+    "desktop": {
+      "0.6.18": {
+        "browser_version": "158.0.8127.108",
+        "known_outcomes": {
+          "offered": 1
+        },
+        "all_outcomes": {
+          "offered": 1
+        },
+        "write_outcomes": {},
+        "duplicate_writes": 0,
+        "advances": {
+          "Пропустить": 3
+        },
+        "p50_correct_capture_to_save_ms": null,
+        "p50_http_scan_ms": 2073,
+        "before_first_action_exact": 0,
+        "human_selection_events": 0,
+        "episodes": [
+          {
+            "index": 1,
+            "outcome": "offered",
+            "submissions": 3,
+            "additions": 0,
+            "statuses": {
+              "ambiguous": 3
+            },
+            "probe_samples": 57,
+            "phases": [
+              {
+                "phase": "preview",
+                "original_start_s": 72.5,
+                "original_end_s": 73.3,
+                "samples": 13
+              },
+              {
+                "phase": "recognizing",
+                "original_start_s": 73.3,
+                "original_end_s": 75.033,
+                "samples": 26
+              },
+              {
+                "phase": "review",
+                "original_start_s": 75.033,
+                "original_end_s": 75.101,
+                "samples": 1
+              },
+              {
+                "phase": "preview",
+                "original_start_s": 75.101,
+                "original_end_s": 77.3,
+                "samples": 33
+              },
+              {
+                "phase": "recognizing",
+                "original_start_s": 77.3,
+                "original_end_s": 79.362,
+                "samples": 31
+              },
+              {
+                "phase": "review",
+                "original_start_s": 79.362,
+                "original_end_s": 79.431,
+                "samples": 1
+              },
+              {
+                "phase": "preview",
+                "original_start_s": 79.431,
+                "original_end_s": 82.496,
+                "samples": 46
+              },
+              {
+                "phase": "recognizing",
+                "original_start_s": 82.496,
+                "original_end_s": 82.65,
+                "samples": 3
+              }
+            ],
+            "visible_after_first_response_ms": 7636,
+            "phase_ms_after_first_response": {
+              "preview": 5264,
+              "recognizing": 2235,
+              "receipt": 0,
+              "review": 137
+            },
+            "appearance_to_first_save_ms": null,
+            "extra_same_window_writes": 0
+          }
+        ],
+        "scans": [
+          {
+            "response": "ambiguous",
+            "reason": "choose_printing",
+            "best": "zh-hans/storming-emergence-verdant/181",
+            "paint": "lillie-k9bm",
+            "capture_samples": 5,
+            "glare_score": 2,
+            "peak_glare_score": 19,
+            "window": 1,
+            "original_s": 72.966,
+            "response_original_s": 75.014,
+            "http_ms": 1741,
+            "submitted_jpeg_sha256": "e7bebd298a482832f2985a72aa547b4c56c1c1333cdb0afd9dc6d1f74900bcdc",
+            "entry": null
+          },
+          {
+            "response": "ambiguous",
+            "reason": "choose_printing",
+            "best": "zh-hans/storming-emergence-verdant/181",
+            "paint": "lillie-k9bm",
+            "capture_samples": 5,
+            "glare_score": 46,
+            "peak_glare_score": 50,
+            "window": 1,
+            "original_s": 76.941,
+            "response_original_s": 79.323,
+            "http_ms": 2073,
+            "submitted_jpeg_sha256": "cb1ed1991ccbd16939a14a6869805461fefaaa410b3235e98c1aca67d56142ea",
+            "entry": null
+          },
+          {
+            "response": "ambiguous",
+            "reason": "choose_printing",
+            "best": "zh-hans/storming-emergence-verdant/181",
+            "paint": "lillie-k9bm",
+            "capture_samples": 5,
+            "glare_score": 29,
+            "peak_glare_score": 34,
+            "window": 1,
+            "original_s": 82.113,
+            "response_original_s": 85.559,
+            "http_ms": 3073,
+            "submitted_jpeg_sha256": "350eee84c91c6fc21d6bbf97795607a5728d3e6b6c16dd0d22b9c4fd70a8bde6",
+            "entry": null
+          }
+        ],
+        "writes": []
+      },
+      "0.6.19": {
+        "browser_version": "158.0.8127.108",
+        "known_outcomes": {
+          "offered": 1
+        },
+        "all_outcomes": {
+          "offered": 1
+        },
+        "write_outcomes": {},
+        "duplicate_writes": 0,
+        "advances": {
+          "Пропустить": 3
+        },
+        "p50_correct_capture_to_save_ms": null,
+        "p50_http_scan_ms": 2169,
+        "before_first_action_exact": 0,
+        "human_selection_events": 0,
+        "episodes": [
+          {
+            "index": 1,
+            "outcome": "offered",
+            "submissions": 3,
+            "additions": 0,
+            "statuses": {
+              "ambiguous": 3
+            },
+            "probe_samples": 54,
+            "phases": [
+              {
+                "phase": "preview",
+                "original_start_s": 72.5,
+                "original_end_s": 73.371,
+                "samples": 13
+              },
+              {
+                "phase": "recognizing",
+                "original_start_s": 73.371,
+                "original_end_s": 75.162,
+                "samples": 27
+              },
+              {
+                "phase": "review",
+                "original_start_s": 75.162,
+                "original_end_s": 75.235,
+                "samples": 1
+              },
+              {
+                "phase": "preview",
+                "original_start_s": 75.235,
+                "original_end_s": 77.297,
+                "samples": 31
+              },
+              {
+                "phase": "recognizing",
+                "original_start_s": 77.297,
+                "original_end_s": 79.435,
+                "samples": 32
+              },
+              {
+                "phase": "review",
+                "original_start_s": 79.435,
+                "original_end_s": 79.57,
+                "samples": 2
+              },
+              {
+                "phase": "preview",
+                "original_start_s": 79.57,
+                "original_end_s": 82.503,
+                "samples": 44
+              },
+              {
+                "phase": "recognizing",
+                "original_start_s": 82.503,
+                "original_end_s": 82.65,
+                "samples": 3
+              }
+            ],
+            "visible_after_first_response_ms": 7496,
+            "phase_ms_after_first_response": {
+              "preview": 4995,
+              "recognizing": 2293,
+              "receipt": 0,
+              "review": 208
+            },
+            "appearance_to_first_save_ms": null,
+            "extra_same_window_writes": 0
+          }
+        ],
+        "scans": [
+          {
+            "response": "ambiguous",
+            "reason": "choose_printing",
+            "best": "zh-hans/storming-emergence-verdant/181",
+            "paint": "lillie-k9bm",
+            "capture_samples": 5,
+            "glare_score": 2,
+            "peak_glare_score": 25,
+            "window": 1,
+            "original_s": 73.018,
+            "response_original_s": 75.154,
+            "http_ms": 1826,
+            "submitted_jpeg_sha256": "e7bebd298a482832f2985a72aa547b4c56c1c1333cdb0afd9dc6d1f74900bcdc",
+            "entry": "first"
+          },
+          {
+            "response": "ambiguous",
+            "reason": "choose_printing",
+            "best": "zh-hans/storming-emergence-verdant/181",
+            "paint": "lillie-k9bm",
+            "capture_samples": 5,
+            "glare_score": 46,
+            "peak_glare_score": 50,
+            "window": 1,
+            "original_s": 76.95,
+            "response_original_s": 79.422,
+            "http_ms": 2169,
+            "submitted_jpeg_sha256": "cb1ed1991ccbd16939a14a6869805461fefaaa410b3235e98c1aca67d56142ea",
+            "entry": "texture"
+          },
+          {
+            "response": "ambiguous",
+            "reason": "choose_printing",
+            "best": "zh-hans/storming-emergence-verdant/181",
+            "paint": "lillie-k9bm",
+            "capture_samples": 5,
+            "glare_score": 29,
+            "peak_glare_score": 34,
+            "window": 1,
+            "original_s": 82.105,
+            "response_original_s": 84.983,
+            "http_ms": 2496,
+            "submitted_jpeg_sha256": "350eee84c91c6fc21d6bbf97795607a5728d3e6b6c16dd0d22b9c4fd70a8bde6",
+            "entry": "texture"
+          }
+        ],
+        "writes": []
+      }
+    },
+    "phone": {
+      "0.6.18": {
+        "browser_version": "158.0.8127.108",
+        "known_outcomes": {
+          "correct_art": 1
+        },
+        "all_outcomes": {
+          "correct_art": 1
+        },
+        "write_outcomes": {
+          "correct_art": 1
+        },
+        "duplicate_writes": 0,
+        "advances": {
+          "Пропустить": 1,
+          "Рисунок верен": 1
+        },
+        "p50_correct_capture_to_save_ms": null,
+        "p50_http_scan_ms": 2060.0,
+        "before_first_action_exact": 0,
+        "human_selection_events": 0,
+        "episodes": [
+          {
+            "index": 1,
+            "outcome": "correct_art",
+            "submissions": 2,
+            "additions": 1,
+            "statuses": {
+              "ambiguous": 1,
+              "art": 1
+            },
+            "probe_samples": 53,
+            "phases": [
+              {
+                "phase": "preview",
+                "original_start_s": 72.5,
+                "original_end_s": 74.5,
+                "samples": 30
+              },
+              {
+                "phase": "recognizing",
+                "original_start_s": 74.5,
+                "original_end_s": 76.9,
+                "samples": 36
+              },
+              {
+                "phase": "review",
+                "original_start_s": 76.9,
+                "original_end_s": 77.033,
+                "samples": 2
+              },
+              {
+                "phase": "preview",
+                "original_start_s": 77.033,
+                "original_end_s": 78.434,
+                "samples": 21
+              },
+              {
+                "phase": "recognizing",
+                "original_start_s": 78.434,
+                "original_end_s": 80.1,
+                "samples": 25
+              },
+              {
+                "phase": "receipt",
+                "original_start_s": 80.1,
+                "original_end_s": 80.165,
+                "samples": 1
+              },
+              {
+                "phase": "preview",
+                "original_start_s": 80.165,
+                "original_end_s": 82.65,
+                "samples": 38
+              }
+            ],
+            "visible_after_first_response_ms": 5763,
+            "phase_ms_after_first_response": {
+              "preview": 3886,
+              "recognizing": 1679,
+              "receipt": 65,
+              "review": 133
+            },
+            "appearance_to_first_save_ms": 7564,
+            "extra_same_window_writes": 0
+          }
+        ],
+        "scans": [
+          {
+            "response": "ambiguous",
+            "reason": "choose_printing",
+            "best": "zh-hans/storming-emergence-verdant/181",
+            "paint": "lillie-k9bm",
+            "capture_samples": 5,
+            "glare_score": 19,
+            "peak_glare_score": 22,
+            "window": 1,
+            "original_s": 74.068,
+            "response_original_s": 76.887,
+            "http_ms": 2435,
+            "submitted_jpeg_sha256": "afaf36e32864d1db1d61e8a410e0309cb6d45afa98047a3fdf5f1477da76ff73",
+            "entry": null
+          },
+          {
+            "response": "art",
+            "reason": "printing_unconfirmed",
+            "best": "zh-hans/storming-emergence-verdant/181",
+            "paint": "lillie-k9bm",
+            "capture_samples": 5,
+            "glare_score": 38,
+            "peak_glare_score": 69,
+            "window": 1,
+            "original_s": 77.984,
+            "response_original_s": 80.058,
+            "http_ms": 1685,
+            "submitted_jpeg_sha256": "e6edbcc31b4393b00d99eee79f3bc66407d534232fefa66f4e21eb8eab60c15e",
+            "entry": null
+          }
+        ],
+        "writes": [
+          {
+            "printing_id": null,
+            "painting_id": "lillie-k9bm",
+            "capture_to_save_ms": 1998,
+            "before_first_click": false,
+            "verdict": "correct_art",
+            "window": 1,
+            "original_s": 77.984,
+            "saved_original_s": 80.064,
+            "appearance_to_save_ms": 7564,
+            "source_response": "art",
+            "save_method": "automatic",
+            "submitted_jpeg_sha256": "e6edbcc31b4393b00d99eee79f3bc66407d534232fefa66f4e21eb8eab60c15e"
+          }
+        ]
+      },
+      "0.6.19": {
+        "browser_version": "158.0.8127.108",
+        "known_outcomes": {
+          "offered": 1
+        },
+        "all_outcomes": {
+          "offered": 1
+        },
+        "write_outcomes": {},
+        "duplicate_writes": 0,
+        "advances": {
+          "Пропустить": 2
+        },
+        "p50_correct_capture_to_save_ms": null,
+        "p50_http_scan_ms": 2370.0,
+        "before_first_action_exact": 0,
+        "human_selection_events": 0,
+        "episodes": [
+          {
+            "index": 1,
+            "outcome": "offered",
+            "submissions": 2,
+            "additions": 0,
+            "statuses": {
+              "ambiguous": 2
+            },
+            "probe_samples": 49,
+            "phases": [
+              {
+                "phase": "preview",
+                "original_start_s": 72.5,
+                "original_end_s": 74.49,
+                "samples": 31
+              },
+              {
+                "phase": "recognizing",
+                "original_start_s": 74.49,
+                "original_end_s": 77.092,
+                "samples": 39
+              },
+              {
+                "phase": "review",
+                "original_start_s": 77.092,
+                "original_end_s": 77.158,
+                "samples": 1
+              },
+              {
+                "phase": "preview",
+                "original_start_s": 77.158,
+                "original_end_s": 80.627,
+                "samples": 52
+              },
+              {
+                "phase": "recognizing",
+                "original_start_s": 80.627,
+                "original_end_s": 82.65,
+                "samples": 31
+              }
+            ],
+            "visible_after_first_response_ms": 5565,
+            "phase_ms_after_first_response": {
+              "preview": 3469,
+              "recognizing": 2030,
+              "receipt": 0,
+              "review": 66
+            },
+            "appearance_to_first_save_ms": null,
+            "extra_same_window_writes": 0
+          }
+        ],
+        "scans": [
+          {
+            "response": "ambiguous",
+            "reason": "choose_printing",
+            "best": "zh-hans/storming-emergence-verdant/181",
+            "paint": "lillie-k9bm",
+            "capture_samples": 5,
+            "glare_score": 19,
+            "peak_glare_score": 22,
+            "window": 1,
+            "original_s": 74.072,
+            "response_original_s": 77.085,
+            "http_ms": 2630,
+            "submitted_jpeg_sha256": "afaf36e32864d1db1d61e8a410e0309cb6d45afa98047a3fdf5f1477da76ff73",
+            "entry": "first"
+          },
+          {
+            "response": "ambiguous",
+            "reason": "choose_printing",
+            "best": "zh-hans/storming-emergence-verdant/181",
+            "paint": "lillie-k9bm",
+            "capture_samples": 5,
+            "glare_score": 24,
+            "peak_glare_score": 90,
+            "window": 1,
+            "original_s": 80.214,
+            "response_original_s": 82.704,
+            "http_ms": 2110,
+            "submitted_jpeg_sha256": "9ea08ef55c33ba0417235cb0af84b50473343a93f10b7a9580ad11203ae316e1",
+            "entry": "texture"
+          }
+        ],
+        "writes": []
+      }
+    }
+  }
+}

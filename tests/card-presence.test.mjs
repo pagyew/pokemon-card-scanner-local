@@ -71,15 +71,49 @@ test("raises one epoch on distinct stable frames and requires distinct absence",
   const entered = gate.sample(card, 2);
   assert.equal(entered.transition, "entered");
   assert.equal(entered.epoch, 1);
+  assert.equal(entered.entry, "contour");
   assert.equal(gate.sample(card, 2).transition, null);
   assert.equal(gate.sample(card, 3).transition, null);
   assert.equal(gate.sample(empty, 4).state, "present");
   assert.equal(gate.sample(empty, 4).state, "present");
-  assert.equal(gate.sample(empty, 5).transition, "removed");
+  assert.equal(gate.sample(empty, 4).clearFrame, null);
+  const removed = gate.sample(empty, 5);
+  assert.equal(removed.transition, "removed");
+  assert.equal(removed.clearFrame, 5);
   assert.equal(gate.sample(card, 6).state, "settling");
   assert.equal(gate.sample(card, 7).epoch, 2);
+  assert.equal(gate.sample(card, 7).clearFrame, 5);
+  assert.equal(gate.sample(card, 7).entry, "visible_gap");
   gate.reset();
   assert.equal(gate.sample(card, 7).state, "settling");
+});
+
+test("a missing outline over textured surroundings is not a confirmed gap", () => {
+  const gate = createCardPresenceGate();
+  const card = scene({ card: 1 });
+  const covered = scene({ card: 3 });
+  gate.sample(card, 0);
+  gate.sample(card, 1);
+  gate.sample(covered, 2);
+  const lost = gate.sample(covered, 3);
+  assert.equal(lost.transition, "removed");
+  assert.equal(lost.clearFrame, null);
+  gate.sample(card, 4);
+  assert.equal(gate.sample(card, 5).epoch, 2);
+  assert.equal(gate.sample(card, 5).clearFrame, null);
+  assert.equal(gate.sample(card, 5).entry, "contour");
+});
+
+test("two flat black or blown-out frames cannot confirm removal", () => {
+  for (const value of [0, 255]) {
+    const gate = createCardPresenceGate();
+    const card = scene({ card: 1 });
+    const noSignal = { ...card, luma: new Uint8Array(width * height).fill(value) };
+    gate.sample(card, 0);
+    gate.sample(card, 1);
+    gate.sample(noSignal, 2);
+    assert.equal(gate.sample(noSignal, 3).clearFrame, null);
+  }
 });
 
 test("jitter, uniform exposure, a broad shadow and one different frame do not replace a card", () => {
@@ -98,6 +132,7 @@ test("jitter, uniform exposure, a broad shadow and one different frame do not re
   const swapped = gate.sample(b, 7);
   assert.equal(swapped.transition, "entered");
   assert.equal(swapped.epoch, 2);
+  assert.equal(swapped.entry, "texture");
   assert.equal(gate.sample(b, 8).transition, null);
 });
 

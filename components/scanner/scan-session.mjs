@@ -70,6 +70,7 @@ export function createScanSession(
   let reader;
   let presence;
   let presentation;
+  let lastClearFrame;
   let journal;
   let observation;
   let preview;
@@ -124,6 +125,7 @@ export function createScanSession(
     shutter = false;
     presence = null;
     presentation = null;
+    lastClearFrame = undefined;
     reader = null;
   }
 
@@ -321,11 +323,15 @@ export function createScanSession(
       const seen = watch();
       if (!seen) return;
       const manualFrame = shutter;
+      // Losing the outline rearms capture, but only a visibly clear gap releases the last copy.
+      if (seen.clearFrame != null && seen.clearFrame !== lastClearFrame) {
+        lastClearFrame = seen.clearFrame;
+        holding = null;
+      }
       if (seen.state === "empty" && !manualFrame) {
         preview.empty++;
         if (presentation) {
           presentation = null;
-          holding = null;
           pending = null;
           update({ prompt: readyPrompt, recognizing: false });
         }
@@ -337,7 +343,6 @@ export function createScanSession(
       }
       if (presentation?.epoch !== seen.epoch) {
         if (presentation) {
-          holding = null;
           pending = null;
         }
         presentation = { epoch: seen.epoch, remaining: 1, busy: 0 };
@@ -369,6 +374,12 @@ export function createScanSession(
       const language = view.language;
       const owner = journal;
       const params = new URLSearchParams({ language });
+      const entry = manualFrame
+        ? "manual"
+        : seen.epoch === 1 && seen.entry === "contour"
+          ? "first"
+          : seen.entry;
+      if (entry) params.set("entry", entry);
       if (shot.quality?.samples) {
         params.set("samples", String(shot.quality.samples));
         params.set("glare", String(Math.round(Math.min(1, shot.quality.glare) * 1000)));
@@ -393,7 +404,34 @@ export function createScanSession(
       const artOnly = data.status === "art";
       const identity = captureState(card, artOnly);
       if (sameCapture(holding, identity)) {
-        update({ prompt: readyPrompt });
+        const copy = view.lastCopy;
+        if (
+          copy &&
+          copy.id === holding.copyId &&
+          (manualFrame || (seen.epoch > 1 && !holding.repeatAsked)) &&
+          view.duplicatePolicy !== "skip"
+        ) {
+          holding.repeatAsked = true;
+          const duplicates = view.owned.filter((item) =>
+            copy.printing_id
+              ? item.printing_id === copy.printing_id
+              : !item.printing_id && item.painting_id === copy.painting_id,
+          );
+          update({
+            duplicate: {
+              id: crypto.randomUUID(),
+              card: copy.card,
+              artOnly: !copy.printing_id,
+              duplicateOf: copy.id,
+              ref,
+              result: {
+                duplicate_count: duplicates.length,
+                match: copy.printing_id ? "printing" : "art",
+              },
+            },
+            prompt: "Реши, добавлять ли повтор",
+          });
+        } else update({ prompt: readyPrompt });
         return;
       }
       const key = identity.printing || identity.artwork;
@@ -668,6 +706,7 @@ export function createScanSession(
         if (accept) {
           await add(current.card, current.artOnly, {
             id: current.id,
+            duplicateOf: current.duplicateOf,
             force: true,
             onAdded: current.onAdded,
             ref: current.ref,

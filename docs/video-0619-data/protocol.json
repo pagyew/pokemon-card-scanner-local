@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "builds": {
+    "0.6.18": {
+      "next_build_id_sha256": "4276c1e0b667ea17983fbc42cb008ddbfc059b47fa70f41bcec5e6e0b9089de9",
+      "snapshot_source_map_sha256": "bbe1b5cb66acc5b45e1fc333743d9af6cd3b01cb44fedfcb2cc0463c67f03037",
+      "changed_source_sha256": {
+        "app/scan-journal/ScanJournal.jsx": "d8d81dbac2af5fbdfdc84dcea5fb0db4ad3c75d74a0938b72985c53ae60d51ef",
+        "components/scanner/card-presence.mjs": "94dcf0ac247c47e4da339c7b300f6d62d2218cc553f4cdb097d9d3fc30473f2d",
+        "components/scanner/scan-session.mjs": "93ecb6363b2e61af2152753747b8ca5d4a7f25353a333455678bc4de4436d30b",
+        "lib/recognition/assets.mjs": "d6d3560ab6f57f3157d75004f5f95c0d06a9fd3a6a31e69a8a0d9cb95a86b9b4",
+        "lib/recognition/index.mjs": "e4ca32e39a1673a3c7257fa8067a9503041573c8ba0f3838e0b67893cbc42dc9",
+        "lib/recognition/readers.mjs": "afe52e0f667d822dbadd277cf385d4d3a3bf25dbbc86dfd9ce526d95b03c5dc4",
+        "lib/server/api.mjs": "d4339a344506f0a34d9dd3dbbedb892bac2cca5da24962a4f9ef7c4cdb0cf31e",
+        "lib/server/scan-review.mjs": "686982ed9e561662d18eec77ddc6ae946d417fcbef472d986a2d69fb8e4b2c91",
+        "lib/server/scan-sessions.mjs": "9ee313e51c82ec90972b3349b8ae2f7a32d97b4afe0ac29833031bfaa58b4539",
+        "package.json": "3d59e933bda2f8cb4f8c4999b4dafb4f41753e00a508e3dce6296b1d15289ce1",
+        "scripts/scan-review.mjs": "4e4c6addb0bf20bc434821385bc9f6e0a8d8696059d71e2947a827f4bb6204bb"
+      }
+    },
+    "0.6.19": {
+      "next_build_id_sha256": "de791a5c8c3145087fe318300d4d821255602ab439334fcdc3322f3b5a527721",
+      "snapshot_source_map_sha256": "089b0b796ea73acb89f18c99e60d3c7423d90e18aca982fe802f5bde5da2b89a",
+      "changed_source_sha256": {
+        "app/scan-journal/ScanJournal.jsx": "d4c3e29ad0ca1b4742c15c284d8eec8766e4a3e4c0ba72d2ab29c012b1e74887",
+        "components/scanner/card-presence.mjs": "06747186671f25db96dccd459a6faf5ced49332c274c3950e64cbd0476a3127c",
+        "components/scanner/scan-session.mjs": "23d707c141c57c90fbf4ea3cd453c64c614fe70699f4ad6b90dd808cb64b0b5f",
+        "lib/capture-entry.mjs": "5706a68cb002232c43bb5eb5e77929ba0ae85bd3055b90458a4eb56e1c7ddb43",
+        "lib/recognition/assets.mjs": "deee844a3a3c1ae57157226f709a5253d20f164a90be614fbcf90bc4046e0920",
+        "lib/recognition/high-footer.mjs": "5cd0019e8d31f23ca763ba7497780fed8e092837729c9e588fbe1ca9f0f62d20",
+        "lib/recognition/index.mjs": "f967a3b9a14e0ea3f8eb16f9d9dcfc39949621803049631311fcee3fd85e30b1",
+        "lib/recognition/readers.mjs": "669454309bb7b6d8d58e042336703e6ca9ad5489c7312eaf7adee12916895ef3",
+        "lib/server/api.mjs": "6850963021a63ec23a490ce6aa3c86d9d1c6b0a6696d7dc94e6739e23d18342f",
+        "lib/server/scan-review.mjs": "65cbc118e7e11242439fe4ff64a1f521d0f42e767f3c701ba1cbc1cf48a59c55",
+        "lib/server/scan-sessions.mjs": "4a8878302333bf6d5d82392466af962619f34dcf259dbcb1e9f9e89470798cd8",
+        "package.json": "a69fc21ab18b4890924a49693b029f25cd52cfc90a83e70ff4fe9ed35688f711",
+        "scripts/benchmark-camera-browser.mjs": "fa7c715422cdbdd7a074fa401dbc3596c4bcb713aaf046f8f168908a5d234da9",
+        "scripts/benchmark-camera-report.mjs": "f9978d1d554a91347b5d31350bf5871cf9c30b18fd01688e6c1143915ee6c189",
+        "scripts/benchmark-camera.mjs": "65c4729410437a7a7b49da141d0a7e6395b6a6f6e8f3214ad90f621b70d90749",
+        "scripts/scan-review.mjs": "99aa36eac0711037207f0002e4c243a83bdd46fb21efc27c9169eae3842602d0"
+      }
+    }
+  },
+  "camera": {
+    "frames_per_second": 15,
+    "desktop_viewport": [1360, 900],
+    "phone_viewport": [390, 844],
+    "language_filter": null,
+    "duplicate_policy": "all"
+  },
+  "scope": {
+    "physical_cards": 3,
+    "cards_per_language": 1,
+    "presentations_per_version": 6
+  }
+}

@@ -1,5 +1,6 @@
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
+import { captureEntryLabels } from "../lib/capture-entry.mjs";
 import { parseArgs } from "node:util";
 
 const labels = {
@@ -46,9 +47,12 @@ try {
           `Захват в стопках со счётчиками (${sessions}). Начато серий ${attempts}, из них вручную ${manual}. Без подходящего кадра ${discarded}. Отправлено кадров ${submitted}.`,
         );
       }
+      for (const [entry, count] of Object.entries(report.capture_entries || {}))
+        console.log(`${captureEntryLabels[entry]} · ${count}`);
       for (const item of report.reviewed) {
         const previous = item.printing_id ?? item.painting_id ?? "без результата";
-        const selected = item.choice.printing_id ?? "нет поддерживаемой карты";
+        const selected =
+          item.choice.printing_id ?? item.choice.painting_id ?? "нет поддерживаемой карты";
         console.log(
           `${labels[item.category]} · кадр ${item.scan_event_id} · ${previous} → ${selected}`,
         );

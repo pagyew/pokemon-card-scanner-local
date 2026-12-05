@@ -17,10 +17,12 @@ const fit = (printing_id, painting_id) => ({
   number: "001",
 });
 const first = fit("english/sets/001", "art-1"),
-  next = fit("english/sets/002", "art-2");
-const catalog = new Map([first, next].map((record) => [record.printing_id, record]));
+  next = fit("english/sets/002", "art-2"),
+  reprint = fit("english/sets/003", first.painting_id);
+const catalog = new Map([first, next, reprint].map((record) => [record.printing_id, record]));
 const scan = (card, status = "exact") => ({ status, candidates: [card] });
 const blank = { status: "unknown", reason: "no_card", candidates: [] };
+const occluded = { ...blank };
 
 async function until(test, why) {
   for (let tick = 0; tick < 100; tick++) {
@@ -71,8 +73,10 @@ async function harness(t, { policy = "all", seed = [], observeSample, journal = 
   let savedPresence;
   const presenceFactory = () => {
     let epoch = 0,
-      key = null;
-    const state = () => ({ state: key ? "present" : "empty", epoch, card: key });
+      key = null,
+      clearSamples = 0,
+      clearFrame = null;
+    const state = () => ({ state: key ? "present" : "empty", epoch, card: key, clearFrame });
     return {
       sample() {
         probes++;
@@ -82,11 +86,14 @@ async function harness(t, { policy = "all", seed = [], observeSample, journal = 
           return sample;
         }
         const next = frames[0];
-        if (next === blank) {
+        if (next === blank || next === occluded) {
           frames.shift();
           key = null;
+          clearSamples = next === blank ? clearSamples + 1 : 0;
+          if (clearSamples === 2) clearFrame = probes;
         } else if (next) {
-          const identity = next.candidates?.[0]?.painting_id || "unknown";
+          clearSamples = 0;
+          const identity = next.candidates?.[0]?.printing_id || "unknown";
           if (key !== identity) {
             key = identity;
             epoch++;
@@ -349,6 +356,57 @@ test("after a real blank, another physically identical card is not collapsed wit
   await until(() => h.view.owned.length === 2, "different copies with identical printing");
   assert.equal(h.store.all().length, 2);
   assert.notEqual(h.writes[0].body.request_id, h.writes[1].body.request_id);
+});
+
+test("an uncertain return cannot auto-add a picture of the printing just recorded", async (t) => {
+  const h = await harness(t);
+  h.frames.push(
+    scan(first),
+    occluded,
+    occluded,
+    scan(first, "art"),
+    occluded,
+    scan(first),
+    scan(next),
+  );
+  h.session.toggleCamera();
+  await acceptFirst(h);
+  const choice = await until(() => h.view.duplicate, "uncertain repeat needs a decision");
+  assert.equal(choice.duplicateOf, h.view.lastCopy.id);
+  assert.equal(choice.card.printing_id, first.printing_id);
+  assert.equal(h.writes.length, 1);
+  await h.session.resolveDuplicate(false);
+  await until(
+    () => h.view.lastCopy.printing_id === next.printing_id,
+    "a different picture records normally",
+  );
+  assert.equal(h.writes.length, 2);
+});
+
+test("the repeat choice preserves the confirmed printing only after an explicit add", async (t) => {
+  const h = await harness(t);
+  h.frames.push(scan(first), occluded, scan(first, "art"));
+  h.session.toggleCamera();
+  await acceptFirst(h);
+  const choice = await until(() => h.view.duplicate, "uncertain repeat choice");
+  await h.session.resolveDuplicate(true);
+  assert.equal(h.writes.length, 2);
+  assert.equal(h.writes[1].body.duplicate_of, choice.duplicateOf);
+  assert.equal(h.writes[1].body.allow_duplicate, true);
+  assert.equal(h.writes[1].result.printing_id, first.printing_id);
+});
+
+test("same-art printings can follow one another after an uncertain transition", async (t) => {
+  const h = await harness(t);
+  h.frames.push(scan(first), occluded, scan(reprint));
+  h.session.toggleCamera();
+  await acceptFirst(h);
+  await until(
+    () => h.view.lastCopy.printing_id === reprint.printing_id,
+    "new printing of the same art",
+  );
+  assert.equal(h.writes.length, 2);
+  assert.equal(h.view.duplicate, null);
 });
 
 test("an overlapping automatic scan and an explicit +1 can preserve two identical physical copies", async (t) => {

@@ -1,0 +1,355 @@
+{
+  "source": {
+    "language": "en",
+    "url": "https://rutube.ru/shorts/fac00b7b7bebd61fbfef162a5a831e1f/",
+    "title": "ПОКЕМОН КАРТОЧКИ ИЗ США! СУПЕР РЕДКАЯ КАРТОЧКА",
+    "creator": "Pokebait",
+    "official_catalog": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/pal_web_cardlist_en.pdf",
+    "original_interval_s": [13.55, 19.517],
+    "manifest_sha256": "ab0c89a1f1555922b1215865d313fe2db61d57c323b9e11ca5961b0011c65e63",
+    "clip_sha256": "577c29cb8df472fee6186ce009e11c169e7ea257c1dd917aa51b35a12925e863",
+    "frame_size": [1080, 1920],
+    "source_fps": "30/1",
+    "method": "Continuous standalone close-up from a collector video, after the pack's initial reveal. The collector deliberately pauses on one card and progressively tilts it against a playmat to show the foil. The extracted interval stays on that one physical face, which is large, almost entirely visible, and in hand. Highlights, occasional finger overlap at the side, and native capture geometry are retained. The model was not consulted."
+  },
+  "presentations": [
+    {
+      "name": "Dudunsparce",
+      "printing_id": "english/paldea-evolved/229",
+      "painting_id": "dudunsparce-pt5v",
+      "printed_number": "229/193",
+      "note": "Printed English text, footer PAL 229/193, 140 HP, Mud-Slap and Dig Away Flash; distinctive cave artwork. The 157/193 standard illustration is different.",
+      "index": 1,
+      "original_interval_s": [13.55, 19.47],
+      "witness_s": 15.55
+    }
+  ],
+  "runs": {
+    "desktop": {
+      "0.6.18": {
+        "browser_version": "158.0.8127.108",
+        "known_outcomes": {
+          "correct_exact": 1
+        },
+        "all_outcomes": {
+          "correct_exact": 1
+        },
+        "write_outcomes": {
+          "correct_exact": 1
+        },
+        "duplicate_writes": 0,
+        "advances": {
+          "Карта верна": 1
+        },
+        "p50_correct_capture_to_save_ms": 2036,
+        "p50_http_scan_ms": 1722,
+        "before_first_action_exact": 1,
+        "human_selection_events": 0,
+        "episodes": [
+          {
+            "index": 1,
+            "outcome": "correct_exact",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "exact": 1
+            },
+            "probe_samples": 38,
+            "phases": [
+              {
+                "phase": "preview",
+                "original_start_s": 13.55,
+                "original_end_s": 17.22,
+                "samples": 55
+              },
+              {
+                "phase": "recognizing",
+                "original_start_s": 17.22,
+                "original_end_s": 18.95,
+                "samples": 26
+              },
+              {
+                "phase": "receipt",
+                "original_start_s": 18.95,
+                "original_end_s": 19.087,
+                "samples": 2
+              },
+              {
+                "phase": "preview",
+                "original_start_s": 19.087,
+                "original_end_s": 19.47,
+                "samples": 6
+              }
+            ],
+            "visible_after_first_response_ms": 540,
+            "phase_ms_after_first_response": {
+              "preview": 383,
+              "recognizing": 20,
+              "receipt": 137,
+              "review": 0
+            },
+            "appearance_to_first_save_ms": 5390,
+            "extra_same_window_writes": 0
+          }
+        ],
+        "scans": [
+          {
+            "response": "exact",
+            "reason": null,
+            "best": "english/paldea-evolved/229",
+            "paint": "dudunsparce-pt5v",
+            "capture_samples": 5,
+            "glare_score": 20,
+            "peak_glare_score": 35,
+            "window": 1,
+            "original_s": 16.823,
+            "response_original_s": 18.93,
+            "http_ms": 1722,
+            "submitted_jpeg_sha256": "ed6647d084f71eaefcff83d2d229fbbc37e0f10a2f070e7a525f8ec965806f17",
+            "entry": null
+          }
+        ],
+        "writes": [
+          {
+            "printing_id": "english/paldea-evolved/229",
+            "painting_id": "dudunsparce-pt5v",
+            "capture_to_save_ms": 2036,
+            "before_first_click": true,
+            "verdict": "correct_exact",
+            "window": 1,
+            "original_s": 16.823,
+            "saved_original_s": 18.94,
+            "appearance_to_save_ms": 5390,
+            "source_response": "exact",
+            "save_method": "automatic",
+            "submitted_jpeg_sha256": "ed6647d084f71eaefcff83d2d229fbbc37e0f10a2f070e7a525f8ec965806f17"
+          }
+        ]
+      },
+      "0.6.19": {
+        "browser_version": "158.0.8127.108",
+        "known_outcomes": {
+          "correct_exact": 1
+        },
+        "all_outcomes": {
+          "correct_exact": 1
+        },
+        "write_outcomes": {
+          "correct_exact": 1
+        },
+        "duplicate_writes": 0,
+        "advances": {
+          "Карта верна": 1
+        },
+        "p50_correct_capture_to_save_ms": 2434,
+        "p50_http_scan_ms": 2120,
+        "before_first_action_exact": 1,
+        "human_selection_events": 0,
+        "episodes": [
+          {
+            "index": 1,
+            "outcome": "correct_exact",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "exact": 1
+            },
+            "probe_samples": 35,
+            "phases": [
+              {
+                "phase": "preview",
+                "original_start_s": 13.55,
+                "original_end_s": 17.22,
+                "samples": 56
+              },
+              {
+                "phase": "recognizing",
+                "original_start_s": 17.22,
+                "original_end_s": 19.351,
+                "samples": 32
+              },
+              {
+                "phase": "receipt",
+                "original_start_s": 19.351,
+                "original_end_s": 19.47,
+                "samples": 2
+              }
+            ],
+            "visible_after_first_response_ms": 119,
+            "phase_ms_after_first_response": {
+              "preview": 0,
+              "recognizing": 0,
+              "receipt": 119,
+              "review": 0
+            },
+            "appearance_to_first_save_ms": 5807,
+            "extra_same_window_writes": 0
+          }
+        ],
+        "scans": [
+          {
+            "response": "exact",
+            "reason": null,
+            "best": "english/paldea-evolved/229",
+            "paint": "dudunsparce-pt5v",
+            "capture_samples": 5,
+            "glare_score": 20,
+            "peak_glare_score": 35,
+            "window": 1,
+            "original_s": 16.844,
+            "response_original_s": 19.351,
+            "http_ms": 2120,
+            "submitted_jpeg_sha256": "ed6647d084f71eaefcff83d2d229fbbc37e0f10a2f070e7a525f8ec965806f17",
+            "entry": "contour"
+          }
+        ],
+        "writes": [
+          {
+            "printing_id": "english/paldea-evolved/229",
+            "painting_id": "dudunsparce-pt5v",
+            "capture_to_save_ms": 2434,
+            "before_first_click": true,
+            "verdict": "correct_exact",
+            "window": 1,
+            "original_s": 16.844,
+            "saved_original_s": 19.357,
+            "appearance_to_save_ms": 5807,
+            "source_response": "exact",
+            "save_method": "automatic",
+            "submitted_jpeg_sha256": "ed6647d084f71eaefcff83d2d229fbbc37e0f10a2f070e7a525f8ec965806f17"
+          }
+        ]
+      }
+    },
+    "phone": {
+      "0.6.18": {
+        "browser_version": "158.0.8127.108",
+        "known_outcomes": {
+          "no_submission": 1
+        },
+        "all_outcomes": {
+          "no_submission": 1
+        },
+        "write_outcomes": {},
+        "duplicate_writes": 0,
+        "advances": {},
+        "p50_correct_capture_to_save_ms": null,
+        "p50_http_scan_ms": null,
+        "before_first_action_exact": 0,
+        "human_selection_events": 0,
+        "episodes": [
+          {
+            "index": 1,
+            "outcome": "no_submission",
+            "submissions": 0,
+            "additions": 0,
+            "statuses": {},
+            "probe_samples": 52,
+            "phases": [
+              {
+                "phase": "preview",
+                "original_start_s": 13.55,
+                "original_end_s": 19.47,
+                "samples": 89
+              }
+            ],
+            "visible_after_first_response_ms": null,
+            "phase_ms_after_first_response": null,
+            "appearance_to_first_save_ms": null,
+            "extra_same_window_writes": 0
+          }
+        ],
+        "scans": [],
+        "writes": []
+      },
+      "0.6.19": {
+        "browser_version": "158.0.8127.108",
+        "known_outcomes": {
+          "correct_exact": 1
+        },
+        "all_outcomes": {
+          "correct_exact": 1
+        },
+        "write_outcomes": {
+          "correct_exact": 1
+        },
+        "duplicate_writes": 0,
+        "advances": {
+          "Карта верна": 1
+        },
+        "p50_correct_capture_to_save_ms": 1374,
+        "p50_http_scan_ms": 1279,
+        "before_first_action_exact": 1,
+        "human_selection_events": 0,
+        "episodes": [
+          {
+            "index": 1,
+            "outcome": "correct_exact",
+            "submissions": 1,
+            "additions": 1,
+            "statuses": {
+              "exact": 1
+            },
+            "probe_samples": 49,
+            "phases": [
+              {
+                "phase": "preview",
+                "original_start_s": 13.55,
+                "original_end_s": 19.084,
+                "samples": 84
+              },
+              {
+                "phase": "recognizing",
+                "original_start_s": 19.084,
+                "original_end_s": 19.47,
+                "samples": 6
+              }
+            ],
+            "visible_after_first_response_ms": 0,
+            "phase_ms_after_first_response": {
+              "preview": 0,
+              "recognizing": 0,
+              "receipt": 0,
+              "review": 0
+            },
+            "appearance_to_first_save_ms": 6788,
+            "extra_same_window_writes": 0
+          }
+        ],
+        "scans": [
+          {
+            "response": "exact",
+            "reason": null,
+            "best": "english/paldea-evolved/229",
+            "paint": "dudunsparce-pt5v",
+            "capture_samples": 5,
+            "glare_score": 20,
+            "peak_glare_score": 26,
+            "window": 1,
+            "original_s": 18.889,
+            "response_original_s": 20.329,
+            "http_ms": 1279,
+            "submitted_jpeg_sha256": "fcdbfb7d7613b21f01adca58c5a5bdd1c358cf9dcd443b4f30bb60b236b2479c",
+            "entry": "first"
+          }
+        ],
+        "writes": [
+          {
+            "printing_id": "english/paldea-evolved/229",
+            "painting_id": "dudunsparce-pt5v",
+            "capture_to_save_ms": 1374,
+            "before_first_click": true,
+            "verdict": "correct_exact",
+            "window": 1,
+            "original_s": 18.889,
+            "saved_original_s": 20.338,
+            "appearance_to_save_ms": 6788,
+            "source_response": "exact",
+            "save_method": "automatic",
+            "submitted_jpeg_sha256": "fcdbfb7d7613b21f01adca58c5a5bdd1c358cf9dcd443b4f30bb60b236b2479c"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -32,4 +32,4 @@ Next и React обслуживают страницы и локальные HTTP
 
 ## Шрифт интерфейса
 
-Source Sans 3 загружается с домашнего сервера. Файл WOFF2 взят из [тега Adobe 3.052R](https://github.com/adobe-fonts/source-sans/tree/3.052R/WOFF2/VF). Git blob официального файла `96cc9fd06ceb275ec3d6103ad97c5647212c88c5`, SHA-256 копии `5f16566f7a40d39b339ad26be151fa5a1ab1f0c2574c7a2e619765584a1acbd8`. [Лицензия OFL](../public/fonts/SourceSans-LICENSE.md) включена в поставку.
+Rubik загружается с домашнего сервера. В репозитории лежат неизменённый variable TTF из [фиксированной ревизии Google Fonts](https://github.com/google/fonts/tree/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/rubik) и [лицензия OFL](../public/fonts/Rubik-OFL.txt). SHA-256 файла `1b3a7437ba2af80e465e773ed60c5036d1ba6ace492d89046dbcf18fb31e4e88`. Во время работы браузер обращается за шрифтом только к локальному серверу.

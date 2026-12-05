@@ -720,3 +720,82 @@ test("a branch keeps its shared stem when its first full path cannot fit this gr
   assert.deepEqual(numbers(targets(layout)), [10, 12, null, 11, 13, 14]);
   assert.deepEqual(layout.overflow, []);
 });
+
+test("a selected virtual link reunites different straight paths from the same natural family", () => {
+  const sources = [
+    target(280),
+    target(281, { family: 280, stage: 1, parent: 280 }),
+    target(282, { family: 280, stage: 2, parent: 281, group_id: "ralts-pair" }),
+    target(475, { family: 280, stage: 2, parent: 281, group_id: "ralts-pair" }),
+  ];
+  const books = [album()];
+  const family = generateLayout(sources, books, "family");
+  assert.deepEqual(numbers(targets(family).slice(0, 4)), [280, 281, 282, 475]);
+  const thematic = generateLayout(sources, books, "thematic");
+  assert.deepEqual(numbers(rowAcross(thematic).map((slot) => slot.target)), [
+    280,
+    281,
+    282,
+    475,
+    null,
+    null,
+  ]);
+  assert.ok(
+    rowAcross(thematic)
+      .slice(4)
+      .every((slot) => slot.reserved),
+  );
+  const tooNarrow = generateLayout(
+    sources,
+    [album("single lines", { rows: 1, cols: 3, sides: 1 })],
+    "thematic",
+  );
+  assert.deepEqual(numbers(tooNarrow.overflow), [280, 281, 282, 475]);
+  assert.ok(tooNarrow.overflow.every((target) => target.overflow_reason === "line_geometry"));
+});
+
+test("inactive virtual links do not change filler order in a different mode or after exclusion", () => {
+  const books = [album()];
+  const standalone = [target(243), target(384)];
+  const linked = standalone.map((item) => ({ ...item, group_id: "temporary-theme" }));
+  const linkedAt = (mode, list) =>
+    numbers(targets(generateLayout([...regionalFoxes(), ...list], books, mode)));
+  assert.deepEqual(linkedAt("family", linked), linkedAt("family", standalone));
+  assert.notDeepEqual(linkedAt("thematic", linked), linkedAt("thematic", standalone));
+  assert.deepEqual(
+    linkedAt("thematic", linked.slice(0, 1)),
+    linkedAt("thematic", standalone.slice(0, 1)),
+  );
+  assert.deepEqual(linkedAt("dex", linked), linkedAt("dex", standalone));
+});
+
+test("disjoint themes on different physical branches do not force one oversized virtual line", () => {
+  const sources = [
+    target(50, { group_id: "front" }),
+    target(51, { family: 50, stage: 1, parent: 50 }),
+    target(280, { group_id: "front" }),
+    target(281, { family: 280, stage: 1, parent: 280 }),
+    target(282, { family: 280, stage: 2, parent: 281 }),
+    target(475, { family: 280, stage: 2, parent: 281, group_id: "side" }),
+    target(384, { group_id: "side" }),
+  ];
+  const layout = generateLayout(sources, [album()], "thematic");
+  assert.deepEqual(numbers(rowAcross(layout).map((slot) => slot.target)), [
+    50,
+    51,
+    280,
+    281,
+    282,
+    null,
+  ]);
+  assert.equal(rowAcross(layout)[5].reserved, true);
+  assert.deepEqual(
+    numbers(
+      rowAcross(layout, [2, 3], 2)
+        .slice(0, 2)
+        .map((slot) => slot.target),
+    ),
+    [475, 384],
+  );
+  assert.deepEqual(layout.overflow, []);
+});

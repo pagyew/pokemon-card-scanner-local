@@ -1,7 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, ChevronLeft, ChevronRight, Layers, Plus, Trash2 } from "lucide-react";
+import {
+  BookOpen,
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Layers,
+  Plus,
+  Trash2,
+} from "lucide-react";
 import { Button, IconButton } from "../ui.jsx";
 import {
   CardArt,
@@ -69,6 +78,39 @@ export function BinderNumberField({ title, name, value, max, change, disabled })
   );
 }
 
+const formats = [
+  [2, 2],
+  [3, 3],
+  [3, 4],
+];
+
+export function FormatPresets({ rows, cols, choose, disabled }) {
+  return (
+    <div className="field binder-presets">
+      <span className="label" aria-hidden="true">
+        Формат страницы
+      </span>
+      <div className="buttons has-addons" role="group" aria-label="Готовые форматы страницы">
+        {formats.map(([r, c]) => {
+          const selected = Number(rows) === r && Number(cols) === c;
+          return (
+            <Button
+              key={r + "-" + c}
+              disabled={disabled}
+              aria-pressed={selected}
+              aria-label={`Формат ${r} × ${c}`}
+              onClick={() => choose(r, c)}
+            >
+              {selected && <Check size={16} aria-hidden />}
+              {r} × {c}
+            </Button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 function AlbumEditor({ albums, mode, onChange, onMode, onAdd, onRemove, apply, busy, form }) {
   return (
     <form
@@ -80,6 +122,105 @@ function AlbumEditor({ albums, mode, onChange, onMode, onAdd, onRemove, apply, b
         apply(false);
       }}
     >
+      <div className="binder-configs">
+        {albums.map((album, index) => {
+          const field = (name, value) => onChange(album.id, { [name]: value });
+          const title = `Альбом ${index + 1}`;
+          const perPage = Number(album.rows) * Number(album.cols);
+          const capacity = Number(album.sheet_count) * Number(album.sides) * perPage;
+          return (
+            <fieldset className="binder-config" key={album.id}>
+              <legend>
+                <BookOpen size={18} aria-hidden /> {title}
+              </legend>
+              <div className="binder-config-body">
+                <label className="field binder-field">
+                  <span className="label">Название альбома</span>
+                  <span className="control">
+                    <textarea
+                      className="textarea binder-album-name"
+                      name="name"
+                      data-album-name
+                      disabled={busy}
+                      value={album.name}
+                      rows={1}
+                      maxLength={100}
+                      onChange={(event) =>
+                        field("name", event.target.value.replace(/[\r\n]+/g, " "))
+                      }
+                    />
+                  </span>
+                </label>
+                <div className="binder-format">
+                  <div className="binder-format-fields">
+                    <FormatPresets
+                      rows={album.rows}
+                      cols={album.cols}
+                      disabled={busy}
+                      choose={(rows, cols) => onChange(album.id, { rows, cols })}
+                    />
+                    <div className="binder-dimensions">
+                      <div>
+                        <div className="binder-paired-fields">
+                          <BinderNumberField
+                            title="Число листов"
+                            name="sheet_count"
+                            value={album.sheet_count}
+                            max={200}
+                            disabled={busy}
+                            change={field}
+                          />
+                          <SelectField
+                            title="Стороны листа"
+                            value={album.sides}
+                            disabled={busy}
+                            onChange={(value) => field("sides", value)}
+                          >
+                            <option value={2}>Обе</option>
+                            <option value={1}>Одна</option>
+                          </SelectField>
+                        </div>
+                      </div>
+                      <div>
+                        <div className="binder-paired-fields">
+                          <BinderNumberField
+                            title="Ряды"
+                            name="rows"
+                            value={album.rows}
+                            max={10}
+                            disabled={busy}
+                            change={field}
+                          />
+                          <BinderNumberField
+                            title="Колонки"
+                            name="cols"
+                            value={album.cols}
+                            max={10}
+                            disabled={busy}
+                            change={field}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <AlbumFormat album={album} capacity={capacity} perPage={perPage} />
+                </div>
+                <div className="binder-config-footer">
+                  <Button
+                    variant="danger"
+                    disabled={busy}
+                    aria-label={`Убрать из раскладки ${album.name || title}`}
+                    onClick={() => onRemove(album.id, index)}
+                  >
+                    <Trash2 size={16} aria-hidden="true" />
+                    Убрать альбом
+                  </Button>
+                </div>
+              </div>
+            </fieldset>
+          );
+        })}
+      </div>
       <div className="binder-order">
         <SelectField title="Порядок карточек" value={mode} disabled={busy} onChange={onMode}>
           {Object.entries(modes).map(([id, label]) => (
@@ -94,97 +235,6 @@ function AlbumEditor({ albums, mode, onChange, onMode, onAdd, onRemove, apply, b
             между их номерами есть другие виды, такая цепочка остаётся в списке без кармана.
           </p>
         )}
-      </div>
-      <div className="binder-configs">
-        {albums.map((album, index) => {
-          const field = (name, value) => onChange(album.id, name, value);
-          const title = `Альбом ${index + 1}`;
-          const perPage = Number(album.rows) * Number(album.cols);
-          const capacity = Number(album.sheet_count) * Number(album.sides) * perPage;
-          return (
-            <fieldset className="binder-config" key={album.id}>
-              <legend>{title}</legend>
-              <div className="binder-config-body">
-                <label className="field binder-field">
-                  <span className="label">Название альбома</span>
-                  <span className="control">
-                    <textarea
-                      className="textarea binder-album-name"
-                      name="name"
-                      data-album-name
-                      disabled={busy}
-                      value={album.name}
-                      rows={2}
-                      maxLength={100}
-                      onChange={(event) =>
-                        field("name", event.target.value.replace(/[\r\n]+/g, " "))
-                      }
-                    />
-                  </span>
-                </label>
-                <div className="binder-format">
-                  <div className="binder-dimensions">
-                    <fieldset>
-                      <legend>Листы</legend>
-                      <div className="binder-paired-fields">
-                        <BinderNumberField
-                          title="Листов"
-                          name="sheet_count"
-                          value={album.sheet_count}
-                          max={200}
-                          disabled={busy}
-                          change={field}
-                        />
-                        <SelectField
-                          title="Сторон"
-                          value={album.sides}
-                          disabled={busy}
-                          onChange={(value) => field("sides", value)}
-                        >
-                          <option value={2}>Две</option>
-                          <option value={1}>Одна</option>
-                        </SelectField>
-                      </div>
-                    </fieldset>
-                    <fieldset>
-                      <legend>Карманы на странице</legend>
-                      <div className="binder-paired-fields">
-                        <BinderNumberField
-                          title="Рядов"
-                          name="rows"
-                          value={album.rows}
-                          max={10}
-                          disabled={busy}
-                          change={field}
-                        />
-                        <BinderNumberField
-                          title="Колонок"
-                          name="cols"
-                          value={album.cols}
-                          max={10}
-                          disabled={busy}
-                          change={field}
-                        />
-                      </div>
-                    </fieldset>
-                  </div>
-                  <AlbumFormat album={album} capacity={capacity} perPage={perPage} />
-                </div>
-                <div className="binder-config-footer">
-                  <Button
-                    variant="danger"
-                    disabled={busy}
-                    aria-label={`Убрать из раскладки ${album.name || title}`}
-                    onClick={() => onRemove(album.id, index)}
-                  >
-                    <Trash2 size={16} aria-hidden="true" />
-                    Убрать из раскладки
-                  </Button>
-                </div>
-              </div>
-            </fieldset>
-          );
-        })}
       </div>
       <div className="binder-editor-actions">
         <Button data-add-album variant="secondary" onClick={onAdd} disabled={busy}>
@@ -261,19 +311,15 @@ export function BinderPocket({ slot, open }) {
   const name = targetName(target);
   return (
     <li className={"album-pocket album-pocket-" + state}>
-      <button
-        type="button"
-        title={name}
-        aria-label={[label, name, states[state]].join(", ")}
-        onClick={open}
-      >
+      <button type="button" title={name} onClick={open}>
+        <span className="is-sr-only">{label}. </span>
         <span className="album-pocket-art">
           <Layers className="binder-pocket-placeholder" size={17} aria-hidden="true" />
           <CardArt target={target} />
         </span>
         <span className="album-pocket-label">
-          <small>№ {dexNumber(target)}</small>
-          <strong>{name}</strong>
+          <small>№ {dexNumber(target)} </small>
+          <strong>{name} </strong>
           <small>{states[state]}</small>
         </span>
       </button>
@@ -496,9 +542,18 @@ function AlbumToolbar({
   );
 }
 
+function firstFilledSpread(album) {
+  return Math.max(
+    0,
+    album.spreads.findIndex((spread) =>
+      spread.pages.some((page) => album.pages[page - 1].slots.some((slot) => slot.target)),
+    ),
+  );
+}
+
 function Book({ layout, preview, heading, save, canSave }) {
   const [selectedAlbum, setSelectedAlbum] = useState(0);
-  const [selectedSpread, setSelectedSpread] = useState(0);
+  const [selectedSpread, setSelectedSpread] = useState(() => firstFilledSpread(layout.albums[0]));
   const [zoom, setZoom] = useState(null);
   const [pocket, inspect] = useState(null);
   const album = layout.albums[selectedAlbum] || layout.albums[0];
@@ -523,7 +578,7 @@ function Book({ layout, preview, heading, save, canSave }) {
         setZoom={setZoom}
         changeAlbum={(index) => {
           setSelectedAlbum(index);
-          go(0);
+          go(firstFilledSpread(layout.albums[index]));
         }}
       />
       <div
@@ -533,7 +588,7 @@ function Book({ layout, preview, heading, save, canSave }) {
         tabIndex={album.cols > 4 ? 0 : undefined}
       >
         <div
-          style={{ "--spread-columns": album.cols * displayed.length }}
+          style={{ "--spread-columns": album.cols * displayed.length, "--sheet-rows": album.rows }}
           className={"album-spread" + (displayed.length === 2 ? " album-facing" : "")}
         >
           {displayed.map((number) => (
@@ -718,10 +773,10 @@ export default function BinderPage({ source = localAlbums, embedded = false }) {
                   setMode(value);
                 }}
                 onAdd={addAlbum}
-                onChange={(id, name, value) => {
+                onChange={(id, patch) => {
                   dirty();
-                  setAlbums(
-                    albums.map((album) => (album.id === id ? { ...album, [name]: value } : album)),
+                  setAlbums((current) =>
+                    current.map((album) => (album.id === id ? { ...album, ...patch } : album)),
                   );
                 }}
                 onRemove={(id, index) => {

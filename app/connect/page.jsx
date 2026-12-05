@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Download, Smartphone, Camera } from "lucide-react";
 import { api } from "@/lib/client.mjs";
+import { ConnectedPhone } from "./ConnectedPhone.jsx";
 import "./connect.css";
 export default function Connect() {
   const [connection, setConnection] = useState(null),
@@ -37,13 +38,7 @@ export default function Connect() {
       ) : !connection ? (
         <p role="status">Открываем подключение…</p>
       ) : connection.paired ? (
-        <div className="empty-state">
-          <Smartphone aria-hidden />
-          <h2>Телефон подключён</h2>
-          <Link href="/scan" className="button is-primary">
-            Открыть сканер <ArrowRight size={17} />
-          </Link>
-        </div>
+        <ConnectedPhone />
       ) : (
         <div className="connect-grid">
           <div className="qr-panel">

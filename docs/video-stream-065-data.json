@@ -1,0 +1,2674 @@
+{
+  "schema": 1,
+  "run": "065",
+  "protocol": {
+    "host": "arm64",
+    "sampler_commit": "52b94bb",
+    "viewport": [390, 844],
+    "camera_size": [720, 1280],
+    "camera_fps": 15,
+    "offline": true,
+    "strict_measurement": "Submitted camera-frame time within the frozen labelled window. Outcome is the collection row and its same-window mutation.",
+    "reviewed_measurement": "Timing corrections based on the submitted JPEG and independently labelled physical front. The frozen manifest and strict answers are retained.",
+    "language": "auto",
+    "duplicate_policy": "all",
+    "new_sqlite_per_clip": true
+  },
+  "manifest_sha256": "5bd3bc78dc6fbb44c62e4ea149ac24900cac95ac26ea2b9d61ea7291dc77eaa3",
+  "summary": {
+    "manifest_sha256": "5bd3bc78dc6fbb44c62e4ea149ac24900cac95ac26ea2b9d61ea7291dc77eaa3",
+    "finished_clips": 11,
+    "total_clips": 11,
+    "total": {
+      "presentations": 80,
+      "unique_printings": 78,
+      "strict": {
+        "art_only": 14,
+        "exact": 34,
+        "no_add": 31,
+        "wrong": 1
+      },
+      "reviewed": {
+        "art_only": 16,
+        "exact": 44,
+        "no_add": 20
+      },
+      "windows_without_request": 1,
+      "sqlite_writes": 61,
+      "wrong_writes": 0,
+      "unassigned_writes": 0,
+      "visually_verified_outside_manifest": 1,
+      "late_mutations": 0,
+      "strict_wrong_writes": 2,
+      "strict_duplicates_in_windows": 0,
+      "reviewed_duplicates_in_windows": 0,
+      "strict_median_exact_to_sqlite_ms": 1535.5
+    },
+    "languages": {
+      "en": {
+        "presentations": 20,
+        "unique_printings": 20,
+        "strict": {
+          "art_only": 5,
+          "exact": 8,
+          "no_add": 7
+        },
+        "reviewed": {
+          "art_only": 7,
+          "exact": 13
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 20,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 1,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 1613.0
+      },
+      "ja": {
+        "presentations": 24,
+        "unique_printings": 24,
+        "strict": {
+          "exact": 12,
+          "art_only": 4,
+          "no_add": 8
+        },
+        "reviewed": {
+          "exact": 13,
+          "art_only": 4,
+          "no_add": 7
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 17,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 1496.0
+      },
+      "zh-Hans": {
+        "presentations": 36,
+        "unique_printings": 34,
+        "strict": {
+          "no_add": 16,
+          "art_only": 5,
+          "exact": 14,
+          "wrong": 1
+        },
+        "reviewed": {
+          "no_add": 13,
+          "exact": 18,
+          "art_only": 5
+        },
+        "windows_without_request": 1,
+        "sqlite_writes": 24,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 1,
+        "late_mutations": 0,
+        "strict_wrong_writes": 1,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 2230.5
+      }
+    },
+    "clips": {
+      "en-dark-a": {
+        "presentations": 10,
+        "unique_printings": 10,
+        "strict": {
+          "art_only": 3,
+          "exact": 3,
+          "no_add": 4
+        },
+        "reviewed": {
+          "art_only": 5,
+          "exact": 5
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 10,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 1299
+      },
+      "en-mega-a": {
+        "presentations": 10,
+        "unique_printings": 10,
+        "strict": {
+          "exact": 5,
+          "no_add": 3,
+          "art_only": 2
+        },
+        "reviewed": {
+          "exact": 8,
+          "art_only": 2
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 10,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 1,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 1927
+      },
+      "ja-arcana-a": {
+        "presentations": 12,
+        "unique_printings": 12,
+        "strict": {
+          "exact": 6,
+          "art_only": 4,
+          "no_add": 2
+        },
+        "reviewed": {
+          "exact": 6,
+          "art_only": 4,
+          "no_add": 2
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 10,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 1509.5
+      },
+      "zh-anniv-a": {
+        "presentations": 7,
+        "unique_printings": 7,
+        "strict": {
+          "no_add": 4,
+          "art_only": 3
+        },
+        "reviewed": {
+          "no_add": 3,
+          "exact": 1,
+          "art_only": 3
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 4,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": null
+      },
+      "ja-arcana-b": {
+        "presentations": 6,
+        "unique_printings": 6,
+        "strict": {
+          "exact": 5,
+          "no_add": 1
+        },
+        "reviewed": {
+          "exact": 5,
+          "no_add": 1
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 5,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 1480
+      },
+      "ja-dark-a": {
+        "presentations": 6,
+        "unique_printings": 6,
+        "strict": {
+          "no_add": 5,
+          "exact": 1
+        },
+        "reviewed": {
+          "no_add": 4,
+          "exact": 2
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 2,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 4981
+      },
+      "zh-anniv-b": {
+        "presentations": 10,
+        "unique_printings": 10,
+        "strict": {
+          "no_add": 6,
+          "exact": 2,
+          "art_only": 2
+        },
+        "reviewed": {
+          "no_add": 6,
+          "exact": 2,
+          "art_only": 2
+        },
+        "windows_without_request": 1,
+        "sqlite_writes": 4,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 4301.0
+      },
+      "zh-anniv2-a": {
+        "presentations": 2,
+        "unique_printings": 2,
+        "strict": {
+          "exact": 2
+        },
+        "reviewed": {
+          "exact": 2
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 3,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 1,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 2437.0
+      },
+      "zh-anniv2-b": {
+        "presentations": 6,
+        "unique_printings": 6,
+        "strict": {
+          "exact": 3,
+          "no_add": 3
+        },
+        "reviewed": {
+          "exact": 5,
+          "no_add": 1
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 5,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 2073
+      },
+      "zh-anniv2-c": {
+        "presentations": 8,
+        "unique_printings": 8,
+        "strict": {
+          "exact": 5,
+          "wrong": 1,
+          "no_add": 2
+        },
+        "reviewed": {
+          "exact": 6,
+          "no_add": 2
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 6,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 1,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 2388
+      },
+      "zh-gem7-a": {
+        "presentations": 3,
+        "unique_printings": 3,
+        "strict": {
+          "exact": 2,
+          "no_add": 1
+        },
+        "reviewed": {
+          "exact": 2,
+          "no_add": 1
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 2,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 1436.5
+      }
+    }
+  },
+  "code_sha256": {
+    "components/scanner/Scanner.jsx": "1d383d0942f896aef3e5e80aed84b2d17e7e0c4e70d18c8412de85fea8ddb509",
+    "components/scanner/camera-frame.mjs": "dbf88ca2611c2622fc5d1b7fd35064b8e66c67c9418627bb20687cc32e6baf1b",
+    "components/scanner/camera.mjs": "8e148c4812edebff782a7c4a7f24d211d90eba403cd2c28aa29fac7e4553a590",
+    "components/scanner/scan-session.mjs": "d2e281ec0ad59322a6103e766ff6d81f8dda9ed10441a96110a7544e4e299eb1",
+    "lib/recognition/index.mjs": "33627ddce24ffa1c29c9c629e9b1cdfcbe3cf9cf3cce8c647ef8d4edac360fe0",
+    "lib/recognition/text.mjs": "69db1e0de284ed5e963a5ca1e8fee7ed26e25a0ac543bb4749c5bb317efc5da4",
+    "lib/recognition/assets.mjs": "d6d3560ab6f57f3157d75004f5f95c0d06a9fd3a6a31e69a8a0d9cb95a86b9b4",
+    "lib/recognition/readers.mjs": "6d47886312cdf72cbcc8b3d2be93cc16b018936335dfdccfb738ccae690da88e",
+    "lib/server/api.mjs": "cef7e7f81ee79e77395e34d067281d4066f1ccac936b02ff582116610e51213b",
+    "lib/server/scanner.mjs": "f6d9e33cfd725b1465818771357964865f982badfed0e7bab63725bcfad74718"
+  },
+  "model_sha256": {
+    "models/models/language-classifier.onnx": "9c901261f4c42eaa1376c35d0c64afa7bbf43d91b4497f551ae30775c7062e0e",
+    "models/pipeline.json": "bd8ec3f5ed79df67231191b706b2315e966b530be35200bde70554c71bd853fa",
+    "models/models/number-reader.json": "04b81c1c544b516602197271008c4abd0133a6c5573264bd3d7b738ec1860916",
+    "models/models/corner-reader.json": "27bba45a8370d81ae3317a9ce7b0afe0312e06585a9149215498065baedc6fe5",
+    "ocr/ch_PP-OCRv5_det_mobile.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+    "ocr/ch_PP-OCRv5_rec_mobile.onnx": "5825fc7ebf84ae7a412be049820b4d86d77620f204a041697b0494669b1742c5",
+    "onnx/number-reader-3a8315e82295ef61-v1.onnx": "5d32f6ba33bc4134a040fec98f7e70fe0c09b226d80ba6761a3bb200a25031e8",
+    "onnx/corner-reader-585ebe3b2cc3e70e-v1.onnx": "84ed548ae7f336f41e046fba566bb28b675e70dbdeb16582d8a90898d00365d3",
+    "onnx/detector-a6d67bdfd6ce774f-v1.onnx": "571b416260f3738b2268401fa95362964c1416e621be4fb516299e9c1dc66f5d"
+  },
+  "sources": {
+    "en-dark-a": {
+      "language": "en",
+      "url": "https://rutube.ru/video/6ef70719a5899925d3da696230692a06/",
+      "title": "*NEW* Pokemon Darkness Ablaze Opening Full Booster Box",
+      "author": "Peaceful Haven (Rutube uploader)",
+      "source_sha256": "12c0efc0f372e1c49474218c522cd76c46773cef5782cf7fea58f5636679841e",
+      "source_cut_s": [105.9, 138.0],
+      "crop_xywh": [350, 4, 498, 472],
+      "chrome": "158.0.8127.108",
+      "ms_per_media_second": 1000.104,
+      "samples": [
+        {
+          "id": "en-dark-a-01",
+          "expected": "english/darkness-ablaze/173",
+          "name": "Yell Horn",
+          "number": "173/189",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2-en-uk/pdf/trading-card-game/checklist/swsh3_web_cardlist_en.pdf",
+          "window_s": [111.25, 113.3],
+          "strict": "art_only",
+          "reviewed": "art_only",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 3,
+          "writes": [
+            {
+              "id": "en-dark-a-write-01",
+              "source_s": 111.288277,
+              "frame_sha256": "acc1637617ba04a6edbf4171c9b2eefed0125770bc6d6f957a54a2055d28a853",
+              "printing_id": null,
+              "painting_id": "yell-horn-bz4z",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 8165,
+                  "printing_id": null,
+                  "source_s": 111.288277
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-dark-a-02",
+          "expected": "english/darkness-ablaze/056",
+          "name": "Flaaffy",
+          "number": "56/189",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2-en-uk/pdf/trading-card-game/checklist/swsh3_web_cardlist_en.pdf",
+          "window_s": [113.8, 116.75],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 2404,
+          "request_count_in_window": 3,
+          "writes": [
+            {
+              "id": "en-dark-a-write-02",
+              "source_s": 114.073368,
+              "frame_sha256": "79717c8106cbd85b41c09a07fcfff3260003748ca46bea57ec088c843b940f18",
+              "printing_id": "english/darkness-ablaze/056",
+              "painting_id": "flaaffy-eame",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 11019,
+                  "printing_id": null,
+                  "source_s": 114.073368
+                },
+                {
+                  "kind": "update",
+                  "response_ms": 12003,
+                  "printing_id": "english/darkness-ablaze/056",
+                  "source_s": 115.102107
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-dark-a-03",
+          "expected": "english/darkness-ablaze/005",
+          "name": "Carnivine",
+          "number": "5/189",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2-en-uk/pdf/trading-card-game/checklist/swsh3_web_cardlist_en.pdf",
+          "window_s": [117.25, 120.5],
+          "strict": "no_add",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 4,
+          "writes": [
+            {
+              "id": "en-dark-a-write-03",
+              "source_s": 117.119558,
+              "frame_sha256": "52103a60abce957d0e0a8e54474ec7cb7d91822ea3b7a055823854878a8e24eb",
+              "printing_id": "english/darkness-ablaze/005",
+              "painting_id": "carnivine-u23a",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 13837,
+                  "printing_id": "english/darkness-ablaze/005",
+                  "source_s": 117.119558
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-dark-a-04",
+          "expected": "english/darkness-ablaze/009",
+          "name": "Shelmet",
+          "number": "9/189",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2-en-uk/pdf/trading-card-game/checklist/swsh3_web_cardlist_en.pdf",
+          "window_s": [120.95, 122.45],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 1299,
+          "request_count_in_window": 2,
+          "writes": [
+            {
+              "id": "en-dark-a-write-04",
+              "source_s": 121.26823,
+              "frame_sha256": "4fbce2bf4f5cc017b6978f54c1e818bad7d29b6df270c1c80cabb842dced9910",
+              "printing_id": "english/darkness-ablaze/009",
+              "painting_id": "shelmet-b0te",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 18049,
+                  "printing_id": "english/darkness-ablaze/009",
+                  "source_s": 121.26823
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-dark-a-05",
+          "expected": "english/darkness-ablaze/086",
+          "name": "Larvitar",
+          "number": "86/189",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2-en-uk/pdf/trading-card-game/checklist/swsh3_web_cardlist_en.pdf",
+          "window_s": [122.8, 124.5],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 990,
+          "request_count_in_window": 3,
+          "writes": [
+            {
+              "id": "en-dark-a-write-05",
+              "source_s": 122.885822,
+              "frame_sha256": "ea00a009d1b751a3e6c05ad5e1ab1ca66811958b9387868e871e55b5d651378a",
+              "printing_id": "english/darkness-ablaze/086",
+              "painting_id": "larvitar-37mu",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 19590,
+                  "printing_id": "english/darkness-ablaze/086",
+                  "source_s": 122.885822
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-dark-a-06",
+          "expected": "english/darkness-ablaze/100",
+          "name": "Grimer",
+          "number": "100/189",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2-en-uk/pdf/trading-card-game/checklist/swsh3_web_cardlist_en.pdf",
+          "window_s": [124.9, 126.4],
+          "strict": "art_only",
+          "reviewed": "art_only",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 2,
+          "writes": [
+            {
+              "id": "en-dark-a-write-06",
+              "source_s": 125.513146,
+              "frame_sha256": "4aaee2b68ab525b5d781e00e29ba3378cc5e10c7378cb34e57ffc54b5f431a56",
+              "printing_id": null,
+              "painting_id": "grimer-tbvf",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 22241,
+                  "printing_id": null,
+                  "source_s": 125.513146
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-dark-a-07",
+          "expected": "english/darkness-ablaze/043",
+          "name": "Galarian Darumaka",
+          "number": "43/189",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2-en-uk/pdf/trading-card-game/checklist/swsh3_web_cardlist_en.pdf",
+          "window_s": [126.75, 129.45],
+          "strict": "art_only",
+          "reviewed": "art_only",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 2,
+          "writes": [
+            {
+              "id": "en-dark-a-write-07",
+              "source_s": 127.364562,
+              "frame_sha256": "5ccad35df0be482f4f21faeb4fd0a488235fa5b61d8eda8f1d87195484f13bb0",
+              "printing_id": null,
+              "painting_id": "galarian-darumaka-erbj",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 24303,
+                  "printing_id": null,
+                  "source_s": 127.364562
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-dark-a-08",
+          "expected": "english/darkness-ablaze/135",
+          "name": "Sentret",
+          "number": "135/189",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2-en-uk/pdf/trading-card-game/checklist/swsh3_web_cardlist_en.pdf",
+          "window_s": [129.8, 131.5],
+          "strict": "no_add",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 2,
+          "writes": [
+            {
+              "id": "en-dark-a-write-08",
+              "source_s": 129.570863,
+              "frame_sha256": "b0b49178b6941041da306434a7fa8f7caefe7c9857b702735886c2f3856f0a4e",
+              "printing_id": "english/darkness-ablaze/135",
+              "painting_id": "sentret-k5ae",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 26274,
+                  "printing_id": "english/darkness-ablaze/135",
+                  "source_s": 129.570863
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-dark-a-09",
+          "expected": "english/darkness-ablaze/016",
+          "name": "Tsareena",
+          "number": "16/189",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2-en-uk/pdf/trading-card-game/checklist/swsh3_web_cardlist_en.pdf",
+          "window_s": [131.9, 134.4],
+          "strict": "no_add",
+          "reviewed": "art_only",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 1,
+          "writes": [
+            {
+              "id": "en-dark-a-write-09",
+              "source_s": 131.883957,
+              "frame_sha256": "355cb34bc7a664ec7fc49fc314c0639d2d33070b3811a67cca27f4eebf8c8053",
+              "printing_id": null,
+              "painting_id": "tsareena-i1qk",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 29165,
+                  "printing_id": null,
+                  "source_s": 131.883957
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-dark-a-10",
+          "expected": "english/darkness-ablaze/123",
+          "name": "Aggron",
+          "number": "123/189",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2-en-uk/pdf/trading-card-game/checklist/swsh3_web_cardlist_en.pdf",
+          "window_s": [134.85, 137.55],
+          "strict": "no_add",
+          "reviewed": "art_only",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 1,
+          "writes": [
+            {
+              "id": "en-dark-a-write-10",
+              "source_s": 134.703454,
+              "frame_sha256": "0afc5ccb0c063f24515084f26f4864848d35b28de7fbdbf0b586d66bd3469d6a",
+              "printing_id": null,
+              "painting_id": "aggron-lwwe",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 32030,
+                  "printing_id": null,
+                  "source_s": 134.703454
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "unassigned": []
+    },
+    "en-mega-a": {
+      "language": "en",
+      "url": "https://rutube.ru/video/ae92a7d5955c163fe5940963b24beb40/",
+      "title": "Открытие 100 бустеров Pokémon Mega Evolution",
+      "author": "Ремонтный райский университет (Rutube uploader); UnlistedLeaf (visible attribution)",
+      "source_sha256": "2a8126880a0a971a9cbd54a2f96b6e44e21b31e35eb1e09c1187314bdd9d3443",
+      "source_cut_s": [37.2, 65.8],
+      "crop_xywh": [438, 16, 568, 696],
+      "chrome": "158.0.8127.108",
+      "ms_per_media_second": 999.93,
+      "samples": [
+        {
+          "id": "en-mega-a-01",
+          "expected": "english/mega-evolution-base-set/071",
+          "name": "Tyrogue",
+          "number": "71/132",
+          "ground_truth_url": "https://www.pokemon.com/us/pokemon-tcg/mega-evolution",
+          "window_s": [39.35, 41.9],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 974,
+          "request_count_in_window": 3,
+          "writes": [
+            {
+              "id": "en-mega-a-write-01",
+              "source_s": 39.431086,
+              "frame_sha256": "0e6ac7e9795136e309587de2511a8a25801b0283f6304c70d0cab9d5c2482dc9",
+              "printing_id": "english/mega-evolution-base-set/071",
+              "painting_id": "tyrogue-dmph",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 4811,
+                  "printing_id": "english/mega-evolution-base-set/071",
+                  "source_s": 39.431086
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-mega-a-02",
+          "expected": "english/mega-evolution-base-set/035",
+          "name": "Snover",
+          "number": "35/132",
+          "ground_truth_url": "https://www.pokemon.com/us/pokemon-tcg/mega-evolution",
+          "window_s": [42.35, 43.55],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 1927,
+          "request_count_in_window": 1,
+          "writes": [
+            {
+              "id": "en-mega-a-write-02",
+              "source_s": 42.880997,
+              "frame_sha256": "28d0ba7c25dd3cab2e2f5b8396ed790930baf6918a4e7be847599a239c15e867",
+              "printing_id": "english/mega-evolution-base-set/035",
+              "painting_id": "snover-lwz1",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 8764,
+                  "printing_id": "english/mega-evolution-base-set/035",
+                  "source_s": 42.880997
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-mega-a-03",
+          "expected": "english/mega-evolution-base-set/107",
+          "name": "Buneary",
+          "number": "107/132",
+          "ground_truth_url": "https://www.pokemon.com/us/pokemon-tcg/mega-evolution",
+          "window_s": [43.85, 45.2],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 1297,
+          "request_count_in_window": 2,
+          "writes": [
+            {
+              "id": "en-mega-a-write-03",
+              "source_s": 44.172401,
+              "frame_sha256": "346a8a3b8650f223043e9cdf31d3ffb2048fc84575d48193eb244c917f11ff4a",
+              "printing_id": "english/mega-evolution-base-set/107",
+              "painting_id": "buneary-25oo",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 9634,
+                  "printing_id": "english/mega-evolution-base-set/107",
+                  "source_s": 44.172401
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-mega-a-04",
+          "expected": "english/mega-evolution-base-set/021",
+          "name": "Numel",
+          "number": "21/132",
+          "ground_truth_url": "https://www.pokemon.com/us/pokemon-tcg/mega-evolution",
+          "window_s": [45.65, 47.45],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 2287,
+          "request_count_in_window": 1,
+          "writes": [
+            {
+              "id": "en-mega-a-write-04",
+              "source_s": 45.729172,
+              "frame_sha256": "dd2e1f9155729ee24e0183fe5b3bf364ed4f55efd891fffabf3582a810b7980a",
+              "printing_id": "english/mega-evolution-base-set/021",
+              "painting_id": "numel-1zui",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 12423,
+                  "printing_id": "english/mega-evolution-base-set/021",
+                  "source_s": 45.729172
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-mega-a-05",
+          "expected": "english/mega-evolution-base-set/047",
+          "name": "Magnezone",
+          "number": "47/132",
+          "ground_truth_url": "https://www.pokemon.com/us/pokemon-tcg/mega-evolution",
+          "window_s": [47.8, 48.75],
+          "strict": "no_add",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 1,
+          "writes": [
+            {
+              "id": "en-mega-a-write-05",
+              "source_s": 47.791477,
+              "frame_sha256": "db9d6768434d857de934d0d8fcc89e3216b10b1f4c0ca94c5367a8fb4e689aab",
+              "printing_id": "english/mega-evolution-base-set/047",
+              "painting_id": "magnezone-ddxw",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 13190,
+                  "printing_id": "english/mega-evolution-base-set/047",
+                  "source_s": 47.791477
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-mega-a-06",
+          "expected": "english/mega-evolution-base-set/113",
+          "name": "Acerola's Mischief",
+          "number": "113/132",
+          "ground_truth_url": "https://www.pokemon.com/us/pokemon-tcg/mega-evolution",
+          "window_s": [49.2, 50.55],
+          "strict": "art_only",
+          "reviewed": "art_only",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 1,
+          "writes": [
+            {
+              "id": "en-mega-a-write-06",
+              "source_s": 49.628159,
+              "frame_sha256": "4cdd0bb500cfd7b667553fd1a655a4a11a6631feed7253eccadb08327dce206d",
+              "printing_id": null,
+              "painting_id": "acerola-s-mischief-9d0k",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 15746,
+                  "printing_id": null,
+                  "source_s": 49.628159
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-mega-a-07",
+          "expected": "english/mega-evolution-base-set/030",
+          "name": "Centiskorch",
+          "number": "30/132",
+          "ground_truth_url": "https://www.pokemon.com/us/pokemon-tcg/mega-evolution",
+          "window_s": [51.15, 52.4],
+          "strict": "no_add",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 1,
+          "writes": [
+            {
+              "id": "en-mega-a-write-07",
+              "source_s": 51.145721,
+              "frame_sha256": "e397e8a78226b4a08231a13adf02aafe63794859537fe48f107e78decd25f607",
+              "printing_id": "english/mega-evolution-base-set/030",
+              "painting_id": "centiskorch-5mbi",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 16607,
+                  "printing_id": "english/mega-evolution-base-set/030",
+                  "source_s": 51.145721
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-mega-a-08",
+          "expected": "english/mega-evolution-base-set/131",
+          "name": "Ultra Ball",
+          "number": "131/132",
+          "ground_truth_url": "https://www.pokemon.com/us/pokemon-tcg/mega-evolution",
+          "window_s": [52.85, 60.6],
+          "strict": "art_only",
+          "reviewed": "art_only",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 5,
+          "writes": [
+            {
+              "id": "en-mega-a-write-08",
+              "source_s": 53.457097,
+              "frame_sha256": "3df4eafe9590a66de0dee8ebf7968f2fe2b9c8ad8fbe976fd0e1fe7ab365a06c",
+              "printing_id": null,
+              "painting_id": "ultra-ball-d8u7",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 19802,
+                  "printing_id": null,
+                  "source_s": 53.457097
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-mega-a-09",
+          "expected": "english/mega-evolution-base-set/083",
+          "name": "Naclstack",
+          "number": "83/132",
+          "ground_truth_url": "https://www.pokemon.com/us/pokemon-tcg/mega-evolution",
+          "window_s": [61.3, 63.45],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 2111,
+          "request_count_in_window": 2,
+          "writes": [
+            {
+              "id": "en-mega-a-write-09",
+              "source_s": 61.377014,
+              "frame_sha256": "cf27af9d18319a59e982746c9ace48a6c4448c93518b1eb8f6ab946a93d0ea12",
+              "printing_id": "english/mega-evolution-base-set/083",
+              "painting_id": "naclstack-zb4h",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 27896,
+                  "printing_id": "english/mega-evolution-base-set/083",
+                  "source_s": 61.377014
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-mega-a-10",
+          "expected": "english/mega-evolution-base-set/048",
+          "name": "Raikou",
+          "number": "48/132",
+          "ground_truth_url": "https://www.pokemon.com/us/pokemon-tcg/mega-evolution",
+          "window_s": [63.8, 65.45],
+          "strict": "no_add",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 2,
+          "writes": [
+            {
+              "id": "en-mega-a-write-10",
+              "source_s": 63.334556,
+              "frame_sha256": "a63855d1830099612ed2fbc107d75685cb3c253b1c5c7aea8203aada80692346",
+              "printing_id": "english/mega-evolution-base-set/048",
+              "painting_id": "raikou-ug6j",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 28745,
+                  "printing_id": "english/mega-evolution-base-set/048",
+                  "source_s": 63.334556
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "unassigned": []
+    },
+    "ja-arcana-a": {
+      "language": "ja",
+      "url": "https://rutube.ru/video/55b8147a5040b3a7250c3831bf5e224e/",
+      "title": "Pokemon Incandescent Arcana Japanese Booster Box OPENING! (Silver Tempest)",
+      "author": "Tabletop Takeover (Rutube uploader); Famous Grail (visible attribution)",
+      "source_sha256": "73da70dde61af1d7c863e7a3bfa4f5cf23112c01d5e0f31a257c042eee94592d",
+      "source_cut_s": [126.8, 165.9],
+      "crop_xywh": [188, 4, 546, 474],
+      "chrome": "158.0.8127.108",
+      "ms_per_media_second": 999.991,
+      "samples": [
+        {
+          "id": "ja-arcana-a-01",
+          "expected": "japanese/incandescent-arcana/054",
+          "name": "ドーブル",
+          "number": "54/68",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "window_s": [129.8, 131.65],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 1525,
+          "request_count_in_window": 2,
+          "writes": [
+            {
+              "id": "ja-arcana-a-write-01",
+              "source_s": 130.201652,
+              "frame_sha256": "78b1200c11e57cd516584adf5b7baaf6c2f3919786d8139d8ac836a21feadff8",
+              "printing_id": "japanese/incandescent-arcana/054",
+              "painting_id": "smeargle-xyy3",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 6223,
+                  "printing_id": "japanese/incandescent-arcana/054",
+                  "source_s": 130.201652
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ja-arcana-a-02",
+          "expected": "japanese/incandescent-arcana/036",
+          "name": "ラルトス",
+          "number": "36/68",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "window_s": [137.0, 138.4],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 2121,
+          "request_count_in_window": 1,
+          "writes": [
+            {
+              "id": "ja-arcana-a-write-02",
+              "source_s": 137.808136,
+              "frame_sha256": "34038a3ede032655c010816b4cdd64225400cd7ff176b23e8124c54f0a67ff21",
+              "printing_id": "japanese/incandescent-arcana/036",
+              "painting_id": "ralts-yx0h",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 14019,
+                  "printing_id": "japanese/incandescent-arcana/036",
+                  "source_s": 137.808136
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ja-arcana-a-03",
+          "expected": "japanese/incandescent-arcana/068",
+          "name": "Vガードエネルギー",
+          "number": "68/68",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "window_s": [138.8, 139.6],
+          "strict": "art_only",
+          "reviewed": "art_only",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 1,
+          "writes": [
+            {
+              "id": "ja-arcana-a-write-03",
+              "source_s": 139.032486,
+              "frame_sha256": "71de0b089354823eb33dd9632d4d5ddce70617e2ce7fdc9ba7d5ce5043c0600d",
+              "printing_id": null,
+              "painting_id": "v-guard-energy-tw0c",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 15280,
+                  "printing_id": null,
+                  "source_s": 139.032486
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ja-arcana-a-04",
+          "expected": "japanese/incandescent-arcana/026",
+          "name": "ホエルオー",
+          "number": "26/68",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "window_s": [139.9, 141.45],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 1659,
+          "request_count_in_window": 2,
+          "writes": [
+            {
+              "id": "ja-arcana-a-write-04",
+              "source_s": 140.246494,
+              "frame_sha256": "a550cd56cec9961dd2b347c1f4a48f17825485b109fc9358e0f43e2024ecdab6",
+              "printing_id": "japanese/incandescent-arcana/026",
+              "painting_id": "wailord-nisx",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 16457,
+                  "printing_id": "japanese/incandescent-arcana/026",
+                  "source_s": 140.246494
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ja-arcana-a-05",
+          "expected": "japanese/incandescent-arcana/019",
+          "name": "ボルケニオン",
+          "number": "19/68",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "window_s": [141.85, 143.6],
+          "strict": "art_only",
+          "reviewed": "art_only",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 2,
+          "writes": [
+            {
+              "id": "ja-arcana-a-write-05",
+              "source_s": 142.485971,
+              "frame_sha256": "aad0fc700bf487dca6620806822d9f481f5f0b0573dbecf3ed143345d7f249bb",
+              "printing_id": null,
+              "painting_id": "volcanion-qy3e",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 18675,
+                  "printing_id": null,
+                  "source_s": 142.485971
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ja-arcana-a-06",
+          "expected": "japanese/incandescent-arcana/027",
+          "name": "ヒンバス",
+          "number": "27/68",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "window_s": [144.7, 145.5],
+          "strict": "no_add",
+          "reviewed": "no_add",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 1,
+          "writes": []
+        },
+        {
+          "id": "ja-arcana-a-07",
+          "expected": "japanese/incandescent-arcana/012",
+          "name": "ガーディ",
+          "number": "12/68",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "window_s": [152.9, 154.45],
+          "strict": "art_only",
+          "reviewed": "art_only",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 2,
+          "writes": [
+            {
+              "id": "ja-arcana-a-write-06",
+              "source_s": 153.862341,
+              "frame_sha256": "8c0c50f7ecf3a0f6466c973f13cce674bdc19f88a6ce31473395c5b1a1f400bc",
+              "printing_id": null,
+              "painting_id": "growlithe-2vba",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 30103,
+                  "printing_id": null,
+                  "source_s": 153.862341
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ja-arcana-a-08",
+          "expected": "japanese/incandescent-arcana/046",
+          "name": "ギアル",
+          "number": "46/68",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "window_s": [154.8, 155.4],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 1216,
+          "request_count_in_window": 1,
+          "writes": [
+            {
+              "id": "ja-arcana-a-write-07",
+              "source_s": 155.08448,
+              "frame_sha256": "4197eafd92091d4c434c4cfdda93520729bd08221cd0208f70d1027f5190185f",
+              "printing_id": "japanese/incandescent-arcana/046",
+              "painting_id": "klink-40go",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 30914,
+                  "printing_id": "japanese/incandescent-arcana/046",
+                  "source_s": 155.08448
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ja-arcana-a-09",
+          "expected": "japanese/incandescent-arcana/007",
+          "name": "チュリネ",
+          "number": "7/68",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "window_s": [155.7, 156.35],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 1494,
+          "request_count_in_window": 1,
+          "writes": [
+            {
+              "id": "ja-arcana-a-write-08",
+              "source_s": 155.912373,
+              "frame_sha256": "4ed6c7d8f0023e0906d681553ee4ebcb350c65052b0c4bb0955a11c610faa3d1",
+              "printing_id": "japanese/incandescent-arcana/007",
+              "painting_id": "petilil-c718",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 32092,
+                  "printing_id": "japanese/incandescent-arcana/007",
+                  "source_s": 155.912373
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ja-arcana-a-10",
+          "expected": "japanese/incandescent-arcana/059",
+          "name": "エネルギーつけかえ",
+          "number": "59/68",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "window_s": [156.75, 157.35],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 1322,
+          "request_count_in_window": 1,
+          "writes": [
+            {
+              "id": "ja-arcana-a-write-09",
+              "source_s": 157.075956,
+              "frame_sha256": "6f61df28f39048fb0e4ae7f4478ebd5299f192643016483cd21ef23b4ec69be4",
+              "printing_id": "japanese/incandescent-arcana/059",
+              "painting_id": "energy-switch-uyoe",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 32970,
+                  "printing_id": "japanese/incandescent-arcana/059",
+                  "source_s": 157.075956
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ja-arcana-a-11",
+          "expected": "japanese/incandescent-arcana/015",
+          "name": "レシラムV",
+          "number": "15/68",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "window_s": [157.85, 158.65],
+          "strict": "art_only",
+          "reviewed": "art_only",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 1,
+          "writes": [
+            {
+              "id": "ja-arcana-a-write-10",
+              "source_s": 157.981455,
+              "frame_sha256": "98b0416c9b80abc6447d2ba8e04812f7b7c22a6caa9f05075a59ca3b37d0714b",
+              "printing_id": null,
+              "painting_id": "reshiram-v-yzgx",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 34088,
+                  "printing_id": null,
+                  "source_s": 157.981455
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ja-arcana-a-12",
+          "expected": "japanese/incandescent-arcana/044",
+          "name": "ハッサム",
+          "number": "44/68",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "window_s": [159.35, 160.45],
+          "strict": "no_add",
+          "reviewed": "no_add",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 2,
+          "writes": []
+        }
+      ],
+      "unassigned": []
+    },
+    "zh-anniv-a": {
+      "language": "zh-Hans",
+      "url": "https://www.hkkcs.com/en/v/VID-20261104-01",
+      "title": "Pokémon 30th Anniversary Celebration Booster Pack | Pack Opening (10 Packs)",
+      "author": "Hong Kong Card Shop",
+      "source_sha256": "f2ad5d1e4adec3d8f6a3146c3bc078e50b82fc8fd07311b4d259b376f9d89bc9",
+      "source_cut_s": [20.5, 52.3],
+      "crop_xywh": [90, 10, 930, 686],
+      "chrome": "158.0.8127.108",
+      "ms_per_media_second": 1000.0,
+      "samples": [
+        {
+          "id": "zh-anniv-a-01",
+          "expected": "zh-hans/30th-celebration/064",
+          "name": "科斯莫古",
+          "number": "64/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [21.85, 22.5],
+          "strict": "no_add",
+          "reviewed": "no_add",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 1,
+          "writes": []
+        },
+        {
+          "id": "zh-anniv-a-02",
+          "expected": "zh-hans/30th-celebration/054",
+          "name": "超梦",
+          "number": "54/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [22.75, 23.55],
+          "strict": "no_add",
+          "reviewed": "no_add",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 1,
+          "writes": []
+        },
+        {
+          "id": "zh-anniv-a-03",
+          "expected": "zh-hans/30th-celebration/146",
+          "name": "巨金怪",
+          "number": "146/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [24.8, 28.65],
+          "strict": "no_add",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 2,
+          "writes": [
+            {
+              "id": "zh-anniv-a-write-01",
+              "source_s": 24.593904,
+              "frame_sha256": "dc1854c3fee1ecc781ff73ff8240927b0e17e4496ee7c81cf5a0e2bbc780d450",
+              "printing_id": "zh-hans/30th-celebration/146",
+              "painting_id": "metagross-5n3h",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 7433,
+                  "printing_id": null,
+                  "source_s": 24.593904
+                },
+                {
+                  "kind": "update",
+                  "response_ms": 8864,
+                  "printing_id": "zh-hans/30th-celebration/146",
+                  "source_s": 26.128048
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-anniv-a-04",
+          "expected": "zh-hans/30th-celebration/041",
+          "name": "皮卡丘",
+          "number": "41/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [33.75, 35.6],
+          "strict": "no_add",
+          "reviewed": "no_add",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 3,
+          "writes": []
+        },
+        {
+          "id": "zh-anniv-a-05",
+          "expected": "zh-hans/30th-celebration/059",
+          "name": "仙子伊布ex",
+          "number": "59/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [37.7, 40.65],
+          "strict": "art_only",
+          "reviewed": "art_only",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 2,
+          "writes": [
+            {
+              "id": "zh-anniv-a-write-02",
+              "source_s": 38.646988,
+              "frame_sha256": "2aede349dd7c73e756106d90dee827b844175fbb28b20ea667542e49cbc48290",
+              "printing_id": null,
+              "painting_id": "sylveon-ex-povy",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 21173,
+                  "printing_id": null,
+                  "source_s": 38.646988
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-anniv-a-06",
+          "expected": "zh-hans/30th-celebration/028",
+          "name": "皮卡丘",
+          "number": "28/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [41.15, 42.2],
+          "strict": "art_only",
+          "reviewed": "art_only",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 1,
+          "writes": [
+            {
+              "id": "zh-anniv-a-write-03",
+              "source_s": 41.461059,
+              "frame_sha256": "b6fce5ca3ad5ff1cf3a953e5d296365b3fbe3f7f6cf3b36a1889859b0247497d",
+              "printing_id": null,
+              "painting_id": "pikachu-vj5g",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 24001,
+                  "printing_id": null,
+                  "source_s": 41.461059
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-anniv-a-07",
+          "expected": "zh-hans/30th-celebration/140",
+          "name": "狃拉",
+          "number": "140/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [47.85, 52.05],
+          "strict": "art_only",
+          "reviewed": "art_only",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 4,
+          "writes": [
+            {
+              "id": "zh-anniv-a-write-04",
+              "source_s": 50.147331,
+              "frame_sha256": "d9c96a1a0378432de321dfd32571d54a5bff06d16845102714c4707dada077e6",
+              "printing_id": null,
+              "painting_id": "sneasel-diw1",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 32657,
+                  "printing_id": null,
+                  "source_s": 50.147331
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "unassigned": []
+    },
+    "ja-arcana-b": {
+      "language": "ja",
+      "url": "https://rutube.ru/video/55b8147a5040b3a7250c3831bf5e224e/",
+      "title": "Pokemon Incandescent Arcana Japanese Booster Box OPENING! (Silver Tempest)",
+      "author": "Tabletop Takeover (Rutube uploader); Famous Grail (visible attribution)",
+      "source_sha256": "73da70dde61af1d7c863e7a3bfa4f5cf23112c01d5e0f31a257c042eee94592d",
+      "source_cut_s": [168.2, 191.65],
+      "crop_xywh": [164, 8, 568, 466],
+      "chrome": "158.0.8127.108",
+      "ms_per_media_second": 1000.142,
+      "samples": [
+        {
+          "id": "ja-arcana-b-01",
+          "expected": "japanese/incandescent-arcana/058",
+          "name": "ペラップ",
+          "number": "58/68",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "window_s": [169.9, 170.73],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 1202,
+          "request_count_in_window": 1,
+          "writes": [
+            {
+              "id": "ja-arcana-b-write-01",
+              "source_s": 170.085412,
+              "frame_sha256": "87cb8b4d0bbf963c76c00cea764cf183838e5b822b674d1f3050a8a1eeb41871",
+              "printing_id": "japanese/incandescent-arcana/058",
+              "painting_id": "chatot-axo2",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 4598,
+                  "printing_id": "japanese/incandescent-arcana/058",
+                  "source_s": 170.085412
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ja-arcana-b-02",
+          "expected": "japanese/incandescent-arcana/041",
+          "name": "ニャスパー",
+          "number": "41/68",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "window_s": [170.95, 171.8],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 1067,
+          "request_count_in_window": 1,
+          "writes": [
+            {
+              "id": "ja-arcana-b-write-02",
+              "source_s": 171.000756,
+              "frame_sha256": "992861311c08c51b5d534e2306ab3007a3ed1ae2f58b7c4896020665a971b6c7",
+              "printing_id": "japanese/incandescent-arcana/041",
+              "painting_id": "espurr-l70m",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 5513,
+                  "printing_id": "japanese/incandescent-arcana/041",
+                  "source_s": 171.000756
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ja-arcana-b-03",
+          "expected": "japanese/incandescent-arcana/034",
+          "name": "ルージュラ",
+          "number": "34/68",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "window_s": [172.15, 172.9],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 1546,
+          "request_count_in_window": 1,
+          "writes": [
+            {
+              "id": "ja-arcana-b-write-03",
+              "source_s": 172.654598,
+              "frame_sha256": "84e881b39a2aec184ae0d74c6368580d20766151fb419e551855c8a81c9d9eef",
+              "printing_id": "japanese/incandescent-arcana/034",
+              "painting_id": "jynx-zpc0",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 7193,
+                  "printing_id": "japanese/incandescent-arcana/034",
+                  "source_s": 172.654598
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ja-arcana-b-04",
+          "expected": "japanese/incandescent-arcana/060",
+          "name": "キャプチャーアロマ",
+          "number": "60/68",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "window_s": [173.2, 173.8],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 1480,
+          "request_count_in_window": 1,
+          "writes": [
+            {
+              "id": "ja-arcana-b-write-04",
+              "source_s": 173.521354,
+              "frame_sha256": "bda5f894809e4be2caf2efed44578b6664ad96e0363e7515bbcfb50a233fc33e",
+              "printing_id": "japanese/incandescent-arcana/060",
+              "painting_id": "capturing-aroma-zkoa",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 8177,
+                  "printing_id": "japanese/incandescent-arcana/060",
+                  "source_s": 173.521354
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ja-arcana-b-05",
+          "expected": "japanese/incandescent-arcana/024",
+          "name": "フリーザー",
+          "number": "24/68",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "window_s": [174.2, 175.85],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 1498,
+          "request_count_in_window": 2,
+          "writes": [
+            {
+              "id": "ja-arcana-b-write-05",
+              "source_s": 174.549014,
+              "frame_sha256": "fa3ecaa3a5511a0e485639e5a50b69f2d1165ff624a047273e86fabe97ebd7d7",
+              "printing_id": "japanese/incandescent-arcana/024",
+              "painting_id": "articuno-743q",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 9195,
+                  "printing_id": "japanese/incandescent-arcana/024",
+                  "source_s": 174.549014
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ja-arcana-b-06",
+          "expected": "japanese/incandescent-arcana/073",
+          "name": "ドーブル",
+          "number": "73/68",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "window_s": [176.36, 180.25],
+          "strict": "no_add",
+          "reviewed": "no_add",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 4,
+          "writes": []
+        }
+      ],
+      "unassigned": []
+    },
+    "ja-dark-a": {
+      "language": "ja",
+      "url": "https://rutube.ru/video/f0cb2e74a53bfab1adb26e10af05450e/",
+      "title": "Amazing New Set! Dark Fantasma Booster Box Opening! (Pokemon TCG Opening)",
+      "author": "Tech Trending Today (Rutube uploader)",
+      "source_sha256": "9da1f63a57d8f09d8e780323f0c394c150eda0250d4a9b2c42ddb0278fc35b9b",
+      "source_cut_s": [125.0, 155.4],
+      "crop_xywh": [488, 50, 956, 1002],
+      "chrome": "158.0.8127.108",
+      "ms_per_media_second": 1000.0,
+      "samples": [
+        {
+          "id": "ja-dark-a-01",
+          "expected": "japanese/dark-phantasma/038",
+          "name": "グライガー",
+          "number": "38/71",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s10a.html",
+          "window_s": [127.85, 131.25],
+          "strict": "no_add",
+          "reviewed": "no_add",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 7,
+          "writes": []
+        },
+        {
+          "id": "ja-dark-a-02",
+          "expected": "japanese/dark-phantasma/018",
+          "name": "ロトム",
+          "number": "18/71",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s10a.html",
+          "window_s": [131.85, 133.02],
+          "strict": "no_add",
+          "reviewed": "no_add",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 2,
+          "writes": []
+        },
+        {
+          "id": "ja-dark-a-03",
+          "expected": "japanese/dark-phantasma/066",
+          "name": "災いの箱",
+          "number": "66/71",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s10a.html",
+          "window_s": [133.36, 134.28],
+          "strict": "no_add",
+          "reviewed": "no_add",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 2,
+          "writes": []
+        },
+        {
+          "id": "ja-dark-a-04",
+          "expected": "japanese/dark-phantasma/052",
+          "name": "ドータクン",
+          "number": "52/71",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s10a.html",
+          "window_s": [134.58, 135.84],
+          "strict": "no_add",
+          "reviewed": "no_add",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 1,
+          "writes": []
+        },
+        {
+          "id": "ja-dark-a-05",
+          "expected": "japanese/dark-phantasma/013",
+          "name": "ヒスイ イダイトウ",
+          "number": "13/71",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s10a.html",
+          "window_s": [136.16, 137.41],
+          "strict": "no_add",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 1,
+          "writes": [
+            {
+              "id": "ja-dark-a-write-01",
+              "source_s": 136.080501,
+              "frame_sha256": "9dc0b6271bebd996a21d83cc482c7cd0300fa9b944c889116a2481b123f5936a",
+              "printing_id": "japanese/dark-phantasma/013",
+              "painting_id": "hisuian-basculegion-4pg4",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 13813,
+                  "printing_id": "japanese/dark-phantasma/013",
+                  "source_s": 136.080501
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ja-dark-a-06",
+          "expected": "japanese/dark-phantasma/076",
+          "name": "ミカルゲ",
+          "number": "76/71",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s10a.html",
+          "window_s": [150.38, 154.9],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 4981,
+          "request_count_in_window": 4,
+          "writes": [
+            {
+              "id": "ja-dark-a-write-02",
+              "source_s": 153.120808,
+              "frame_sha256": "f7d1c0f3785df7ee14560b80fed080c462359f4376aab075342f7ca723631b32",
+              "printing_id": "japanese/dark-phantasma/076",
+              "painting_id": "spiritomb-p9l5",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 31138,
+                  "printing_id": null,
+                  "source_s": 153.120808
+                },
+                {
+                  "kind": "update",
+                  "response_ms": 32063,
+                  "printing_id": "japanese/dark-phantasma/076",
+                  "source_s": 154.208369
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "unassigned": []
+    },
+    "zh-anniv-b": {
+      "language": "zh-Hans",
+      "url": "https://www.hkkcs.com/en/v/VID-20261104-01",
+      "title": "Pokémon 30th Anniversary Celebration Booster Pack | Pack Opening (10 Packs)",
+      "author": "Hong Kong Card Shop",
+      "source_sha256": "f2ad5d1e4adec3d8f6a3146c3bc078e50b82fc8fd07311b4d259b376f9d89bc9",
+      "source_cut_s": [56.7, 84.1],
+      "crop_xywh": [70, 6, 984, 704],
+      "chrome": "158.0.8127.108",
+      "ms_per_media_second": 999.818,
+      "samples": [
+        {
+          "id": "zh-anniv-b-01",
+          "expected": "zh-hans/30th-celebration/051",
+          "name": "颤弦蝾螈",
+          "number": "51/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [58.48, 59.16],
+          "strict": "no_add",
+          "reviewed": "no_add",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 1,
+          "writes": []
+        },
+        {
+          "id": "zh-anniv-b-02",
+          "expected": "zh-hans/30th-celebration/099",
+          "name": "洗翠 索罗亚克",
+          "number": "99/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [59.45, 60.02],
+          "strict": "no_add",
+          "reviewed": "no_add",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 1,
+          "writes": []
+        },
+        {
+          "id": "zh-anniv-b-03",
+          "expected": "zh-hans/30th-celebration/111",
+          "name": "飘飘球",
+          "number": "111/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [60.32, 65.43],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 5899,
+          "request_count_in_window": 4,
+          "writes": [
+            {
+              "id": "zh-anniv-b-write-01",
+              "source_s": 61.061514,
+              "frame_sha256": "74f39b8cef16b43e99a5e896497873435f37091d5e618cd5b8f44580f46fd185",
+              "printing_id": "zh-hans/30th-celebration/111",
+              "painting_id": "drifloon-vn3z",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 7453,
+                  "printing_id": null,
+                  "source_s": 61.061514
+                },
+                {
+                  "kind": "update",
+                  "response_ms": 11222,
+                  "printing_id": "zh-hans/30th-celebration/111",
+                  "source_s": 64.744729
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-anniv-b-04",
+          "expected": "zh-hans/30th-celebration/019",
+          "name": "皮卡丘",
+          "number": "19/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [65.91, 67.5],
+          "strict": "art_only",
+          "reviewed": "art_only",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 2,
+          "writes": [
+            {
+              "id": "zh-anniv-b-write-02",
+              "source_s": 66.053412,
+              "frame_sha256": "ff3d2906a92dd50d7e529e3e1abaafdeb8628a7cd560636323e1c6a66bab4ad8",
+              "printing_id": null,
+              "painting_id": "pikachu-38b7",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 12551,
+                  "printing_id": null,
+                  "source_s": 66.053412
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-anniv-b-05",
+          "expected": "zh-hans/30th-celebration/063",
+          "name": "哲尔尼亚斯",
+          "number": "63/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [70.81, 72.11],
+          "strict": "no_add",
+          "reviewed": "no_add",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 1,
+          "writes": []
+        },
+        {
+          "id": "zh-anniv-b-06",
+          "expected": "zh-hans/30th-celebration/029",
+          "name": "皮卡丘",
+          "number": "29/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [72.56, 72.85],
+          "strict": "no_add",
+          "reviewed": "no_add",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 0,
+          "writes": []
+        },
+        {
+          "id": "zh-anniv-b-07",
+          "expected": "zh-hans/30th-celebration/092",
+          "name": "喵喵",
+          "number": "92/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [73.62, 74.16],
+          "strict": "no_add",
+          "reviewed": "no_add",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 1,
+          "writes": []
+        },
+        {
+          "id": "zh-anniv-b-08",
+          "expected": "zh-hans/30th-celebration/062",
+          "name": "水晶灯火灵",
+          "number": "62/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [74.32, 74.62],
+          "strict": "no_add",
+          "reviewed": "no_add",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 1,
+          "writes": []
+        },
+        {
+          "id": "zh-anniv-b-09",
+          "expected": "zh-hans/30th-celebration/109",
+          "name": "颤弦蝾螈",
+          "number": "109/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [75.24, 80.78],
+          "strict": "art_only",
+          "reviewed": "art_only",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 4,
+          "writes": [
+            {
+              "id": "zh-anniv-b-write-03",
+              "source_s": 76.615835,
+              "frame_sha256": "e7c68d6a3b67a52d92488c90fbd2fd5113cbdd976d1b3f22a09a1e1d439cc777",
+              "printing_id": null,
+              "painting_id": "toxtricity-mz4v",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 22874,
+                  "printing_id": null,
+                  "source_s": 76.615835
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-anniv-b-10",
+          "expected": "zh-hans/30th-celebration/125",
+          "name": "甲贺忍蛙ex",
+          "number": "125/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [81.44, 83.84],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 2703,
+          "request_count_in_window": 2,
+          "writes": [
+            {
+              "id": "zh-anniv-b-write-04",
+              "source_s": 81.648169,
+              "frame_sha256": "c84c1816e903760ef60969a71a04a6706097f2c0d7c630ee4b8656c1a1b77678",
+              "printing_id": "zh-hans/30th-celebration/125",
+              "painting_id": "greninja-ex-wjr4",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 27939,
+                  "printing_id": null,
+                  "source_s": 81.648169
+                },
+                {
+                  "kind": "update",
+                  "response_ms": 29142,
+                  "printing_id": "zh-hans/30th-celebration/125",
+                  "source_s": 82.754002
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "unassigned": []
+    },
+    "zh-anniv2-a": {
+      "language": "zh-Hans",
+      "url": "https://www.hkkcs.com/en/v/VID-20261111-01",
+      "title": "30th Anniversary Celebration Pack Opening",
+      "author": "Hong Kong Card Shop",
+      "source_sha256": "3a70c91962cbf144d594324f683c2830ec711412e9db2233cee9c7ae9169cec0",
+      "source_cut_s": [18.9, 32.35],
+      "crop_xywh": [2, 82, 716, 824],
+      "chrome": "158.0.8127.108",
+      "ms_per_media_second": 999.728,
+      "samples": [
+        {
+          "id": "zh-anniv2-a-01",
+          "expected": "zh-hans/30th-celebration/068",
+          "name": "固拉多",
+          "number": "68/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [24.8, 28.59],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 3608,
+          "request_count_in_window": 3,
+          "writes": [
+            {
+              "id": "zh-anniv2-a-write-02",
+              "source_s": 26.161095,
+              "frame_sha256": "f4b1573572c3fc9e23831dfe012b81e8fb440102057cd31790f1efdc37282f4c",
+              "printing_id": "zh-hans/30th-celebration/068",
+              "painting_id": "groudon-xaed",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 10187,
+                  "printing_id": null,
+                  "source_s": 26.161095
+                },
+                {
+                  "kind": "update",
+                  "response_ms": 11203,
+                  "printing_id": "zh-hans/30th-celebration/068",
+                  "source_s": 27.27613
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-anniv2-a-02",
+          "expected": "zh-hans/30th-celebration/028",
+          "name": "皮卡丘",
+          "number": "28/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [28.87, 32.12],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 1266,
+          "request_count_in_window": 4,
+          "writes": [
+            {
+              "id": "zh-anniv2-a-write-03",
+              "source_s": 28.974775,
+              "frame_sha256": "b5ca21704fe9e245cc94e30b8fd4327079bcbd222e6dc595e2eca8926c74aba8",
+              "printing_id": "zh-hans/30th-celebration/028",
+              "painting_id": "pikachu-vj5g",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 12930,
+                  "printing_id": "zh-hans/30th-celebration/028",
+                  "source_s": 28.974775
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "unassigned": [
+        {
+          "row": "zh-anniv2-a-write-01",
+          "source_s": 21.389269,
+          "frame_sha256": "e15b92272893b4e3cdaea1dabe854491d226fb50b7785cfdf99dab5aa62392e6",
+          "printing_id": "zh-hans/30th-celebration/070",
+          "painting_id": "seismitoad-y0nf"
+        }
+      ]
+    },
+    "zh-anniv2-b": {
+      "language": "zh-Hans",
+      "url": "https://www.hkkcs.com/en/v/VID-20261111-01",
+      "title": "30th Anniversary Celebration Pack Opening",
+      "author": "Hong Kong Card Shop",
+      "source_sha256": "3a70c91962cbf144d594324f683c2830ec711412e9db2233cee9c7ae9169cec0",
+      "source_cut_s": [38.5, 70.75],
+      "crop_xywh": [2, 72, 716, 854],
+      "chrome": "158.0.8127.108",
+      "ms_per_media_second": 999.979,
+      "samples": [
+        {
+          "id": "zh-anniv2-b-01",
+          "expected": "zh-hans/30th-celebration/047",
+          "name": "皮卡丘ex",
+          "number": "47/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [39.7, 42.35],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 2073,
+          "request_count_in_window": 2,
+          "writes": [
+            {
+              "id": "zh-anniv2-b-write-01",
+              "source_s": 40.572138,
+              "frame_sha256": "18f0b06491333d7f06eac323b8f8cacd502feacef6d89b086f28844ba562fed2",
+              "printing_id": "zh-hans/30th-celebration/047",
+              "painting_id": "pikachu-ex-dk0o",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 4981,
+                  "printing_id": "zh-hans/30th-celebration/047",
+                  "source_s": 40.572138
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-anniv2-b-02",
+          "expected": "zh-hans/30th-celebration/032",
+          "name": "皮卡丘",
+          "number": "32/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [50.55, 52.6],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 1864,
+          "request_count_in_window": 2,
+          "writes": [
+            {
+              "id": "zh-anniv2-b-write-02",
+              "source_s": 51.405937,
+              "frame_sha256": "4584073dc3a58fa6226b939ffa803cc42adb1554750f0e2b707065f81210ce63",
+              "printing_id": "zh-hans/30th-celebration/032",
+              "painting_id": "pikachu-nlae",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 15622,
+                  "printing_id": "zh-hans/30th-celebration/032",
+                  "source_s": 51.405937
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-anniv2-b-03",
+          "expected": "zh-hans/30th-celebration/086",
+          "name": "藏玛然特",
+          "number": "86/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [56.72, 59.58],
+          "strict": "no_add",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 2,
+          "writes": [
+            {
+              "id": "zh-anniv2-b-write-03",
+              "source_s": 56.277006,
+              "frame_sha256": "de0f1c17985199cdb0c3641917fdcf87079cd8e5f3228dd5be360ccf908cbd33",
+              "printing_id": "zh-hans/30th-celebration/086",
+              "painting_id": "zamazenta-wd6j",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 21289,
+                  "printing_id": "zh-hans/30th-celebration/086",
+                  "source_s": 56.277006
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-anniv2-b-04",
+          "expected": "zh-hans/30th-celebration/019",
+          "name": "皮卡丘",
+          "number": "19/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [60.44, 62.57],
+          "strict": "no_add",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 2,
+          "writes": [
+            {
+              "id": "zh-anniv2-b-write-04",
+              "source_s": 60.298833,
+              "frame_sha256": "9a1a00c6bf767578e25f2b9203dae0a59bacf809883b291f20ae62a5b94a9985",
+              "printing_id": "zh-hans/30th-celebration/019",
+              "painting_id": "pikachu-38b7",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 24567,
+                  "printing_id": "zh-hans/30th-celebration/019",
+                  "source_s": 60.298833
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-anniv2-b-05",
+          "expected": "zh-hans/30th-celebration/093",
+          "name": "百变怪",
+          "number": "93/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [63.86, 64.48],
+          "strict": "no_add",
+          "reviewed": "no_add",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 1,
+          "writes": []
+        },
+        {
+          "id": "zh-anniv2-b-06",
+          "expected": "zh-hans/30th-celebration/115",
+          "name": "阿罗拉 喵喵",
+          "number": "115/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [66.25, 68.65],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 3247,
+          "request_count_in_window": 2,
+          "writes": [
+            {
+              "id": "zh-anniv2-b-write-05",
+              "source_s": 67.213653,
+              "frame_sha256": "f1e4434b38841c3ee14650ab2bca58744e88724bea61733f7b5767ce81f9a21b",
+              "printing_id": "zh-hans/30th-celebration/115",
+              "painting_id": "alolan-meowth-dkkb",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 31689,
+                  "printing_id": null,
+                  "source_s": 67.213653
+                },
+                {
+                  "kind": "update",
+                  "response_ms": 32704,
+                  "printing_id": "zh-hans/30th-celebration/115",
+                  "source_s": 68.356863
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "unassigned": []
+    },
+    "zh-anniv2-c": {
+      "language": "zh-Hans",
+      "url": "https://www.hkkcs.com/en/v/VID-20261111-01",
+      "title": "30th Anniversary Celebration Pack Opening",
+      "author": "Hong Kong Card Shop",
+      "source_sha256": "3a70c91962cbf144d594324f683c2830ec711412e9db2233cee9c7ae9169cec0",
+      "source_cut_s": [92.8, 139.55],
+      "crop_xywh": [2, 60, 716, 864],
+      "chrome": "158.0.8127.108",
+      "ms_per_media_second": 999.843,
+      "samples": [
+        {
+          "id": "zh-anniv2-c-01",
+          "expected": "zh-hans/30th-celebration/014",
+          "name": "帕路奇亚",
+          "number": "14/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [95.88, 98.54],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 1236,
+          "request_count_in_window": 3,
+          "writes": [
+            {
+              "id": "zh-anniv2-c-write-01",
+              "source_s": 96.003164,
+              "frame_sha256": "e21c0805b9b55d183311c6067d667f2a16c616096cc03308206ca369a7ebd9cd",
+              "printing_id": "zh-hans/30th-celebration/014",
+              "painting_id": "palkia-kor8",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 6001,
+                  "printing_id": "zh-hans/30th-celebration/014",
+                  "source_s": 96.003164
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-anniv2-c-02",
+          "expected": "zh-hans/30th-celebration/044",
+          "name": "皮卡丘",
+          "number": "44/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [98.77, 101.58],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 2694,
+          "request_count_in_window": 3,
+          "writes": [
+            {
+              "id": "zh-anniv2-c-write-02",
+              "source_s": 100.281936,
+              "frame_sha256": "7980f8195a9de469d35e6ceb69881df6a64a8ef262364a3fc187f47cf60084d0",
+              "printing_id": "zh-hans/30th-celebration/044",
+              "painting_id": "pikachu-55j7",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 10348,
+                  "printing_id": "zh-hans/30th-celebration/044",
+                  "source_s": 100.281936
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-anniv2-c-03",
+          "expected": "zh-hans/30th-celebration/097",
+          "name": "洛奇亚",
+          "number": "97/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [105.8, 107.53],
+          "strict": "wrong",
+          "reviewed": "no_add",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 1,
+          "writes": []
+        },
+        {
+          "id": "zh-anniv2-c-04",
+          "expected": "zh-hans/30th-celebration/137",
+          "name": "喷火龙",
+          "number": "137/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [107.85, 113.9],
+          "strict": "no_add",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 4,
+          "writes": [
+            {
+              "id": "zh-anniv2-c-write-03",
+              "source_s": 107.430272,
+              "frame_sha256": "b214ac7913b99fb85b4e2f18efd496fc42d2b6f6526ea37195c270b9ce0c0fb5",
+              "printing_id": "zh-hans/30th-celebration/137",
+              "painting_id": "charizard-2dke",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 17763,
+                  "printing_id": null,
+                  "source_s": 107.430272
+                },
+                {
+                  "kind": "update",
+                  "response_ms": 21655,
+                  "printing_id": "zh-hans/30th-celebration/137",
+                  "source_s": 111.463084
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-anniv2-c-05",
+          "expected": "zh-hans/30th-celebration/121",
+          "name": "百变怪",
+          "number": "121/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [124.74, 128.45],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 2401,
+          "request_count_in_window": 4,
+          "writes": [
+            {
+              "id": "zh-anniv2-c-write-04",
+              "source_s": 126.011469,
+              "frame_sha256": "c02cac9537cba0daad8a22cd57f28d573f49faede8c6085ae0e8421162832957",
+              "printing_id": "zh-hans/30th-celebration/121",
+              "painting_id": "ditto-bdqh",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 36021,
+                  "printing_id": "zh-hans/30th-celebration/121",
+                  "source_s": 126.011469
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-anniv2-c-06",
+          "expected": "zh-hans/30th-celebration/057",
+          "name": "梦幻ex",
+          "number": "57/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [128.65, 132.25],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 1520,
+          "request_count_in_window": 4,
+          "writes": [
+            {
+              "id": "zh-anniv2-c-write-05",
+              "source_s": 129.04716,
+              "frame_sha256": "63d08f594cddf3f142e803b0d6cd33d873ab684d5f15a61dbc5a7cef1f12def9",
+              "printing_id": "zh-hans/30th-celebration/057",
+              "painting_id": "mew-ex-57c4",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 39049,
+                  "printing_id": "zh-hans/30th-celebration/057",
+                  "source_s": 129.04716
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-anniv2-c-07",
+          "expected": "zh-hans/30th-celebration/084",
+          "name": "索尔迦雷欧",
+          "number": "84/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [136.46, 137.55],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 2388,
+          "request_count_in_window": 1,
+          "writes": [
+            {
+              "id": "zh-anniv2-c-write-06",
+              "source_s": 137.369451,
+              "frame_sha256": "5f0a4a351d1cb6452254255f4ac0a43370c923fdb5963c98064eeed352dabd42",
+              "printing_id": "zh-hans/30th-celebration/084",
+              "painting_id": "solgaleo-2hdd",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 47726,
+                  "printing_id": "zh-hans/30th-celebration/084",
+                  "source_s": 137.369451
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-anniv2-c-08",
+          "expected": "zh-hans/30th-celebration/036",
+          "name": "皮卡丘",
+          "number": "36/103",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "window_s": [137.72, 139.48],
+          "strict": "no_add",
+          "reviewed": "no_add",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 1,
+          "writes": []
+        }
+      ],
+      "unassigned": []
+    },
+    "zh-gem7-a": {
+      "language": "zh-Hans",
+      "url": "https://www.hkkcs.com/en/v/VID-20261127-01",
+      "title": "Pokémon Gem Pack Vol.7 Pack Opening",
+      "author": "Hong Kong Card Shop",
+      "source_sha256": "91a7a453d1390858f8ed17a12cfded2de4f084c102eea09896cb431ab73390a3",
+      "source_cut_s": [24.2, 33.72],
+      "crop_xywh": [120, 246, 840, 1034],
+      "chrome": "158.0.8127.108",
+      "ms_per_media_second": 1000.804,
+      "samples": [
+        {
+          "id": "zh-gem7-a-01",
+          "expected": "zh-hans/gem-pack-volume-7/0202",
+          "name": "火箭队的喵喵",
+          "number": "202/7",
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/24281.html",
+          "window_s": [25.85, 27.68],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 1459,
+          "request_count_in_window": 2,
+          "writes": [
+            {
+              "id": "zh-gem7-a-write-01",
+              "source_s": 25.92005,
+              "frame_sha256": "f3e89206e3676764761ee6358376e883cd51648e1f810ad057de9b7d995d034d",
+              "printing_id": "zh-hans/gem-pack-volume-7/0202",
+              "painting_id": "team-rocket-s-meowth-n4bc",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 4814,
+                  "printing_id": "zh-hans/gem-pack-volume-7/0202",
+                  "source_s": 25.92005
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-gem7-a-02",
+          "expected": "zh-hans/gem-pack-volume-7/0301",
+          "name": "可达鸭",
+          "number": "301/7",
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/24281.html",
+          "window_s": [27.85, 29.71],
+          "strict": "no_add",
+          "reviewed": "no_add",
+          "strict_exact_to_sqlite_ms": null,
+          "request_count_in_window": 2,
+          "writes": []
+        },
+        {
+          "id": "zh-gem7-a-03",
+          "expected": "zh-hans/gem-pack-volume-7/0205",
+          "name": "火箭队的喵喵",
+          "number": "205/7",
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/24281.html",
+          "window_s": [32.91, 33.68],
+          "strict": "exact",
+          "reviewed": "exact",
+          "strict_exact_to_sqlite_ms": 1414,
+          "request_count_in_window": 1,
+          "writes": [
+            {
+              "id": "zh-gem7-a-write-02",
+              "source_s": 33.327105,
+              "frame_sha256": "d6c6ae7fa7bc27125062da5d99817f4d1195e890ca444a22d9ba4d349de14eec",
+              "printing_id": "zh-hans/gem-pack-volume-7/0205",
+              "painting_id": "team-rocket-s-meowth-n4bc",
+              "events": [
+                {
+                  "kind": "write",
+                  "response_ms": 11835,
+                  "printing_id": "zh-hans/gem-pack-volume-7/0205",
+                  "source_s": 33.327105
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "unassigned": []
+    }
+  },
+  "boundary_reviews": {
+    "en-dark-a-write-03": {
+      "sample_id": "en-dark-a-03",
+      "frame_sha256": "52103a60abce957d0e0a8e54474ec7cb7d91822ea3b7a055823854878a8e24eb",
+      "reason": "Carnivine 5/189 уже доминирует, предыдущая карта отсутствует."
+    },
+    "en-dark-a-write-08": {
+      "sample_id": "en-dark-a-08",
+      "frame_sha256": "b0b49178b6941041da306434a7fa8f7caefe7c9857b702735886c2f3856f0a4e",
+      "reason": "Фронт Sentret 135/189 доминирует, предыдущая синяя карта уходит вверх."
+    },
+    "en-dark-a-write-09": {
+      "sample_id": "en-dark-a-09",
+      "frame_sha256": "355cb34bc7a664ec7fc49fc314c0639d2d33070b3811a67cca27f4eebf8c8053",
+      "reason": "Фронт Tsareena доминирует, предыдущая карта смазана у верхней границы."
+    },
+    "en-dark-a-write-10": {
+      "sample_id": "en-dark-a-10",
+      "frame_sha256": "0afc5ccb0c063f24515084f26f4864848d35b28de7fbdbf0b586d66bd3469d6a",
+      "reason": "Фронт Aggron доминирует, видны имя, иллюстрация и фольга."
+    },
+    "en-mega-a-write-05": {
+      "sample_id": "en-mega-a-05",
+      "frame_sha256": "db9d6768434d857de934d0d8fcc89e3216b10b1f4c0ca94c5367a8fb4e689aab",
+      "reason": "Magnezone 047/132 полностью открыт за 9 мс до строгого начала."
+    },
+    "en-mega-a-write-07": {
+      "sample_id": "en-mega-a-07",
+      "frame_sha256": "e397e8a78226b4a08231a13adf02aafe63794859537fe48f107e78decd25f607",
+      "reason": "Centiskorch 030/132 полностью открыт за 4 мс до строгого начала."
+    },
+    "en-mega-a-write-10": {
+      "sample_id": "en-mega-a-10",
+      "frame_sha256": "a63855d1830099612ed2fbc107d75685cb3c253b1c5c7aea8203aada80692346",
+      "reason": "Доминирует Raikou 048/132. Оранжевая карта Naclstack уходит вверх, видны имя, рисунок и номер Raikou."
+    },
+    "zh-anniv-a-write-01": {
+      "sample_id": "zh-anniv-a-03",
+      "frame_sha256": "dc1854c3fee1ecc781ff73ff8240927b0e17e4496ee7c81cf5a0e2bbc780d450",
+      "reason": "Metagross 146/103 доминирует уже на 24,594. Лицевой разворот полный, другая карта позади."
+    },
+    "ja-dark-a-write-01": {
+      "sample_id": "ja-dark-a-05",
+      "frame_sha256": "9dc0b6271bebd996a21d83cc482c7cd0300fa9b944c889116a2481b123f5936a",
+      "reason": "Хисуйский Basculegion 013/071 полностью перед камерой за 79 мс до начала. Предыдущая карта в стороне."
+    },
+    "zh-anniv2-a-write-01": {
+      "extra_printing_id": "zh-hans/30th-celebration/070",
+      "frame_sha256": "e15b92272893b4e3cdaea1dabe854491d226fb50b7785cfdf99dab5aa62392e6",
+      "reason": "Вне размеченных предъявлений: на основном фронте Seismitoad (蟾蜍王) видна дробь 070/103 и схема тех же атак. Не входит в 80 заранее размеченных экземпляров."
+    },
+    "zh-anniv2-b-write-03": {
+      "sample_id": "zh-anniv2-b-03",
+      "frame_sha256": "de0f1c17985199cdb0c3641917fdcf87079cd8e5f3228dd5be360ccf908cbd33",
+      "reason": "Zamazenta 086/103 уже ясно виден в руке перед камерой; предыдущие карты лежат позади."
+    },
+    "zh-anniv2-b-write-04": {
+      "sample_id": "zh-anniv2-b-04",
+      "frame_sha256": "9a1a00c6bf767578e25f2b9203dae0a59bacf809883b291f20ae62a5b94a9985",
+      "reason": "Pikachu 019/103 с цветочным рисунком уже полностью заполняет полезную часть кадра."
+    },
+    "zh-anniv2-c-write-03": {
+      "sample_id": "zh-anniv2-c-04",
+      "frame_sha256": "b214ac7913b99fb85b4e2f18efd496fc42d2b6f6526ea37195c270b9ce0c0fb5",
+      "reason": "На JPEG фактического запроса в 107.430 с в центре почти целиком видна лицевая Charizard, а предыдущая Lugia частично уходит справа. Запись по иллюстрации уточнена до 137 тем же UUID."
+    }
+  }
+}

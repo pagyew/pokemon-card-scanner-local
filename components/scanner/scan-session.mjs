@@ -1,6 +1,7 @@
-import { api } from "@/lib/client.mjs";
+import { api as requestApi } from "../../lib/client.mjs";
 import { createCamera, visibleFrame } from "./camera.mjs";
 import { createFrameSampler } from "./camera-frame.mjs";
+import { createCopyWriter } from "./copy-write.mjs";
 
 const reasons = {
   no_card: "Помести одну карту в рамку",
@@ -27,6 +28,7 @@ export const initialScan = {
   editId: null,
   saving: false,
   policySaving: false,
+  retryCount: 0,
   prompt: "Помести одну карту в рамку",
   lamp: "Камера выключена",
   message: "",
@@ -39,7 +41,16 @@ const captureState = (card, artOnly) => ({
 const sameCapture = (a, b) =>
   a && a.artwork === b.artwork && (!a.printing || !b.printing || a.printing === b.printing);
 
-export function createScanSession(video, render) {
+export function createScanSession(
+  video,
+  render,
+  {
+    api = requestApi,
+    cameraFactory = createCamera,
+    frameSampler = createFrameSampler,
+    retryWait,
+  } = {},
+) {
   const handheld = matchMedia("(max-width: 800px), (max-height: 560px) and (pointer: coarse)");
   let view = initialScan;
   let alive = true;
@@ -50,8 +61,17 @@ export function createScanSession(video, render) {
   let holding;
   let evidence;
   let pending;
+  let interruptedWrite = false;
   let blanks = 0;
   let decisionEpoch = 0;
+  const copyWriter = createCopyWriter(
+    (path, body) => api(path, body),
+    (retryCount) => {
+      if (retryCount) invalidateDecision();
+      update({ retryCount, ...(retryCount && view.manual ? { manual: false } : {}) });
+    },
+    { active: () => alive, wait: retryWait },
+  );
 
   function update(patch = {}) {
     if (!alive) return;
@@ -63,6 +83,7 @@ export function createScanSession(video, render) {
       !view.manual &&
       !view.candidates &&
       !view.duplicate &&
+      !view.retryCount &&
       view.editId !== last?.id &&
       holding?.fromCamera &&
       latest?.artwork === holding.artwork &&
@@ -88,7 +109,7 @@ export function createScanSession(video, render) {
     background?.stop();
   }
 
-  const camera = createCamera(
+  const camera = cameraFactory(
     video,
     (patch) => {
       if (patch.phase === "opening") {
@@ -98,12 +119,19 @@ export function createScanSession(video, render) {
     },
     {
       onOpen(generation, { switching, fallback, preferred }) {
-        reader = createFrameSampler();
-        if (!switching) {
+        reader = frameSampler();
+        if (
+          !switching &&
+          !interruptedWrite &&
+          !copyWriter.busy &&
+          !copyWriter.waiting &&
+          !view.duplicate
+        ) {
           holding = null;
           blanks = 0;
           pending = null;
         }
+        interruptedWrite = false;
         update({
           lamp: "Камера включена",
           prompt: "Держи карту неподвижно",
@@ -112,6 +140,7 @@ export function createScanSession(video, render) {
         void loop(generation);
       },
       onStop(message = "Камера остановлена") {
+        interruptedWrite ||= copyWriter.busy || copyWriter.waiting;
         cancelFrames();
         update({ settings: false, sections: false, lamp: "Камера выключена", prompt: message });
       },
@@ -143,14 +172,15 @@ export function createScanSession(video, render) {
   async function add(
     card,
     artOnly,
-    { id = crypto.randomUUID(), duplicateOf, force = false, onAdded, signal } = {},
+    { id = crypto.randomUUID(), duplicateOf, force = false, onAdded, onSettled } = {},
   ) {
     if (view.duplicate && view.duplicate.id !== id) {
       update({ message: "Сначала реши, добавлять ли повтор." });
-      return null;
+      return;
     }
-    const result = await api(
+    return copyWriter.write(
       "/api/copies",
+      id,
       {
         printing_id: card.printing_id,
         art_only: artOnly,
@@ -159,29 +189,27 @@ export function createScanSession(video, render) {
         ...(duplicateOf ? { duplicate_of: duplicateOf } : {}),
         ...(force ? { allow_duplicate: true } : {}),
       },
-      { signal },
+      (result) => {
+        if (result?.disposition === "confirm_duplicate") {
+          invalidateDecision();
+          update({
+            duplicate: { id, card, artOnly, result, onAdded },
+            prompt: "Реши, добавлять ли повтор",
+          });
+        } else if (result?.disposition === "skipped") {
+          update({ prompt: "Повтор пропущен", message: duplicateText(result) });
+        } else if (result) {
+          onAdded?.(result);
+          recordCopy(result);
+          update({ message: artOnly ? "Иллюстрация добавлена" : "Карта добавлена" });
+        }
+        onSettled?.(result && (result.disposition || "added"));
+      },
     );
-    if (!alive || !result) return null;
-    if (result.disposition === "confirm_duplicate") {
-      invalidateDecision();
-      update({
-        duplicate: { id, card, artOnly, result, onAdded },
-        prompt: "Реши, добавлять ли повтор",
-      });
-      return result.disposition;
-    }
-    if (result.disposition === "skipped") {
-      update({ prompt: "Повтор пропущен", message: duplicateText(result) });
-      return result.disposition;
-    }
-    onAdded?.(result);
-    recordCopy(result);
-    update({ message: artOnly ? "Иллюстрация добавлена" : "Карта добавлена" });
-    return "added";
   }
 
-  async function withSave(task) {
-    if (view.saving) return;
+  async function withSave(task, allowPending = false) {
+    if (view.saving || (!allowPending && copyWriter.waiting)) return;
     invalidateDecision();
     update({ saving: true, message: "" });
     try {
@@ -202,6 +230,8 @@ export function createScanSession(video, render) {
       !view.manual &&
       !view.saving &&
       !view.duplicate &&
+      !copyWriter.busy &&
+      !copyWriter.waiting &&
       !view.editId &&
       !(handheld.matches && (view.settings || view.sections)) &&
       !document.activeElement?.closest?.("[data-scan-review]");
@@ -284,30 +314,37 @@ export function createScanSession(video, render) {
         if (status === "exact" || status === "art") {
           if (view.candidates) update({ candidates: null });
           if (sameCapture(holding, identity)) {
-            if (identity.printing && !holding.printing && holding.copyId) {
-              const copy = await api(
+            const copyId = holding.copyId;
+            if (identity.printing && !holding.printing && copyId) {
+              await copyWriter.write(
                 "/api/copies/resolve-scan",
-                { id: holding.copyId, printing_id: identity.printing },
-                { signal: controller.signal },
+                `resolve:${copyId}`,
+                { id: copyId, printing_id: identity.printing },
+                (copy) => {
+                  if (copy?.id) updateCopy(copy);
+                  if (holding?.copyId === copyId && copy?.printing_id === identity.printing)
+                    holding = { ...identity, copyId };
+                },
               );
               if (!current()) return;
-              if (copy?.id) updateCopy(copy);
-            }
-            if (identity.printing) holding = { ...identity, copyId: holding.copyId };
+            } else if (identity.printing) holding = { ...identity, copyId };
           } else {
             const key = identity.printing || identity.artwork;
             if (pending?.key !== key) pending = { key, id: crypto.randomUUID() };
-            const result = await add(card, status === "art", {
-              id: pending.id,
-              signal: controller.signal,
+            const operation = pending;
+            await add(card, status === "art", {
+              id: operation.id,
               onAdded: (copy) => {
                 identity.copyId = copy.id;
               },
+              onSettled: (result) => {
+                if (pending === operation) pending = null;
+                holding = identity;
+                if (result === "added" && camera.phase === "live")
+                  update({ prompt: "Можно поднести следующую карту" });
+              },
             });
             if (!camera.current(generation)) return;
-            holding = identity;
-            pending = null;
-            if (result === "added") update({ prompt: "Можно поднести следующую карту" });
           }
           if (status === "exact" && holding?.printing === identity.printing) {
             holding.view = { pixels: shot.pixels, until: performance.now() + 650 };
@@ -343,8 +380,12 @@ export function createScanSession(video, render) {
   }
 
   function openManual(value) {
-    if (value && view.duplicate) {
-      update({ message: "Сначала реши, добавлять ли повтор." });
+    if (value && (view.duplicate || copyWriter.waiting)) {
+      update({
+        message: view.duplicate
+          ? "Сначала реши, добавлять ли повтор."
+          : "Сначала повтори сохранение.",
+      });
       return;
     }
     invalidateDecision();
@@ -413,9 +454,12 @@ export function createScanSession(video, render) {
     manualPick: (card) =>
       withSave(async () => {
         if (!view.manual) return;
-        await add(card, false);
-        holding = captureState(card, false);
-        openManual(false);
+        await add(card, false, {
+          onSettled: () => {
+            holding = captureState(card, false);
+            openManual(false);
+          },
+        });
       }),
     retake() {
       invalidateDecision();
@@ -425,32 +469,38 @@ export function createScanSession(video, render) {
       withSave(async () => {
         if (view.candidates !== data) return;
         const identity = { ...captureState(card, artOnly), fromCamera: true };
-        const result = await add(card, artOnly, {
+        await add(card, artOnly, {
           onAdded: (copy) => {
             identity.copyId = copy.id;
           },
+          onSettled: (result) => {
+            holding = identity;
+            discardCandidates();
+            if (result === "added") update({ prompt: "Можно поднести следующую карту" });
+          },
         });
-        holding = identity;
-        discardCandidates();
-        if (result === "added") update({ prompt: "Можно поднести следующую карту" });
       }),
     addOne: (copy) =>
       withSave(() => add(copy.card, !copy.printing_id, { force: true, duplicateOf: copy.id })),
+    retryCopy: () => withSave(() => copyWriter.retry(), true),
     resolveDuplicate: (accept) =>
       withSave(async () => {
         const current = view.duplicate;
         if (!current) return;
-        if (accept)
+        const finish = () =>
+          update({
+            duplicate: null,
+            prompt: accept ? "Можно поднести следующую карту" : "Повтор пропущен",
+            ...(accept ? {} : { message: duplicateText(current.result) }),
+          });
+        if (accept) {
           await add(current.card, current.artOnly, {
             id: current.id,
             force: true,
             onAdded: current.onAdded,
+            onSettled: finish,
           });
-        update({
-          duplicate: null,
-          prompt: accept ? "Можно поднести следующую карту" : "Повтор пропущен",
-          ...(accept ? {} : { message: duplicateText(current.result) }),
-        });
+        } else finish();
       }),
     edit(copy) {
       invalidateDecision();
@@ -470,7 +520,7 @@ export function createScanSession(video, render) {
         await api("/api/copies/remove", { id: copy.id });
         const owned = view.owned.filter((item) => item.id !== copy.id);
         update({ owned, lastCopy: owned[0] || null, editId: null, message: "Экземпляр удалён" });
-      }),
+      }, true),
     dispose() {
       alive = false;
       initialRequest.abort();

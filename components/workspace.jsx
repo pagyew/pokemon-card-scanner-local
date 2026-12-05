@@ -28,7 +28,7 @@ export default function Workspace({ children }) {
     const redirects = new Set(["scan", "collection", "pokedex", "binder", "connect", "measure"]);
     function legacy() {
       const part = location.hash.slice(1);
-      if (redirects.has(part)) router.replace("/" + part);
+      if (location.pathname === "/" && redirects.has(part)) router.replace("/" + part);
     }
     legacy();
     window.addEventListener("hashchange", legacy);

@@ -1,7 +1,7 @@
 @font-face {
-  font-family: "Source Sans 3";
-  src: url("/fonts/source-sans-3.woff2") format("woff2");
-  font-weight: 200 900;
+  font-family: "Rubik";
+  src: url("/fonts/rubik-variable.ttf") format("truetype");
+  font-weight: 300 900;
   font-style: normal;
   font-display: swap;
 }
@@ -9,28 +9,32 @@
 [data-theme="light"] {
   color-scheme: light;
   --k-paper: #fff;
-  --k-ink: #262622;
-  --k-muted: #605f58;
-  --k-line: #deddd6;
-  --k-control-line: #8d8b81;
-  --k-soft: #f7f6f2;
+  --k-ink: #252b29;
+  --k-muted: #53605a;
+  --k-line: #dbdfd9;
+  --k-control-line: #89978e;
+  --k-soft: #f5f6f2;
   --k-hover: #ecebe4;
   --k-focus: #155f9b;
   --k-gold: #e5b93c;
-  --k-selection: #f8edc9;
+  --k-selection: #e4eee6;
+  --k-primary: #23523f;
+  --k-primary-hover: #173c2c;
+  --k-action-height: 2.75rem;
+  --k-tracking: 0.012em;
   --k-success: #275d44;
   --k-error: #9b362c;
   --k-font:
-    "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN",
+    "Rubik", -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN",
     "Microsoft YaHei", sans-serif;
   --k-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
-  --k-body: 1.0625rem;
+  --k-body: 1rem;
   --k-control: 1rem;
   --k-small: 0.9375rem;
-  --k-caption: 0.8125rem;
-  --k-h1: 2.75rem;
-  --k-h2: 1.625rem;
-  --k-h3: 1.1875rem;
+  --k-caption: 0.875rem;
+  --k-h1: 2.25rem;
+  --k-h2: 1.5rem;
+  --k-h3: 1.125rem;
   --k-space-1: 4px;
   --k-space-2: 8px;
   --k-space-3: 12px;
@@ -50,14 +54,7 @@
   --bulma-border: var(--k-line);
   --bulma-link-text: var(--k-focus);
   --bulma-radius: var(--k-radius);
-  --bulma-primary-h: 60deg;
-  --bulma-primary-s: 6%;
-  --bulma-primary-l: 14%;
-}
-@media (max-width: 680px) {
-  :root,
-  [data-theme="light"] {
-    --k-h1: 2.125rem;
-    --k-h2: 1.4375rem;
-  }
+  --bulma-primary-h: 156deg;
+  --bulma-primary-s: 40%;
+  --bulma-primary-l: 23%;
 }

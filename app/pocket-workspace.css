@@ -55,6 +55,10 @@
 .card-desk-search {
   grid-template-columns: minmax(0, 1fr) max-content;
 }
+.card-desk-field.field,
+.card-desk-field .label {
+  margin: 0;
+}
 .card-desk-field {
   display: grid;
   gap: 0.35rem;
@@ -121,7 +125,7 @@
   font-weight: 500;
 }
 .card-desk-progress-total > strong {
-  font-size: clamp(1.6rem, 3vw, 2.15rem);
+  font-size: var(--k-h1);
   line-height: 1.12;
 }
 .card-desk-progress-bar {
@@ -159,7 +163,7 @@
   hyphens: auto;
 }
 .card-desk-progress-stats dd {
-  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-size: var(--k-h2);
   font-weight: 650;
 }
 .card-desk-grid {
@@ -328,7 +332,7 @@
   border: 1px solid var(--k-line);
   border-radius: 4px;
   background: var(--k-soft);
-  font-size: 0.77rem;
+  font-size: var(--k-caption);
   font-weight: 700;
 }
 .album-sample-sheet span:nth-child(5) {
@@ -336,12 +340,12 @@
   background: var(--k-gold);
 }
 .album-sample figcaption {
-  font-size: 0.8rem;
+  font-size: var(--k-caption);
   color: var(--k-muted);
 }
 .album-book {
   display: grid;
-  gap: 0.8rem;
+  gap: var(--k-space-3);
   min-width: 0;
 }
 .album-toolbar {
@@ -414,7 +418,7 @@
 }
 .album-page header span {
   color: var(--k-muted);
-  font-size: 0.8rem;
+  font-size: var(--k-caption);
 }
 .album-pocket-scroll {
   overflow-x: auto;
@@ -527,7 +531,7 @@
     display: none;
   }
   .album-facing .album-pocket-label > strong {
-    font-size: 0.65rem;
+    font-size: var(--k-caption);
   }
   .album-config-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));

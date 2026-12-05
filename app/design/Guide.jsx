@@ -18,6 +18,8 @@ import { StackPicker } from "@/components/collection/StackPicker";
 import { AlbumExample, RulesExample, examplePrintings } from "./WorkspaceExamples";
 import { ScanGuide } from "@/components/scanner/ScanGuide";
 import { ScanSettings } from "@/components/scanner/ScanSettings";
+import { MeasureResults } from "@/components/scanner/MeasureResults";
+import { ConnectedPhone } from "../connect/ConnectedPhone.jsx";
 import { CardPicker } from "@/components/CardPicker";
 import { CollectionTile, CollectionFilters } from "@/components/collection/CollectionVisuals";
 import { DexFilters, DexTile } from "@/components/pokedex/DexVisuals";
@@ -32,6 +34,21 @@ const chapters = [
   ["binder", "Альбом"],
   ["states", "Окна и состояния"],
   ["brand", "Стиль и знак"],
+];
+const sampleMeasurements = [
+  {
+    expected: { printing_id: "example/1" },
+    observed: { status: "exact", printing_id: "example/1", warm: false, latency_ms: 1510 },
+  },
+  {
+    expected: { printing_id: "example/2", painting_id: "example-art-2" },
+    observed: { status: "art", painting_id: "example-art-2", warm: true, latency_ms: 710 },
+  },
+  {
+    expected: { printing_id: "example/3" },
+    observed: { status: "exact", printing_id: "example/4", warm: true, latency_ms: 880 },
+  },
+  { expected: null, observed: { status: "unknown", warm: true, latency_ms: 340 } },
 ];
 const variants = [
   ["primary", "Основная", "Сканировать", ScanLine],
@@ -55,24 +72,36 @@ function Actions({ choose }) {
   return (
     <>
       <Part title="Варианты кнопок">
-        <div className="guide-variants">
-          {variants.map(([v, label, text, Icon]) => (
-            <div key={v}>
-              <span>{label}</span>
-              <Button variant={v} onClick={() => click(text)}>
-                {Icon && <Icon aria-hidden size={17} />} {text}
-              </Button>
-            </div>
+        <div className="button-specimens">
+          {variants.map(([v, label, action, Icon]) => (
+            <section key={v} className="button-specimen">
+              <h3>{label}</h3>
+              <div className="button-specimen-states">
+                <div>
+                  <small>Доступна</small>
+                  <Button variant={v} onClick={() => click(action)}>
+                    {Icon && <Icon aria-hidden size={17} />}
+                    {action}
+                  </Button>
+                </div>
+                <div>
+                  <small>В работе</small>
+                  <Button variant={v} loading>
+                    {action}
+                  </Button>
+                </div>
+                <div>
+                  <small>Недоступна</small>
+                  <Button variant={v} disabled>
+                    {action}
+                  </Button>
+                </div>
+              </div>
+            </section>
           ))}
-          <div>
-            <span>Только иконка</span>
-            <IconButton label="Найти карту" onClick={() => choose("picker")}>
-              <Search aria-hidden size={18} />
-            </IconButton>
-          </div>
         </div>
       </Part>
-      <Part title="Размеры и состояния">
+      <Part title="Размеры и назначение">
         <div className="guide-variants">
           {[
             ["Стандартная", <Button onClick={() => click("Открыть")}>Открыть</Button>],
@@ -88,12 +117,11 @@ function Actions({ choose }) {
                 <LayoutGrid aria-hidden size={17} /> Галерея
               </Button>,
             ],
-            ["Недоступна", <Button disabled>Зафиксировать</Button>],
             [
-              "Загрузка",
-              <Button variant="primary" loading>
-                Сохранение
-              </Button>,
+              "Только значок",
+              <IconButton label="Найти карту" onClick={() => choose("picker")}>
+                <Search aria-hidden size={18} />
+              </IconButton>,
             ],
             [
               "На всю ширину",
@@ -272,6 +300,12 @@ function States({ choose }) {
           <Notice tone="error">Камера недоступна. Разреши доступ в настройках браузера.</Notice>
         </div>
       </Part>
+      <Part title="Подключение телефона">
+        <p className="example-note">
+          Пример состояния после подключения. Ссылка ведёт на вкладку сканера в справочнике.
+        </p>
+        <ConnectedPhone heading="h3" scannerHref="#scanner" />
+      </Part>
       <Part title="Навигация и раскрытие">
         <div className="guide-nav">
           <NavItem href="/scan" name="Сканер" icon={ScanLine} />
@@ -333,7 +367,7 @@ function Brand() {
       </Part>
       <Part title="Типографика">
         <div className="type-sheet">
-          <h3>Source Sans 3</h3>
+          <h3>Rubik</h3>
           <p>Коллекция физических карт. Региональные формы.</p>
           <p>
             <span lang="ja">ピカチュウV-UNION</span> · <span lang="zh-Hans">皮卡丘V-UNION</span>
@@ -348,7 +382,9 @@ function Brand() {
             ["Чернила", "ink"],
             ["Подпись", "muted"],
             ["Граница", "line"],
-            ["Метка", "gold"],
+            ["Основное действие", "primary"],
+            ["Выбор", "selection"],
+            ["Закладка", "gold"],
             ["Фокус", "focus"],
             ["Успех", "success"],
             ["Ошибка", "error"],
@@ -415,69 +451,80 @@ export default function Guide() {
     <article className="design-page">
       <header className="page-heading">
         <h1 className="page-title">Дизайн-система</h1>
-        <p>Компоненты Картотеки. Здесь можно менять настройки и открывать примеры.</p>
       </header>
-      <div className="tabs is-boxed guide-tabs">
-        <div role="tablist" aria-label="Компоненты" ref={tabs}>
-          {chapters.map(([id, text], i) => (
-            <button
-              type="button"
-              role="tab"
-              id={"tab-" + id}
-              aria-controls={"panel-" + id}
-              aria-selected={tab === id}
-              tabIndex={tab === id ? 0 : -1}
-              key={id}
-              onClick={() => activate(id)}
-              onKeyDown={(e) => {
-                const n = chapters.length,
-                  next = {
-                    ArrowLeft: (i + n - 1) % n,
-                    ArrowRight: (i + 1) % n,
-                    Home: 0,
-                    End: n - 1,
-                  }[e.key];
-                if (next === undefined) return;
-                e.preventDefault();
-                activate(chapters[next][0]);
-                tabs.current.children[next].focus();
-              }}
-            >
-              {text}
-            </button>
-          ))}
-        </div>
-      </div>
-      {chapters.map(([id]) => (
-        <div
-          role="tabpanel"
-          key={id}
-          hidden={tab !== id}
-          id={"panel-" + id}
-          aria-labelledby={"tab-" + id}
-          tabIndex={0}
-        >
-          {tab === id &&
-            (id === "actions" ? (
-              <Actions choose={setModal} />
-            ) : id === "forms" ? (
-              <Fields />
-            ) : id === "cards" ? (
-              <GuideCards cards={cards} onInspect={inspect} loadError={loadError} />
-            ) : id === "scanner" ? (
-              <ScanGuide />
-            ) : id === "binder" ? (
-              <Part title="Редактор и предпросмотр альбома">
-                <p className="example-note">Настройки этого альбома действуют только в примере.</p>
-                <AlbumExample />
-              </Part>
-            ) : id === "states" ? (
-              <States choose={setModal} />
-            ) : (
-              <Brand />
+      <div className="guide-layout">
+        <nav className="guide-tabs menu" aria-label="Справочник компонентов">
+          <div role="tablist" aria-label="Компоненты" ref={tabs}>
+            {chapters.map(([id, text], i) => (
+              <button
+                type="button"
+                role="tab"
+                id={"tab-" + id}
+                aria-controls={"panel-" + id}
+                aria-selected={tab === id}
+                tabIndex={tab === id ? 0 : -1}
+                key={id}
+                onClick={() => activate(id)}
+                onKeyDown={(e) => {
+                  const n = chapters.length,
+                    next = {
+                      ArrowLeft: (i + n - 1) % n,
+                      ArrowUp: (i + n - 1) % n,
+                      ArrowDown: (i + 1) % n,
+                      ArrowRight: (i + 1) % n,
+                      Home: 0,
+                      End: n - 1,
+                    }[e.key];
+                  if (next === undefined) return;
+                  e.preventDefault();
+                  activate(chapters[next][0]);
+                  tabs.current.children[next].focus();
+                }}
+              >
+                {text}
+              </button>
             ))}
-        </div>
-      ))}
+          </div>
+        </nav>
+        {chapters.map(([id]) => (
+          <div
+            role="tabpanel"
+            key={id}
+            hidden={tab !== id}
+            id={"panel-" + id}
+            aria-labelledby={"tab-" + id}
+            tabIndex={0}
+          >
+            {tab === id &&
+              (id === "actions" ? (
+                <Actions choose={setModal} />
+              ) : id === "forms" ? (
+                <Fields />
+              ) : id === "cards" ? (
+                <GuideCards cards={cards} onInspect={inspect} loadError={loadError} />
+              ) : id === "scanner" ? (
+                <>
+                  <ScanGuide />
+                  <Part title="Результаты замера">
+                    <p className="example-note">Пример на вымышленных наблюдениях.</p>
+                    <MeasureResults heading="h3" rows={sampleMeasurements} />
+                  </Part>
+                </>
+              ) : id === "binder" ? (
+                <Part title="Редактор и предпросмотр альбома">
+                  <p className="example-note">
+                    Настройки этого альбома действуют только в примере.
+                  </p>
+                  <AlbumExample />
+                </Part>
+              ) : id === "states" ? (
+                <States choose={setModal} />
+              ) : (
+                <Brand />
+              ))}
+          </div>
+        ))}
+      </div>
       {modal && (
         <Dialog
           title={

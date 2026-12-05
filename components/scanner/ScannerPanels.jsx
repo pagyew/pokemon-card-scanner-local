@@ -29,27 +29,33 @@ export function CandidatePanel({ data, language, session, saving }) {
   const choose = (card, artOnly) => session.current?.chooseCandidate(data, card, artOnly);
   return (
     <section className="panel scanner-panel scanner-review" data-scan-review>
-      <h2>{sameArt ? "Выбери издание" : "Какая это иллюстрация?"}</h2>
-      {sameArt ? (
-        <ScanPrintingChoices
-          painting={painting}
-          language={language}
-          leads={data.candidates}
-          disabled={saving}
-          onPick={(card) => choose(card, false)}
-        />
-      ) : (
-        <CardPicker
-          choices={[...distinctArts.values()].slice(0, 3)}
-          detailFor={(card) => (card.painting_id ? "Сохранится иллюстрация" : null)}
-          onPick={(card) => choose(card, Boolean(card.painting_id))}
-          disabled={saving}
-        />
-      )}
-      <div className="buttons">
+      <div className="scanner-review-choices">
+        <h2>{sameArt ? "Выбери издание" : "Какая это иллюстрация?"}</h2>
+        {sameArt ? (
+          <ScanPrintingChoices
+            painting={painting}
+            language={language}
+            leads={data.candidates}
+            disabled={saving}
+            onPick={(card) => choose(card, false)}
+          />
+        ) : (
+          <CardPicker
+            choices={[...distinctArts.values()].slice(0, 3)}
+            detailFor={(card) => (card.painting_id ? "Сохранится иллюстрация" : null)}
+            onPick={(card) => choose(card, Boolean(card.painting_id))}
+            disabled={saving}
+          />
+        )}
+      </div>
+      <div className="buttons scanner-review-actions">
         {sameArt && (
-          <Button disabled={saving} onClick={() => choose(best, true)}>
-            Сохранить только иллюстрацию
+          <Button
+            aria-label="Без издания, сохранить иллюстрацию"
+            disabled={saving}
+            onClick={() => choose(best, true)}
+          >
+            Без издания
           </Button>
         )}
         <Button onClick={() => session.current?.retake()}>Переснять</Button>
@@ -98,7 +104,10 @@ export function LatestCard({ view, session }) {
                     : "Выбрать издание"}
               </Button>
             )}
-            <Button disabled={view.saving} onClick={() => session.current?.addOne(copy)}>
+            <Button
+              disabled={view.saving || view.retryCount > 0}
+              onClick={() => session.current?.addOne(copy)}
+            >
               Ещё одна · +1
             </Button>
             <Button disabled={view.saving} onClick={() => session.current?.undo(copy)}>
@@ -265,13 +274,24 @@ export function ScannerHistory({ owned }) {
 }
 
 export function ScannerAside({ view, session }) {
+  const reviewing = Boolean(view.retryCount || view.duplicate || view.candidates);
   return (
-    <aside className="scanner-aside">
-      {view.message && <Notice>{view.message}</Notice>}
-      {view.duplicate && (
+    <aside className={`scanner-aside${reviewing ? " scanner-aside-reviewing" : ""}`}>
+      {!reviewing && view.message && <Notice>{view.message}</Notice>}
+      {view.retryCount > 0 && (
+        <section className="panel scanner-panel" aria-label="Восстановление сохранения">
+          <Notice>Ответ о сохранении не получен.</Notice>
+          <div className="buttons">
+            <Button disabled={view.saving} onClick={() => session.current?.retryCopy()}>
+              Повторить сохранение{view.retryCount > 1 ? ` · ${view.retryCount}` : ""}
+            </Button>
+          </div>
+        </section>
+      )}
+      {!view.retryCount && view.duplicate && (
         <DuplicatePanel current={view.duplicate} saving={view.saving} session={session} />
       )}
-      {!view.duplicate && view.candidates && (
+      {!view.retryCount && !view.duplicate && view.candidates && (
         <CandidatePanel
           data={view.candidates}
           language={view.language}
@@ -279,7 +299,8 @@ export function ScannerAside({ view, session }) {
           saving={view.saving}
         />
       )}
-      {!view.duplicate && !view.candidates && <LatestCard view={view} session={session} />}
+      {!reviewing && <LatestCard view={view} session={session} />}
+      {reviewing && view.message && <Notice>{view.message}</Notice>}
       <ScannerHistory owned={view.owned} />
     </aside>
   );

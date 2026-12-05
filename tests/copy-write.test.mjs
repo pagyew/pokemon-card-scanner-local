@@ -1,0 +1,338 @@
+import { strict as assert } from "node:assert";
+import { randomUUID } from "node:crypto";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { setTimeout as sleep } from "node:timers/promises";
+import test from "node:test";
+import { Store } from "../lib/server/store.mjs";
+import { createCopyWriter } from "../components/scanner/copy-write.mjs";
+
+import { createScanSession } from "../components/scanner/scan-session.mjs";
+const fit = (printing_id, painting_id) => ({
+  printing_id,
+  painting_id,
+  language: "en",
+  name: printing_id,
+  number: "001",
+});
+const first = fit("english/sets/001", "art-1"),
+  next = fit("english/sets/002", "art-2");
+const catalog = new Map([first, next].map((record) => [record.printing_id, record]));
+const scan = (card, status = "exact") => ({ status, candidates: [card] });
+const blank = { status: "unknown", reason: "no_card", candidates: [] };
+
+async function until(test, why) {
+  for (let tick = 0; tick < 100; tick++) {
+    const value = test();
+    if (value) return value;
+    await sleep(20);
+  }
+  assert.fail(`Timed out: ${why}`);
+}
+
+async function harness(t, { policy = "all", seed = [] } = {}) {
+  const dir = await mkdtemp(join(tmpdir(), "pokelocal-idempotence-"));
+  const store = new Store(dir);
+  store.put("duplicate_policy", policy);
+  for (const c of seed) store.add(c, { request_id: randomUUID() });
+  const frames = [],
+    writes = [];
+  let lost = 0,
+    dropWhen = () => true,
+    gate,
+    view;
+  const api = async (path, body) => {
+    if (path === "/api/status") return { duplicate_policy: policy };
+    if (path === "/api/scan?language=") return body;
+    if (path === "/api/copies" && !body) return store.all();
+    if (path === "/api/copies" || path === "/api/copies/resolve-scan") {
+      const card = catalog.get(body.printing_id);
+      const result = path.endsWith("resolve-scan")
+        ? store.resolve(body.id, card)
+        : store.add(card, body);
+      writes.push({ path, body, result });
+      if (gate?.when(path, body)) {
+        const active = gate;
+        gate = null;
+        await active.wait;
+      }
+      if (dropWhen(path, body) && lost > 0) {
+        lost--;
+        throw new TypeError("Connection dropped after commit");
+      }
+      return result;
+    }
+    if (path === "/api/copies/remove") return { removed: store.remove(body.id) };
+    throw Error(`Unexpected ${path}`);
+  };
+  const createFrameSampler = () => {
+    const sample = async () => (frames.length ? { blob: frames.shift(), pixels: {} } : null);
+    sample.prefetch = () => ({ stop() {}, finish() {} });
+    return sample;
+  };
+  const createCamera = (video, patch, hooks) => {
+    let phase = "idle",
+      generation = 0;
+    return {
+      get phase() {
+        return phase;
+      },
+      current: (g) => g === generation && phase === "live",
+      open() {
+        phase = "live";
+        generation++;
+        patch({ phase });
+        hooks.onOpen(generation, { switching: false });
+      },
+      stop(message) {
+        phase = "idle";
+        generation++;
+        patch({ phase });
+        hooks.onStop(message);
+      },
+      dispose() {
+        phase = "idle";
+        generation++;
+      },
+    };
+  };
+  const previous = { matchMedia: globalThis.matchMedia, document: globalThis.document };
+  globalThis.matchMedia = () => ({ matches: false });
+  globalThis.document = { activeElement: null };
+  const session = createScanSession(
+    { readyState: 2 },
+    (state) => {
+      view = state;
+    },
+    {
+      api,
+      cameraFactory: createCamera,
+      frameSampler: createFrameSampler,
+      retryWait: async () => {},
+    },
+  );
+  t.after(async () => {
+    session.dispose();
+    for (const [key, value] of Object.entries(previous)) {
+      if (value === undefined) delete globalThis[key];
+      else globalThis[key] = value;
+    }
+    store.db.close();
+    await rm(dir, { recursive: true, force: true });
+  });
+  await until(() => view?.status, "start fixture");
+  return {
+    session,
+    store,
+    frames,
+    writes,
+    get view() {
+      return view;
+    },
+    drop(attempts, when = () => true) {
+      lost = attempts;
+      dropWhen = when;
+    },
+    pauseResponse(when) {
+      let release;
+      const wait = new Promise((resolve) => {
+        release = resolve;
+      });
+      gate = { when, wait };
+      return release;
+    },
+  };
+}
+
+test("automatic retry replays exactly the committed scan even as the next card is presented", async (t) => {
+  const h = await harness(t);
+  h.drop(1);
+  h.frames.push(scan(first), scan(next));
+  h.session.toggleCamera();
+  await until(() => h.view.owned.length === 2, "both physical cards recorded");
+  assert.deepEqual(h.writes[0].body, h.writes[1].body);
+  assert.notEqual(h.writes[1].body.request_id, h.writes[2].body.request_id);
+  assert.equal(h.store.all().length, 2);
+});
+
+test("a prolonged loss holds the original payload for explicit retry after a camera restart", async (t) => {
+  const h = await harness(t);
+  h.drop(2);
+  h.frames.push(scan(first));
+  h.session.toggleCamera();
+  await until(() => h.view.retryCount === 1, "retry available");
+  assert.equal(h.store.all().length, 1);
+  assert.equal(h.view.owned.length, 0);
+  h.session.toggleCamera();
+  h.frames.push(scan(first), scan(next));
+  h.session.toggleCamera();
+  await h.session.retryCopy();
+  await until(() => h.view.owned.length === 2, "both physical cards and no duplicate");
+  assert.equal(h.writes.length, 4);
+  assert.deepEqual(h.writes[0].body, h.writes[1].body);
+  assert.deepEqual(h.writes[1].body, h.writes[2].body);
+  assert.equal(h.store.all().length, 2);
+});
+
+test("each explicit +1 keeps its own UUID even after a lost response and then undo", async (t) => {
+  const h = await harness(t, { seed: [first] });
+  const seed = h.view.owned[0];
+  h.drop(2);
+  await h.session.addOne(seed);
+  assert.equal(h.view.retryCount, 1);
+  await h.session.retryCopy();
+  assert.equal(h.store.all().length, 2);
+  await h.session.addOne(seed);
+  assert.equal(h.store.all().length, 3);
+  assert.notEqual(h.writes[2].body.request_id, h.writes[3].body.request_id);
+  const removed = h.writes[3].result;
+  await h.session.undo(removed);
+  assert.equal(h.store.add(first, h.writes[3].body), null);
+  assert.equal(h.store.all().length, 2);
+});
+
+test("ask repeats its pending receipt and confirms with the same operation ID", async (t) => {
+  const ask = await harness(t, { policy: "ask", seed: [first] });
+  ask.drop(1);
+  ask.session.openManual(true);
+  await ask.session.manualPick(first);
+  assert.ok(ask.view.duplicate);
+  assert.equal(ask.store.all().length, 1);
+  assert.deepEqual(ask.writes[0].body, ask.writes[1].body);
+  ask.drop(1);
+  await ask.session.resolveDuplicate(true);
+  assert.equal(ask.view.duplicate, null);
+  assert.equal(ask.store.all().length, 2);
+  assert.equal(ask.writes[2].body.request_id, ask.writes[0].body.request_id);
+  assert.deepEqual(ask.writes[2].body, ask.writes[3].body);
+});
+
+test("skip disposition remains stable across a lost response", async (t) => {
+  const h = await harness(t, { policy: "skip", seed: [first] });
+  h.drop(1);
+  h.session.openManual(true);
+  await h.session.manualPick(first);
+  assert.equal(h.store.all().length, 1);
+  assert.equal(h.view.duplicate, null);
+  assert.equal(h.view.prompt, "Повтор пропущен");
+  assert.deepEqual(h.writes[0].body, h.writes[1].body);
+  assert.equal(h.writes[1].result.disposition, "skipped");
+});
+
+test("an artwork resolution can lose its response without becoming a new copy", async (t) => {
+  const h = await harness(t);
+  h.drop(2, (path) => path.endsWith("/resolve-scan"));
+  h.frames.push(scan(first, "art"), scan(first));
+  h.session.toggleCamera();
+  await until(() => h.view.retryCount === 1, "artwork resolution pending");
+  assert.equal(h.store.all()[0].printing_id, first.printing_id);
+  await h.session.retryCopy();
+  assert.equal(h.view.owned[0].printing_id, first.printing_id);
+  assert.equal(h.store.all().length, 1);
+  assert.deepEqual(h.writes[1].body, h.writes[2].body);
+  assert.deepEqual(h.writes[2].body, h.writes[3].body);
+});
+
+test("after a real blank, another physically identical card is not collapsed with a completed operation", async (t) => {
+  const h = await harness(t);
+  h.frames.push(scan(first), blank, blank, scan(first));
+  h.session.toggleCamera();
+  await until(() => h.view.owned.length === 2, "different copies with identical printing");
+  assert.equal(h.store.all().length, 2);
+  assert.notEqual(h.writes[0].body.request_id, h.writes[1].body.request_id);
+});
+
+test("an overlapping automatic scan and an explicit +1 can preserve two identical physical copies", async (t) => {
+  const h = await harness(t, { seed: [first] });
+  const seed = h.view.owned[0];
+  const release = h.pauseResponse((path, body) => path === "/api/copies" && !body.allow_duplicate);
+  h.drop(1, (path, body) => path === "/api/copies" && !body.allow_duplicate);
+  h.frames.push(scan(first));
+  h.session.toggleCamera();
+  await until(() => h.writes.length === 1, "automatic write committed but no reply");
+  await h.session.addOne(seed);
+  assert.equal(h.store.all().length, 3);
+  release();
+  await until(() => h.view.owned.length === 3, "automatic receipt recovered");
+  assert.notEqual(h.writes[0].body.request_id, h.writes[1].body.request_id);
+  assert.deepEqual(h.writes[0].body, h.writes[2].body);
+  assert.equal(h.store.all().length, 3);
+});
+
+test("an already removed copy is neither replayed into the UI nor resurrected by explicit retry", async (t) => {
+  const h = await harness(t);
+  h.drop(2);
+  h.session.openManual(true);
+  await h.session.manualPick(first);
+  assert.equal(h.view.retryCount, 1);
+  assert.equal(h.view.manual, false);
+  const id = h.store.all()[0].id;
+  assert.equal(h.store.remove(id), true);
+  await h.session.retryCopy();
+  assert.equal(h.view.retryCount, 0);
+  assert.equal(h.view.owned.length, 0);
+  assert.equal(h.store.all().length, 0);
+});
+
+test("only ambiguous transport failures are retried; an explicit HTTP rejection is delivered immediately", async () => {
+  const calls = [];
+  const reject = Object.assign(new Error("Invalid card"), { status: 400 });
+  const writer = createCopyWriter(
+    async (path, body) => {
+      calls.push([path, body]);
+      throw reject;
+    },
+    () => assert.fail("there is no pending retry"),
+    { wait: async () => {} },
+  );
+  await assert.rejects(
+    writer.write("/api/copies", "1", { printing_id: "bad" }, () => assert.fail()),
+    { status: 400 },
+  );
+  assert.equal(calls.length, 1);
+  assert.equal(writer.waiting, false);
+});
+
+test("restarting the camera while the committed response is pending cannot count the card twice", async (t) => {
+  const h = await harness(t);
+  const release = h.pauseResponse((path) => path === "/api/copies");
+  h.frames.push(scan(first));
+  h.session.toggleCamera();
+  await until(() => h.writes.length === 1, "SQLite commit before HTTP response");
+  h.session.toggleCamera();
+  h.frames.push(scan(first), scan(next));
+  h.session.toggleCamera();
+  await sleep(145);
+  assert.equal(h.frames.length, 2, "the reopened camera waits for the receipt");
+  release();
+  await until(() => h.view.owned.length === 2, "camera resumed after the receipt");
+  assert.deepEqual(
+    h.store
+      .all()
+      .map((row) => row.printing_id)
+      .sort(),
+    [first.printing_id, next.printing_id],
+  );
+  assert.equal(h.writes.length, 2);
+});
+
+test("restarting while a lost print clarification is queued retains the existing physical copy", async (t) => {
+  const h = await harness(t);
+  h.drop(2, (path) => path.endsWith("/resolve-scan"));
+  h.frames.push(scan(first, "art"), scan(first));
+  h.session.toggleCamera();
+  await until(() => h.view.retryCount === 1, "a print clarification awaits retry");
+  h.session.toggleCamera();
+  h.frames.push(scan(first), scan(next));
+  h.session.toggleCamera();
+  await h.session.retryCopy();
+  await until(() => h.view.owned.length === 2, "next physical card was added");
+  assert.deepEqual(
+    h.store
+      .all()
+      .map((row) => row.printing_id)
+      .sort(),
+    [first.printing_id, next.printing_id],
+  );
+});

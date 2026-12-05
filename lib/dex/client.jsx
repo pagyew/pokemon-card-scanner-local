@@ -52,8 +52,8 @@ export function DeskDialog({ title, children, onClose }) {
 
 export function SelectField({ title, value, onChange, children, disabled }) {
   return (
-    <label className="card-desk-field">
-      <span>{title}</span>
+    <label className="field card-desk-field">
+      <span className="label">{title}</span>
       <span className="select is-fullwidth">
         <select
           value={value}

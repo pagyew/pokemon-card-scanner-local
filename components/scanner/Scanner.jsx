@@ -67,7 +67,7 @@ export default function Scanner() {
         title="Добавить из каталога"
         open={view.manual}
         language={view.language}
-        disabled={view.saving}
+        disabled={view.saving || view.retryCount > 0}
         onClose={() => session.current?.openManual(false)}
         onPick={(card) => session.current?.manualPick(card)}
       />

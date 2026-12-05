@@ -41,12 +41,39 @@ async function checkWorkspaceExamples(page) {
     await page.locator(".theme-group > summary").filter({ hasText: "Легендарная пара" }).waitFor();
     await page.getByRole("tab", { name: "Альбом", exact: true }).click();
     await page.getByRole("button", { name: "Настройка размеров" }).click();
+    await page.getByRole("button", { name: "Формат 3 × 4" }).click();
+    assert.equal(await page.locator("[name=cols]").inputValue(), "4");
+    assert.equal(await page.locator("[name=rows]").inputValue(), "3");
     await page.getByRole("button", { name: "Открыть предпросмотр" }).click();
     await page.getByRole("heading", { name: "Предпросмотр", exact: true }).waitFor();
     await page.getByRole("button", { name: "Следующие страницы", exact: true }).click();
     assert.equal(await page.locator(".album-spread .album-page").count(), 2);
     await page.getByRole("button", { name: "Сохранить раскладку" }).click();
     await page.getByRole("heading", { name: "Сохранённая раскладка" }).waitFor();
+    await page.getByRole("button", { name: "Линия Diglett и Wiglett" }).click();
+    const spread = page.locator(".album-spread");
+    await spread.getByRole("button", { name: /Wugtrio/ }).waitFor();
+    assert.equal(await spread.locator(".album-page").count(), 2);
+    const rowEdges = await spread
+      .locator(".album-pockets")
+      .evaluateAll((pages) =>
+        pages.map((page) =>
+          [...page.children]
+            .filter((_, i) => i % 3 === 0)
+            .map((cell) => cell.getBoundingClientRect().top),
+        ),
+      );
+    rowEdges[0].forEach((edge, i) =>
+      assert.ok(Math.abs(edge - rowEdges[1][i]) < 1, "Pocket rows must align across the spine"),
+    );
+    for (const side of await spread.locator(".album-page").all()) {
+      const row = side
+        .locator(".album-pocket button")
+        .filter({ has: page.locator(".album-pocket-label") });
+      assert.equal(await row.count(), 3);
+      for (const pocket of await row.all())
+        assert.match(await pocket.ariaSnapshot(), /button "Ряд 1,/);
+    }
     await page.getByRole("tab", { name: "Сканер", exact: true }).click();
     await page.getByRole("button", { name: "Повтор", exact: true }).click();
     await page.getByRole("button", { name: "Пропустить", exact: true }).click();
@@ -104,15 +131,16 @@ async function checkPicker(page, dialog) {
   await page.keyboard.press("Tab");
   assert.equal(await zooms.first().evaluate((e) => e === document.activeElement), true);
   await page.keyboard.press("Enter");
-  const enlargement = page.getByRole("dialog", { name: "Pikachu 1", exact: true });
+  const enlargement = dialog.getByRole("region", { name: "Pikachu 1", exact: true });
   await enlargement.waitFor();
+  assert.equal(await page.locator("dialog[open]").count(), 1);
   await enlargement.getByRole("button", { name: "Следующий выпуск" }).click();
-  const next = page.getByRole("dialog", { name: "Pikachu 2", exact: true });
+  const next = dialog.getByRole("region", { name: "Pikachu 2", exact: true });
   await next.getByText("2 из 9").waitFor();
   await page.keyboard.press("Enter");
-  await page.getByRole("dialog", { name: "Pikachu 3", exact: true }).waitFor();
+  await dialog.getByRole("region", { name: "Pikachu 3", exact: true }).waitFor();
   await page.keyboard.press("Escape");
-  await page.getByRole("dialog", { name: "Pikachu 3", exact: true }).waitFor({ state: "hidden" });
+  await dialog.getByRole("region", { name: "Pikachu 3", exact: true }).waitFor({ state: "hidden" });
   assert.equal(await zooms.first().evaluate((e) => e === document.activeElement), true);
   assert.equal(await search.inputValue(), "Pikachu");
 }
@@ -153,7 +181,7 @@ try {
       pageTitleSize ??= titleStyle.size;
       assert.equal(titleStyle.size, pageTitleSize, screen + " " + name + " heading size");
       assert.ok(["normal", "0px"].includes(titleStyle.tracking), name + " heading spacing");
-      assert.match(titleStyle.family, /Source Sans 3/);
+      assert.match(titleStyle.family, /Rubik/);
       if (name === "collection")
         await page.waitForFunction(
           () => !document.querySelector(".collection-count")?.textContent.includes("Загрузка"),

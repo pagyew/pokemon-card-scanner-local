@@ -242,6 +242,13 @@
   margin: 0 !important;
 }
 
+.scanner-review-choices {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  gap: 0.7rem;
+}
+
 .scanner-history {
   gap: 0.45rem;
 }
@@ -362,7 +369,7 @@
   margin-bottom: 0.95rem;
 }
 .scanner-dialog h2 {
-  font-size: 1.2rem;
+  font-size: var(--k-h3);
   font-weight: 700;
   margin: 0;
 }
@@ -404,6 +411,7 @@
   }
 
   .scanner-page.camera-active {
+    --scanner-review-height: min(max(46dvh, 12rem), 55dvh, 23rem);
     position: fixed;
     inset: 0;
     height: 100dvh;
@@ -449,7 +457,7 @@
   }
 
   .scanner-page.camera-active .scanner-toolbar > .buttons {
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     align-items: center;
   }
 
@@ -458,6 +466,7 @@
     border-color: #fff5;
     color: #fff;
     min-width: 44px;
+    white-space: nowrap;
   }
 
   .scanner-page.camera-active :is(.scanner-settings-toggle, .scanner-search-toggle) > span {
@@ -485,6 +494,34 @@
     border-radius: var(--k-radius);
     scrollbar-width: thin;
     background: color-mix(in srgb, var(--k-paper) 96%, transparent);
+  }
+
+  .scanner-page.camera-active .scanner-aside-reviewing {
+    max-height: min(64dvh, 30rem);
+  }
+
+  .scanner-page.camera-active .scanner-review:has(.scanner-review-choices) {
+    grid-template-rows: minmax(0, 1fr) auto;
+    max-height: var(--scanner-review-height);
+  }
+
+  .scanner-page.camera-active .scanner-review-choices {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+
+  .scanner-page.camera-active .scanner-review-choices .card-picker > .button {
+    white-space: normal;
+  }
+
+  .scanner-page.camera-active .scanner-review-actions {
+    padding-block-start: 0.3rem;
+    border-block-start: 1px solid var(--k-line);
+  }
+
+  .scanner-page.camera-active:has(.scanner-review-choices) .scanner-camera-message {
+    bottom: calc(var(--scanner-review-height) + 1.2rem);
   }
 
   .scanner-page.camera-active .scanner-panel {

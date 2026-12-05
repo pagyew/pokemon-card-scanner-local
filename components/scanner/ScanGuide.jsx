@@ -55,6 +55,7 @@ const scenarios = [
   ["edition", "Выбор издания"],
   ["duplicate", "Повтор"],
   ["saving", "Запись в процессе"],
+  ["retry", "Сбой соединения"],
 ];
 const exampleDevices = [
   { deviceId: "guide-rear", label: "Задняя камера · пример" },
@@ -66,6 +67,7 @@ const prompts = {
   edition: "Выбери издание",
   duplicate: "Реши, добавлять ли повтор",
   saving: "Сохраняем карту…",
+  retry: "Ожидаем подтверждения сохранения",
 };
 
 function sampleCopy(id, card, artOnly) {
@@ -130,6 +132,7 @@ export function ScanGuide() {
     owned,
     lastCopy,
     saving: scenario === "saving",
+    retryCount: scenario === "retry" ? 1 : 0,
     message,
     ...(candidates ? { candidates } : {}),
     duplicate:
@@ -165,6 +168,11 @@ export function ScanGuide() {
         focusScenario();
       },
       addOne: (copy) => record(copy.card, !copy.printing_id),
+      retryCopy: () => {
+        show("saved");
+        setMessage("Сохранение подтверждено.");
+        focusScenario();
+      },
       undo: (copy) => {
         const remaining = owned.filter((item) => item.id !== copy.id);
         setOwned(remaining);

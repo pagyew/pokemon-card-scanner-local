@@ -98,15 +98,15 @@ export default function Collection() {
               ? "Загрузка коллекции…"
               : `${copies.length} ${copyWord(copies.length)} · ${arts} ${artWord(arts)}`}
           </p>
-          <div className="button-row">
-            <Link className="button is-primary" href="/scan">
-              <ScanLine size={17} /> Сканировать
-            </Link>
-            <Button onClick={() => setModal("add")}>
-              <Plus size={16} />
-              Из каталога
-            </Button>
-          </div>
+        </div>
+        <div className="button-row collection-actions">
+          <Link className="button is-primary" href="/scan">
+            <ScanLine size={17} aria-hidden /> Сканировать
+          </Link>
+          <Button onClick={() => setModal("add")}>
+            <Plus size={16} aria-hidden />
+            Из каталога
+          </Button>
         </div>
         <img className="collection-spot" src="/card-spot.webp" width="260" height="173" alt="" />
       </div>

@@ -1,0 +1,1633 @@
+{
+  "schema_version": 1,
+  "protocol": "Native-tempo public physical cards. Every clip is a continuous interval with one fixed crop. Windows delimit the dominant readable face; brief unreadable and negative windows remain in the replay. Independent card/set checks were made without scanner outputs.",
+  "clips": {
+    "en-dark-a": {
+      "source_url": "https://rutube.ru/video/6ef70719a5899925d3da696230692a06/",
+      "source_title": "*NEW* Pokemon Darkness Ablaze Opening Full Booster Box",
+      "source_author": "Peaceful Haven (Rutube uploader)",
+      "source_start_s": 105.9,
+      "source_end_s": 138.0,
+      "crop_xywh": [
+        350,
+        4,
+        498,
+        472
+      ],
+      "video": "media/en-dark.mp4",
+      "notes": "Continuous Darkness Ablaze first pack after the card trick, including the code insert/card backs and energy.",
+      "media_sha256": "12c0efc0f372e1c49474218c522cd76c46773cef5782cf7fea58f5636679841e",
+      "language": "en",
+      "samples": [
+        {
+          "id": "en-dark-a-01",
+          "order": 1,
+          "language": "en",
+          "start_s": 111.25,
+          "end_s": 113.3,
+          "expected_printing_id": "english/darkness-ablaze/173",
+          "expected_painting_id": "yell-horn-bz4z",
+          "card_number": "173/189",
+          "expected_name": "Yell Horn",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2-en-uk/pdf/trading-card-game/checklist/swsh3_web_cardlist_en.pdf",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "en-dark-a-02",
+          "order": 2,
+          "language": "en",
+          "start_s": 113.8,
+          "end_s": 116.75,
+          "expected_printing_id": "english/darkness-ablaze/056",
+          "expected_painting_id": "flaaffy-eame",
+          "card_number": "56/189",
+          "expected_name": "Flaaffy",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2-en-uk/pdf/trading-card-game/checklist/swsh3_web_cardlist_en.pdf",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "en-dark-a-03",
+          "order": 3,
+          "language": "en",
+          "start_s": 117.25,
+          "end_s": 120.5,
+          "expected_printing_id": "english/darkness-ablaze/005",
+          "expected_painting_id": "carnivine-u23a",
+          "card_number": "5/189",
+          "expected_name": "Carnivine",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2-en-uk/pdf/trading-card-game/checklist/swsh3_web_cardlist_en.pdf",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "en-dark-a-04",
+          "order": 4,
+          "language": "en",
+          "start_s": 120.95,
+          "end_s": 122.45,
+          "expected_printing_id": "english/darkness-ablaze/009",
+          "expected_painting_id": "shelmet-b0te",
+          "card_number": "9/189",
+          "expected_name": "Shelmet",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2-en-uk/pdf/trading-card-game/checklist/swsh3_web_cardlist_en.pdf",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "en-dark-a-05",
+          "order": 5,
+          "language": "en",
+          "start_s": 122.8,
+          "end_s": 124.5,
+          "expected_printing_id": "english/darkness-ablaze/086",
+          "expected_painting_id": "larvitar-37mu",
+          "card_number": "86/189",
+          "expected_name": "Larvitar",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2-en-uk/pdf/trading-card-game/checklist/swsh3_web_cardlist_en.pdf",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "en-dark-a-06",
+          "order": 6,
+          "language": "en",
+          "start_s": 124.9,
+          "end_s": 126.4,
+          "expected_printing_id": "english/darkness-ablaze/100",
+          "expected_painting_id": "grimer-tbvf",
+          "card_number": "100/189",
+          "expected_name": "Grimer",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2-en-uk/pdf/trading-card-game/checklist/swsh3_web_cardlist_en.pdf",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "en-dark-a-07",
+          "order": 7,
+          "language": "en",
+          "start_s": 126.75,
+          "end_s": 129.45,
+          "expected_printing_id": "english/darkness-ablaze/043",
+          "expected_painting_id": "galarian-darumaka-erbj",
+          "card_number": "43/189",
+          "expected_name": "Galarian Darumaka",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2-en-uk/pdf/trading-card-game/checklist/swsh3_web_cardlist_en.pdf",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "en-dark-a-08",
+          "order": 8,
+          "language": "en",
+          "start_s": 129.8,
+          "end_s": 131.5,
+          "expected_printing_id": "english/darkness-ablaze/135",
+          "expected_painting_id": "sentret-k5ae",
+          "card_number": "135/189",
+          "expected_name": "Sentret",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2-en-uk/pdf/trading-card-game/checklist/swsh3_web_cardlist_en.pdf",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "en-dark-a-09",
+          "order": 9,
+          "language": "en",
+          "start_s": 131.9,
+          "end_s": 134.4,
+          "expected_printing_id": "english/darkness-ablaze/016",
+          "expected_painting_id": "tsareena-i1qk",
+          "card_number": "16/189",
+          "expected_name": "Tsareena",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2-en-uk/pdf/trading-card-game/checklist/swsh3_web_cardlist_en.pdf",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "reverse foil"
+        },
+        {
+          "id": "en-dark-a-10",
+          "order": 10,
+          "language": "en",
+          "start_s": 134.85,
+          "end_s": 137.55,
+          "expected_printing_id": "english/darkness-ablaze/123",
+          "expected_painting_id": "aggron-lwwe",
+          "card_number": "123/189",
+          "expected_name": "Aggron",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2-en-uk/pdf/trading-card-game/checklist/swsh3_web_cardlist_en.pdf",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "foil"
+        }
+      ],
+      "excluded_intervals": [
+        {
+          "start_s": 106.0,
+          "end_s": 107.0,
+          "kind": "negative_card_back",
+          "description": "TCG card backs only during sorting"
+        },
+        {
+          "start_s": 107.1,
+          "end_s": 110.95,
+          "kind": "unreadable",
+          "description": "Water Energy shown, exact cross-set basic printing unresolved from this front"
+        }
+      ]
+    },
+    "en-mega-a": {
+      "source_url": "https://rutube.ru/video/ae92a7d5955c163fe5940963b24beb40/",
+      "source_title": "Открытие 100 бустеров Pokémon Mega Evolution",
+      "source_author": "Ремонтный райский университет (Rutube uploader); UnlistedLeaf (visible attribution)",
+      "source_start_s": 37.2,
+      "source_end_s": 65.8,
+      "crop_xywh": [
+        438,
+        16,
+        568,
+        696
+      ],
+      "video": "media/en-mega.mp4",
+      "notes": "First natural Mega Evolution pack reveal. One crop retains the board and avoids most of the presenter overlay.",
+      "media_sha256": "2a8126880a0a971a9cbd54a2f96b6e44e21b31e35eb1e09c1187314bdd9d3443",
+      "language": "en",
+      "samples": [
+        {
+          "id": "en-mega-a-01",
+          "order": 1,
+          "language": "en",
+          "start_s": 39.35,
+          "end_s": 41.9,
+          "expected_printing_id": "english/mega-evolution-base-set/071",
+          "expected_painting_id": "tyrogue-dmph",
+          "card_number": "71/132",
+          "expected_name": "Tyrogue",
+          "ground_truth_url": "https://www.pokemon.com/us/pokemon-tcg/mega-evolution",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "en-mega-a-02",
+          "order": 2,
+          "language": "en",
+          "start_s": 42.35,
+          "end_s": 43.55,
+          "expected_printing_id": "english/mega-evolution-base-set/035",
+          "expected_painting_id": "snover-lwz1",
+          "card_number": "35/132",
+          "expected_name": "Snover",
+          "ground_truth_url": "https://www.pokemon.com/us/pokemon-tcg/mega-evolution",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "en-mega-a-03",
+          "order": 3,
+          "language": "en",
+          "start_s": 43.85,
+          "end_s": 45.2,
+          "expected_printing_id": "english/mega-evolution-base-set/107",
+          "expected_painting_id": "buneary-25oo",
+          "card_number": "107/132",
+          "expected_name": "Buneary",
+          "ground_truth_url": "https://www.pokemon.com/us/pokemon-tcg/mega-evolution",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "en-mega-a-04",
+          "order": 4,
+          "language": "en",
+          "start_s": 45.65,
+          "end_s": 47.45,
+          "expected_printing_id": "english/mega-evolution-base-set/021",
+          "expected_painting_id": "numel-1zui",
+          "card_number": "21/132",
+          "expected_name": "Numel",
+          "ground_truth_url": "https://www.pokemon.com/us/pokemon-tcg/mega-evolution",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "en-mega-a-05",
+          "order": 5,
+          "language": "en",
+          "start_s": 47.8,
+          "end_s": 48.75,
+          "expected_printing_id": "english/mega-evolution-base-set/047",
+          "expected_painting_id": "magnezone-ddxw",
+          "card_number": "47/132",
+          "expected_name": "Magnezone",
+          "ground_truth_url": "https://www.pokemon.com/us/pokemon-tcg/mega-evolution",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "en-mega-a-06",
+          "order": 6,
+          "language": "en",
+          "start_s": 49.2,
+          "end_s": 50.55,
+          "expected_printing_id": "english/mega-evolution-base-set/113",
+          "expected_painting_id": "acerola-s-mischief-9d0k",
+          "card_number": "113/132",
+          "expected_name": "Acerola's Mischief",
+          "ground_truth_url": "https://www.pokemon.com/us/pokemon-tcg/mega-evolution",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "en-mega-a-07",
+          "order": 7,
+          "language": "en",
+          "start_s": 51.15,
+          "end_s": 52.4,
+          "expected_printing_id": "english/mega-evolution-base-set/030",
+          "expected_painting_id": "centiskorch-5mbi",
+          "card_number": "30/132",
+          "expected_name": "Centiskorch",
+          "ground_truth_url": "https://www.pokemon.com/us/pokemon-tcg/mega-evolution",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "en-mega-a-08",
+          "order": 8,
+          "language": "en",
+          "start_s": 52.85,
+          "end_s": 60.6,
+          "expected_printing_id": "english/mega-evolution-base-set/131",
+          "expected_painting_id": "ultra-ball-d8u7",
+          "card_number": "131/132",
+          "expected_name": "Ultra Ball",
+          "ground_truth_url": "https://www.pokemon.com/us/pokemon-tcg/mega-evolution",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "reverse foil"
+        },
+        {
+          "id": "en-mega-a-09",
+          "order": 9,
+          "language": "en",
+          "start_s": 61.3,
+          "end_s": 63.45,
+          "expected_printing_id": "english/mega-evolution-base-set/083",
+          "expected_painting_id": "naclstack-zb4h",
+          "card_number": "83/132",
+          "expected_name": "Naclstack",
+          "ground_truth_url": "https://www.pokemon.com/us/pokemon-tcg/mega-evolution",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "reverse foil"
+        },
+        {
+          "id": "en-mega-a-10",
+          "order": 10,
+          "language": "en",
+          "start_s": 63.8,
+          "end_s": 65.45,
+          "expected_printing_id": "english/mega-evolution-base-set/048",
+          "expected_painting_id": "raikou-ug6j",
+          "card_number": "48/132",
+          "expected_name": "Raikou",
+          "ground_truth_url": "https://www.pokemon.com/us/pokemon-tcg/mega-evolution",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        }
+      ],
+      "excluded_intervals": [
+        {
+          "start_s": 37.8,
+          "end_s": 38.95,
+          "kind": "unreadable",
+          "description": "Basic Fire Energy exact cross-set printing unresolved from this front"
+        }
+      ]
+    },
+    "ja-arcana-a": {
+      "source_url": "https://rutube.ru/video/55b8147a5040b3a7250c3831bf5e224e/",
+      "source_title": "Pokemon Incandescent Arcana Japanese Booster Box OPENING! (Silver Tempest)",
+      "source_author": "Tabletop Takeover (Rutube uploader); Famous Grail (visible attribution)",
+      "source_start_s": 126.8,
+      "source_end_s": 165.9,
+      "crop_xywh": [
+        188,
+        4,
+        546,
+        474
+      ],
+      "video": "media/ja-arcana.mp4",
+      "notes": "Straight-through first two packs of Incandescent Arcana. Short glimpses during flips are retained in the original footage. The host shows Volcanion and Reshiram again to sleeve them.",
+      "media_sha256": "73da70dde61af1d7c863e7a3bfa4f5cf23112c01d5e0f31a257c042eee94592d",
+      "language": "ja",
+      "samples": [
+        {
+          "id": "ja-arcana-a-01",
+          "order": 1,
+          "language": "ja",
+          "start_s": 129.8,
+          "end_s": 131.65,
+          "expected_printing_id": "japanese/incandescent-arcana/054",
+          "expected_painting_id": "smeargle-xyy3",
+          "card_number": "54/68",
+          "expected_name": "ドーブル",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "ja-arcana-a-02",
+          "order": 2,
+          "language": "ja",
+          "start_s": 137.0,
+          "end_s": 138.4,
+          "expected_printing_id": "japanese/incandescent-arcana/036",
+          "expected_painting_id": "ralts-yx0h",
+          "card_number": "36/68",
+          "expected_name": "ラルトス",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "ja-arcana-a-03",
+          "order": 3,
+          "language": "ja",
+          "start_s": 138.8,
+          "end_s": 139.6,
+          "expected_printing_id": "japanese/incandescent-arcana/068",
+          "expected_painting_id": "v-guard-energy-tw0c",
+          "card_number": "68/68",
+          "expected_name": "Vガードエネルギー",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "fast flip"
+        },
+        {
+          "id": "ja-arcana-a-04",
+          "order": 4,
+          "language": "ja",
+          "start_s": 139.9,
+          "end_s": 141.45,
+          "expected_printing_id": "japanese/incandescent-arcana/026",
+          "expected_painting_id": "wailord-nisx",
+          "card_number": "26/68",
+          "expected_name": "ホエルオー",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "ja-arcana-a-05",
+          "order": 5,
+          "language": "ja",
+          "start_s": 141.85,
+          "end_s": 143.6,
+          "expected_printing_id": "japanese/incandescent-arcana/019",
+          "expected_painting_id": "volcanion-qy3e",
+          "card_number": "19/68",
+          "expected_name": "ボルケニオン",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "foil"
+        },
+        {
+          "id": "ja-arcana-a-06",
+          "order": 6,
+          "language": "ja",
+          "start_s": 144.7,
+          "end_s": 145.5,
+          "expected_printing_id": "japanese/incandescent-arcana/027",
+          "expected_painting_id": "feebas-5y02",
+          "card_number": "27/68",
+          "expected_name": "ヒンバス",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "reverse foil, dark angle and finger occlusion"
+        },
+        {
+          "id": "ja-arcana-a-07",
+          "order": 7,
+          "language": "ja",
+          "start_s": 152.9,
+          "end_s": 154.45,
+          "expected_printing_id": "japanese/incandescent-arcana/012",
+          "expected_painting_id": "growlithe-2vba",
+          "card_number": "12/68",
+          "expected_name": "ガーディ",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "ja-arcana-a-08",
+          "order": 8,
+          "language": "ja",
+          "start_s": 154.8,
+          "end_s": 155.4,
+          "expected_printing_id": "japanese/incandescent-arcana/046",
+          "expected_painting_id": "klink-40go",
+          "card_number": "46/68",
+          "expected_name": "ギアル",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "fast flip"
+        },
+        {
+          "id": "ja-arcana-a-09",
+          "order": 9,
+          "language": "ja",
+          "start_s": 155.7,
+          "end_s": 156.35,
+          "expected_printing_id": "japanese/incandescent-arcana/007",
+          "expected_painting_id": "petilil-c718",
+          "card_number": "7/68",
+          "expected_name": "チュリネ",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "fast flip"
+        },
+        {
+          "id": "ja-arcana-a-10",
+          "order": 10,
+          "language": "ja",
+          "start_s": 156.75,
+          "end_s": 157.35,
+          "expected_printing_id": "japanese/incandescent-arcana/059",
+          "expected_painting_id": "energy-switch-uyoe",
+          "card_number": "59/68",
+          "expected_name": "エネルギーつけかえ",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "fast flip"
+        },
+        {
+          "id": "ja-arcana-a-11",
+          "order": 11,
+          "language": "ja",
+          "start_s": 157.85,
+          "end_s": 158.65,
+          "expected_printing_id": "japanese/incandescent-arcana/015",
+          "expected_painting_id": "reshiram-v-yzgx",
+          "card_number": "15/68",
+          "expected_name": "レシラムV",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "foil"
+        },
+        {
+          "id": "ja-arcana-a-12",
+          "order": 12,
+          "language": "ja",
+          "start_s": 159.35,
+          "end_s": 160.45,
+          "expected_printing_id": "japanese/incandescent-arcana/044",
+          "expected_painting_id": "scizor-tcmc",
+          "card_number": "44/68",
+          "expected_name": "ハッサム",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "reverse foil"
+        }
+      ],
+      "excluded_intervals": [
+        {
+          "start_s": 126.8,
+          "end_s": 128.6,
+          "kind": "no_card",
+          "description": "Wrapped pack"
+        },
+        {
+          "start_s": 132.0,
+          "end_s": 135.6,
+          "kind": "same_physical_card",
+          "description": "The host points to the Smeargle already presented and shows booster box art"
+        },
+        {
+          "start_s": 135.85,
+          "end_s": 136.55,
+          "kind": "same_physical_card",
+          "description": "The same Smeargle returns to the centre before the next reveal"
+        },
+        {
+          "start_s": 146.8,
+          "end_s": 150.4,
+          "kind": "same_physical_card",
+          "description": "The already-presented Volcanion returns and is put into a clear sleeve"
+        },
+        {
+          "start_s": 150.7,
+          "end_s": 151.65,
+          "kind": "no_card",
+          "description": "Second booster wrapper being opened"
+        },
+        {
+          "start_s": 161.6,
+          "end_s": 165.6,
+          "kind": "same_physical_card",
+          "description": "Reshiram V returns for sleeving"
+        }
+      ]
+    },
+    "zh-anniv-a": {
+      "source_url": "https://www.hkkcs.com/en/v/VID-20261104-01",
+      "source_title": "Pokémon 30th Anniversary Celebration Booster Pack | Pack Opening (10 Packs)",
+      "source_author": "Hong Kong Card Shop",
+      "source_start_s": 20.5,
+      "source_end_s": 52.3,
+      "crop_xywh": [
+        90,
+        10,
+        930,
+        686
+      ],
+      "video": "media/zh-anniv.mp4",
+      "notes": "Natural first three pack excerpts across original sequencing, including visible wrappers, physical repeat Pikachu and on-screen commentary graphics.",
+      "media_sha256": "f2ad5d1e4adec3d8f6a3146c3bc078e50b82fc8fd07311b4d259b376f9d89bc9",
+      "language": "zh-Hans",
+      "samples": [
+        {
+          "id": "zh-anniv-a-01",
+          "order": 1,
+          "language": "zh-Hans",
+          "start_s": 21.85,
+          "end_s": 22.5,
+          "expected_printing_id": "zh-hans/30th-celebration/064",
+          "expected_painting_id": "cosmog-8npn",
+          "card_number": "64/103",
+          "expected_name": "科斯莫古",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "foil, fast flip"
+        },
+        {
+          "id": "zh-anniv-a-02",
+          "order": 2,
+          "language": "zh-Hans",
+          "start_s": 22.75,
+          "end_s": 23.55,
+          "expected_printing_id": "zh-hans/30th-celebration/054",
+          "expected_painting_id": "mewtwo-epis",
+          "card_number": "54/103",
+          "expected_name": "超梦",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "foil"
+        },
+        {
+          "id": "zh-anniv-a-03",
+          "order": 3,
+          "language": "zh-Hans",
+          "start_s": 24.8,
+          "end_s": 28.65,
+          "expected_printing_id": "zh-hans/30th-celebration/146",
+          "expected_painting_id": "metagross-5n3h",
+          "card_number": "146/103",
+          "expected_name": "巨金怪",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "anniversary border and glare"
+        },
+        {
+          "id": "zh-anniv-a-04",
+          "order": 4,
+          "language": "zh-Hans",
+          "start_s": 33.75,
+          "end_s": 35.6,
+          "expected_printing_id": "zh-hans/30th-celebration/041",
+          "expected_painting_id": "pikachu-d3f2",
+          "card_number": "41/103",
+          "expected_name": "皮卡丘",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "shimmer; blue sky diagonal artwork"
+        },
+        {
+          "id": "zh-anniv-a-05",
+          "order": 5,
+          "language": "zh-Hans",
+          "start_s": 37.7,
+          "end_s": 40.65,
+          "expected_printing_id": "zh-hans/30th-celebration/059",
+          "expected_painting_id": "sylveon-ex-povy",
+          "card_number": "59/103",
+          "expected_name": "仙子伊布ex",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "foil"
+        },
+        {
+          "id": "zh-anniv-a-06",
+          "order": 6,
+          "language": "zh-Hans",
+          "start_s": 41.15,
+          "end_s": 42.2,
+          "expected_printing_id": "zh-hans/30th-celebration/028",
+          "expected_painting_id": "pikachu-vj5g",
+          "card_number": "28/103",
+          "expected_name": "皮卡丘",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "cartoon on green forest; physically separate from zh-anniv2 clip"
+        },
+        {
+          "id": "zh-anniv-a-07",
+          "order": 7,
+          "language": "zh-Hans",
+          "start_s": 47.85,
+          "end_s": 52.05,
+          "expected_printing_id": "zh-hans/30th-celebration/140",
+          "expected_painting_id": "sneasel-diw1",
+          "card_number": "140/103",
+          "expected_name": "狃拉",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "shimmer and gold anniversary border"
+        }
+      ],
+      "excluded_intervals": [
+        {
+          "start_s": 20.65,
+          "end_s": 21.6,
+          "kind": "unreadable",
+          "description": "Three fronts overlap as the freshly opened pack is fanned"
+        },
+        {
+          "start_s": 23.8,
+          "end_s": 24.45,
+          "kind": "unreadable",
+          "description": "Multiple moving fronts"
+        },
+        {
+          "start_s": 29.0,
+          "end_s": 33.45,
+          "kind": "same_physical_card",
+          "description": "The same Metagross is moved around for emphasis, next Pikachu starts underneath"
+        },
+        {
+          "start_s": 35.95,
+          "end_s": 36.55,
+          "kind": "no_card",
+          "description": "New unopened booster wrapper"
+        },
+        {
+          "start_s": 45.0,
+          "end_s": 45.6,
+          "kind": "no_card",
+          "description": "Third booster wrapper"
+        },
+        {
+          "start_s": 45.85,
+          "end_s": 47.45,
+          "kind": "unreadable",
+          "description": "Three foil fronts overlap or move quickly"
+        }
+      ]
+    },
+    "ja-arcana-b": {
+      "source_url": "https://rutube.ru/video/55b8147a5040b3a7250c3831bf5e224e/",
+      "source_title": "Pokemon Incandescent Arcana Japanese Booster Box OPENING! (Silver Tempest)",
+      "source_author": "Tabletop Takeover (Rutube uploader); Famous Grail (visible attribution)",
+      "source_start_s": 168.2,
+      "source_end_s": 191.65,
+      "crop_xywh": [
+        164,
+        8,
+        568,
+        466
+      ],
+      "video": "media/ja-arcana.mp4",
+      "notes": "Next continuous Incandescent Arcana pack, fast early reveals then two careful sleevings. The camera/crop remain fixed.",
+      "media_sha256": "73da70dde61af1d7c863e7a3bfa4f5cf23112c01d5e0f31a257c042eee94592d",
+      "language": "ja",
+      "samples": [
+        {
+          "id": "ja-arcana-b-01",
+          "order": 1,
+          "language": "ja",
+          "start_s": 169.9,
+          "end_s": 170.73,
+          "expected_printing_id": "japanese/incandescent-arcana/058",
+          "expected_painting_id": "chatot-axo2",
+          "card_number": "58/68",
+          "expected_name": "ペラップ",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "fast"
+        },
+        {
+          "id": "ja-arcana-b-02",
+          "order": 2,
+          "language": "ja",
+          "start_s": 170.95,
+          "end_s": 171.8,
+          "expected_printing_id": "japanese/incandescent-arcana/041",
+          "expected_painting_id": "espurr-l70m",
+          "card_number": "41/68",
+          "expected_name": "ニャスパー",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "fast"
+        },
+        {
+          "id": "ja-arcana-b-03",
+          "order": 3,
+          "language": "ja",
+          "start_s": 172.15,
+          "end_s": 172.9,
+          "expected_printing_id": "japanese/incandescent-arcana/034",
+          "expected_painting_id": "jynx-zpc0",
+          "card_number": "34/68",
+          "expected_name": "ルージュラ",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "fast; standard numbered card, distinct from character rare"
+        },
+        {
+          "id": "ja-arcana-b-04",
+          "order": 4,
+          "language": "ja",
+          "start_s": 173.2,
+          "end_s": 173.8,
+          "expected_printing_id": "japanese/incandescent-arcana/060",
+          "expected_painting_id": "capturing-aroma-zkoa",
+          "card_number": "60/68",
+          "expected_name": "キャプチャーアロマ",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "fast Trainer"
+        },
+        {
+          "id": "ja-arcana-b-05",
+          "order": 5,
+          "language": "ja",
+          "start_s": 174.2,
+          "end_s": 175.85,
+          "expected_printing_id": "japanese/incandescent-arcana/024",
+          "expected_painting_id": "articuno-743q",
+          "card_number": "24/68",
+          "expected_name": "フリーザー",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "foil"
+        },
+        {
+          "id": "ja-arcana-b-06",
+          "order": 6,
+          "language": "ja",
+          "start_s": 176.36,
+          "end_s": 180.25,
+          "expected_printing_id": "japanese/incandescent-arcana/073",
+          "expected_painting_id": "smeargle-1r2j",
+          "card_number": "73/68",
+          "expected_name": "ドーブル",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s11a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "character rare, foil glare, unsleeved first presentation"
+        }
+      ],
+      "excluded_intervals": [
+        {
+          "start_s": 168.2,
+          "end_s": 169.35,
+          "kind": "no_card",
+          "description": "Wrapper and extraction"
+        },
+        {
+          "start_s": 180.4,
+          "end_s": 184.95,
+          "kind": "same_physical_card",
+          "description": "The same Smeargle is physically put in a clear sleeve and shown again"
+        },
+        {
+          "start_s": 185.75,
+          "end_s": 190.2,
+          "kind": "same_physical_card",
+          "description": "The same Articuno returns, put in a clear sleeve and shown again"
+        },
+        {
+          "start_s": 190.75,
+          "end_s": 191.65,
+          "kind": "unreadable",
+          "description": "Multiple sleeved cards in the background, no single new dominant front"
+        }
+      ]
+    },
+    "ja-dark-a": {
+      "source_url": "https://rutube.ru/video/f0cb2e74a53bfab1adb26e10af05450e/",
+      "source_title": "Amazing New Set! Dark Fantasma Booster Box Opening! (Pokemon TCG Opening)",
+      "source_author": "Tech Trending Today (Rutube uploader)",
+      "source_start_s": 125.0,
+      "source_end_s": 155.4,
+      "crop_xywh": [
+        488,
+        50,
+        956,
+        1002
+      ],
+      "video": "media/ja-dark.mp4",
+      "notes": "First natural Dark Phantasma pack; includes overhead hand, soft focus, severe foil glare and adjacent faces.",
+      "media_sha256": "9da1f63a57d8f09d8e780323f0c394c150eda0250d4a9b2c42ddb0278fc35b9b",
+      "language": "ja",
+      "samples": [
+        {
+          "id": "ja-dark-a-01",
+          "order": 1,
+          "language": "ja",
+          "start_s": 127.85,
+          "end_s": 131.25,
+          "expected_printing_id": "japanese/dark-phantasma/038",
+          "expected_painting_id": "gligar-2yvd",
+          "card_number": "38/71",
+          "expected_name": "グライガー",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s10a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "tilt and blurry video"
+        },
+        {
+          "id": "ja-dark-a-02",
+          "order": 2,
+          "language": "ja",
+          "start_s": 131.85,
+          "end_s": 133.02,
+          "expected_printing_id": "japanese/dark-phantasma/018",
+          "expected_painting_id": "rotom-8a1k",
+          "card_number": "18/71",
+          "expected_name": "ロトム",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s10a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "finger occlusion"
+        },
+        {
+          "id": "ja-dark-a-03",
+          "order": 3,
+          "language": "ja",
+          "start_s": 133.36,
+          "end_s": 134.28,
+          "expected_printing_id": "japanese/dark-phantasma/066",
+          "expected_painting_id": "box-of-disaster-hoy2",
+          "card_number": "66/71",
+          "expected_name": "災いの箱",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s10a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "Trainer, normal version"
+        },
+        {
+          "id": "ja-dark-a-04",
+          "order": 4,
+          "language": "ja",
+          "start_s": 134.58,
+          "end_s": 135.84,
+          "expected_printing_id": "japanese/dark-phantasma/052",
+          "expected_painting_id": "bronzong-ryr3",
+          "card_number": "52/71",
+          "expected_name": "ドータクン",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s10a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary front"
+        },
+        {
+          "id": "ja-dark-a-05",
+          "order": 5,
+          "language": "ja",
+          "start_s": 136.16,
+          "end_s": 137.41,
+          "expected_printing_id": "japanese/dark-phantasma/013",
+          "expected_painting_id": "hisuian-basculegion-4pg4",
+          "card_number": "13/71",
+          "expected_name": "ヒスイ イダイトウ",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s10a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "foil"
+        },
+        {
+          "id": "ja-dark-a-06",
+          "order": 6,
+          "language": "ja",
+          "start_s": 150.38,
+          "end_s": 154.9,
+          "expected_printing_id": "japanese/dark-phantasma/076",
+          "expected_painting_id": "spiritomb-p9l5",
+          "card_number": "76/71",
+          "expected_name": "ミカルゲ",
+          "ground_truth_url": "https://www.pokemon-card.com/products/s/s10a.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "character rare, foil and physical clear sleeve"
+        }
+      ],
+      "excluded_intervals": [
+        {
+          "start_s": 125.0,
+          "end_s": 127.15,
+          "kind": "no_card",
+          "description": "Wrapper and game mat near centre"
+        },
+        {
+          "start_s": 137.92,
+          "end_s": 142.55,
+          "kind": "unreadable",
+          "description": "Two active cards side by side, Basculegion and Spiritomb; no dominant front"
+        },
+        {
+          "start_s": 143.05,
+          "end_s": 149.8,
+          "kind": "unreadable",
+          "description": "Previously shown cards are laid on the mat, several fronts in view"
+        }
+      ]
+    },
+    "zh-anniv-b": {
+      "source_url": "https://www.hkkcs.com/en/v/VID-20261104-01",
+      "source_title": "Pokémon 30th Anniversary Celebration Booster Pack | Pack Opening (10 Packs)",
+      "source_author": "Hong Kong Card Shop",
+      "source_start_s": 56.7,
+      "source_end_s": 84.1,
+      "crop_xywh": [
+        70,
+        6,
+        984,
+        704
+      ],
+      "video": "media/zh-anniv.mp4",
+      "notes": "Consecutive pack reveals at the original fast tempo. Overlays, holding several cards, glitter, and wrapper transitions are retained.",
+      "media_sha256": "f2ad5d1e4adec3d8f6a3146c3bc078e50b82fc8fd07311b4d259b376f9d89bc9",
+      "language": "zh-Hans",
+      "samples": [
+        {
+          "id": "zh-anniv-b-01",
+          "order": 1,
+          "language": "zh-Hans",
+          "start_s": 58.48,
+          "end_s": 59.16,
+          "expected_printing_id": "zh-hans/30th-celebration/051",
+          "expected_painting_id": "toxtricity-y37y",
+          "card_number": "51/103",
+          "expected_name": "颤弦蝾螈",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "standard card, under one second"
+        },
+        {
+          "id": "zh-anniv-b-02",
+          "order": 2,
+          "language": "zh-Hans",
+          "start_s": 59.45,
+          "end_s": 60.02,
+          "expected_printing_id": "zh-hans/30th-celebration/099",
+          "expected_painting_id": "hisuian-zoroark-n25m",
+          "card_number": "99/103",
+          "expected_name": "洗翠 索罗亚克",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "under one second"
+        },
+        {
+          "id": "zh-anniv-b-03",
+          "order": 3,
+          "language": "zh-Hans",
+          "start_s": 60.32,
+          "end_s": 65.43,
+          "expected_printing_id": "zh-hans/30th-celebration/111",
+          "expected_painting_id": "drifloon-vn3z",
+          "card_number": "111/103",
+          "expected_name": "飘飘球",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "illustration rare, moving foil glare"
+        },
+        {
+          "id": "zh-anniv-b-04",
+          "order": 4,
+          "language": "zh-Hans",
+          "start_s": 65.91,
+          "end_s": 67.5,
+          "expected_printing_id": "zh-hans/30th-celebration/019",
+          "expected_painting_id": "pikachu-38b7",
+          "card_number": "19/103",
+          "expected_name": "皮卡丘",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "leaves and flowers artwork"
+        },
+        {
+          "id": "zh-anniv-b-05",
+          "order": 5,
+          "language": "zh-Hans",
+          "start_s": 70.81,
+          "end_s": 72.11,
+          "expected_printing_id": "zh-hans/30th-celebration/063",
+          "expected_painting_id": "xerneas-97qp",
+          "card_number": "63/103",
+          "expected_name": "哲尔尼亚斯",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "foil"
+        },
+        {
+          "id": "zh-anniv-b-06",
+          "order": 6,
+          "language": "zh-Hans",
+          "start_s": 72.56,
+          "end_s": 72.85,
+          "expected_printing_id": "zh-hans/30th-celebration/029",
+          "expected_painting_id": "pikachu-aujw",
+          "card_number": "29/103",
+          "expected_name": "皮卡丘",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "briefly clear; autumn leaves"
+        },
+        {
+          "id": "zh-anniv-b-07",
+          "order": 7,
+          "language": "zh-Hans",
+          "start_s": 73.62,
+          "end_s": 74.16,
+          "expected_printing_id": "zh-hans/30th-celebration/092",
+          "expected_painting_id": "meowth-m0z2",
+          "card_number": "92/103",
+          "expected_name": "喵喵",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "foil, fast flip"
+        },
+        {
+          "id": "zh-anniv-b-08",
+          "order": 8,
+          "language": "zh-Hans",
+          "start_s": 74.32,
+          "end_s": 74.62,
+          "expected_printing_id": "zh-hans/30th-celebration/062",
+          "expected_painting_id": "chandelure-erku",
+          "card_number": "62/103",
+          "expected_name": "水晶灯火灵",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "brief and partially occluded"
+        },
+        {
+          "id": "zh-anniv-b-09",
+          "order": 9,
+          "language": "zh-Hans",
+          "start_s": 75.24,
+          "end_s": 80.78,
+          "expected_printing_id": "zh-hans/30th-celebration/109",
+          "expected_painting_id": "toxtricity-mz4v",
+          "card_number": "109/103",
+          "expected_name": "颤弦蝾螈",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "illustration rare"
+        },
+        {
+          "id": "zh-anniv-b-10",
+          "order": 10,
+          "language": "zh-Hans",
+          "start_s": 81.44,
+          "end_s": 83.84,
+          "expected_printing_id": "zh-hans/30th-celebration/125",
+          "expected_painting_id": "greninja-ex-wjr4",
+          "card_number": "125/103",
+          "expected_name": "甲贺忍蛙ex",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "illustration rare, includes publisher transition graphics"
+        }
+      ],
+      "excluded_intervals": [
+        {
+          "start_s": 56.95,
+          "end_s": 57.75,
+          "kind": "no_card",
+          "description": "Wrapper and scissors"
+        },
+        {
+          "start_s": 67.76,
+          "end_s": 68.49,
+          "kind": "no_card",
+          "description": "Wrapper"
+        },
+        {
+          "start_s": 68.55,
+          "end_s": 70.68,
+          "kind": "unreadable",
+          "description": "Multiple angled cards fanned without sustained dominant face"
+        },
+        {
+          "start_s": 73.03,
+          "end_s": 73.5,
+          "kind": "no_card",
+          "description": "Wrapper and scissors"
+        }
+      ]
+    },
+    "zh-anniv2-a": {
+      "source_url": "https://www.hkkcs.com/en/v/VID-20261111-01",
+      "source_title": "30th Anniversary Celebration Pack Opening",
+      "source_author": "Hong Kong Card Shop",
+      "source_start_s": 18.9,
+      "source_end_s": 32.35,
+      "crop_xywh": [
+        2,
+        82,
+        716,
+        824
+      ],
+      "video": "media/zh-anniv2.mp4",
+      "notes": "Second physically distinct Chinese recording from the same publisher. Native portrait cut. This pack contains another physical Pikachu 028.",
+      "media_sha256": "3a70c91962cbf144d594324f683c2830ec711412e9db2233cee9c7ae9169cec0",
+      "language": "zh-Hans",
+      "samples": [
+        {
+          "id": "zh-anniv2-a-01",
+          "order": 1,
+          "language": "zh-Hans",
+          "start_s": 24.8,
+          "end_s": 28.59,
+          "expected_printing_id": "zh-hans/30th-celebration/068",
+          "expected_painting_id": "groudon-xaed",
+          "card_number": "68/103",
+          "expected_name": "固拉多",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "foil"
+        },
+        {
+          "id": "zh-anniv2-a-02",
+          "order": 2,
+          "language": "zh-Hans",
+          "start_s": 28.87,
+          "end_s": 32.12,
+          "expected_printing_id": "zh-hans/30th-celebration/028",
+          "expected_painting_id": "pikachu-vj5g",
+          "card_number": "28/103",
+          "expected_name": "皮卡丘",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "another physical copy in different recording"
+        }
+      ],
+      "excluded_intervals": [
+        {
+          "start_s": 19.0,
+          "end_s": 21.25,
+          "kind": "no_card",
+          "description": "Sealed wrapper and scissors"
+        },
+        {
+          "start_s": 21.5,
+          "end_s": 24.45,
+          "kind": "unreadable",
+          "description": "Several touching fronts in fan, glare"
+        }
+      ]
+    },
+    "zh-anniv2-b": {
+      "source_url": "https://www.hkkcs.com/en/v/VID-20261111-01",
+      "source_title": "30th Anniversary Celebration Pack Opening",
+      "source_author": "Hong Kong Card Shop",
+      "source_start_s": 38.5,
+      "source_end_s": 70.75,
+      "crop_xywh": [
+        2,
+        72,
+        716,
+        854
+      ],
+      "video": "media/zh-anniv2.mp4",
+      "notes": "Consecutive portrait footage including editorial insert, temporarily returned cards, and separate booster packs.",
+      "media_sha256": "3a70c91962cbf144d594324f683c2830ec711412e9db2233cee9c7ae9169cec0",
+      "language": "zh-Hans",
+      "samples": [
+        {
+          "id": "zh-anniv2-b-01",
+          "order": 1,
+          "language": "zh-Hans",
+          "start_s": 39.7,
+          "end_s": 42.35,
+          "expected_printing_id": "zh-hans/30th-celebration/047",
+          "expected_painting_id": "pikachu-ex-dk0o",
+          "card_number": "47/103",
+          "expected_name": "皮卡丘ex",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "ordinary numbered foil, day art"
+        },
+        {
+          "id": "zh-anniv2-b-02",
+          "order": 2,
+          "language": "zh-Hans",
+          "start_s": 50.55,
+          "end_s": 52.6,
+          "expected_printing_id": "zh-hans/30th-celebration/032",
+          "expected_painting_id": "pikachu-nlae",
+          "card_number": "32/103",
+          "expected_name": "皮卡丘",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "forest front with branch"
+        },
+        {
+          "id": "zh-anniv2-b-03",
+          "order": 3,
+          "language": "zh-Hans",
+          "start_s": 56.72,
+          "end_s": 59.58,
+          "expected_printing_id": "zh-hans/30th-celebration/086",
+          "expected_painting_id": "zamazenta-wd6j",
+          "card_number": "86/103",
+          "expected_name": "藏玛然特",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "foil"
+        },
+        {
+          "id": "zh-anniv2-b-04",
+          "order": 4,
+          "language": "zh-Hans",
+          "start_s": 60.44,
+          "end_s": 62.57,
+          "expected_printing_id": "zh-hans/30th-celebration/019",
+          "expected_painting_id": "pikachu-38b7",
+          "card_number": "19/103",
+          "expected_name": "皮卡丘",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "another physical copy in different recording"
+        },
+        {
+          "id": "zh-anniv2-b-05",
+          "order": 5,
+          "language": "zh-Hans",
+          "start_s": 63.86,
+          "end_s": 64.48,
+          "expected_printing_id": "zh-hans/30th-celebration/093",
+          "expected_painting_id": "ditto-0rbx",
+          "card_number": "93/103",
+          "expected_name": "百变怪",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "fast and foil; standard version"
+        },
+        {
+          "id": "zh-anniv2-b-06",
+          "order": 6,
+          "language": "zh-Hans",
+          "start_s": 66.25,
+          "end_s": 68.65,
+          "expected_printing_id": "zh-hans/30th-celebration/115",
+          "expected_painting_id": "alolan-meowth-dkkb",
+          "card_number": "115/103",
+          "expected_name": "阿罗拉 喵喵",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "illustration rare"
+        }
+      ],
+      "excluded_intervals": [
+        {
+          "start_s": 42.45,
+          "end_s": 44.7,
+          "kind": "editorial_insert",
+          "description": "Publisher comparison graphic shows catalogue copies rather than real cards"
+        },
+        {
+          "start_s": 44.9,
+          "end_s": 49.6,
+          "kind": "same_physical_card",
+          "description": "Close-up reprise of the physical Pikachu ex 047 already presented"
+        },
+        {
+          "start_s": 52.85,
+          "end_s": 53.65,
+          "kind": "no_card",
+          "description": "Fresh booster wrapper brought forward"
+        },
+        {
+          "start_s": 53.8,
+          "end_s": 55.78,
+          "kind": "unreadable",
+          "description": "Multiple fronts fanned, footer or competing faces"
+        },
+        {
+          "start_s": 62.85,
+          "end_s": 63.61,
+          "kind": "no_card",
+          "description": "Wrapper"
+        },
+        {
+          "start_s": 64.63,
+          "end_s": 65.87,
+          "kind": "unreadable",
+          "description": "Several overlapping cards, one moving/switching"
+        },
+        {
+          "start_s": 68.79,
+          "end_s": 70.65,
+          "kind": "editorial_insert",
+          "description": "Static publisher comparison graphic"
+        }
+      ]
+    },
+    "zh-anniv2-c": {
+      "source_url": "https://www.hkkcs.com/en/v/VID-20261111-01",
+      "source_title": "30th Anniversary Celebration Pack Opening",
+      "source_author": "Hong Kong Card Shop",
+      "source_start_s": 92.8,
+      "source_end_s": 139.55,
+      "crop_xywh": [
+        2,
+        60,
+        716,
+        864
+      ],
+      "video": "media/zh-anniv2.mp4",
+      "notes": "Continuous sequence covering multiple boosters, native fast fanning, tilt, close-ups and wet-looking foil; no per-card crop.",
+      "media_sha256": "3a70c91962cbf144d594324f683c2830ec711412e9db2233cee9c7ae9169cec0",
+      "language": "zh-Hans",
+      "samples": [
+        {
+          "id": "zh-anniv2-c-01",
+          "order": 1,
+          "language": "zh-Hans",
+          "start_s": 95.88,
+          "end_s": 98.54,
+          "expected_printing_id": "zh-hans/30th-celebration/014",
+          "expected_painting_id": "palkia-kor8",
+          "card_number": "14/103",
+          "expected_name": "帕路奇亚",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "foil"
+        },
+        {
+          "id": "zh-anniv2-c-02",
+          "order": 2,
+          "language": "zh-Hans",
+          "start_s": 98.77,
+          "end_s": 101.58,
+          "expected_printing_id": "zh-hans/30th-celebration/044",
+          "expected_painting_id": "pikachu-55j7",
+          "card_number": "44/103",
+          "expected_name": "皮卡丘",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "green landscape pose, 80 HP and 100 damage"
+        },
+        {
+          "id": "zh-anniv2-c-03",
+          "order": 3,
+          "language": "zh-Hans",
+          "start_s": 105.8,
+          "end_s": 107.53,
+          "expected_printing_id": "zh-hans/30th-celebration/097",
+          "expected_painting_id": "lugia-52r8",
+          "card_number": "97/103",
+          "expected_name": "洛奇亚",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "standard Lugia foil; finger occlusion"
+        },
+        {
+          "id": "zh-anniv2-c-04",
+          "order": 4,
+          "language": "zh-Hans",
+          "start_s": 107.85,
+          "end_s": 113.9,
+          "expected_printing_id": "zh-hans/30th-celebration/137",
+          "expected_painting_id": "charizard-2dke",
+          "card_number": "137/103",
+          "expected_name": "喷火龙",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "classic anniversary reprint and strong gold foil"
+        },
+        {
+          "id": "zh-anniv2-c-05",
+          "order": 5,
+          "language": "zh-Hans",
+          "start_s": 124.74,
+          "end_s": 128.45,
+          "expected_printing_id": "zh-hans/30th-celebration/121",
+          "expected_painting_id": "ditto-bdqh",
+          "card_number": "121/103",
+          "expected_name": "百变怪",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "illustration rare; strong foil glare"
+        },
+        {
+          "id": "zh-anniv2-c-06",
+          "order": 6,
+          "language": "zh-Hans",
+          "start_s": 128.65,
+          "end_s": 132.25,
+          "expected_printing_id": "zh-hans/30th-celebration/057",
+          "expected_painting_id": "mew-ex-57c4",
+          "card_number": "57/103",
+          "expected_name": "梦幻ex",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "standard 160 HP full image, strong foil glare"
+        },
+        {
+          "id": "zh-anniv2-c-07",
+          "order": 7,
+          "language": "zh-Hans",
+          "start_s": 136.46,
+          "end_s": 137.55,
+          "expected_printing_id": "zh-hans/30th-celebration/084",
+          "expected_painting_id": "solgaleo-2hdd",
+          "card_number": "84/103",
+          "expected_name": "索尔迦雷欧",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "short foil reveal"
+        },
+        {
+          "id": "zh-anniv2-c-08",
+          "order": 8,
+          "language": "zh-Hans",
+          "start_s": 137.72,
+          "end_s": 139.48,
+          "expected_printing_id": "zh-hans/30th-celebration/036",
+          "expected_painting_id": "pikachu-dpgh",
+          "card_number": "36/103",
+          "expected_name": "皮卡丘",
+          "ground_truth_url": "https://campaign-30th.pokemon.cn/products/",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "publisher punch-in cuts off footer late"
+        }
+      ],
+      "excluded_intervals": [
+        {
+          "start_s": 92.9,
+          "end_s": 93.51,
+          "kind": "no_card",
+          "description": "Wrapper brought toward centre"
+        },
+        {
+          "start_s": 93.8,
+          "end_s": 95.52,
+          "kind": "unreadable",
+          "description": "Fan overlaps several quickly moving cards"
+        },
+        {
+          "start_s": 101.79,
+          "end_s": 103.48,
+          "kind": "no_card",
+          "description": "Wrapper and scissors"
+        },
+        {
+          "start_s": 103.63,
+          "end_s": 105.65,
+          "kind": "unreadable",
+          "description": "Overlapping fronts in the fan"
+        },
+        {
+          "start_s": 114.05,
+          "end_s": 120.51,
+          "kind": "same_physical_card",
+          "description": "Same Charizard is shown under camera punch-in and then sleeved"
+        },
+        {
+          "start_s": 120.76,
+          "end_s": 122.23,
+          "kind": "no_card",
+          "description": "Fresh booster wrapper and scissors"
+        },
+        {
+          "start_s": 122.46,
+          "end_s": 124.38,
+          "kind": "unreadable",
+          "description": "Overlapping faces while fanning"
+        },
+        {
+          "start_s": 132.47,
+          "end_s": 133.52,
+          "kind": "no_card",
+          "description": "New booster wrapper"
+        },
+        {
+          "start_s": 133.67,
+          "end_s": 136.35,
+          "kind": "unreadable",
+          "description": "Fast fan with overlapping faces"
+        }
+      ]
+    },
+    "zh-gem7-a": {
+      "source_url": "https://www.hkkcs.com/en/v/VID-20261127-01",
+      "source_title": "Pokémon Gem Pack Vol.7 Pack Opening",
+      "source_author": "Hong Kong Card Shop",
+      "source_start_s": 24.2,
+      "source_end_s": 33.72,
+      "crop_xywh": [
+        120,
+        246,
+        840,
+        1034
+      ],
+      "video": "media/zh-gem7.mp4",
+      "notes": "Third physical Chinese source, Gem Pack 7. Only the opening bytes acquired from the published original; source is decodable through this cut. Four physical cards, including two distinct Meowth print IDs.",
+      "media_sha256": "91a7a453d1390858f8ed17a12cfded2de4f084c102eea09896cb431ab73390a3",
+      "language": "zh-Hans",
+      "samples": [
+        {
+          "id": "zh-gem7-a-01",
+          "order": 1,
+          "language": "zh-Hans",
+          "start_s": 25.85,
+          "end_s": 27.68,
+          "expected_printing_id": "zh-hans/gem-pack-volume-7/0202",
+          "expected_painting_id": "team-rocket-s-meowth-n4bc",
+          "card_number": "202/7",
+          "expected_name": "火箭队的喵喵",
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/24281.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "circular logo cover, same art as fourth card but a distinct print"
+        },
+        {
+          "id": "zh-gem7-a-02",
+          "order": 2,
+          "language": "zh-Hans",
+          "start_s": 27.85,
+          "end_s": 29.71,
+          "expected_printing_id": "zh-hans/gem-pack-volume-7/0301",
+          "expected_painting_id": "misty-s-psyduck-4fml",
+          "card_number": "301/7",
+          "expected_name": "可达鸭",
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/24281.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "blue wave logo, verify by visual variant"
+        },
+        {
+          "id": "zh-gem7-a-03",
+          "order": 3,
+          "language": "zh-Hans",
+          "start_s": 32.91,
+          "end_s": 33.68,
+          "expected_printing_id": "zh-hans/gem-pack-volume-7/0205",
+          "expected_painting_id": "team-rocket-s-meowth-n4bc",
+          "card_number": "205/7",
+          "expected_name": "火箭队的喵喵",
+          "ground_truth_url": "https://www.pokemon.cn/tcg/product/24281.html",
+          "ground_truth": "Physical front and release visually independently matched to published set and CardCorpus.",
+          "condition": "swirling logo, second physical Meowth in same pack"
+        }
+      ],
+      "excluded_intervals": [
+        {
+          "start_s": 24.25,
+          "end_s": 25.6,
+          "kind": "no_card",
+          "description": "Wrapper and scissors"
+        },
+        {
+          "start_s": 29.84,
+          "end_s": 32.68,
+          "kind": "unreadable",
+          "description": "Beldum face clear but exact confetti-foil variety unresolved between two catalog printings"
+        }
+      ]
+    }
+  }
+}

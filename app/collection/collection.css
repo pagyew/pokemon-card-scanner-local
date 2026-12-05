@@ -1,9 +1,12 @@
 .collection-banner {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(170px, 22%, 275px);
   align-items: center;
-  gap: 24px;
+  column-gap: 24px;
   padding-bottom: 32px;
+}
+.collection-actions {
+  grid-column: 1;
 }
 .collection-count {
   color: var(--k-muted);
@@ -11,7 +14,8 @@
   font-variant-numeric: tabular-nums;
 }
 .collection-spot {
-  width: clamp(170px, 22%, 275px);
+  grid-area: 1 / 2 / span 2;
+  width: 100%;
   height: auto;
   object-fit: contain;
   mix-blend-mode: multiply;
@@ -54,7 +58,7 @@
   align-items: center;
   gap: 6px;
   min-height: 40px;
-  font-size: 0.88rem;
+  font-size: var(--k-small);
 }
 .art-grid {
   display: grid;
@@ -79,7 +83,7 @@
   place-items: center;
   aspect-ratio: 0.79;
   background: var(--k-soft);
-  border: 1px solid #e8e8e3;
+  border: 1px solid var(--k-line);
   border-radius: 12px;
   padding: 12px;
 }
@@ -91,7 +95,7 @@
   border-radius: 7px;
 }
 .collection-card:hover .card-cover {
-  border-color: #9c9c95;
+  border-color: var(--k-control-line);
 }
 .copy-badge {
   position: absolute;
@@ -99,8 +103,8 @@
   bottom: 9px;
   padding: 3px 8px;
   border-radius: 12px;
-  background: #fff;
-  color: #2f2f28;
+  background: var(--k-paper);
+  color: var(--k-ink);
   font-size: var(--k-caption, 0.75rem);
   font-weight: 650;
   box-shadow: 0 1px 5px #0002;
@@ -163,7 +167,7 @@
 .stack-summary p,
 .copy-row p {
   color: var(--k-muted);
-  font-size: 0.88rem;
+  font-size: var(--k-small);
 }
 .copy-row {
   margin-top: 14px;
@@ -202,11 +206,15 @@
     min-width: 0;
   }
   .collection-banner {
+    grid-template-columns: minmax(0, 1fr) min(22%, 96px);
     padding-bottom: 18px;
-    gap: 4px;
+    column-gap: 8px;
+  }
+  .collection-actions {
+    grid-column: 1 / -1;
   }
   .collection-spot {
-    width: 22%;
+    grid-area: 1 / 2;
     margin: 0;
   }
   .collection-count {
@@ -222,15 +230,7 @@
   }
   .collection-banner .button {
     font-size: var(--k-control);
-    padding: 8px 10px;
-  }
-  .collection-banner .button-row {
-    gap: 5px;
-  }
-}
-@media (max-width: 365px) {
-  .collection-spot {
-    display: none;
+    padding: 8px clamp(6px, 2vw, 10px);
   }
 }
 
@@ -242,16 +242,16 @@
 }
 
 .collection-page .collection-card:focus-visible {
-  outline: 2px solid #3263ab;
+  outline: 2px solid var(--k-focus);
   outline-offset: 3px;
 }
 
 @media (max-width: 520px) {
+  .collection-banner {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .collection-spot {
     display: none;
-  }
-  .collection-banner .button-row {
-    gap: 8px;
   }
   .collection-filters {
     flex-wrap: wrap;

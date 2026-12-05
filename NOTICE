@@ -10,3 +10,4 @@ Inter by the Inter Project Authors (https://rsms.me/inter/), distributed under t
 
 PP-OCRv5 recognizer and detector weights from PaddleOCR, converted by RapidAI, use Apache-2.0. These models are downloaded separately. Pinned sources and checksums: lib/preparation/data-node-v1.json.
 Source Sans 3 by Adobe, distributed under the SIL Open Font License 1.1. See public/fonts/SourceSans-LICENSE.md.
+Rubik by The Rubik Project Authors, SIL OFL 1.1. See public/fonts/Rubik-OFL.txt. Source: https://github.com/google/fonts/tree/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/rubik. SHA-256 of rubik-variable.ttf: 1b3a7437ba2af80e465e773ed60c5036d1ba6ace492d89046dbcf18fb31e4e88.

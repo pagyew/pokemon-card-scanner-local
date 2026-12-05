@@ -14,7 +14,8 @@ body {
   min-width: 0;
   background: var(--k-paper);
   color: var(--k-ink);
-  font: 400 var(--k-body)/1.48 var(--k-font);
+  font: 400 var(--k-body)/1.58 var(--k-font);
+  letter-spacing: var(--k-tracking);
 }
 button,
 input,
@@ -72,7 +73,7 @@ a {
   color: var(--k-ink);
   font-size: 1.4rem;
   line-height: 1.25;
-  font-weight: 690;
+  font-weight: 600;
   white-space: nowrap;
   letter-spacing: normal;
 }
@@ -103,7 +104,7 @@ a {
 .workspace-tab.is-current {
   background: var(--k-selection);
   color: var(--k-ink);
-  font-weight: 650;
+  font-weight: 550;
 }
 .rail-tools {
   margin-top: auto;
@@ -128,7 +129,7 @@ a {
 h1.title,
 .scanner-heading h1 {
   color: var(--k-ink);
-  font: 650 var(--k-h1)/1.12 var(--k-font);
+  font: 560 var(--k-h1)/1.2 var(--k-font);
   letter-spacing: normal;
   text-wrap: pretty;
   margin: 0;
@@ -137,7 +138,7 @@ h1.title,
 h2.title,
 .empty-state h2 {
   color: var(--k-ink);
-  font: 620 var(--k-h2)/1.22 var(--k-font);
+  font: 560 var(--k-h2)/1.3 var(--k-font);
   letter-spacing: normal;
 }
 .heading-row,
@@ -169,7 +170,7 @@ h2.title,
   --bulma-button-color: var(--k-ink);
   --bulma-button-border-color: var(--k-control-line);
   --bulma-button-background-color: var(--k-paper);
-  --bulma-button-weight: 600;
+  --bulma-button-weight: 500;
   --bulma-button-border-width: 1px;
   min-height: 2.75rem;
   height: auto;
@@ -179,7 +180,8 @@ h2.title,
   padding: 0.5rem 0.875rem;
   gap: 0.45rem;
   white-space: nowrap;
-  font: 600 var(--k-control)/1.25 var(--k-font);
+  letter-spacing: var(--k-tracking);
+  font: 500 var(--k-control)/1.35 var(--k-font);
   justify-content: center;
 }
 .button:hover:not(:disabled) {
@@ -188,13 +190,13 @@ h2.title,
   color: var(--k-ink);
 }
 .button:is(.is-primary, .is-dark, .ink-button) {
-  background: var(--k-ink);
-  border-color: var(--k-ink);
+  background: var(--k-primary);
+  border-color: var(--k-primary);
   color: #fff;
 }
 .button:is(.is-primary, .is-dark, .ink-button):hover:not(:disabled) {
-  background: #45443d;
-  border-color: #45443d;
+  background: var(--k-primary-hover);
+  border-color: var(--k-primary-hover);
   color: white;
 }
 .button:is(.is-light, .is-ghost, .is-text) {
@@ -218,10 +220,10 @@ h2.title,
 .button[aria-pressed="true"]:not(.is-primary) {
   color: var(--k-ink);
   background: var(--k-selection);
-  border-color: #a88e42;
+  border-color: var(--k-primary);
 }
 .button.is-small {
-  font: 600 var(--k-small)/1.25 var(--k-font);
+  font: 500 var(--k-small)/1.35 var(--k-font);
   min-height: 2.5rem;
   padding: 0.42rem 0.68rem;
 }
@@ -262,8 +264,9 @@ h2.title,
   border: 1px solid var(--k-control-line);
   border-radius: var(--k-radius);
   box-shadow: none;
-  font-size: var(--k-control);
-  min-height: 2.75rem;
+  font: 400 var(--k-control)/1.4 var(--k-font);
+  letter-spacing: var(--k-tracking);
+  min-height: var(--k-action-height);
 }
 .select:not(.is-multiple) {
   height: auto;
@@ -386,7 +389,7 @@ dialog.k-dialog {
   overflow: hidden;
 }
 dialog.dialog-wide {
-  --dialog-max: 52rem;
+  --dialog-max: 64rem;
 }
 dialog.k-dialog::backdrop {
   background: #24231e68;
@@ -748,5 +751,31 @@ dialog.k-dialog::backdrop {
       min-width: 0;
       padding: 4px;
     }
+  }
+}
+
+dialog.dialog-wide:has(.card-picker) .modal-card {
+  height: min(50rem, 86dvh);
+}
+.k-dialog .modal-card-head .icon-button {
+  background: var(--k-soft);
+  border: 1px solid var(--k-line);
+}
+.k-dialog .modal-card-foot :is(.buttons, .button-row) {
+  margin: 0;
+}
+@media (max-width: 680px) {
+  dialog.dialog-wide:has(.card-picker)[open] {
+    inset: 0;
+    height: 100dvh;
+    max-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+  dialog.dialog-wide:has(.card-picker) .modal-card {
+    height: 100%;
+  }
+  dialog.dialog-wide:has(.card-picker) .modal-card-head {
+    padding-top: max(0.875rem, env(safe-area-inset-top));
   }
 }

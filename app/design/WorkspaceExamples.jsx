@@ -58,25 +58,57 @@ export function RulesExample() {
   );
 }
 
+const regionalLine = [
+  [50, "Diglett", "base", "japanese/double-blaze/043"],
+  [50, "Diglett", "alola", "english/lost-thunder/122"],
+  [51, "Dugtrio", "base", "english/ascended-heroes/101"],
+  [51, "Dugtrio", "alola", "english/lost-thunder/123"],
+  [960, "Wiglett", "base", "english/obsidian-flames/058"],
+  [961, "Wugtrio", "base", "english/obsidian-flames/059"],
+].map(([species_id, name, form_id, printing_id]) => {
+  const parent_id = species_id === 51 ? 50 : species_id === 961 ? 960 : null;
+  return {
+    id: `form:${species_id}:${form_id}`,
+    species_id,
+    dex_number: species_id,
+    name,
+    form_id,
+    form_name: form_id === "alola" ? "Алола" : "",
+    form_category: form_id === "alola" ? "regional" : "base",
+    family_id: parent_id || species_id,
+    parent_id,
+    stage: parent_id ? 1 : 0,
+    group_ids: ["garden-eels"],
+    printing_id,
+    collected: true,
+  };
+});
+
 export function AlbumExample() {
-  const [example, setExample] = useState("book");
+  const [example, setExample] = useState("line");
   const source = useMemo(() => {
     const album = {
       id: "example",
-      name: "Альбом для японских выпусков и любимых иллюстраций",
+      name:
+        example === "line"
+          ? "Diglett и Wiglett · региональные формы"
+          : "Альбом для японских выпусков и любимых иллюстраций",
       sheet_count: 2,
       sides: 2,
       rows: 3,
       cols: 3,
     };
-    const targets = examplePrintings.map(([printing_id, name, dex_number]) => ({
-      id: `species:${dex_number}`,
-      name,
-      dex_number,
-      species_id: dex_number,
-      printing_id,
-      collected: true,
-    }));
+    const targets =
+      example === "line"
+        ? regionalLine
+        : examplePrintings.map(([printing_id, name, dex_number]) => ({
+            id: `species:${dex_number}`,
+            name,
+            dex_number,
+            species_id: dex_number,
+            printing_id,
+            collected: true,
+          }));
     const albums =
       example === "empty"
         ? []
@@ -85,8 +117,13 @@ export function AlbumExample() {
           : [album, { ...album, id: "another", name: "Промо и особые издания", sides: 1 }];
     const load = async () => ({
       albums,
-      mode: "family",
-      layout: example === "book" ? generateLayout(targets, albums, "family") : null,
+      mode: example === "line" ? "thematic" : "family",
+      layout:
+        example === "line"
+          ? generateLayout(targets, albums, "thematic")
+          : example === "book"
+            ? generateLayout(targets, albums, "family")
+            : null,
     });
     const preview = async ({ albums, mode }) => ({
       layout: generateLayout(targets, albums, mode),
@@ -98,6 +135,7 @@ export function AlbumExample() {
     <>
       <div className="buttons" role="group" aria-label="Сценарий альбома">
         {[
+          ["line", "Линия Diglett и Wiglett"],
           ["book", "Готовая раскладка"],
           ["editor", "Настройка размеров"],
           ["empty", "Пустой альбом"],

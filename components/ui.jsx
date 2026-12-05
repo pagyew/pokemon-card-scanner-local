@@ -88,7 +88,10 @@ export function Dialog({
   }, []);
   useEffect(() => {
     const node = ref.current;
-    const target = initialFocus ? node.querySelector(initialFocus) : null;
+    // Opening the picker on a phone should reveal the cards before the software keyboard.
+    const deferKeyboard =
+      initialFocus === "input" && window.matchMedia("(pointer: coarse)").matches;
+    const target = initialFocus && !deferKeyboard ? node.querySelector(initialFocus) : null;
     (target || heading.current)?.focus({ preventScroll: true });
     node.querySelector(".modal-card-body")?.scrollTo(0, 0);
   }, [focusScope, initialFocus]);

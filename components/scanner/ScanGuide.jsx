@@ -1,0 +1,257 @@
+"use client";
+
+import { useId, useRef, useState } from "react";
+import { Button } from "@/components/ui";
+import { SearchDialog } from "../CardPicker.jsx";
+import { ScannerAside, ScannerControls, ScannerFrame } from "./ScannerPanels.jsx";
+import "./scan-guide.css";
+
+const leafeon = {
+  name: "Leafeon",
+  printing_id: "english/prismatic-evolutions/005",
+  painting_id: "leafeon-d63s",
+  language: "en",
+  number: "5/131",
+  set_name: "Prismatic Evolutions",
+};
+const diglett = {
+  name: "ディグダ",
+  printing_id: "japanese/double-blaze/043",
+  painting_id: "diglett-gevv",
+  language: "ja",
+  number: "43/95",
+  set_name: "ダブルブレイズ",
+};
+const articuno = {
+  name: "急冻鸟",
+  printing_id: "zh-hans/30th-celebration/012",
+  painting_id: "articuno-79vz",
+  language: "zh-Hans",
+  number: "12/103",
+  set_name: "30周年庆典",
+};
+const leafeonPrintings = [
+  leafeon,
+  {
+    ...leafeon,
+    name: "リーフィア",
+    printing_id: "japanese/crimson-haze/006",
+    language: "ja",
+    number: "6/66",
+    set_name: "クリムゾンヘイズ",
+  },
+  {
+    ...leafeon,
+    name: "叶伊布",
+    printing_id: "zh-hans/blade-awakening/020",
+    language: "zh-Hans",
+    number: "20/204",
+    set_name: "利刃猛醒",
+  },
+];
+const scenarios = [
+  ["saved", "Добавление"],
+  ["candidate", "Выбор иллюстрации"],
+  ["edition", "Выбор издания"],
+  ["duplicate", "Повтор"],
+  ["saving", "Запись в процессе"],
+];
+const exampleDevices = [
+  { deviceId: "guide-rear", label: "Задняя камера · пример" },
+  { deviceId: "guide-usb", label: "USB-камера · пример" },
+];
+const prompts = {
+  saved: "Можно поднести следующую карту",
+  candidate: "Покажи карту чётче или выбери вариант",
+  edition: "Выбери издание",
+  duplicate: "Реши, добавлять ли повтор",
+  saving: "Сохраняем карту…",
+};
+
+function sampleCopy(id, card, artOnly) {
+  return {
+    id,
+    card,
+    printing_id: artOnly ? null : card.printing_id,
+    painting_id: card.painting_id,
+    address: "Альбом 1 · стр. 4 · ряд 2 · карман 1",
+  };
+}
+
+const exampleCopy = sampleCopy("guide-0", leafeon, false);
+
+export function ScanGuide() {
+  const idPrefix = `${useId()}-scan-guide`;
+  const toggles = useRef(null);
+  const serial = useRef(1);
+  const [overlay, setOverlay] = useState(false);
+  const [scenario, setScenario] = useState("saved");
+  const [owned, setOwned] = useState([exampleCopy]);
+  const [lastCopy, setLastCopy] = useState(exampleCopy);
+  const [options, setOptions] = useState({
+    settings: false,
+    sections: false,
+    language: "",
+    device: "",
+    duplicatePolicy: "ask",
+    manual: false,
+    editId: null,
+  });
+  const [message, setMessage] = useState("Экземпляр добавлен.");
+  const option = (key, value) => setOptions((current) => ({ ...current, [key]: value }));
+  function show(next) {
+    setScenario(next);
+    setMessage("");
+    option("editId", null);
+  }
+  function focusScenario() {
+    requestAnimationFrame(() => toggles.current?.querySelector('[aria-pressed="true"]')?.focus());
+  }
+  function record(card, artOnly = false) {
+    const copy = sampleCopy(`guide-${serial.current++}`, card, artOnly);
+    setOwned((current) => [...current, copy]);
+    setLastCopy(copy);
+    show("saved");
+    setMessage(artOnly ? "Иллюстрация добавлена." : "Экземпляр добавлен.");
+  }
+  const candidates =
+    scenario === "candidate"
+      ? { candidates: [leafeon, diglett, articuno] }
+      : scenario === "edition"
+        ? { candidates: leafeonPrintings }
+        : null;
+  const duplicateCount = owned.filter((item) => item.printing_id === leafeon.printing_id).length;
+  const view = {
+    ...options,
+    phase: overlay ? "live" : "idle",
+    lamp: overlay ? "Пример наложения" : "Камера выключена",
+    prompt: prompts[scenario],
+    devices: exampleDevices,
+    owned,
+    lastCopy,
+    saving: scenario === "saving",
+    message,
+    ...(candidates ? { candidates } : {}),
+    duplicate:
+      scenario === "duplicate"
+        ? { card: leafeon, result: { duplicate_count: duplicateCount, match: "printing" } }
+        : null,
+    quickCopy: overlay && scenario === "saved" ? lastCopy : null,
+  };
+  const session = {
+    current: {
+      toggleCamera: () => setOverlay((current) => !current),
+      openManual: (open) => option("manual", open),
+      settings: () => option("settings", !options.settings),
+      sections: () => option("sections", !options.sections),
+      switchCamera: (device) => option("device", device),
+      setLanguage: (language) => option("language", language),
+      setDuplicatePolicy: (policy) => option("duplicatePolicy", policy),
+      chooseCandidate: (_data, card, artOnly) => {
+        record(card, artOnly);
+        focusScenario();
+      },
+      resolveDuplicate: (accept) => {
+        if (accept) record(leafeon);
+        else {
+          show("saved");
+          setMessage("Повтор пропущен.");
+        }
+        focusScenario();
+      },
+      retake: () => {
+        show("saved");
+        setMessage("Покажи карту ещё раз.");
+        focusScenario();
+      },
+      addOne: (copy) => record(copy.card, !copy.printing_id),
+      undo: (copy) => {
+        const remaining = owned.filter((item) => item.id !== copy.id);
+        setOwned(remaining);
+        setLastCopy(remaining.at(-1) ?? null);
+        setMessage("Добавление отменено.");
+        if (!remaining.length) focusScenario();
+      },
+      edit: (copy) => option("editId", options.editId === copy.id ? null : copy.id),
+      editPrinting: (copy, card) => {
+        const updated = { ...copy, printing_id: card.printing_id, card };
+        setLastCopy(updated);
+        setOwned((current) => current.map((item) => (item.id === copy.id ? updated : item)));
+        option("editId", null);
+        setMessage("Издание уточнено.");
+        focusScenario();
+      },
+    },
+  };
+  return (
+    <div
+      className={`scanner-page scanner-guide-sample${overlay ? " scanner-guide-overlay" : ""}`}
+      onKeyDown={(event) => {
+        if (event.key !== "Escape" || event.defaultPrevented || event.target.closest?.("dialog"))
+          return;
+        if (options.sections) option("sections", false);
+        else if (options.settings) option("settings", false);
+        else return;
+        event.preventDefault();
+        event.currentTarget
+          .querySelector(options.sections ? ".scanner-sections-toggle" : ".scanner-settings-toggle")
+          ?.focus();
+      }}
+    >
+      <p className="scanner-guide-description">
+        Образец интерфейса. Камера не используется, действия не меняют коллекцию.
+      </p>
+      <div
+        className="buttons scanner-guide-scenarios"
+        role="group"
+        aria-label="Состояние сканера"
+        ref={toggles}
+      >
+        {scenarios.map(([key, label]) => (
+          <Button
+            key={key}
+            aria-pressed={key === scenario}
+            onClick={() => {
+              if (key === "saved" && !lastCopy) {
+                setLastCopy(exampleCopy);
+                setOwned([exampleCopy]);
+              }
+              if (key === "duplicate" && !duplicateCount) {
+                setOwned((current) => [...current, exampleCopy]);
+              }
+              if (key === "candidate" || key === "edition") option("language", "");
+              show(key);
+              if (key === "saved") setMessage("Экземпляр добавлен.");
+            }}
+          >
+            {label}
+          </Button>
+        ))}
+      </div>
+      <div className="scanner-workspace">
+        <section className="scanner-view" aria-label="Образец камеры сканера">
+          <ScannerControls
+            view={view}
+            session={session}
+            idPrefix={idPrefix}
+            startLabel="Показать наложение"
+            stopLabel="Скрыть наложение"
+          />
+          <ScannerFrame view={view} session={session} />
+        </section>
+        <ScannerAside view={view} session={session} />
+      </div>
+      <SearchDialog
+        title="Добавить из каталога"
+        open={options.manual}
+        language={options.language}
+        disabled={view.saving}
+        onClose={() => option("manual", false)}
+        onPick={(card) => {
+          option("manual", false);
+          record(card);
+        }}
+      />
+    </div>
+  );
+}

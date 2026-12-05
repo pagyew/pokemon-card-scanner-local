@@ -1,0 +1,48 @@
+.theme-group {
+  min-inline-size: 0;
+  border-top: 1px solid var(--k-line);
+}
+.theme-group > summary {
+  cursor: pointer;
+  min-block-size: 44px;
+  padding: 10px 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.theme-group > summary span {
+  color: var(--k-muted);
+  margin-inline-start: 0.65em;
+  font-variant-numeric: tabular-nums;
+}
+.theme-group .card-desk-theme {
+  max-inline-size: 38rem;
+  padding-block: 0.5rem 1rem;
+}
+.theme-members,
+.theme-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.theme-members li,
+.theme-choices li {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.theme-members .button,
+.theme-choices .button {
+  max-inline-size: 100%;
+  height: auto;
+  min-block-size: 36px;
+  white-space: normal;
+  gap: 0.45rem;
+}
+.theme-number {
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+  color: var(--k-muted);
+  white-space: nowrap;
+}

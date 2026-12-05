@@ -478,7 +478,13 @@ function Book({ layout, preview, heading, save, canSave }) {
   );
 }
 
-export default function BinderPage() {
+const localAlbums = {
+  load: (signal) => dexApi("/api/album", undefined, signal),
+  preview: (options) => dexApi("/api/album/preview", options),
+  save: (options) => dexApi("/api/album/save", options),
+};
+
+export default function BinderPage({ source = localAlbums, embedded = false }) {
   const [loaded, setLoaded] = useState(false);
   const [attempt, retry] = useState(0);
   const [albums, setAlbums] = useState([]);
@@ -496,7 +502,8 @@ export default function BinderPage() {
   const layoutId = useRef(0);
   useEffect(() => {
     const controller = new AbortController();
-    dexApi("/api/album", undefined, controller.signal)
+    source
+      .load(controller.signal)
       .then((saved) => {
         if (controller.signal.aborted) return;
         setAlbums(saved.albums);
@@ -509,7 +516,7 @@ export default function BinderPage() {
         if (!controller.signal.aborted) setError(error.message);
       });
     return () => controller.abort();
-  }, [attempt]);
+  }, [attempt, source]);
   function dirty() {
     setPreviewKey(null);
     setError("");
@@ -543,7 +550,7 @@ export default function BinderPage() {
     setNotice(keep ? "Сохраняем раскладку…" : "Считаем раскладку…");
     if (!keep) setPreviewKey(null);
     try {
-      const generated = await dexApi("/api/album/" + (keep ? "save" : "preview"), {
+      const generated = await source[keep ? "save" : "preview"]({
         albums: configs,
         mode,
         ...(keep ? { preview_key: previewKey } : {}),
@@ -563,9 +570,11 @@ export default function BinderPage() {
   }
   return (
     <section className="card-desk binder-workspace">
-      <header className="card-desk-heading">
-        <h1 className="page-title">Альбомы</h1>
-      </header>
+      {!embedded && (
+        <header className="card-desk-heading">
+          <h1 className="page-title">Альбомы</h1>
+        </header>
+      )}
       {error && (
         <p role="alert" className="has-text-danger">
           {error}

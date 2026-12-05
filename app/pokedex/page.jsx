@@ -13,24 +13,10 @@ import {
   numberFormat,
   statusLabels,
 } from "../../lib/dex/client.jsx";
+import { categories, DexRules } from "@/components/pokedex/DexRules";
+import { matchesQuery } from "@/lib/dex/search.mjs";
 import { DexFilters, DexTile } from "@/components/pokedex/DexVisuals.jsx";
 
-const categories = {
-  base: "Основная форма",
-  regional: "Региональные",
-  alternate: "Альтернативные",
-  cosmetic: "Узоры и окрасы",
-  costume: "Костюмы",
-  mega: "Мегаэволюции",
-  primal: "Первобытные",
-  gigantamax: "Гигантамакс",
-  battle: "Боевые и игровые",
-};
-const profiles = {
-  species: "Одна цель на вид",
-  visual: "Заметные формы",
-  all: "Все формы и окрасы",
-};
 const types = {
   normal: "Обычный",
   fire: "Огонь",
@@ -53,210 +39,6 @@ const types = {
 };
 const times = { day: "днём", night: "ночью", dusk: "в сумерках" };
 const pageSize = 24;
-const emptyGroup = { name: "", species_ids: [] };
-const matchesQuery = (species, query) => {
-  if (!query) return true;
-  const digits = query.replace(/^#|^№\s*/u, "");
-  if (/^\d+$/.test(digits))
-    return (
-      dexNumber(species).startsWith(digits.padStart(4, "0")) ||
-      String(species.dex_number).startsWith(String(Number(digits)))
-    );
-  return [
-    species.name,
-    ...Object.values(species.names || {}),
-    ...species.forms.map((form) => form.name),
-  ].some((name) => typeof name === "string" && name.toLocaleLowerCase().includes(query));
-};
-
-function ThemeEditor({ group = emptyGroup, byId, disabled, save }) {
-  const [name, setName] = useState(group.name);
-  const [numbers, setNumbers] = useState(group.species_ids.join(", "));
-  const [error, setError] = useState("");
-  async function submit(event) {
-    event.preventDefault();
-    const ids = [
-      ...new Set(
-        numbers
-          .trim()
-          .split(/[\s,]+/u)
-          .map(Number),
-      ),
-    ];
-    if (!name.trim() || !ids.length || ids.some((id) => !byId.has(id))) {
-      setError("Укажи название и существующие номера Покедекса через запятую.");
-      return;
-    }
-    const next = { id: group.id || "theme-" + Date.now(), name: name.trim(), species_ids: ids };
-    setError("");
-    if (
-      (await save((settings) => {
-        settings.thematic_groups = group.id
-          ? settings.thematic_groups.map((item) => (item.id === group.id ? next : item))
-          : [...settings.thematic_groups, next];
-      })) &&
-      !group.id
-    ) {
-      setName("");
-      setNumbers("");
-    }
-  }
-  return (
-    <form className="card-desk-theme" onSubmit={submit}>
-      <label className="card-desk-field">
-        <span>Название группы</span>
-        <input
-          className="input"
-          required
-          maxLength={120}
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-          disabled={disabled}
-        />
-      </label>
-      <label className="card-desk-field">
-        <span>Номера Покедекса</span>
-        <input
-          className="input"
-          required
-          placeholder="50, 51, 960, 961"
-          value={numbers}
-          onChange={(event) => setNumbers(event.target.value)}
-          disabled={disabled}
-        />
-      </label>
-      <div className="buttons">
-        <button className="button is-small" disabled={disabled}>
-          {group.id ? "Сохранить группу" : "Добавить группу"}
-        </button>
-        {group.id && (
-          <button
-            className="button is-small"
-            type="button"
-            disabled={disabled}
-            aria-label={`Убрать группу ${group.name}`}
-            onClick={() =>
-              save((settings) => {
-                settings.thematic_groups = settings.thematic_groups.filter(
-                  (item) => item.id !== group.id,
-                );
-              })
-            }
-          >
-            Убрать
-          </button>
-        )}
-      </div>
-      {error && (
-        <p role="alert" className="has-text-danger">
-          {error}
-        </p>
-      )}
-    </form>
-  );
-}
-
-function Rules({ dex, byId, save, busy }) {
-  const settings = dex.settings;
-  const selected = dex.form_profiles.find(
-    (profile) =>
-      profile.form_mode === settings.form_mode &&
-      (profile.form_mode === "species" ||
-        (profile.form_categories.length === settings.form_categories.length &&
-          profile.form_categories.every((category) =>
-            settings.form_categories.includes(category),
-          ))),
-  );
-  return (
-    <div className="card-desk-rules">
-      <details className="card-desk-panel">
-        <summary>Правила коллекции</summary>
-        <div className="card-desk-panel-body">
-          <fieldset>
-            <legend>Профиль коллекции</legend>
-            <div className="buttons">
-              {dex.form_profiles.map((profile) => (
-                <button
-                  key={profile.id}
-                  type="button"
-                  aria-pressed={selected?.id === profile.id}
-                  className={
-                    "button is-small" + (selected?.id === profile.id ? " is-info is-light" : "")
-                  }
-                  disabled={busy}
-                  onClick={() =>
-                    save((draft) => {
-                      draft.form_mode = profile.form_mode;
-                      draft.form_categories = [...profile.form_categories];
-                    })
-                  }
-                >
-                  {profiles[profile.id]}
-                </button>
-              ))}
-            </div>
-          </fieldset>
-          <SelectField
-            title="Порядок в покедексе"
-            value={settings.display_order}
-            disabled={busy}
-            onChange={(value) =>
-              save((draft) => {
-                draft.display_order = value;
-              })
-            }
-          >
-            <option value="dex">По номеру National Dex</option>
-            <option value="family">По эволюционным линиям</option>
-            <option value="thematic">По тематическим группам</option>
-          </SelectField>
-          <CheckField
-            title="Только цели с подтверждёнными картами"
-            checked={settings.known_cards_only}
-            disabled={busy}
-            onChange={(value) =>
-              save((draft) => {
-                draft.known_cards_only = value;
-              })
-            }
-          />
-          {settings.form_mode === "forms" && (
-            <fieldset>
-              <legend>Какие формы включать</legend>
-              <div className="card-desk-checks">
-                {dex.form_categories.map((id) => (
-                  <CheckField
-                    key={id}
-                    title={categories[id] || id}
-                    checked={settings.form_categories.includes(id)}
-                    disabled={busy}
-                    onChange={(checked) =>
-                      save((draft) => {
-                        draft.form_categories = checked
-                          ? [...draft.form_categories, id]
-                          : draft.form_categories.filter((item) => item !== id);
-                      })
-                    }
-                  />
-                ))}
-              </div>
-            </fieldset>
-          )}
-        </div>
-      </details>
-      <details className="card-desk-panel">
-        <summary>Тематические группы</summary>
-        <div className="card-desk-panel-body">
-          {dex.thematic_groups.map((group) => (
-            <ThemeEditor key={group.id} group={group} byId={byId} disabled={busy} save={save} />
-          ))}
-          <ThemeEditor byId={byId} disabled={busy} save={save} />
-        </div>
-      </details>
-    </div>
-  );
-}
-
 function PrintingSearch({ target, onPick, onBack, busy }) {
   const [inventory, setInventory] = useState(false);
   const owned = target.owned_prints || [];
@@ -634,7 +416,7 @@ export default function PokedexPage() {
               </div>
             </dl>
           </section>
-          <Rules dex={dex} byId={byId} save={save} busy={busy} />
+          <DexRules dex={dex} byId={byId} save={save} busy={busy} />
           <DexFilters
             query={query}
             setQuery={(value) => {

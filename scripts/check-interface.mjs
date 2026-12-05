@@ -9,6 +9,108 @@ const dir = process.env.POKELOCAL_SCREENSHOTS;
 if (dir) await mkdir(dir, { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 let issues = 0;
+const pickerCards = Array.from({ length: 9 }, (_, i) => ({
+  printing_id: "fixture/grid/" + (i + 1),
+  painting_id: "fixture-" + (i + 1),
+  name: "Pikachu " + (i + 1),
+  number: i + 1 + "/9",
+  language: "en",
+  set_name: "Fixture",
+}));
+
+async function checkWorkspaceExamples(page) {
+  const writes = [];
+  const observe = (request) => {
+    if (request.method() === "POST" && new URL(request.url()).pathname.startsWith("/api/"))
+      writes.push(request.url());
+  };
+  page.on("request", observe);
+  try {
+    await page.getByRole("tab", { name: "Поля и фильтры" }).click();
+    await page.getByText("Тематические группы", { exact: true }).click();
+    await page.getByText("Новая группа", { exact: true }).click();
+    const form = page.locator(".theme-group[open] form");
+    await form.getByLabel("Название группы").fill("Легендарная пара");
+    const search = form.getByRole("searchbox");
+    await search.fill("Suicune");
+    await form.getByRole("button", { name: /Suicune/ }).click();
+    await search.fill("1009, 144");
+    await search.press("Enter");
+    await form.getByRole("button", { name: "Убрать Articuno из группы" }).click();
+    await form.getByRole("button", { name: "Добавить группу" }).click();
+    await page.locator(".theme-group > summary").filter({ hasText: "Легендарная пара" }).waitFor();
+    await page.getByRole("tab", { name: "Альбом", exact: true }).click();
+    await page.getByRole("button", { name: "Открыть предпросмотр" }).click();
+    await page.getByRole("heading", { name: "Предпросмотр", exact: true }).waitFor();
+    await page.getByRole("button", { name: "Дальше", exact: true }).click();
+    assert.equal(await page.locator(".album-spread .album-page").count(), 2);
+    await page.getByRole("button", { name: "Сохранить раскладку" }).click();
+    await page.getByRole("heading", { name: "Сохранённая раскладка" }).waitFor();
+    await page.getByRole("tab", { name: "Сканер", exact: true }).click();
+    await page.getByRole("button", { name: "Повтор", exact: true }).click();
+    await page.getByRole("button", { name: "Пропустить", exact: true }).click();
+    assert.equal(await page.locator("video").count(), 0);
+    assert.deepEqual(writes, [], "The design guide must not write to the collection");
+  } finally {
+    page.off("request", observe);
+  }
+}
+
+async function checkPicker(page, dialog) {
+  const search = dialog.getByRole("searchbox");
+  assert.equal(await search.evaluate((e) => e === document.activeElement), true);
+  const field = dialog.getByRole("combobox");
+  const choices = dialog.locator("[data-card-choice]");
+  const zooms = dialog.getByRole("button", { name: /^Рассмотреть/ });
+  await choices.last().waitFor();
+  assert.equal(await choices.count(), pickerCards.length);
+  await search.press("End");
+  await search.press("ArrowLeft");
+  assert.deepEqual(await search.evaluate((e) => [document.activeElement === e, e.selectionStart]), [
+    true,
+    "Pikachu".length - 1,
+  ]);
+  await search.press("ArrowDown");
+  assert.equal(await search.evaluate((e) => document.activeElement === e), true);
+  await field.press("ArrowDown");
+  assert.equal(await field.evaluate((e) => document.activeElement === e), true);
+  await field.selectOption("");
+  await choices.last().waitFor();
+
+  const firstInNextRow = await choices.evaluateAll((buttons) => {
+    const tops = buttons.map((button) => button.parentElement.getBoundingClientRect().top);
+    return tops.findIndex((top) => top > tops[0] + 1);
+  });
+  assert.ok(firstInNextRow > 1, "The fixture must display multiple rows and columns");
+  const focusedChoice = () =>
+    choices.evaluateAll((buttons) => buttons.indexOf(document.activeElement));
+  await choices.first().focus();
+  await page.keyboard.press("ArrowDown");
+  assert.equal(await focusedChoice(), firstInNextRow);
+  await page.keyboard.press("ArrowUp");
+  assert.equal(await focusedChoice(), 0);
+  await page.keyboard.press("ArrowRight");
+  assert.equal(await focusedChoice(), 1);
+  await page.keyboard.press("ArrowLeft");
+  assert.equal(await focusedChoice(), 0);
+  await choices.nth(firstInNextRow - 1).focus();
+  await page.keyboard.press("ArrowRight");
+  assert.equal(await focusedChoice(), firstInNextRow - 1);
+  await page.keyboard.press("End");
+  assert.equal(await focusedChoice(), pickerCards.length - 1);
+  await page.keyboard.press("Home");
+  assert.equal(await focusedChoice(), 0);
+  await page.keyboard.press("Tab");
+  assert.equal(await zooms.first().evaluate((e) => e === document.activeElement), true);
+  await page.keyboard.press("Enter");
+  const enlargement = page.getByRole("dialog", { name: "Pikachu 1", exact: true });
+  await enlargement.waitFor();
+  await page.keyboard.press("Escape");
+  await enlargement.waitFor({ state: "hidden" });
+  assert.equal(await zooms.first().evaluate((e) => e === document.activeElement), true);
+  assert.equal(await search.inputValue(), "Pikachu");
+}
+
 try {
   for (const [screen, width, height] of [
     ["desktop", 1360, 900],
@@ -20,6 +122,8 @@ try {
       reducedMotion: "reduce",
     });
     const page = await context.newPage();
+    page.setDefaultTimeout(8000);
+    page.setDefaultNavigationTimeout(20000);
     let pageTitleSize;
     for (const name of [
       "collection",
@@ -51,7 +155,14 @@ try {
       if (name === "pokedex")
         await page.locator("main button").first().waitFor({ state: "attached" });
       await page.locator("main img").evaluateAll(async (images) => {
-        await Promise.all(images.slice(0, 12).map((i) => i.decode().catch(() => {})));
+        const visible = images.filter((image) => {
+          const box = image.getBoundingClientRect();
+          return box.height > 0 && box.top < innerHeight && box.bottom > 0;
+        });
+        await Promise.race([
+          Promise.all(visible.map((image) => image.decode().catch(() => {}))),
+          new Promise((resolve) => setTimeout(resolve, 2000)),
+        ]);
       });
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth > innerWidth + 1,
@@ -74,19 +185,29 @@ try {
         );
       }
       if (name === "design") {
+        await page.route(/\/api\/catalog\?/, (route) => route.fulfill({ json: pickerCards }));
+        await page.route(/\/api\/catalog\/image\?.*fixture/, (route) =>
+          route.fulfill({
+            contentType: "image/svg+xml",
+            body: '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>',
+          }),
+        );
         await page.getByRole("tab", { name: "Окна и состояния" }).click();
         const opener = page.getByRole("button", { name: "Выбрать из каталога", exact: true });
         await opener.click();
-        const dialog = page.getByRole("dialog");
+        const dialog = page.getByRole("dialog", { name: "Выбор из каталога" });
         await dialog.waitFor();
-        assert.equal(
-          await dialog.locator("input").evaluate((e) => e === document.activeElement),
-          true,
-        );
+        await checkPicker(page, dialog);
         await page.keyboard.press("Escape");
         await dialog.waitFor({ state: "hidden", timeout: 2000 });
         assert.equal(await opener.evaluate((e) => e === document.activeElement), true);
         await page.getByRole("tab", { name: "Кнопки", exact: true }).click();
+        await page.unroute(/\/api\/catalog\?/);
+        await page.unroute(/\/api\/catalog\/image\?.*fixture/);
+        if (screen === "mobile") {
+          await checkWorkspaceExamples(page);
+          await page.getByRole("tab", { name: "Кнопки", exact: true }).click();
+        }
       }
       if (dir && name !== "connect")
         await page.screenshot({ path: path.join(dir, screen + "-" + name + ".png") });

@@ -1,0 +1,2823 @@
+{
+  "manifest_sha256": "b0b942e714234048090a71a42f7490acaf61b9994bd49791a053a6fcf82243d5",
+  "revision": "d7a962b49e4646b9331a55bfa257028d2c3576e8",
+  "protocol": {
+    "seconds": "source timeline; original speed",
+    "crop": "same per-source rectangle as fixed-frame comparison; centered black padding, yuv420p",
+    "camera": "720x1280 at 15 fps",
+    "scored_faces": 23,
+    "scored_negative": 1,
+    "windows": "original annotated starts/ends, half open; no tuning after seeing results",
+    "clip_bounds": "first label start minus 0.50 s; last label end plus 0.75 s",
+    "timing": "calibrated source frame; 300 ms scan request/journal tolerance, 40 ms write association tolerance; exact latency from annotated onset",
+    "device": "Chromium mobile viewport 390x844, native fake camera",
+    "language": "Auto",
+    "duplicate_policy": "all",
+    "extras": "out-of-window or identity-conflicting writes reviewed separately at causal source time",
+    "initial_guard_seconds": 1.6,
+    "final_guard_seconds": 2.4
+  },
+  "clips": {
+    "en": {
+      "source": {
+        "url": "https://rutube.ru/video/210bed111267c40118068eb0645038b4/",
+        "title": "We Found EVOLVING SKIES In These Tins?!",
+        "author": "Forest Feast (Rutube uploader), description credits Pikachingus",
+        "reference": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh8_web_cardlist_en.pdf",
+        "media_sha256": "3ff6e3d272dccb91ec182737a6c33d6a577f5a958eaa53cfae154a49ad5ff298",
+        "start_s": 215.2,
+        "end_s": 234.15,
+        "crop_xywh": [
+          355,
+          0,
+          480,
+          480
+        ]
+      },
+      "camera": {
+        "version": "158.0.8127.108",
+        "native": true,
+        "viewport": [
+          390,
+          844
+        ],
+        "actual_width": 720,
+        "actual_height": 1280,
+        "content_seconds": 18.933333333333334,
+        "milliseconds_per_source_second": 1000.194,
+        "decoded_frames": 334
+      },
+      "windows": [
+        {
+          "id": "001",
+          "language": null,
+          "start_s": 215.7,
+          "end_s": 217.1,
+          "evidence_frame_s": 216.15,
+          "expected_name": null,
+          "expected_printing_id": null,
+          "expected_painting_id": null,
+          "negative": true,
+          "scans": [
+            8
+          ],
+          "exact": 0,
+          "art": 0,
+          "wrong": 0,
+          "exact_latency_ms": null,
+          "records": [],
+          "reviewed_outcome": "correct_rejection"
+        },
+        {
+          "id": "002",
+          "language": "en",
+          "start_s": 220.95,
+          "end_s": 221.8,
+          "evidence_frame_s": 221.25,
+          "expected_name": "Eelektrik",
+          "expected_printing_id": "english/fusion-strike/096",
+          "expected_painting_id": "eelektrik-skwb",
+          "negative": false,
+          "scans": [
+            16
+          ],
+          "exact": 0,
+          "art": 1,
+          "wrong": 0,
+          "exact_latency_ms": null,
+          "records": [
+            "en-1"
+          ],
+          "reviewed_outcome": "art_only"
+        },
+        {
+          "id": "003",
+          "language": "en",
+          "start_s": 222.1,
+          "end_s": 222.73,
+          "evidence_frame_s": 222.4,
+          "expected_name": "Dunsparce",
+          "expected_printing_id": "english/fusion-strike/207",
+          "expected_painting_id": "dunsparce-v7hy",
+          "negative": false,
+          "scans": [
+            17
+          ],
+          "exact": 0,
+          "art": 1,
+          "wrong": 0,
+          "exact_latency_ms": null,
+          "records": [
+            "en-2"
+          ],
+          "reviewed_outcome": "art_only"
+        },
+        {
+          "id": "004",
+          "language": "en",
+          "start_s": 222.91,
+          "end_s": 223.86,
+          "evidence_frame_s": 223.45,
+          "expected_name": "Dancer",
+          "expected_printing_id": "english/fusion-strike/232",
+          "expected_painting_id": "dancer-mr49",
+          "negative": false,
+          "scans": [],
+          "exact": 0,
+          "art": 0,
+          "wrong": 0,
+          "exact_latency_ms": null,
+          "records": [],
+          "reviewed_outcome": "missed"
+        },
+        {
+          "id": "005",
+          "language": "en",
+          "start_s": 224.3,
+          "end_s": 225.35,
+          "evidence_frame_s": 224.54,
+          "expected_name": "Drilbur",
+          "expected_printing_id": "english/fusion-strike/147",
+          "expected_painting_id": "drilbur-p0dd",
+          "negative": false,
+          "scans": [
+            19
+          ],
+          "exact": 0,
+          "art": 0,
+          "wrong": 0,
+          "exact_latency_ms": null,
+          "records": [],
+          "reviewed_outcome": "missed"
+        },
+        {
+          "id": "006",
+          "language": "en",
+          "start_s": 225.63,
+          "end_s": 226.34,
+          "evidence_frame_s": 225.93,
+          "expected_name": "Shinx",
+          "expected_printing_id": "english/fusion-strike/091",
+          "expected_painting_id": "shinx-i0jz",
+          "negative": false,
+          "scans": [
+            21
+          ],
+          "exact": 0,
+          "art": 1,
+          "wrong": 0,
+          "exact_latency_ms": null,
+          "records": [
+            "en-3"
+          ],
+          "reviewed_outcome": "art_only"
+        },
+        {
+          "id": "007",
+          "language": "en",
+          "start_s": 226.56,
+          "end_s": 227.43,
+          "evidence_frame_s": 227.15,
+          "expected_name": "Buneary",
+          "expected_printing_id": "english/fusion-strike/212",
+          "expected_painting_id": "buneary-y03j",
+          "negative": false,
+          "scans": [
+            22
+          ],
+          "exact": 1,
+          "art": 0,
+          "wrong": 0,
+          "exact_latency_ms": 1631,
+          "records": [
+            "en-4"
+          ],
+          "reviewed_outcome": "exact"
+        },
+        {
+          "id": "008",
+          "language": "en",
+          "start_s": 227.87,
+          "end_s": 228.7,
+          "evidence_frame_s": 228.18,
+          "expected_name": "Basculin",
+          "expected_printing_id": "english/fusion-strike/070",
+          "expected_painting_id": "basculin-b251",
+          "negative": false,
+          "scans": [
+            23
+          ],
+          "exact": 0,
+          "art": 1,
+          "wrong": 0,
+          "exact_latency_ms": null,
+          "records": [
+            "en-5"
+          ],
+          "reviewed_outcome": "art_only"
+        },
+        {
+          "id": "009",
+          "language": "en",
+          "start_s": 229.01,
+          "end_s": 229.61,
+          "evidence_frame_s": 229.38,
+          "expected_name": "Grubbin",
+          "expected_printing_id": "english/fusion-strike/018",
+          "expected_painting_id": "grubbin-u089",
+          "negative": false,
+          "scans": [
+            24
+          ],
+          "exact": 0,
+          "art": 1,
+          "wrong": 0,
+          "exact_latency_ms": null,
+          "records": [
+            "en-6"
+          ],
+          "reviewed_outcome": "art_only"
+        },
+        {
+          "id": "010",
+          "language": "en",
+          "start_s": 230.01,
+          "end_s": 233.4,
+          "evidence_frame_s": 232.17,
+          "expected_name": "Gliscor",
+          "expected_printing_id": "english/fusion-strike/141",
+          "expected_painting_id": "gliscor-e2qb",
+          "negative": false,
+          "scans": [
+            25,
+            26,
+            27
+          ],
+          "exact": 0,
+          "art": 1,
+          "wrong": 0,
+          "exact_latency_ms": null,
+          "records": [
+            "en-7"
+          ],
+          "reviewed_outcome": "art_only"
+        }
+      ],
+      "records": [
+        {
+          "id": "en-1",
+          "printing_id": null,
+          "painting_id": "eelektrik-skwb",
+          "strict_window": "002",
+          "events": [
+            {
+              "kind": "write",
+              "printing_id": null,
+              "painting_id": "eelektrik-skwb",
+              "scan_id": 16,
+              "captured_source_s": 221.255159,
+              "window": "002",
+              "response_ms": 9375,
+              "frame_sha256": "be300880081bcd90f14739e54fb9a5ae791311303a46f2f2e8a4d0e27646a655"
+            }
+          ]
+        },
+        {
+          "id": "en-2",
+          "printing_id": null,
+          "painting_id": "dunsparce-v7hy",
+          "strict_window": "003",
+          "events": [
+            {
+              "kind": "write",
+              "printing_id": null,
+              "painting_id": "dunsparce-v7hy",
+              "scan_id": 17,
+              "captured_source_s": 222.514821,
+              "window": "003",
+              "response_ms": 10901,
+              "frame_sha256": "f1a614466294ad25d132613b679b6a505e080c80c4923c722e1c25c219bcc652"
+            }
+          ]
+        },
+        {
+          "id": "en-3",
+          "printing_id": null,
+          "painting_id": "shinx-i0jz",
+          "strict_window": "006",
+          "events": [
+            {
+              "kind": "write",
+              "printing_id": null,
+              "painting_id": "shinx-i0jz",
+              "scan_id": 21,
+              "captured_source_s": 226.029933,
+              "window": "006",
+              "response_ms": 13942,
+              "frame_sha256": "742edcab95758b144934484edf53e7af914148018542f16125e29465d26b1c97"
+            }
+          ]
+        },
+        {
+          "id": "en-4",
+          "printing_id": "english/fusion-strike/212",
+          "painting_id": "buneary-y03j",
+          "strict_window": "007",
+          "events": [
+            {
+              "kind": "write",
+              "printing_id": "english/fusion-strike/212",
+              "painting_id": "buneary-y03j",
+              "scan_id": 22,
+              "captured_source_s": 227.143466,
+              "window": "007",
+              "response_ms": 14911,
+              "frame_sha256": "77ae076f8bf41613203630bddde69ac7f68808410c124d25e2c58def6df25dfa"
+            }
+          ]
+        },
+        {
+          "id": "en-5",
+          "printing_id": null,
+          "painting_id": "basculin-b251",
+          "strict_window": "008",
+          "events": [
+            {
+              "kind": "write",
+              "printing_id": null,
+              "painting_id": "basculin-b251",
+              "scan_id": 23,
+              "captured_source_s": 228.073614,
+              "window": "008",
+              "response_ms": 16078,
+              "frame_sha256": "222658702b58da4f743c020fdad00087a982389d85d809942275d720a9927064"
+            }
+          ]
+        },
+        {
+          "id": "en-6",
+          "printing_id": null,
+          "painting_id": "grubbin-u089",
+          "strict_window": "009",
+          "events": [
+            {
+              "kind": "write",
+              "printing_id": null,
+              "painting_id": "grubbin-u089",
+              "scan_id": 24,
+              "captured_source_s": 229.249492,
+              "window": "009",
+              "response_ms": 17571,
+              "frame_sha256": "8f3f3aee4a15a5cf56b6956384e893d19b2d726918c0588872aeaf4993b2f49a"
+            }
+          ]
+        },
+        {
+          "id": "en-7",
+          "printing_id": null,
+          "painting_id": "gliscor-e2qb",
+          "strict_window": "010",
+          "events": [
+            {
+              "kind": "write",
+              "printing_id": null,
+              "painting_id": "gliscor-e2qb",
+              "scan_id": 25,
+              "captured_source_s": 230.623798,
+              "window": "010",
+              "response_ms": 18872,
+              "frame_sha256": "a3f4a8195fd3959d9ddf9952e8d1acd586931639554ef003f51e709418ece69d"
+            }
+          ]
+        }
+      ],
+      "scans": [
+        {
+          "i": 0,
+          "source_s": 213.687086,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 221,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 1,
+          "source_s": 213.773628,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 174,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 2,
+          "source_s": 214.012839,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 183,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 3,
+          "source_s": 214.194481,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 255,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 4,
+          "source_s": 214.379305,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 237,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 5,
+          "source_s": 214.64512,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 194,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 6,
+          "source_s": 214.898012,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 373,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 7,
+          "source_s": 215.386063,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 1092,
+          "frame_sha256": "45d90695003dbf5d53b0d01f476ceed355ceaa9225fccf0e08579fe9bcdb7456"
+        },
+        {
+          "i": 8,
+          "source_s": 216.407864,
+          "window": "001",
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 679,
+          "frame_sha256": "48abcdda27d37dcbd81c8bc3ecd21ce08174aa970da55623e9794b427bf42d10"
+        },
+        {
+          "i": 9,
+          "source_s": 217.161539,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 369,
+          "frame_sha256": "b6226f825c531b83c772b1c9ac1e0a9c7720c02ac5c0188e79d4c480e6363e1d"
+        },
+        {
+          "i": 10,
+          "source_s": 217.508635,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 477,
+          "frame_sha256": "c0aec958cdce2d26364b18bd2d48dec97d7d79f3f285b798a5834368f0bb531d"
+        },
+        {
+          "i": 11,
+          "source_s": 218.033868,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 474,
+          "frame_sha256": "18639726695095d972a820963535002bc9161959222de9b5114a461e480674ca"
+        },
+        {
+          "i": 12,
+          "source_s": 218.532645,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 407,
+          "frame_sha256": "6f3998f51c75acfe70f426911e6509a9aab5d925b79a3b2cffe8e8617856bbb1"
+        },
+        {
+          "i": 13,
+          "source_s": 218.804892,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 409,
+          "frame_sha256": "4e85c042c56b0f97d8edff627ccc439b84c4c6f2787d430b66befc5811c20a52"
+        },
+        {
+          "i": 14,
+          "source_s": 219.363432,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 974,
+          "frame_sha256": "baabf14d071a5cff8bcdf245761ec025deeb087d4555bc6cec9ed2d38d5f0953"
+        },
+        {
+          "i": 15,
+          "source_s": 220.268762,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 903,
+          "frame_sha256": "f63b1688c646d93c563a5f68bb3e99bd2b8d1107831ac9d1c1e8628c2ae0e8d5"
+        },
+        {
+          "i": 16,
+          "source_s": 221.255159,
+          "window": "002",
+          "status": "art",
+          "reason": "printing_unconfirmed",
+          "best": "english/fusion-strike/096",
+          "http_status": 200,
+          "latency_ms": 1253,
+          "frame_sha256": "be300880081bcd90f14739e54fb9a5ae791311303a46f2f2e8a4d0e27646a655"
+        },
+        {
+          "i": 17,
+          "source_s": 222.514821,
+          "window": "003",
+          "status": "art",
+          "reason": "printing_unconfirmed",
+          "best": "english/fusion-strike/207",
+          "http_status": 200,
+          "latency_ms": 1510,
+          "frame_sha256": "f1a614466294ad25d132613b679b6a505e080c80c4923c722e1c25c219bcc652"
+        },
+        {
+          "i": 18,
+          "source_s": 224.064651,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_confident_match",
+          "http_status": 200,
+          "latency_ms": 505,
+          "frame_sha256": "aea69a2fb7cbc957bf4d4b643123891702443a81cbd18e071afa453adcd2e19e"
+        },
+        {
+          "i": 19,
+          "source_s": 224.60887,
+          "window": "005",
+          "status": "ambiguous",
+          "reason": "choose_printing",
+          "best": "english/fusion-strike/147",
+          "http_status": 200,
+          "latency_ms": 938,
+          "frame_sha256": "c06e204ab249b42a32490b9e23b96ac5b2fdb8a87123f5335d8ed4665ea217a6"
+        },
+        {
+          "i": 20,
+          "source_s": 225.472134,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_confident_match",
+          "http_status": 200,
+          "latency_ms": 475,
+          "frame_sha256": "bede1a80470cc94b61155e079f78fb01022aa6c2c1c91b8877459b9ea0d14415"
+        },
+        {
+          "i": 21,
+          "source_s": 226.029933,
+          "window": "006",
+          "status": "art",
+          "reason": "printing_unconfirmed",
+          "best": "english/fusion-strike/091",
+          "http_status": 200,
+          "latency_ms": 1050,
+          "frame_sha256": "742edcab95758b144934484edf53e7af914148018542f16125e29465d26b1c97"
+        },
+        {
+          "i": 22,
+          "source_s": 227.143466,
+          "window": "007",
+          "status": "exact",
+          "reason": null,
+          "best": "english/fusion-strike/212",
+          "http_status": 200,
+          "latency_ms": 953,
+          "frame_sha256": "77ae076f8bf41613203630bddde69ac7f68808410c124d25e2c58def6df25dfa"
+        },
+        {
+          "i": 23,
+          "source_s": 228.073614,
+          "window": "008",
+          "status": "art",
+          "reason": "printing_unconfirmed",
+          "best": "english/fusion-strike/070",
+          "http_status": 200,
+          "latency_ms": 1151,
+          "frame_sha256": "222658702b58da4f743c020fdad00087a982389d85d809942275d720a9927064"
+        },
+        {
+          "i": 24,
+          "source_s": 229.249492,
+          "window": "009",
+          "status": "art",
+          "reason": "printing_unconfirmed",
+          "best": "english/fusion-strike/018",
+          "http_status": 200,
+          "latency_ms": 1481,
+          "frame_sha256": "8f3f3aee4a15a5cf56b6956384e893d19b2d726918c0588872aeaf4993b2f49a"
+        },
+        {
+          "i": 25,
+          "source_s": 230.623798,
+          "window": "010",
+          "status": "art",
+          "reason": "printing_unconfirmed",
+          "best": "english/fusion-strike/141",
+          "http_status": 200,
+          "latency_ms": 1289,
+          "frame_sha256": "a3f4a8195fd3959d9ddf9952e8d1acd586931639554ef003f51e709418ece69d"
+        },
+        {
+          "i": 26,
+          "source_s": 232.048247,
+          "window": "010",
+          "status": "art",
+          "reason": "printing_unconfirmed",
+          "best": "english/fusion-strike/141",
+          "http_status": 200,
+          "latency_ms": 1017,
+          "frame_sha256": "dbc9eaf0a425b6bc1d108fe3ebbd762f068e7aa7c8c98da799b8e14e76687839"
+        },
+        {
+          "i": 27,
+          "source_s": 233.004407,
+          "window": "010",
+          "status": "unknown",
+          "reason": "no_confident_match",
+          "http_status": 200,
+          "latency_ms": 586,
+          "frame_sha256": "cd66c8566d49820a76b1a4548434b9d7ecae6f59abc317b1528bd22ce8f394e9"
+        },
+        {
+          "i": 28,
+          "source_s": 233.539654,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_confident_match",
+          "http_status": 200,
+          "latency_ms": 441,
+          "frame_sha256": "c7b455bfaf47649f8021b6b4a94ccec4f900ab492eb2f3b0b4d6bda420d6c7a9"
+        },
+        {
+          "i": 29,
+          "source_s": 234.061313,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 103,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 30,
+          "source_s": 234.230673,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 114,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 31,
+          "source_s": 234.349263,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 107,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 32,
+          "source_s": 234.471079,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 116,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 33,
+          "source_s": 234.58613,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 100,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 34,
+          "source_s": 234.709796,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 116,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 35,
+          "source_s": 234.829441,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 136,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 36,
+          "source_s": 234.962999,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 102,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 37,
+          "source_s": 235.104651,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 115,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 38,
+          "source_s": 235.22967,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 101,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 39,
+          "source_s": 235.365683,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 112,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 40,
+          "source_s": 235.471095,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 118,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 41,
+          "source_s": 235.591476,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 99,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 42,
+          "source_s": 235.717005,
+          "window": null,
+          "latency_ms": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        }
+      ],
+      "strict_unassigned": []
+    },
+    "ja": {
+      "source": {
+        "url": "https://www.dailymotion.com/video/x9qqiwc",
+        "title": "Ouverture Booster Pokémon 151 ! #31 #Pokemon #Booster #TCG",
+        "author": "EQ_Valou",
+        "reference": "https://www.pokemon-card.com/ex/sv2a/",
+        "media_sha256": "99401d0b9fc7118280f93679f3a5d7eab288e107b07884c3655bb25ec58ef852",
+        "start_s": 18.5,
+        "end_s": 63.45,
+        "crop_xywh": [
+          0,
+          0,
+          720,
+          1280
+        ]
+      },
+      "camera": {
+        "version": "158.0.8127.108",
+        "native": true,
+        "viewport": [
+          390,
+          844
+        ],
+        "actual_width": 720,
+        "actual_height": 1280,
+        "content_seconds": 44.93333333333333,
+        "milliseconds_per_source_second": 999.993,
+        "decoded_frames": 723
+      },
+      "windows": [
+        {
+          "id": "011",
+          "language": "ja",
+          "start_s": 19,
+          "end_s": 22.7,
+          "evidence_frame_s": 20.25,
+          "expected_name": "マダツボミ",
+          "expected_printing_id": "japanese/pokemon-card-151/069",
+          "expected_painting_id": "bellsprout-qwqt",
+          "negative": false,
+          "scans": [
+            13,
+            14,
+            15
+          ],
+          "exact": 1,
+          "art": 0,
+          "wrong": 0,
+          "exact_latency_ms": 2057,
+          "records": [
+            "ja-1"
+          ],
+          "reviewed_outcome": "exact"
+        },
+        {
+          "id": "012",
+          "language": "ja",
+          "start_s": 26.5,
+          "end_s": 29.8,
+          "evidence_frame_s": 27.1,
+          "expected_name": "ガーディ",
+          "expected_printing_id": "japanese/pokemon-card-151/058",
+          "expected_painting_id": "growlithe-9t2e",
+          "negative": false,
+          "scans": [
+            19,
+            20,
+            21
+          ],
+          "exact": 1,
+          "art": 0,
+          "wrong": 0,
+          "exact_latency_ms": 1345,
+          "records": [
+            "ja-2"
+          ],
+          "reviewed_outcome": "exact"
+        },
+        {
+          "id": "013",
+          "language": "ja",
+          "start_s": 30.9,
+          "end_s": 34.6,
+          "evidence_frame_s": 32,
+          "expected_name": "ベロリンガ",
+          "expected_printing_id": "japanese/pokemon-card-151/108",
+          "expected_painting_id": "lickitung-rhvt",
+          "negative": false,
+          "scans": [
+            23,
+            24,
+            25
+          ],
+          "exact": 1,
+          "art": 0,
+          "wrong": 0,
+          "exact_latency_ms": 2490,
+          "records": [
+            "ja-3"
+          ],
+          "reviewed_outcome": "exact"
+        },
+        {
+          "id": "014",
+          "language": "ja",
+          "start_s": 36.1,
+          "end_s": 44.65,
+          "evidence_frame_s": 39.5,
+          "expected_name": "ニドクイン",
+          "expected_printing_id": "japanese/pokemon-card-151/031",
+          "expected_painting_id": "nidoqueen-nvpv",
+          "negative": false,
+          "scans": [
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "exact": 1,
+          "art": 0,
+          "wrong": 0,
+          "exact_latency_ms": 1887,
+          "records": [
+            "ja-4"
+          ],
+          "reviewed_outcome": "exact"
+        },
+        {
+          "id": "015",
+          "language": "ja",
+          "start_s": 46.5,
+          "end_s": 50.85,
+          "evidence_frame_s": 48,
+          "expected_name": "ブースター",
+          "expected_printing_id": "japanese/pokemon-card-151/136",
+          "expected_painting_id": "flareon-fcl3",
+          "negative": false,
+          "scans": [
+            36,
+            37,
+            38
+          ],
+          "exact": 1,
+          "art": 0,
+          "wrong": 0,
+          "exact_latency_ms": 2624,
+          "records": [
+            "ja-5"
+          ],
+          "reviewed_outcome": "exact"
+        },
+        {
+          "id": "016",
+          "language": "ja",
+          "start_s": 54.05,
+          "end_s": 59.2,
+          "evidence_frame_s": 55.65,
+          "expected_name": "ゴースト",
+          "expected_printing_id": "japanese/pokemon-card-151/093",
+          "expected_painting_id": "haunter-cddq",
+          "negative": false,
+          "scans": [
+            41,
+            42,
+            43,
+            44
+          ],
+          "exact": 1,
+          "art": 0,
+          "wrong": 0,
+          "exact_latency_ms": 3165,
+          "records": [
+            "ja-6"
+          ],
+          "reviewed_outcome": "exact"
+        },
+        {
+          "id": "017",
+          "language": "ja",
+          "start_s": 60.55,
+          "end_s": 62.7,
+          "evidence_frame_s": 61.35,
+          "expected_name": "ユンゲラー",
+          "expected_printing_id": "japanese/pokemon-card-151/064",
+          "expected_painting_id": "kadabra-jsld",
+          "negative": false,
+          "scans": [
+            47
+          ],
+          "exact": 1,
+          "art": 0,
+          "wrong": 0,
+          "exact_latency_ms": 2590,
+          "records": [
+            "ja-7"
+          ],
+          "reviewed_outcome": "exact"
+        }
+      ],
+      "records": [
+        {
+          "id": "ja-1",
+          "printing_id": "japanese/pokemon-card-151/069",
+          "painting_id": "bellsprout-qwqt",
+          "strict_window": "011",
+          "events": [
+            {
+              "kind": "write",
+              "printing_id": "japanese/pokemon-card-151/069",
+              "painting_id": "bellsprout-qwqt",
+              "scan_id": 13,
+              "captured_source_s": 19.786177,
+              "window": "011",
+              "response_ms": 4264,
+              "frame_sha256": "3f7fe0574748aaead95468c2efaef5c0cfb6b8997a8c6cb00f3cc75647c1712f"
+            }
+          ]
+        },
+        {
+          "id": "ja-2",
+          "printing_id": "japanese/pokemon-card-151/058",
+          "painting_id": "growlithe-9t2e",
+          "strict_window": "012",
+          "events": [
+            {
+              "kind": "write",
+              "printing_id": "japanese/pokemon-card-151/058",
+              "painting_id": "growlithe-9t2e",
+              "scan_id": 19,
+              "captured_source_s": 26.575423,
+              "window": "012",
+              "response_ms": 11052,
+              "frame_sha256": "1fe2f8d63cb55301a54a16e2d7a07596bc67e51344fe915a6319ca2812662273"
+            }
+          ]
+        },
+        {
+          "id": "ja-3",
+          "printing_id": "japanese/pokemon-card-151/108",
+          "painting_id": "lickitung-rhvt",
+          "strict_window": "013",
+          "events": [
+            {
+              "kind": "write",
+              "printing_id": "japanese/pokemon-card-151/108",
+              "painting_id": "lickitung-rhvt",
+              "scan_id": 24,
+              "captured_source_s": 31.832781,
+              "window": "013",
+              "response_ms": 16597,
+              "frame_sha256": "bba140ec89fc55dc97572b848caf02648363a60c664860ea123cb16648c11f9c"
+            }
+          ]
+        },
+        {
+          "id": "ja-4",
+          "printing_id": "japanese/pokemon-card-151/031",
+          "painting_id": "nidoqueen-nvpv",
+          "strict_window": "014",
+          "events": [
+            {
+              "kind": "write",
+              "printing_id": "japanese/pokemon-card-151/031",
+              "painting_id": "nidoqueen-nvpv",
+              "scan_id": 27,
+              "captured_source_s": 36.697333,
+              "window": "014",
+              "response_ms": 21194,
+              "frame_sha256": "61e3e3dba5176efdfbb16fbb49cc42a51a23e4a89efc9138e29fb911c843d7a0"
+            }
+          ]
+        },
+        {
+          "id": "ja-5",
+          "printing_id": "japanese/pokemon-card-151/136",
+          "painting_id": "flareon-fcl3",
+          "strict_window": "015",
+          "events": [
+            {
+              "kind": "write",
+              "printing_id": "japanese/pokemon-card-151/136",
+              "painting_id": "flareon-fcl3",
+              "scan_id": 36,
+              "captured_source_s": 47.002247,
+              "window": "015",
+              "response_ms": 32331,
+              "frame_sha256": "ecb9bb2d09f3f2bd247d9b278f10e71aa6cdc4ae0bd5270a86656abbc46475a0"
+            }
+          ]
+        },
+        {
+          "id": "ja-6",
+          "printing_id": "japanese/pokemon-card-151/093",
+          "painting_id": "haunter-cddq",
+          "strict_window": "016",
+          "events": [
+            {
+              "kind": "write",
+              "printing_id": "japanese/pokemon-card-151/093",
+              "painting_id": "haunter-cddq",
+              "scan_id": 42,
+              "captured_source_s": 55.849782,
+              "window": "016",
+              "response_ms": 40422,
+              "frame_sha256": "b6574b66a94a4b979772d29a3b2f6080a33648320f879376b9a64eee0561e0fc"
+            }
+          ]
+        },
+        {
+          "id": "ja-7",
+          "printing_id": "japanese/pokemon-card-151/064",
+          "painting_id": "kadabra-jsld",
+          "strict_window": "017",
+          "events": [
+            {
+              "kind": "write",
+              "printing_id": "japanese/pokemon-card-151/064",
+              "painting_id": "kadabra-jsld",
+              "scan_id": 47,
+              "captured_source_s": 61.772763,
+              "window": "017",
+              "response_ms": 46347,
+              "frame_sha256": "e1819110071f8695a3a50b8a513e4dd8b182826cd43bdc2053dc558379842862"
+            }
+          ]
+        }
+      ],
+      "scans": [
+        {
+          "i": 0,
+          "source_s": 16.981876,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 120,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 1,
+          "source_s": 17.073385,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 119,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 2,
+          "source_s": 17.197133,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 109,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 3,
+          "source_s": 17.338106,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 121,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 4,
+          "source_s": 17.455174,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 122,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 5,
+          "source_s": 17.587267,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 123,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 6,
+          "source_s": 17.720441,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 105,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 7,
+          "source_s": 17.854908,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 115,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 8,
+          "source_s": 17.964326,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 118,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 9,
+          "source_s": 18.088332,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 115,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 10,
+          "source_s": 18.212831,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 115,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 11,
+          "source_s": 18.33726,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 117,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 12,
+          "source_s": 18.472392,
+          "window": null,
+          "status": "ambiguous",
+          "reason": "choose_printing",
+          "best": "japanese/pokemon-card-151/069",
+          "http_status": 200,
+          "latency_ms": 1316,
+          "frame_sha256": "c3631cd7143ed3d4cb9722db2cb23e5b9f2a0f61680c9dc7937b42a951b35262"
+        },
+        {
+          "i": 13,
+          "source_s": 19.786177,
+          "window": "011",
+          "status": "exact",
+          "reason": null,
+          "best": "japanese/pokemon-card-151/069",
+          "http_status": 200,
+          "latency_ms": 1116,
+          "frame_sha256": "3f7fe0574748aaead95468c2efaef5c0cfb6b8997a8c6cb00f3cc75647c1712f"
+        },
+        {
+          "i": 14,
+          "source_s": 20.839465,
+          "window": "011",
+          "status": "exact",
+          "reason": null,
+          "best": "japanese/pokemon-card-151/069",
+          "http_status": 200,
+          "latency_ms": 1071,
+          "frame_sha256": "ab7ce98bcbc73e75d0d298475fc43af85a5366e851c6aa5e01f4da4a0c4dd3a2"
+        },
+        {
+          "i": 15,
+          "source_s": 21.981951,
+          "window": "011",
+          "status": "exact",
+          "reason": null,
+          "best": "japanese/pokemon-card-151/069",
+          "http_status": 200,
+          "latency_ms": 1119,
+          "frame_sha256": "1aaf7c6661b30cb17582fbefd5c42f5be75eeb22d305022ee9bc89e52506a995"
+        },
+        {
+          "i": 16,
+          "source_s": 23.129436,
+          "window": null,
+          "status": "exact",
+          "reason": null,
+          "best": "japanese/pokemon-card-151/069",
+          "http_status": 200,
+          "latency_ms": 973,
+          "frame_sha256": "41266f0eff9d924cece2714b294ec4aed9e7b1c4249b2d1ba95dbe1643f696d6"
+        },
+        {
+          "i": 17,
+          "source_s": 23.978396,
+          "window": null,
+          "status": "exact",
+          "reason": null,
+          "best": "japanese/pokemon-card-151/069",
+          "http_status": 200,
+          "latency_ms": 1163,
+          "frame_sha256": "c876a19b58ecfecd77ed92a19286d4475e57d9931de2a6ca043c0643c4c59de9"
+        },
+        {
+          "i": 18,
+          "source_s": 25.185134,
+          "window": null,
+          "status": "exact",
+          "reason": null,
+          "best": "japanese/pokemon-card-151/069",
+          "http_status": 200,
+          "latency_ms": 1350,
+          "frame_sha256": "4b107ea9524d6eb3e08d8f18480607221e39e3cdff7624eb971858183e7ca462"
+        },
+        {
+          "i": 19,
+          "source_s": 26.575423,
+          "window": "012",
+          "status": "exact",
+          "reason": null,
+          "best": "japanese/pokemon-card-151/058",
+          "http_status": 200,
+          "latency_ms": 1023,
+          "frame_sha256": "1fe2f8d63cb55301a54a16e2d7a07596bc67e51344fe915a6319ca2812662273"
+        },
+        {
+          "i": 20,
+          "source_s": 27.652654,
+          "window": "012",
+          "status": "exact",
+          "reason": null,
+          "best": "japanese/pokemon-card-151/058",
+          "http_status": 200,
+          "latency_ms": 1098,
+          "frame_sha256": "d44abecec5cba95fddd3991752fd5d5584bcdc1fd5fe5416309e00fb53c060cc"
+        },
+        {
+          "i": 21,
+          "source_s": 28.836652,
+          "window": "012",
+          "status": "exact",
+          "reason": null,
+          "best": "japanese/pokemon-card-151/058",
+          "http_status": 200,
+          "latency_ms": 1068,
+          "frame_sha256": "84eea765574a5907f3a3ff9c6dbb974ec6a23e489fa65dc80cd18d85a5bd626e"
+        },
+        {
+          "i": 22,
+          "source_s": 29.94111,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_confident_match",
+          "http_status": 200,
+          "latency_ms": 1227,
+          "frame_sha256": "c0c92b243b11d37f5a6dfce9e1458889428db1f895fbe74b735dbd1b354ee516"
+        },
+        {
+          "i": 23,
+          "source_s": 31.089421,
+          "window": "013",
+          "status": "unknown",
+          "reason": "no_confident_match",
+          "http_status": 200,
+          "latency_ms": 646,
+          "frame_sha256": "a6dd66274d1340f08f219c32fa805e0ebdab2cd5fb01f9ed155bf3e1f7f9a269"
+        },
+        {
+          "i": 24,
+          "source_s": 31.832781,
+          "window": "013",
+          "status": "exact",
+          "reason": null,
+          "best": "japanese/pokemon-card-151/108",
+          "http_status": 200,
+          "latency_ms": 1441,
+          "frame_sha256": "bba140ec89fc55dc97572b848caf02648363a60c664860ea123cb16648c11f9c"
+        },
+        {
+          "i": 25,
+          "source_s": 33.128467,
+          "window": "013",
+          "status": "exact",
+          "reason": null,
+          "best": "japanese/pokemon-card-151/108",
+          "http_status": 200,
+          "latency_ms": 1535,
+          "frame_sha256": "3c175c3ee805605f9b3174a967af4828edd0a107a81db0c6a5bad683811261bb"
+        },
+        {
+          "i": 26,
+          "source_s": 34.803935,
+          "window": null,
+          "status": "art",
+          "reason": "printing_unconfirmed",
+          "best": "japanese/pokemon-card-151/108",
+          "http_status": 200,
+          "latency_ms": 1826,
+          "frame_sha256": "400b5fcde69a67793f0894ca49c26e50ceb12d8bac28e84d82638af3cc241083"
+        },
+        {
+          "i": 27,
+          "source_s": 36.697333,
+          "window": "014",
+          "status": "exact",
+          "reason": null,
+          "best": "japanese/pokemon-card-151/031",
+          "http_status": 200,
+          "latency_ms": 1193,
+          "frame_sha256": "61e3e3dba5176efdfbb16fbb49cc42a51a23e4a89efc9138e29fb911c843d7a0"
+        },
+        {
+          "i": 28,
+          "source_s": 37.90807,
+          "window": "014",
+          "status": "exact",
+          "reason": null,
+          "best": "japanese/pokemon-card-151/031",
+          "http_status": 200,
+          "latency_ms": 1164,
+          "frame_sha256": "7f03a24d854f410fa8ca0c4f9fe7faaa892c03fa144971e24186aee3e7929f67"
+        },
+        {
+          "i": 29,
+          "source_s": 38.915253,
+          "window": "014",
+          "status": "exact",
+          "reason": null,
+          "best": "japanese/pokemon-card-151/031",
+          "http_status": 200,
+          "latency_ms": 1097,
+          "frame_sha256": "1b8374024f45f26c3e627948568dd1dcaeea73a443955a07c00b97e12e67fb36"
+        },
+        {
+          "i": 30,
+          "source_s": 40.027857,
+          "window": "014",
+          "status": "exact",
+          "reason": null,
+          "best": "japanese/pokemon-card-151/031",
+          "http_status": 200,
+          "latency_ms": 1143,
+          "frame_sha256": "3fa46e20de6188b5d6aea7f2bebb8aea52cf715aa16d439e6f925ad3bbae2296"
+        },
+        {
+          "i": 31,
+          "source_s": 41.272906,
+          "window": "014",
+          "status": "exact",
+          "reason": null,
+          "best": "japanese/pokemon-card-151/031",
+          "http_status": 200,
+          "latency_ms": 1086,
+          "frame_sha256": "e5755a82de8ba50eaaf10fda75ed688381f7ac05bde7866de9c4e034f28a14a8"
+        },
+        {
+          "i": 32,
+          "source_s": 42.437906,
+          "window": "014",
+          "status": "exact",
+          "reason": null,
+          "best": "japanese/pokemon-card-151/031",
+          "http_status": 200,
+          "latency_ms": 961,
+          "frame_sha256": "a7a2ee553fd9a38b40b36c7bbb352eeb851630e40d692488f88a2ef0a57f2959"
+        },
+        {
+          "i": 33,
+          "source_s": 43.392391,
+          "window": "014",
+          "status": "exact",
+          "reason": null,
+          "best": "japanese/pokemon-card-151/031",
+          "http_status": 200,
+          "latency_ms": 915,
+          "frame_sha256": "646d73c17b9f2ffadeb22d6981f10af3eb20449569afa31532e391df5be7b0ed"
+        },
+        {
+          "i": 34,
+          "source_s": 44.36257,
+          "window": "014",
+          "status": "exact",
+          "reason": null,
+          "best": "japanese/pokemon-card-151/031",
+          "http_status": 200,
+          "latency_ms": 1193,
+          "frame_sha256": "30ef01b0a3299d0c0b7e152af67ca8da44162fa5a1ad92bff343e3f6f7a10935"
+        },
+        {
+          "i": 35,
+          "source_s": 45.435922,
+          "window": null,
+          "status": "exact",
+          "reason": null,
+          "best": "japanese/pokemon-card-151/031",
+          "http_status": 200,
+          "latency_ms": 1454,
+          "frame_sha256": "222fe0093ab7e9fb2edcfb2b78629ba7f733c4b5b65010ecdf6bea8aef104cad"
+        },
+        {
+          "i": 36,
+          "source_s": 47.002247,
+          "window": "015",
+          "status": "exact",
+          "reason": null,
+          "best": "japanese/pokemon-card-151/136",
+          "http_status": 200,
+          "latency_ms": 1951,
+          "frame_sha256": "ecb9bb2d09f3f2bd247d9b278f10e71aa6cdc4ae0bd5270a86656abbc46475a0"
+        },
+        {
+          "i": 37,
+          "source_s": 48.88978,
+          "window": "015",
+          "status": "ambiguous",
+          "reason": "choose_printing",
+          "best": "japanese/pokemon-card-151/136",
+          "http_status": 200,
+          "latency_ms": 1508,
+          "frame_sha256": "adfa3cdb38733acbad5e5a399cccf479fd9f3824ede4c695fc694c13c0811e85"
+        },
+        {
+          "i": 38,
+          "source_s": 50.398248,
+          "window": "015",
+          "status": "exact",
+          "reason": null,
+          "best": "japanese/pokemon-card-151/136",
+          "http_status": 200,
+          "latency_ms": 1100,
+          "frame_sha256": "0dac385472d5d2059959496144698c6cc6840b59aa4883459110eaf5b2218d9c"
+        },
+        {
+          "i": 39,
+          "source_s": 51.580852,
+          "window": null,
+          "status": "exact",
+          "reason": null,
+          "best": "japanese/pokemon-card-151/136",
+          "http_status": 200,
+          "latency_ms": 1233,
+          "frame_sha256": "2a4de01c7576cf7936a7b2f447e65017a4b88a8c43595874d5dd77ebdf8df72c"
+        },
+        {
+          "i": 40,
+          "source_s": 52.771276,
+          "window": null,
+          "status": "ambiguous",
+          "reason": "choose_printing",
+          "best": "japanese/pokemon-card-151/136",
+          "http_status": 200,
+          "latency_ms": 1536,
+          "frame_sha256": "d576af7f542d8a18c35c96df6f660996fd8b684cac102386e261673742d4a134"
+        },
+        {
+          "i": 41,
+          "source_s": 54.360437,
+          "window": "016",
+          "status": "exact",
+          "reason": null,
+          "best": "japanese/pokemon-card-151/136",
+          "http_status": 200,
+          "latency_ms": 1333,
+          "frame_sha256": "19f95974c49a4d1aaf0091219dd2fc5f3610971ddf9bde73afe2ca5aabec825b"
+        },
+        {
+          "i": 42,
+          "source_s": 55.849782,
+          "window": "016",
+          "status": "exact",
+          "reason": null,
+          "best": "japanese/pokemon-card-151/093",
+          "http_status": 200,
+          "latency_ms": 1268,
+          "frame_sha256": "b6574b66a94a4b979772d29a3b2f6080a33648320f879376b9a64eee0561e0fc"
+        },
+        {
+          "i": 43,
+          "source_s": 57.058419,
+          "window": "016",
+          "status": "art",
+          "reason": "printing_unconfirmed",
+          "best": "japanese/pokemon-card-151/093",
+          "http_status": 200,
+          "latency_ms": 1305,
+          "frame_sha256": "40696d855764bd4c8089ec87c5ac8f621d81778f33048cb74bfa503cb37da6f7"
+        },
+        {
+          "i": 44,
+          "source_s": 58.273705,
+          "window": "016",
+          "status": "exact",
+          "reason": null,
+          "best": "japanese/pokemon-card-151/093",
+          "http_status": 200,
+          "latency_ms": 1021,
+          "frame_sha256": "3c52ca2fc55c5189c1072392c9c0d0beeaec9a051075a485f4af8f0e149ebd75"
+        },
+        {
+          "i": 45,
+          "source_s": 59.445865,
+          "window": null,
+          "status": "exact",
+          "reason": null,
+          "best": "japanese/pokemon-card-151/093",
+          "http_status": 200,
+          "latency_ms": 1073,
+          "frame_sha256": "d5a22a894eb2fc09baef03d7655107b20b12a1dc81b451f86269bed60cc52029"
+        },
+        {
+          "i": 46,
+          "source_s": 60.405916,
+          "window": null,
+          "status": "exact",
+          "reason": null,
+          "best": "japanese/pokemon-card-151/093",
+          "http_status": 200,
+          "latency_ms": 1374,
+          "frame_sha256": "f6d3cbf3b4766b3b520a9891d55accef0d47a94994a0c4a7525e94ec9968f5c1"
+        },
+        {
+          "i": 47,
+          "source_s": 61.772763,
+          "window": "017",
+          "status": "exact",
+          "reason": null,
+          "best": "japanese/pokemon-card-151/064",
+          "http_status": 200,
+          "latency_ms": 1096,
+          "frame_sha256": "e1819110071f8695a3a50b8a513e4dd8b182826cd43bdc2053dc558379842862"
+        },
+        {
+          "i": 48,
+          "source_s": 63.01501,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_confident_match",
+          "http_status": 200,
+          "latency_ms": 978,
+          "frame_sha256": "7958431a8ecccf922b19355c49bfd69f93c4e53d55a83ee15fd2b8f8f6e28aa9"
+        },
+        {
+          "i": 49,
+          "source_s": 63.922139,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 147,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 50,
+          "source_s": 64.138153,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 253,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 51,
+          "source_s": 64.289832,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 188,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 52,
+          "source_s": 64.550205,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 131,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 53,
+          "source_s": 64.74372,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 147,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 54,
+          "source_s": 64.885513,
+          "window": null,
+          "latency_ms": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        }
+      ],
+      "strict_unassigned": []
+    },
+    "kcs-zh": {
+      "source": {
+        "url": "https://www.hkkcs.com/en/videos",
+        "title": "Pokémon TCG Terastal Festival Booster Box (Simplified Chinese) | Unboxing: Eevee ex",
+        "author": "KCS Card Store",
+        "reference": "https://www.pokemon.cn/tcg/product/21997.html",
+        "media_sha256": "88fb4499cffabb79268bce5c248898a473bf9c5c3c5f6352330f82d3e2596a2e",
+        "start_s": 105.8,
+        "end_s": 146.47,
+        "crop_xywh": [
+          0,
+          0,
+          810,
+          1080
+        ]
+      },
+      "camera": {
+        "version": "158.0.8127.108",
+        "native": true,
+        "viewport": [
+          390,
+          844
+        ],
+        "actual_width": 720,
+        "actual_height": 1280,
+        "content_seconds": 40.666666666666664,
+        "milliseconds_per_source_second": 1000.008,
+        "decoded_frames": 661
+      },
+      "windows": [
+        {
+          "id": "018",
+          "language": "zh-Hans",
+          "start_s": 106.3,
+          "end_s": 115.3,
+          "evidence_frame_s": 110.6,
+          "expected_name": "伊布ex",
+          "expected_printing_id": "zh-hans/terastal-gathering/140",
+          "expected_painting_id": "eevee-ex-bki8",
+          "negative": false,
+          "scans": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "exact": 1,
+          "art": 0,
+          "wrong": 0,
+          "exact_latency_ms": 4084,
+          "records": [
+            "kcs-zh-1"
+          ],
+          "reviewed_outcome": "exact"
+        },
+        {
+          "id": "019",
+          "language": "zh-Hans",
+          "start_s": 130,
+          "end_s": 135.3,
+          "evidence_frame_s": 132,
+          "expected_name": "紫竽",
+          "expected_printing_id": "zh-hans/terastal-gathering/253",
+          "expected_painting_id": "lacey-5ftq",
+          "negative": false,
+          "scans": [
+            32,
+            33,
+            34,
+            35,
+            36
+          ],
+          "exact": 1,
+          "art": 0,
+          "wrong": 0,
+          "exact_latency_ms": 1318,
+          "records": [
+            "kcs-zh-4"
+          ],
+          "reviewed_outcome": "exact"
+        },
+        {
+          "id": "020",
+          "language": "zh-Hans",
+          "start_s": 140.5,
+          "end_s": 140.57,
+          "evidence_frame_s": 140.54,
+          "expected_name": "太晶珠",
+          "expected_printing_id": "zh-hans/terastal-gathering/165",
+          "expected_painting_id": "tera-orb-z9zz",
+          "negative": false,
+          "scans": [
+            45
+          ],
+          "exact": 0,
+          "art": 0,
+          "wrong": 1,
+          "exact_latency_ms": null,
+          "records": [
+            "kcs-zh-6"
+          ],
+          "reviewed_outcome": "missed"
+        },
+        {
+          "id": "021",
+          "language": "zh-Hans",
+          "start_s": 141.02,
+          "end_s": 141.15,
+          "evidence_frame_s": 141.07,
+          "expected_name": "猫头夜鹰",
+          "expected_printing_id": "zh-hans/terastal-gathering/142",
+          "expected_painting_id": "noctowl-ed2w",
+          "negative": false,
+          "scans": [],
+          "exact": 0,
+          "art": 0,
+          "wrong": 0,
+          "exact_latency_ms": null,
+          "records": [],
+          "reviewed_outcome": "missed"
+        },
+        {
+          "id": "022",
+          "language": "zh-Hans",
+          "start_s": 141.19,
+          "end_s": 141.25,
+          "evidence_frame_s": 141.23,
+          "expected_name": "雷伊布",
+          "expected_printing_id": "zh-hans/terastal-gathering/057",
+          "expected_painting_id": "jolteon-d7pi",
+          "negative": false,
+          "scans": [],
+          "exact": 0,
+          "art": 0,
+          "wrong": 0,
+          "exact_latency_ms": null,
+          "records": [],
+          "reviewed_outcome": "missed"
+        },
+        {
+          "id": "023",
+          "language": "zh-Hans",
+          "start_s": 141.53,
+          "end_s": 141.62,
+          "evidence_frame_s": 141.59,
+          "expected_name": "胡地",
+          "expected_printing_id": "zh-hans/terastal-gathering/064",
+          "expected_painting_id": "alakazam-kd2k",
+          "negative": false,
+          "scans": [],
+          "exact": 0,
+          "art": 0,
+          "wrong": 0,
+          "exact_latency_ms": null,
+          "records": [],
+          "reviewed_outcome": "missed"
+        },
+        {
+          "id": "024",
+          "language": "zh-Hans",
+          "start_s": 144.9,
+          "end_s": 145.72,
+          "evidence_frame_s": 145.21,
+          "expected_name": "赛富豪ex",
+          "expected_printing_id": "zh-hans/terastal-gathering/242",
+          "expected_painting_id": "gholdengo-ex-a7bb",
+          "negative": false,
+          "scans": [
+            51
+          ],
+          "exact": 1,
+          "art": 0,
+          "wrong": 0,
+          "exact_latency_ms": 1716,
+          "records": [
+            "kcs-zh-7"
+          ],
+          "reviewed_outcome": "exact"
+        }
+      ],
+      "records": [
+        {
+          "id": "kcs-zh-1",
+          "printing_id": "zh-hans/terastal-gathering/140",
+          "painting_id": "eevee-ex-bki8",
+          "strict_window": "018",
+          "events": [
+            {
+              "kind": "write",
+              "printing_id": null,
+              "painting_id": "eevee-ex-bki8",
+              "scan_id": 12,
+              "captured_source_s": 106.41346,
+              "window": "018",
+              "response_ms": 4059,
+              "frame_sha256": "68b9027002bc1e73d378ff51782b8daf445a67474efc4bd3c956875727f95357"
+            },
+            {
+              "kind": "update",
+              "printing_id": "zh-hans/terastal-gathering/140",
+              "painting_id": "eevee-ex-bki8",
+              "scan_id": 14,
+              "captured_source_s": 109.231756,
+              "window": "018",
+              "response_ms": 6276,
+              "frame_sha256": "1f730a0edccab70434ad001a8f97dd7172d716a80d6b658ac9ae9d0afe7e3282"
+            }
+          ]
+        },
+        {
+          "id": "kcs-zh-2",
+          "printing_id": null,
+          "painting_id": "teal-mask-ogerpon-ex-24uz",
+          "strict_window": null,
+          "events": [
+            {
+              "kind": "write",
+              "printing_id": null,
+              "painting_id": "teal-mask-ogerpon-ex-24uz",
+              "scan_id": 22,
+              "captured_source_s": 120.908766,
+              "window": null,
+              "response_ms": 18204,
+              "frame_sha256": "ff934b052cf6fa4ae63c8b19c1f7d02ceaaae45d73f3753d845d65c4e9afe53d"
+            }
+          ],
+          "review": {
+            "classification": "true_extra_art",
+            "observed_card": "Teal Mask Ogerpon ex",
+            "observed_printing_id": "zh-hans/terastal-gathering/021",
+            "note": "Номер 021/208 читается в отправленном JPEG. Приложение сохранило арт. Карта показана отдельно между целями."
+          }
+        },
+        {
+          "id": "kcs-zh-3",
+          "printing_id": null,
+          "painting_id": "walking-wake-ex-kejl",
+          "strict_window": null,
+          "events": [
+            {
+              "kind": "write",
+              "printing_id": null,
+              "painting_id": "walking-wake-ex-kejl",
+              "scan_id": 31,
+              "captured_source_s": 128.558333,
+              "window": null,
+              "response_ms": 26205,
+              "frame_sha256": "6ad60b536b4e042b479d2405e3f4a38767730010dcd510db53cba61e1dad5741"
+            }
+          ],
+          "review": {
+            "classification": "true_extra_art",
+            "observed_card": "Walking Wake ex",
+            "observed_printing_id": null,
+            "note": "Физически виден Walking Wake ex с нужной иллюстрацией поверх Lacey. Номер перекрыт; сохранённое совпадение проверено только по иллюстрации."
+          }
+        },
+        {
+          "id": "kcs-zh-4",
+          "printing_id": "zh-hans/terastal-gathering/253",
+          "painting_id": "lacey-5ftq",
+          "strict_window": "019",
+          "events": [
+            {
+              "kind": "write",
+              "printing_id": "zh-hans/terastal-gathering/253",
+              "painting_id": "lacey-5ftq",
+              "scan_id": 32,
+              "captured_source_s": 130.091715,
+              "window": "019",
+              "response_ms": 27210,
+              "frame_sha256": "4b20a31699cc07c8ae2fdba3acda1dd9529fc6514167ee06e67c0330db64b250"
+            }
+          ]
+        },
+        {
+          "id": "kcs-zh-5",
+          "printing_id": null,
+          "painting_id": "lacey-5ftq",
+          "strict_window": null,
+          "events": [
+            {
+              "kind": "write",
+              "printing_id": null,
+              "painting_id": "lacey-5ftq",
+              "scan_id": 42,
+              "captured_source_s": 138.190321,
+              "window": null,
+              "response_ms": 35294,
+              "frame_sha256": "3beff69740545720cb27077a96d1b73d21af8fa0f2bd50abec1869bfa046a3e7"
+            }
+          ],
+          "review": {
+            "classification": "physical_duplicate",
+            "observed_card": "Lacey",
+            "observed_printing_id": "zh-hans/terastal-gathering/253",
+            "note": "На непрерывном участке примерно 135–139 с автор переворачивает ту же карту лицом, рубашкой и снова лицом. Она уже сохранена точным выпуском по кадру 130.092 с."
+          }
+        },
+        {
+          "id": "kcs-zh-6",
+          "printing_id": "zh-hans/terastal-gathering/114",
+          "painting_id": "roaring-moon-btvj",
+          "strict_window": "020",
+          "events": [
+            {
+              "kind": "write",
+              "printing_id": "zh-hans/terastal-gathering/114",
+              "painting_id": "roaring-moon-btvj",
+              "scan_id": 45,
+              "captured_source_s": 140.528961,
+              "window": "020",
+              "response_ms": 37539,
+              "frame_sha256": "7c22d79cb3547100c649f298585f8114183a8beed35ec61f45990c5fab915143"
+            }
+          ],
+          "review": {
+            "classification": "true_extra_exact",
+            "observed_card": "Roaring Moon",
+            "observed_printing_id": "zh-hans/terastal-gathering/114",
+            "note": "Журнал времени попал в 70-мс окно Tera Orb. В байтах запроса виден Roaring Moon 114/208, следующий физический фронт около 140.60 с в источнике. Окно Tera Orb в строгой разметке осталось прежним; после сверки Tera Orb считается пропуском, Roaring Moon — дополнительной правильной записью."
+          }
+        },
+        {
+          "id": "kcs-zh-7",
+          "printing_id": "zh-hans/terastal-gathering/242",
+          "painting_id": "gholdengo-ex-a7bb",
+          "strict_window": "024",
+          "events": [
+            {
+              "kind": "write",
+              "printing_id": "zh-hans/terastal-gathering/242",
+              "painting_id": "gholdengo-ex-a7bb",
+              "scan_id": 51,
+              "captured_source_s": 145.388371,
+              "window": "024",
+              "response_ms": 42508,
+              "frame_sha256": "ec5e4d30462453d89d39985e692670728a15a16d2427af4572bcc7e721166037"
+            }
+          ]
+        }
+      ],
+      "scans": [
+        {
+          "i": 0,
+          "source_s": 104.279071,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 156,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 1,
+          "source_s": 104.367197,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 157,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 2,
+          "source_s": 104.529428,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 177,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 3,
+          "source_s": 104.693445,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 146,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 4,
+          "source_s": 104.891916,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 129,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 5,
+          "source_s": 105.042563,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 120,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 6,
+          "source_s": 105.177455,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 102,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 7,
+          "source_s": 105.306865,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 103,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 8,
+          "source_s": 105.425647,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 86,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 9,
+          "source_s": 105.534265,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 105,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 10,
+          "source_s": 105.626639,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 100,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 11,
+          "source_s": 105.742957,
+          "window": null,
+          "status": "unknown",
+          "reason": "multiple_cards",
+          "http_status": 200,
+          "latency_ms": 678,
+          "frame_sha256": "812554a6b395071f173adf49328f3e567a66d870f59924a421429decae178d7d"
+        },
+        {
+          "i": 12,
+          "source_s": 106.41346,
+          "window": "018",
+          "status": "art",
+          "reason": "printing_unconfirmed",
+          "best": "zh-hans/happy-set-trainer-s-pokemon-reward-pack/006",
+          "http_status": 200,
+          "latency_ms": 1620,
+          "frame_sha256": "68b9027002bc1e73d378ff51782b8daf445a67474efc4bd3c956875727f95357"
+        },
+        {
+          "i": 13,
+          "source_s": 108.082552,
+          "window": "018",
+          "status": "art",
+          "reason": "printing_unconfirmed",
+          "best": "zh-hans/happy-set-trainer-s-pokemon-reward-pack/006",
+          "http_status": 200,
+          "latency_ms": 1212,
+          "frame_sha256": "56b0df4eb1ab7cb57cfa7160b0fc952271615bb254dbdea622570fde7cc6aa2b"
+        },
+        {
+          "i": 14,
+          "source_s": 109.231756,
+          "window": "018",
+          "status": "exact",
+          "reason": null,
+          "best": "zh-hans/terastal-gathering/140",
+          "http_status": 200,
+          "latency_ms": 976,
+          "frame_sha256": "1f730a0edccab70434ad001a8f97dd7172d716a80d6b658ac9ae9d0afe7e3282"
+        },
+        {
+          "i": 15,
+          "source_s": 110.312377,
+          "window": "018",
+          "status": "art",
+          "reason": "printing_unconfirmed",
+          "best": "zh-hans/happy-set-trainer-s-pokemon-reward-pack/006",
+          "http_status": 200,
+          "latency_ms": 1427,
+          "frame_sha256": "bd3ae840a5bc566e2cf42350430853575c349cd41d0bca724b6e0a9d84d4e99c"
+        },
+        {
+          "i": 16,
+          "source_s": 111.586478,
+          "window": "018",
+          "status": "exact",
+          "reason": null,
+          "best": "zh-hans/terastal-gathering/140",
+          "http_status": 200,
+          "latency_ms": 1144,
+          "frame_sha256": "2dfdcb7782ba596a72472ff1fd575edddc4b20eb31827f0e10d0dc3674d97b54"
+        },
+        {
+          "i": 17,
+          "source_s": 112.739656,
+          "window": "018",
+          "status": "art",
+          "reason": "printing_unconfirmed",
+          "best": "zh-hans/happy-set-trainer-s-pokemon-reward-pack/006",
+          "http_status": 200,
+          "latency_ms": 1546,
+          "frame_sha256": "4668f9f335daec333158374fda266ce7d5654cba341a9ee009f3e7d45e543a87"
+        },
+        {
+          "i": 18,
+          "source_s": 114.317135,
+          "window": "018",
+          "status": "art",
+          "reason": "printing_unconfirmed",
+          "best": "zh-hans/happy-set-trainer-s-pokemon-reward-pack/006",
+          "http_status": 200,
+          "latency_ms": 1212,
+          "frame_sha256": "e8bf47b416ca0b0b07cb3307a53e3a15eb7461a46e9357f38c052c6d7ee262be"
+        },
+        {
+          "i": 19,
+          "source_s": 115.663006,
+          "window": null,
+          "status": "art",
+          "reason": "printing_unconfirmed",
+          "best": "zh-hans/happy-set-trainer-s-pokemon-reward-pack/006",
+          "http_status": 200,
+          "latency_ms": 1291,
+          "frame_sha256": "0857372feac183b209f81a6b76aa261a36e1248561deef858b2de0983ddcd03f"
+        },
+        {
+          "i": 20,
+          "source_s": 116.952069,
+          "window": null,
+          "status": "unknown",
+          "reason": "multiple_cards",
+          "http_status": 200,
+          "latency_ms": 687,
+          "frame_sha256": "fbff93569d5b6f4274d40bdd1568391eebd814578f3c687ff4554abea0a55bc0"
+        },
+        {
+          "i": 21,
+          "source_s": 117.480871,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_confident_match",
+          "http_status": 200,
+          "latency_ms": 3237,
+          "frame_sha256": "64750146eed016f41bff0cb7dff03e268ede9949efa0a298921b5b5f4acb93f8"
+        },
+        {
+          "i": 22,
+          "source_s": 120.908766,
+          "window": null,
+          "status": "art",
+          "reason": "printing_unconfirmed",
+          "best": "zh-hans/terastal-gathering/021",
+          "http_status": 200,
+          "latency_ms": 1304,
+          "frame_sha256": "ff934b052cf6fa4ae63c8b19c1f7d02ceaaae45d73f3753d845d65c4e9afe53d"
+        },
+        {
+          "i": 23,
+          "source_s": 122.123974,
+          "window": null,
+          "status": "art",
+          "reason": "printing_unconfirmed",
+          "best": "zh-hans/terastal-gathering/021",
+          "http_status": 200,
+          "latency_ms": 1135,
+          "frame_sha256": "339231b999a3034d1dfb4b9ad21515ea42a97c86d00eda08a035802b315e4023"
+        },
+        {
+          "i": 24,
+          "source_s": 123.397983,
+          "window": null,
+          "status": "unknown",
+          "reason": "multiple_cards",
+          "http_status": 200,
+          "latency_ms": 719,
+          "frame_sha256": "9e9ddb113807f790a184bf0eab15242124be5e39774f71eb39e0734856982ff4"
+        },
+        {
+          "i": 25,
+          "source_s": 124.050745,
+          "window": null,
+          "status": "unknown",
+          "reason": "multiple_cards",
+          "http_status": 200,
+          "latency_ms": 721,
+          "frame_sha256": "b765524d13e573c8b74fe163a7e561990084bf005f212c1734f6add5fc0cb0ee"
+        },
+        {
+          "i": 26,
+          "source_s": 124.78533,
+          "window": null,
+          "status": "unknown",
+          "reason": "multiple_cards",
+          "http_status": 200,
+          "latency_ms": 660,
+          "frame_sha256": "fcaaa86e6d5e4de82753ac68ee9fbeb81eff48e1e018ba79445e4e13546673b7"
+        },
+        {
+          "i": 27,
+          "source_s": 125.51882,
+          "window": null,
+          "status": "unknown",
+          "reason": "multiple_cards",
+          "http_status": 200,
+          "latency_ms": 952,
+          "frame_sha256": "5420df19d750c66701b72f187b28c0eae77ff0d9de56b981c5b07bfa1cf8573a"
+        },
+        {
+          "i": 28,
+          "source_s": 126.396106,
+          "window": null,
+          "status": "unknown",
+          "reason": "multiple_cards",
+          "http_status": 200,
+          "latency_ms": 703,
+          "frame_sha256": "f97ee2d39a6ba6154840bc473e76fe9a69b18c8b554fa280eba04dd4720d37fe"
+        },
+        {
+          "i": 29,
+          "source_s": 127.214785,
+          "window": null,
+          "status": "unknown",
+          "reason": "multiple_cards",
+          "http_status": 200,
+          "latency_ms": 764,
+          "frame_sha256": "abb267b8015063d58a2809788af29c7c7cdb779bb3ff57ed51952692c5020eb4"
+        },
+        {
+          "i": 30,
+          "source_s": 127.856956,
+          "window": null,
+          "status": "unknown",
+          "reason": "multiple_cards",
+          "http_status": 200,
+          "latency_ms": 686,
+          "frame_sha256": "5b9cc63fdfe76003895260d04af6c1d600cc02754e9a6e92737bb0008e466fb0"
+        },
+        {
+          "i": 31,
+          "source_s": 128.558333,
+          "window": null,
+          "status": "art",
+          "reason": "printing_unconfirmed",
+          "best": "zh-hans/terastal-gathering/055",
+          "http_status": 200,
+          "latency_ms": 1548,
+          "frame_sha256": "6ad60b536b4e042b479d2405e3f4a38767730010dcd510db53cba61e1dad5741"
+        },
+        {
+          "i": 32,
+          "source_s": 130.091715,
+          "window": "019",
+          "status": "exact",
+          "reason": null,
+          "best": "zh-hans/terastal-gathering/253",
+          "http_status": 200,
+          "latency_ms": 984,
+          "frame_sha256": "4b20a31699cc07c8ae2fdba3acda1dd9529fc6514167ee06e67c0330db64b250"
+        },
+        {
+          "i": 33,
+          "source_s": 131.097992,
+          "window": "019",
+          "status": "exact",
+          "reason": null,
+          "best": "zh-hans/terastal-gathering/253",
+          "http_status": 200,
+          "latency_ms": 977,
+          "frame_sha256": "0e29c95ea9e578ede5b67e98617941bc9a7be616d9c6ff691d3a4f504e457188"
+        },
+        {
+          "i": 34,
+          "source_s": 132.114653,
+          "window": "019",
+          "status": "exact",
+          "reason": null,
+          "best": "zh-hans/terastal-gathering/253",
+          "http_status": 200,
+          "latency_ms": 942,
+          "frame_sha256": "34d10a224c3b3d2ff6e5ba9c842e7096ce7f2da08740609a1c29182510631c64"
+        },
+        {
+          "i": 35,
+          "source_s": 133.099479,
+          "window": "019",
+          "status": "ambiguous",
+          "reason": "choose_printing",
+          "best": "zh-hans/terastal-gathering/253",
+          "http_status": 200,
+          "latency_ms": 1227,
+          "frame_sha256": "b9515cdd9f2573a43f18b5b8714186555a18874fa0cee8f6dae9ed171943e348"
+        },
+        {
+          "i": 36,
+          "source_s": 134.412273,
+          "window": "019",
+          "status": "art",
+          "reason": "printing_unconfirmed",
+          "best": "zh-hans/terastal-gathering/253",
+          "http_status": 200,
+          "latency_ms": 1261,
+          "frame_sha256": "281222a040e4b4bc94134b26c3debf1195bbbac8c108bbac1741d0a5cb4c22fe"
+        },
+        {
+          "i": 37,
+          "source_s": 135.716074,
+          "window": null,
+          "status": "art",
+          "reason": "printing_unconfirmed",
+          "best": "zh-hans/terastal-gathering/253",
+          "http_status": 200,
+          "latency_ms": 1104,
+          "frame_sha256": "c8d0e04721bb3f5dcc22c2a9bfb048a5efd06426492ae77a8128b955f155918e"
+        },
+        {
+          "i": 38,
+          "source_s": 136.781723,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 390,
+          "frame_sha256": "eb83b176912c0a5ee5f6e2843b607beb0f9c52fa361171c847425b3e25540b39"
+        },
+        {
+          "i": 39,
+          "source_s": 137.192726,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 418,
+          "frame_sha256": "3080bc3e5d098c6579547638a9a2150f57d844d0969b9ffa0c755de09ec3344b"
+        },
+        {
+          "i": 40,
+          "source_s": 137.590958,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 99,
+          "frame_sha256": "83d4c31b5baf9f69a1acde604f439001f64ccfbed82c4d8e8bc8858ae59b153d"
+        },
+        {
+          "i": 41,
+          "source_s": 137.733811,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_confident_match",
+          "http_status": 200,
+          "latency_ms": 480,
+          "frame_sha256": "24ce1ed4ed7aa0eb2cd14bc7e1818852463d67b366de7f2c783c53f395c29cdf"
+        },
+        {
+          "i": 42,
+          "source_s": 138.190321,
+          "window": null,
+          "status": "art",
+          "reason": "printing_unconfirmed",
+          "best": "zh-hans/terastal-gathering/253",
+          "http_status": 200,
+          "latency_ms": 1071,
+          "frame_sha256": "3beff69740545720cb27077a96d1b73d21af8fa0f2bd50abec1869bfa046a3e7"
+        },
+        {
+          "i": 43,
+          "source_s": 139.307786,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 467,
+          "frame_sha256": "c0aedd03896dd17672b3c09efb63eb2141424f7903200e602de3bb9f26d9c145"
+        },
+        {
+          "i": 44,
+          "source_s": 139.775061,
+          "window": null,
+          "status": "unknown",
+          "reason": "multiple_cards",
+          "http_status": 200,
+          "latency_ms": 773,
+          "frame_sha256": "28973bb6103d098f816610e7f8cb0add0bec6de644474b13ad0218bd02ab0fc4"
+        },
+        {
+          "i": 45,
+          "source_s": 140.528961,
+          "window": "020",
+          "status": "exact",
+          "reason": null,
+          "best": "zh-hans/terastal-gathering/114",
+          "http_status": 200,
+          "latency_ms": 953,
+          "frame_sha256": "7c22d79cb3547100c649f298585f8114183a8beed35ec61f45990c5fab915143"
+        },
+        {
+          "i": 46,
+          "source_s": 141.46046,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_confident_match",
+          "http_status": 200,
+          "latency_ms": 472,
+          "frame_sha256": "2f3820523ea2a0693a2d63165d9a2c016c10f3307c8376ef070b5d04de42007b"
+        },
+        {
+          "i": 47,
+          "source_s": 142.013163,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_confident_match",
+          "http_status": 200,
+          "latency_ms": 507,
+          "frame_sha256": "bf2c20e467c14c9dd4c306e0ca58f62b3667015a6ab5105583bf1397187ab7a8"
+        },
+        {
+          "i": 48,
+          "source_s": 142.577741,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_confident_match",
+          "http_status": 200,
+          "latency_ms": 1372,
+          "frame_sha256": "84e21eeb8660c8a2685aea95a58988da25ae054b6394ebb314c4b7a0837473e4"
+        },
+        {
+          "i": 49,
+          "source_s": 143.934916,
+          "window": null,
+          "status": "unknown",
+          "reason": "multiple_cards",
+          "http_status": 200,
+          "latency_ms": 682,
+          "frame_sha256": "685b66068c14f3fbd377538a45471368f7c472e536cfd61097fd18c85cfddca6"
+        },
+        {
+          "i": 50,
+          "source_s": 144.476322,
+          "window": null,
+          "status": "unknown",
+          "reason": "multiple_cards",
+          "http_status": 200,
+          "latency_ms": 792,
+          "frame_sha256": "b6086d8be096e68a6f4c8be4ba08c97cbd2771038bd14f76a12f9ea96ee8c0e7"
+        },
+        {
+          "i": 51,
+          "source_s": 145.388371,
+          "window": "024",
+          "status": "exact",
+          "reason": null,
+          "best": "zh-hans/terastal-gathering/242",
+          "http_status": 200,
+          "latency_ms": 1052,
+          "frame_sha256": "ec5e4d30462453d89d39985e692670728a15a16d2427af4572bcc7e721166037"
+        },
+        {
+          "i": 52,
+          "source_s": 146.538673,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 148,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 53,
+          "source_s": 146.631206,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 160,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 54,
+          "source_s": 146.785285,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 161,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 55,
+          "source_s": 146.957123,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 212,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 56,
+          "source_s": 147.124216,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 149,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 57,
+          "source_s": 147.346824,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 242,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 58,
+          "source_s": 147.501384,
+          "window": null,
+          "status": "unknown",
+          "reason": "no_card",
+          "http_status": 200,
+          "latency_ms": 246,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        },
+        {
+          "i": 59,
+          "source_s": 147.757364,
+          "window": null,
+          "latency_ms": null,
+          "frame_sha256": "f9ccaa9077be81e4713dbb3c0548a347663f4b81c8fb3f509c9ad04ba0cb27bf"
+        }
+      ],
+      "strict_unassigned": [
+        "kcs-zh-2",
+        "kcs-zh-3",
+        "kcs-zh-5"
+      ]
+    }
+  },
+  "summary": {
+    "en": {
+      "target_count": 9,
+      "right_exact": 1,
+      "right_art_only": 6,
+      "missed": 2,
+      "strict_wrong_writes": 0,
+      "in_window_with_scan": 8,
+      "scan_response": {
+        "n": 10,
+        "p50_ms": 1100.5,
+        "p95_ms": 1510
+      },
+      "exact_save": {
+        "n": 1,
+        "p50_ms": 1631,
+        "p95_ms": 1631
+      },
+      "scan_requests": 43,
+      "scan_http_200": 42
+    },
+    "ja": {
+      "target_count": 7,
+      "right_exact": 7,
+      "right_art_only": 0,
+      "missed": 0,
+      "strict_wrong_writes": 0,
+      "in_window_with_scan": 7,
+      "scan_response": {
+        "n": 25,
+        "p50_ms": 1116,
+        "p95_ms": 1535
+      },
+      "exact_save": {
+        "n": 7,
+        "p50_ms": 2490,
+        "p95_ms": 3165
+      },
+      "scan_requests": 55,
+      "scan_http_200": 54
+    },
+    "zh-Hans": {
+      "target_count": 7,
+      "right_exact": 3,
+      "right_art_only": 0,
+      "missed": 4,
+      "strict_wrong_writes": 1,
+      "in_window_with_scan": 4,
+      "scan_response": {
+        "n": 14,
+        "p50_ms": 1178.0,
+        "p95_ms": 1620
+      },
+      "exact_save": {
+        "n": 3,
+        "p50_ms": 1716,
+        "p95_ms": 4084
+      },
+      "scan_requests": 60,
+      "scan_http_200": 59
+    },
+    "all": {
+      "target_count": 23,
+      "right_exact": 11,
+      "right_art_only": 6,
+      "missed": 6,
+      "strict_wrong_writes": 1,
+      "in_window_with_scan": 19,
+      "scan_response": {
+        "n": 49,
+        "p50_ms": 1119,
+        "p95_ms": 1546
+      },
+      "exact_save": {
+        "n": 11,
+        "p50_ms": 2057,
+        "p95_ms": 4084
+      },
+      "scan_requests": 158,
+      "scan_http_200": 155
+    },
+    "physical_review": {
+      "true_extra_exact": 1,
+      "true_extra_art_only": 2,
+      "physical_duplicate": 1,
+      "confirmed_wrong_identity": 0,
+      "control_faces": 1,
+      "control_rejected": 1
+    }
+  },
+  "build": {
+    "app_version": "0.6.2",
+    "node": "22.13.1",
+    "os": "macOS arm64",
+    "execution": "offline production Next.js and Chrome 158.0.8127.108",
+    "rank": "release default",
+    "language_confidence_min": 0.85,
+    "exact_art_similarity_min": 0.9,
+    "distinct_art_margin": 0.06,
+    "catalog_sha256": "dca3e5a23994d912775e98988e5cd3295f8c7ab94372dc3390c33ad8a59f2234",
+    "printed_text_sha256": "e96c5a6d6cd229ffbb6093bfed18ff09838bfc1b8620b9706909f836913c942f"
+  }
+}

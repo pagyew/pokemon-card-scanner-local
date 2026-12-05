@@ -15,6 +15,8 @@ import {
 import { Button, IconButton, Dialog, Notice } from "@/components/ui";
 import { NavItem } from "@/components/workspace";
 import { StackPicker } from "@/components/collection/StackPicker";
+import { AlbumExample, RulesExample } from "./WorkspaceExamples";
+import { ScanGuide } from "@/components/scanner/ScanGuide";
 import { ScanSettings } from "@/components/scanner/ScanSettings";
 import { CardPicker } from "@/components/CardPicker";
 import { CollectionTile, CollectionFilters } from "@/components/collection/CollectionVisuals";
@@ -25,7 +27,9 @@ import { api } from "@/lib/client.mjs";
 const chapters = [
   ["actions", "Кнопки"],
   ["forms", "Поля и фильтры"],
-  ["cards", "Карты и альбом"],
+  ["cards", "Карты"],
+  ["scanner", "Сканер"],
+  ["binder", "Альбом"],
   ["states", "Окна и состояния"],
   ["brand", "Стиль и знак"],
 ];
@@ -162,6 +166,9 @@ function Fields() {
           changeLanguage={(v) => option("language", v)}
           changeDuplicates={(v) => option("duplicatePolicy", v)}
         />
+      </Part>
+      <Part title="Правила покедекса и тематические группы">
+        <RulesExample />
       </Part>
       <Part title="Поиск в покедексе">
         <DexFilters query={dexQ} setQuery={setDexQ} status={status} setStatus={setStatus} />
@@ -378,7 +385,7 @@ export default function Guide() {
     return () => window.removeEventListener("hashchange", pick);
   }, []);
   useEffect(() => {
-    if (tab !== "cards" || cards.length) return;
+    if (!["binder", "cards"].includes(tab) || cards.length) return;
     const ctrl = new AbortController();
     Promise.all(
       samples.map(async ([id, name, no]) => {
@@ -462,6 +469,13 @@ export default function Guide() {
               <Fields />
             ) : id === "cards" ? (
               <GuideCards cards={cards} onInspect={inspect} loadError={loadError} />
+            ) : id === "scanner" ? (
+              <ScanGuide />
+            ) : id === "binder" ? (
+              <Part title="Редактор и предпросмотр альбома">
+                <p className="example-note">Настройки этого альбома действуют только в примере.</p>
+                <AlbumExample cards={cards} />
+              </Part>
             ) : id === "states" ? (
               <States choose={setModal} />
             ) : (

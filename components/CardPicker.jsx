@@ -88,21 +88,50 @@ export function ChoiceCard({ card, onPick, detail, selected, disabled }) {
   );
 }
 
-function focusChoice(event, list) {
-  const rows = [...(list?.querySelectorAll("[data-card-choice]:not(:disabled)") || [])];
-  const index = rows.indexOf(event.target);
-  const next = {
-    ArrowDown: index + 1,
-    ArrowRight: index + 1,
-    ArrowLeft: index - 1,
-    ArrowUp: index - 1,
-    Home: 0,
-    End: rows.length - 1,
-  }[event.key];
-  if (index < 0 && event.key !== "ArrowDown") return;
-  if (!rows[next]) return;
+function focusChoice(event) {
+  const { key, target, currentTarget: list } = event;
+  if (
+    event.defaultPrevented ||
+    event.nativeEvent.isComposing ||
+    event.altKey ||
+    event.ctrlKey ||
+    event.metaKey ||
+    event.shiftKey ||
+    !["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight", "Home", "End"].includes(key)
+  )
+    return;
+  const control = target.closest("[data-card-choice], .card-zoom");
+  if (!control || control.closest(".card-picker-results") !== list) return;
+  const selector = control.matches(".card-zoom") ? ".card-zoom" : "[data-card-choice]";
+  const tiles = Array.from(list.children).flatMap((tile) => {
+    const button = tile.querySelector(selector);
+    if (!button || button.disabled || !button.getClientRects().length) return [];
+    const { top, left, width } = tile.getBoundingClientRect();
+    return [{ button, top, x: left + width / 2 }];
+  });
+  const current = tiles.find((tile) => tile.button === control);
+  if (!current) return;
+
+  let next;
+  if (key === "Home" || key === "End") {
+    next = key === "Home" ? tiles[0] : tiles.at(-1);
+  } else {
+    const vertical = key === "ArrowDown" || key === "ArrowUp";
+    const direction = key === "ArrowDown" || key === "ArrowRight" ? 1 : -1;
+    const sameRow = (tile) => Math.abs(tile.top - current.top) < 1;
+    const candidates = tiles.filter((tile) =>
+      vertical
+        ? !sameRow(tile) && direction * (tile.top - current.top) > 0
+        : sameRow(tile) && direction * (tile.x - current.x) > 0,
+    );
+    next = candidates.sort(
+      (a, b) =>
+        (vertical ? direction * (a.top - b.top) : 0) ||
+        Math.abs(a.x - current.x) - Math.abs(b.x - current.x),
+    )[0];
+  }
   event.preventDefault();
-  rows[next].focus();
+  next?.button.focus();
 }
 
 export function CardPicker({
@@ -127,7 +156,6 @@ export function CardPicker({
   const effectiveLanguage = language || filter;
   const [result, setResult] = useState(null);
   const input = useRef(null);
-  const list = useRef(null);
   const pageSize = target ? 40 : 12;
   const term = query.trim();
   const search = !choices;
@@ -216,7 +244,6 @@ export function CardPicker({
                 setQuery(value);
                 if (value.trim() !== term) setPage(0);
               }}
-              onKeyDown={(event) => focusChoice(event, list.current)}
             />
           </label>
           {!language && (
@@ -245,12 +272,7 @@ export function CardPicker({
       <p className="card-picker-status" role="status">
         {status}
       </p>
-      <ul
-        className="card-picker-results"
-        aria-label="Карточки"
-        ref={list}
-        onKeyDown={(event) => focusChoice(event, list.current)}
-      >
+      <ul className="card-picker-results" aria-label="Карточки" onKeyDown={focusChoice}>
         {results.map((card) => (
           <li key={card.printing_id}>
             <ChoiceCard
@@ -263,7 +285,10 @@ export function CardPicker({
             <IconButton
               className="card-zoom"
               label={"Рассмотреть " + card.name + " · " + card.number}
-              onClick={() => setPreview(card)}
+              onClick={(event) => {
+                event.currentTarget.focus({ preventScroll: true });
+                setPreview(card);
+              }}
             >
               <ZoomIn aria-hidden size={17} />
             </IconButton>

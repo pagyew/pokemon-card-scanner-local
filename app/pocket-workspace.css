@@ -168,6 +168,8 @@
   gap: 0.6rem;
 }
 .card-desk-tile {
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
   position: relative;
   display: grid;
   gap: 0.18rem;
@@ -196,7 +198,7 @@
   place-items: center;
   aspect-ratio: 1;
   background: var(--k-soft);
-  color: #797974;
+  color: var(--k-muted);
   border-radius: 0.25rem;
   overflow: hidden;
 }

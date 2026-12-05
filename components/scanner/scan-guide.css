@@ -1,0 +1,51 @@
+.scanner-guide-sample {
+  min-width: 0;
+}
+
+.scanner-guide-description {
+  margin-block-end: 0.8rem;
+  color: var(--k-muted);
+}
+
+.scanner-guide-sample .scanner-guide-scenarios {
+  margin-block-end: 1rem;
+}
+
+.scanner-guide-sample .scan-frame {
+  min-height: 19rem;
+}
+
+.scanner-guide-sample .scanner-finder {
+  width: min(60%, 10rem);
+}
+
+.scanner-guide-sample .scan-frame .scanner-camera-message {
+  display: grid;
+}
+
+.scanner-guide-sample.scanner-guide-overlay .scan-frame {
+  background: var(--k-ink);
+  border-color: transparent;
+}
+
+.scanner-guide-sample.scanner-guide-overlay .scanner-camera-message {
+  color: var(--k-paper);
+}
+
+.scanner-guide-sample.scanner-guide-overlay
+  .scanner-camera-message
+  :is([role="status"], .scanner-lamp) {
+  background: color-mix(in srgb, var(--k-ink) 94%, transparent);
+}
+
+.scanner-guide-sample.scanner-guide-overlay .scanner-sections-toggle {
+  display: inline-flex;
+}
+
+.scanner-guide-sample .scanner-sections {
+  z-index: 4;
+}
+
+.scanner-guide-sample [role="status"] {
+  overflow-wrap: anywhere;
+}

@@ -88,7 +88,8 @@
 }
 .guide-tiles {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 12rem));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  max-width: 25rem;
   gap: 1rem;
 }
 .guide-book {
@@ -198,4 +199,9 @@
 .guide-stack .k-notice > span {
   min-width: 0;
   overflow-wrap: anywhere;
+}
+
+.example-note {
+  margin-block-end: 1rem;
+  color: var(--k-muted);
 }

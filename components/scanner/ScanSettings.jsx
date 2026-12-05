@@ -1,17 +1,23 @@
 "use client";
 import { languages } from "../CardPicker.jsx";
 import "./scanner.css";
-export function ScanSettings({ view, changeDevice, changeLanguage, changeDuplicates }) {
+export function ScanSettings({
+  view,
+  changeDevice,
+  changeLanguage,
+  changeDuplicates,
+  idPrefix = "scanner",
+}) {
   return (
-    <div className="scanner-settings" id="scanner-settings" hidden={!view.settings}>
+    <div className="scanner-settings" id={`${idPrefix}-settings`} hidden={!view.settings}>
       {view.devices.length > 0 && (
         <div className="field">
-          <label className="label" htmlFor="scanner-device">
+          <label className="label" htmlFor={`${idPrefix}-device`}>
             Камера
           </label>
           <span className="select is-fullwidth">
             <select
-              id="scanner-device"
+              id={`${idPrefix}-device`}
               value={view.device}
               disabled={view.phase === "opening"}
               onChange={(event) => changeDevice(event.target.value)}
@@ -27,12 +33,12 @@ export function ScanSettings({ view, changeDevice, changeLanguage, changeDuplica
         </div>
       )}
       <div className="field">
-        <label className="label" htmlFor="scanner-language">
+        <label className="label" htmlFor={`${idPrefix}-language`}>
           Язык сканирования
         </label>
         <span className="select is-fullwidth">
           <select
-            id="scanner-language"
+            id={`${idPrefix}-language`}
             value={view.language}
             onChange={(event) => changeLanguage(event.target.value)}
           >
@@ -46,12 +52,12 @@ export function ScanSettings({ view, changeDevice, changeLanguage, changeDuplica
         </span>
       </div>
       <div className="field">
-        <label className="label" htmlFor="scanner-duplicates">
+        <label className="label" htmlFor={`${idPrefix}-duplicates`}>
           Повторные карты
         </label>
         <span className="select is-fullwidth">
           <select
-            id="scanner-duplicates"
+            id={`${idPrefix}-duplicates`}
             value={view.duplicatePolicy}
             disabled={view.policySaving}
             onChange={(event) => changeDuplicates(event.target.value)}

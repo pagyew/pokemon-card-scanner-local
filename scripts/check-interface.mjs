@@ -328,6 +328,90 @@ async function checkPickerPages(page, dialog) {
   }
 }
 
+async function checkCollectionRefinement(page) {
+  const [current] = pickerCards;
+  const alternate = { ...pickerCards[1], painting_id: current.painting_id, language: "ja" };
+  const copies = [
+    {
+      id: "fixture-copy",
+      painting_id: current.painting_id,
+      printing_id: current.printing_id,
+      card: current,
+    },
+  ];
+  const edits = [];
+  let canSave = false;
+  const routes = new Map([
+    ["**/api/copies", (route) => route.fulfill({ json: copies })],
+    ["**/api/preferences", (route) => route.fulfill({ json: { split_languages: false } })],
+    ["**/api/catalog?*", (route) => route.fulfill({ json: [current, alternate] })],
+    ["**/api/catalog/image?*fixture*", (route) => route.fulfill({ status: 404 })],
+    [
+      "**/api/copies/edit",
+      (route) => {
+        edits.push(route.request().postDataJSON());
+        if (!canSave)
+          return route.fulfill({ json: { error: "Не удалось уточнить выпуск." }, status: 409 });
+        copies[0] = { ...copies[0], printing_id: alternate.printing_id, card: alternate };
+        return route.fulfill({ json: copies[0] });
+      },
+    ],
+  ]);
+  for (const [pattern, handler] of routes) await page.route(pattern, handler);
+  try {
+    await page.reload();
+    const tile = page.locator(".collection-card").first();
+    await tile.press("Enter");
+    const stack = page.getByRole("dialog", { name: current.name, exact: true });
+    const refine = stack.getByRole("button", { name: "Уточнить выпуск", exact: true });
+    await refine.press("Enter");
+    const edition = page.getByRole("dialog", { name: "Уточнить выпуск", exact: true });
+    const search = edition.getByRole("searchbox");
+    await search.and(page.locator(":focus")).waitFor();
+    const selected = edition.locator("[data-card-choice][aria-pressed=true]");
+    await selected.waitFor();
+    assert.match(await selected.innerText(), /Pikachu 1/);
+
+    const zoom = edition.getByRole("button", { name: /Рассмотреть Pikachu 2/ });
+    await zoom.press("Enter");
+    await edition.getByRole("region", { name: alternate.name, exact: true }).waitFor();
+    await page.keyboard.press("Escape");
+    await zoom.and(page.locator(":focus")).waitFor();
+    assert.equal(await search.inputValue(), current.name);
+    await page.keyboard.press("Escape");
+    await edition.waitFor({ state: "hidden" });
+    await refine.and(page.locator(":focus")).waitFor();
+    await page.keyboard.press("Escape");
+    await stack.waitFor({ state: "hidden" });
+    await tile.and(page.locator(":focus")).waitFor();
+    assert.deepEqual(edits, []);
+
+    await tile.press("Enter");
+    await refine.press("Enter");
+    const newEdition = edition.locator("[data-card-choice]").filter({ hasText: alternate.name });
+    await newEdition.press("Enter");
+    await edition.getByRole("alert").filter({ hasText: "Не удалось уточнить выпуск." }).waitFor();
+    assert.equal(await search.inputValue(), current.name);
+    canSave = true;
+    await newEdition.press("Enter");
+    await edition.waitFor({ state: "hidden" });
+    await page.getByRole("status").filter({ hasText: "Издание исправлено." }).waitFor();
+    await tile.and(page.locator(":focus")).waitFor();
+    assert.deepEqual(
+      edits,
+      Array(2).fill({ id: copies[0].id, printing_id: alternate.printing_id }),
+    );
+    await tile.press("Enter");
+    await page
+      .getByRole("dialog", { name: alternate.name, exact: true })
+      .getByText("2/9")
+      .waitFor();
+    await page.keyboard.press("Escape");
+  } finally {
+    for (const [pattern, handler] of routes) await page.unroute(pattern, handler);
+  }
+}
+
 try {
   for (const [screen, width, height] of [
     ["desktop", 1360, 900],
@@ -456,6 +540,7 @@ try {
       }
       if (dir && name !== "connect")
         await page.screenshot({ path: path.join(dir, screen + "-" + name + ".png") });
+      if (name === "collection" && width <= 390) await checkCollectionRefinement(page);
       if (name === "scan") {
         await page.evaluate(() => {
           navigator.mediaDevices.getUserMedia = async () => {

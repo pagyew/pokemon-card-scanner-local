@@ -62,6 +62,8 @@ export default function Collection() {
     ),
   );
   const selected = stacks.find((s) => s.key === current);
+  const refining =
+    editing?.type === "card" && selected?.rows.find((copy) => copy.id === editing.id);
   const arts = new Set((copies || []).map((c) => c.painting_id)).size;
   function close() {
     setModal(null);
@@ -273,42 +275,53 @@ export default function Collection() {
                       Изменить стопку
                     </Button>
                   </div>
-                  {editing?.id === c.id &&
-                    (editing.type === "card" ? (
-                      <CardPicker
-                        initial={c.card.english_name || c.card.name}
-                        disabled={busy}
-                        autoFocus
-                        onPick={(chosen) =>
-                          act(async () => {
-                            await api("/api/copies/edit", {
-                              id: c.id,
-                              printing_id: chosen.printing_id,
-                            });
-                            close();
-                            setNotice("Издание исправлено.");
-                          })
-                        }
-                      />
-                    ) : (
-                      <StackPicker
-                        key={c.id}
-                        copies={copies}
-                        current={c.painting_id}
-                        disabled={busy}
-                        onSave={(painting_id) =>
-                          act(async () => {
-                            await api("/api/copies/edit", { id: c.id, painting_id });
-                            close();
-                            setNotice("Экземпляр переложен в выбранную стопку.");
-                          })
-                        }
-                      />
-                    ))}
+                  {editing?.id === c.id && editing.type === "group" && (
+                    <StackPicker
+                      key={c.id}
+                      copies={copies}
+                      current={c.painting_id}
+                      disabled={busy}
+                      onSave={(painting_id) =>
+                        act(async () => {
+                          await api("/api/copies/edit", { id: c.id, painting_id });
+                          close();
+                          setNotice("Экземпляр переложен в выбранную стопку.");
+                        })
+                      }
+                    />
+                  )}
                 </section>
               ))}
             </>
           )}
+          <p role="alert" className={error && !refining ? "issue" : "is-sr-only"}>
+            {!refining && error}
+          </p>
+        </Dialog>
+      )}
+      {modal === "stack" && refining && (
+        <Dialog
+          title="Уточнить выпуск"
+          description={refining.card.name}
+          wide
+          initialFocus="input"
+          onClose={() => {
+            setEditing(null);
+            setError("");
+          }}
+        >
+          <CardPicker
+            initial={refining.card.english_name || refining.card.name}
+            selected={refining.printing_id}
+            disabled={busy}
+            onPick={(chosen) =>
+              act(async () => {
+                await api("/api/copies/edit", { id: refining.id, printing_id: chosen.printing_id });
+                close();
+                setNotice("Издание исправлено.");
+              })
+            }
+          />
           <p role="alert" className={error ? "issue" : "is-sr-only"}>
             {error}
           </p>

@@ -1,0 +1,1631 @@
+{
+  "schema_version": 1,
+  "protocol": {
+    "camera": "Native Chromium file-backed test camera; the scanner receives frames through getUserMedia",
+    "viewport_wh": [
+      390,
+      844
+    ],
+    "language": "auto",
+    "source_crop": "One fixed x,y,w,h crop in original source pixels; aspect fit with black padding to 720x1280 at 15 fps",
+    "exposure_seconds": 5,
+    "separator_seconds_approx": 1.5,
+    "timing": "first visible frame until HTTP response to the persisted insert, or persisted exact upgrade where applicable",
+    "unattributed_count": "New persistent SQLite rows without a causal scan started during an annotated exposure, counted at trial/protocol level only",
+    "note": "The original public footage is linked and not bundled. Missing version or protocol entries indicate trials not yet run."
+  },
+  "aggregate": {
+    "v0.4.2": {
+      "individual": {
+        "trials": 16,
+        "exact": 3,
+        "art_only": 2,
+        "wrong_only": 0,
+        "no_add": 11,
+        "wrong_copies": 0,
+        "extra_copies": 0,
+        "upgraded_previous_copies": 0,
+        "exact_save_median_ms": 849,
+        "exact_save_p95_ms": 1158,
+        "exact_save_timing_count": 3,
+        "reviews_without_write": 6,
+        "unattributed_count": 0,
+        "coverage": "complete"
+      },
+      "stack": {
+        "trials": 16,
+        "exact": 0,
+        "art_only": 0,
+        "wrong_only": 0,
+        "no_add": 16,
+        "wrong_copies": 0,
+        "extra_copies": 0,
+        "upgraded_previous_copies": 0,
+        "exact_save_median_ms": null,
+        "exact_save_p95_ms": null,
+        "exact_save_timing_count": 0,
+        "reviews_without_write": 1,
+        "unattributed_count": 0,
+        "coverage": "complete"
+      }
+    },
+    "v0.5.0-rc1": {
+      "individual": {
+        "trials": 16,
+        "exact": 5,
+        "art_only": 4,
+        "wrong_only": 0,
+        "no_add": 7,
+        "wrong_copies": 0,
+        "extra_copies": 0,
+        "upgraded_previous_copies": 0,
+        "exact_save_median_ms": 947,
+        "exact_save_p95_ms": 1418,
+        "exact_save_timing_count": 5,
+        "reviews_without_write": 2,
+        "unattributed_count": 0,
+        "coverage": "complete"
+      },
+      "stack": {
+        "trials": 16,
+        "exact": 6,
+        "art_only": 2,
+        "wrong_only": 0,
+        "no_add": 8,
+        "wrong_copies": 0,
+        "extra_copies": 0,
+        "upgraded_previous_copies": 0,
+        "exact_save_median_ms": 1095.5,
+        "exact_save_p95_ms": 2114,
+        "exact_save_timing_count": 6,
+        "reviews_without_write": 3,
+        "unattributed_count": 0,
+        "coverage": "complete"
+      }
+    },
+    "v0.5.0-rc3": {
+      "individual": {
+        "trials": 0,
+        "exact": 0,
+        "art_only": 0,
+        "wrong_only": 0,
+        "no_add": 0,
+        "wrong_copies": 0,
+        "extra_copies": 0,
+        "upgraded_previous_copies": 0,
+        "exact_save_median_ms": null,
+        "exact_save_p95_ms": null,
+        "exact_save_timing_count": 0,
+        "reviews_without_write": 0,
+        "unattributed_count": 0,
+        "coverage": "pending"
+      },
+      "stack": {
+        "trials": 16,
+        "exact": 5,
+        "art_only": 3,
+        "wrong_only": 0,
+        "no_add": 8,
+        "wrong_copies": 0,
+        "extra_copies": 0,
+        "upgraded_previous_copies": 0,
+        "exact_save_median_ms": 1196,
+        "exact_save_p95_ms": 2218,
+        "exact_save_timing_count": 5,
+        "reviews_without_write": 3,
+        "unattributed_count": 0,
+        "coverage": "complete"
+      }
+    }
+  },
+  "samples": [
+    {
+      "sample": 1,
+      "language": "en",
+      "card": "Klink",
+      "source_url": "https://archive.ventilaar.net/watch?v=YXhawDTBsGk",
+      "source_title": "Pack Opening | Pokemon Black & White Plasma Storm Elite Trainer Box",
+      "source_date": "2013-05-24",
+      "start_s": 222.95,
+      "end_s": 224.25,
+      "source_time_approximate": false,
+      "crop_xywh": [
+        250,
+        66,
+        720,
+        590
+      ],
+      "source_dimensions_wh": [
+        1280,
+        720
+      ],
+      "ground_truth_url": "https://assets.pokemon.com/assets/cms/pdf/tcg/checklists/BW8_CardList_EN.pdf",
+      "evidence": "English name and Klink art against yellow-green machinery; unique Klink entry in official checklist.",
+      "expected_printing_id": "english/plasma-storm/88",
+      "expected_painting_id": "klink-nnpq",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 1,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 1,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc1": {
+          "individual": {
+            "outcome": "art",
+            "time_ms": 3200,
+            "first_add_time_ms": 3200,
+            "recorded": [
+              {
+                "printing_id": null,
+                "painting_id": "klink-nnpq",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 4,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 4,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 2,
+      "language": "en",
+      "card": "Riolu",
+      "source_url": "https://archive.ventilaar.net/watch?v=YXhawDTBsGk",
+      "source_title": "Pack Opening | Pokemon Black & White Plasma Storm Elite Trainer Box",
+      "source_date": "2013-05-24",
+      "start_s": 226.3,
+      "end_s": 227.3,
+      "source_time_approximate": false,
+      "crop_xywh": [
+        250,
+        66,
+        720,
+        590
+      ],
+      "source_dimensions_wh": [
+        1280,
+        720
+      ],
+      "ground_truth_url": "https://assets.pokemon.com/assets/cms/pdf/tcg/checklists/BW8_CardList_EN.pdf",
+      "evidence": "English name, purple geometric artwork, 60 HP and attacks Punch and Kick; matched against both Riolu prints.",
+      "expected_printing_id": "english/plasma-storm/75",
+      "expected_painting_id": "riolu-jmyd",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "art",
+            "time_ms": 802,
+            "first_add_time_ms": 802,
+            "recorded": [
+              {
+                "printing_id": null,
+                "painting_id": "riolu-jmyd",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 8,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 0,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc1": {
+          "individual": {
+            "outcome": "art",
+            "time_ms": 929,
+            "first_add_time_ms": 929,
+            "recorded": [
+              {
+                "printing_id": null,
+                "painting_id": "riolu-jmyd",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 6,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 2114,
+            "first_add_time_ms": 1050,
+            "recorded": [
+              {
+                "printing_id": "english/plasma-storm/75",
+                "painting_id": "riolu-jmyd",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "stack": {
+            "outcome": "art",
+            "time_ms": 1069,
+            "first_add_time_ms": 1069,
+            "recorded": [
+              {
+                "printing_id": null,
+                "painting_id": "riolu-jmyd",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 6,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 3,
+      "language": "en",
+      "card": "Lotad",
+      "source_url": "https://archive.ventilaar.net/watch?v=YXhawDTBsGk",
+      "source_title": "Pack Opening | Pokemon Black & White Plasma Storm Elite Trainer Box",
+      "source_date": "2013-05-24",
+      "start_s": 228.85,
+      "end_s": 229.65,
+      "source_time_approximate": false,
+      "crop_xywh": [
+        250,
+        66,
+        720,
+        590
+      ],
+      "source_dimensions_wh": [
+        1280,
+        720
+      ],
+      "ground_truth_url": "https://assets.pokemon.com/assets/cms/pdf/tcg/checklists/BW8_CardList_EN.pdf",
+      "evidence": "English name, blue Lotad under lily pad and Bubble Beam; unique in checklist.",
+      "expected_printing_id": "english/plasma-storm/29",
+      "expected_painting_id": "lotad-h52y",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "art",
+            "time_ms": 805,
+            "first_add_time_ms": 805,
+            "recorded": [
+              {
+                "printing_id": null,
+                "painting_id": "lotad-h52y",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 8,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 0,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc1": {
+          "individual": {
+            "outcome": "art",
+            "time_ms": 918,
+            "first_add_time_ms": 918,
+            "recorded": [
+              {
+                "printing_id": null,
+                "painting_id": "lotad-h52y",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 6,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "art",
+            "time_ms": 1106,
+            "first_add_time_ms": 1106,
+            "recorded": [
+              {
+                "printing_id": null,
+                "painting_id": "lotad-h52y",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "stack": {
+            "outcome": "art",
+            "time_ms": 912,
+            "first_add_time_ms": 912,
+            "recorded": [
+              {
+                "printing_id": null,
+                "painting_id": "lotad-h52y",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 6,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 4,
+      "language": "en",
+      "card": "Purrloin",
+      "source_url": "https://archive.ventilaar.net/watch?v=YXhawDTBsGk",
+      "source_title": "Pack Opening | Pokemon Black & White Plasma Storm Elite Trainer Box",
+      "source_date": "2013-05-24",
+      "start_s": 231.1,
+      "end_s": 232.15,
+      "source_time_approximate": false,
+      "crop_xywh": [
+        250,
+        66,
+        720,
+        590
+      ],
+      "source_dimensions_wh": [
+        1280,
+        720
+      ],
+      "ground_truth_url": "https://assets.pokemon.com/assets/cms/pdf/tcg/checklists/BW8_CardList_EN.pdf",
+      "evidence": "English name, city artwork and Scout/Fasten Claws uniquely match 83/135 rather than 82/135.",
+      "expected_printing_id": "english/plasma-storm/83",
+      "expected_painting_id": "purrloin-27y9",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 1,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 0,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc1": {
+          "individual": {
+            "outcome": "art",
+            "time_ms": 913,
+            "first_add_time_ms": 913,
+            "recorded": [
+              {
+                "printing_id": null,
+                "painting_id": "purrloin-27y9",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 7,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "art",
+            "time_ms": 1292,
+            "first_add_time_ms": 1292,
+            "recorded": [
+              {
+                "printing_id": null,
+                "painting_id": "purrloin-27y9",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "stack": {
+            "outcome": "art",
+            "time_ms": 908,
+            "first_add_time_ms": 908,
+            "recorded": [
+              {
+                "printing_id": null,
+                "painting_id": "purrloin-27y9",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 6,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 5,
+      "language": "en",
+      "card": "Chimchar",
+      "source_url": "https://archive.ventilaar.net/watch?v=YXhawDTBsGk",
+      "source_title": "Pack Opening | Pokemon Black & White Plasma Storm Elite Trainer Box",
+      "source_date": "2013-05-24",
+      "start_s": 236.65,
+      "end_s": 237.8,
+      "source_time_approximate": false,
+      "crop_xywh": [
+        250,
+        66,
+        720,
+        590
+      ],
+      "source_dimensions_wh": [
+        1280,
+        720
+      ],
+      "ground_truth_url": "https://assets.pokemon.com/assets/cms/pdf/tcg/checklists/BW8_CardList_EN.pdf",
+      "evidence": "English name and Flare attack, unique Chimchar printing in the opening set.",
+      "expected_printing_id": "english/plasma-storm/15",
+      "expected_painting_id": "chimchar-g8zf",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 1,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 0,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc1": {
+          "individual": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 7,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 6,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 6,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 6,
+      "language": "en",
+      "card": "Togepi",
+      "source_url": "https://archive.ventilaar.net/watch?v=YXhawDTBsGk",
+      "source_title": "Pack Opening | Pokemon Black & White Plasma Storm Elite Trainer Box",
+      "source_date": "2013-05-24",
+      "start_s": 240.75,
+      "end_s": 242.0,
+      "source_time_approximate": false,
+      "crop_xywh": [
+        250,
+        66,
+        720,
+        590
+      ],
+      "source_dimensions_wh": [
+        1280,
+        720
+      ],
+      "ground_truth_url": "https://assets.pokemon.com/assets/cms/pdf/tcg/checklists/BW8_CardList_EN.pdf",
+      "evidence": "English name and Togepi in a landscape, unique in the checklist.",
+      "expected_printing_id": "english/plasma-storm/102",
+      "expected_painting_id": "togepi-vhie",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 1,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 0,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc1": {
+          "individual": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 7,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 6,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 7,
+      "language": "zh-Hans",
+      "card": "青藤蛇",
+      "source_url": "https://www.hkkcs.com/en/videos",
+      "source_title": "Pokémon TCG Black Bolt (Simplified Chinese) Booster Box + Coin Set | Cantonese Box Opening - Kyurem ex & Genesect ex",
+      "source_date": "2026-11-26",
+      "start_s": 24.9,
+      "end_s": 25.45,
+      "source_time_approximate": false,
+      "crop_xywh": [
+        70,
+        80,
+        950,
+        1160
+      ],
+      "source_dimensions_wh": [
+        1080,
+        1440
+      ],
+      "ground_truth_url": "https://pktcg.app/cn/series/black-bolt/",
+      "evidence": "Printed Chinese name and visible 002/086; art shows Servine in yellow-green foliage.",
+      "expected_printing_id": "zh-hans/black-bolt/002",
+      "expected_painting_id": "servine-i3rs",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 809,
+            "first_add_time_ms": 809,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/black-bolt/002",
+                "painting_id": "servine-i3rs",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 8,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 0,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc1": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 690,
+            "first_add_time_ms": 690,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/black-bolt/002",
+                "painting_id": "servine-i3rs",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 8,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 912,
+            "first_add_time_ms": 912,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/black-bolt/002",
+                "painting_id": "servine-i3rs",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 8,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 823,
+            "first_add_time_ms": 823,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/black-bolt/002",
+                "painting_id": "servine-i3rs",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 8,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 8,
+      "language": "zh-Hans",
+      "card": "双斧战龙",
+      "source_url": "https://www.hkkcs.com/en/videos",
+      "source_title": "Pokémon TCG Black Bolt (Simplified Chinese) Booster Box + Coin Set | Cantonese Box Opening - Kyurem ex & Genesect ex",
+      "source_date": "2026-11-26",
+      "start_s": 26.5,
+      "end_s": 27.75,
+      "source_time_approximate": false,
+      "crop_xywh": [
+        70,
+        80,
+        950,
+        1160
+      ],
+      "source_dimensions_wh": [
+        1080,
+        1440
+      ],
+      "ground_truth_url": "https://pktcg.app/cn/series/black-bolt/",
+      "evidence": "Printed Chinese name, 170 HP, red tusks and regular-card artwork identify 072/086 instead of the full-art 152/086.",
+      "expected_printing_id": "zh-hans/black-bolt/072",
+      "expected_painting_id": "haxorus-75vt",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 1158,
+            "first_add_time_ms": 1158,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/black-bolt/072",
+                "painting_id": "haxorus-75vt",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 4,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 0,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc1": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 1418,
+            "first_add_time_ms": 1418,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/black-bolt/072",
+                "painting_id": "haxorus-75vt",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 4,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 1228,
+            "first_add_time_ms": 1228,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/black-bolt/072",
+                "painting_id": "haxorus-75vt",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 4,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 1196,
+            "first_add_time_ms": 1196,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/black-bolt/072",
+                "painting_id": "haxorus-75vt",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 4,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 9,
+      "language": "zh-Hans",
+      "card": "君主蛇ex",
+      "source_url": "https://www.hkkcs.com/en/videos",
+      "source_title": "Pokémon TCG Black Bolt (Simplified Chinese) Booster Box + Coin Set | Cantonese Box Opening - Kyurem ex & Genesect ex",
+      "source_date": "2026-11-26",
+      "start_s": 30.0,
+      "end_s": 31.4,
+      "source_time_approximate": false,
+      "crop_xywh": [
+        70,
+        80,
+        950,
+        1160
+      ],
+      "source_dimensions_wh": [
+        1080,
+        1440
+      ],
+      "ground_truth_url": "https://pktcg.app/cn/series/black-bolt/",
+      "evidence": "Printed Chinese name, visible 167/086 SAR, forest artwork.",
+      "expected_printing_id": "zh-hans/black-bolt/167",
+      "expected_painting_id": "serperior-ex-9w23",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 849,
+            "first_add_time_ms": 849,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/black-bolt/167",
+                "painting_id": "serperior-ex-9w23",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 0,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc1": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 746,
+            "first_add_time_ms": 746,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/black-bolt/167",
+                "painting_id": "serperior-ex-9w23",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 4,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 890,
+            "first_add_time_ms": 890,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/black-bolt/167",
+                "painting_id": "serperior-ex-9w23",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 743,
+            "first_add_time_ms": 743,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/black-bolt/167",
+                "painting_id": "serperior-ex-9w23",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 10,
+      "language": "zh-Hans",
+      "card": "美洛耶塔ex",
+      "source_url": "https://www.hkkcs.com/en/videos",
+      "source_title": "Pokémon TCG Black Bolt (Simplified Chinese) Booster Box + Coin Set | Cantonese Box Opening - Kyurem ex & Genesect ex",
+      "source_date": "2026-11-26",
+      "start_s": 37.0,
+      "end_s": 38.2,
+      "source_time_approximate": false,
+      "crop_xywh": [
+        70,
+        80,
+        950,
+        1160
+      ],
+      "source_dimensions_wh": [
+        1080,
+        1440
+      ],
+      "ground_truth_url": "https://pktcg.app/cn/series/black-bolt/",
+      "evidence": "Printed Chinese name, 200 HP and standard ex artwork in metallic notes identify 047/086, as opposed to 162/086 and 170/086.",
+      "expected_printing_id": "zh-hans/black-bolt/047",
+      "expected_painting_id": "meloetta-ex-2jz9",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 1,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 0,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc1": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 947,
+            "first_add_time_ms": 947,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/black-bolt/047",
+                "painting_id": "meloetta-ex-2jz9",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 4,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 963,
+            "first_add_time_ms": 963,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/black-bolt/047",
+                "painting_id": "meloetta-ex-2jz9",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 4,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 2218,
+            "first_add_time_ms": 2218,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/black-bolt/047",
+                "painting_id": "meloetta-ex-2jz9",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 3,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 11,
+      "language": "ja",
+      "card": "ランプラー / Lampent",
+      "source_url": "https://rutube.ru/video/3e646a8769aaab23587242a8a9cd6988/",
+      "source_title": "I PULLED IT!! - Pokemon BATTLE REGION Booster Box Opening - Japanese s9a",
+      "source_date": "2024-06-23",
+      "start_s": 311,
+      "end_s": 312.35,
+      "source_time_approximate": false,
+      "crop_xywh": [
+        146,
+        16,
+        576,
+        456
+      ],
+      "source_dimensions_wh": [
+        854,
+        480
+      ],
+      "ground_truth_url": "https://www.pokemon-card.com/card-search/details.php/card/41199/regu/all",
+      "evidence": "Dark chandelier and yellow flame artwork, readable Japanese name, unique official set entry.",
+      "expected_printing_id": "japanese/battle-region/013",
+      "expected_painting_id": "lampent-p1ej",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 4,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 0,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc1": {
+          "individual": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 12,
+      "language": "ja",
+      "card": "ヒスイ ハリーセン / Hisuian Qwilfish",
+      "source_url": "https://rutube.ru/video/3e646a8769aaab23587242a8a9cd6988/",
+      "source_title": "I PULLED IT!! - Pokemon BATTLE REGION Booster Box Opening - Japanese s9a",
+      "source_date": "2024-06-23",
+      "start_s": 314.15,
+      "end_s": 314.95,
+      "source_time_approximate": false,
+      "crop_xywh": [
+        146,
+        16,
+        576,
+        456
+      ],
+      "source_dimensions_wh": [
+        854,
+        480
+      ],
+      "ground_truth_url": "https://www.pokemon-card.com/card-search/details.php/card/41283",
+      "evidence": "Dark icy blue art with purple spines and 80 HP, matched to official card.",
+      "expected_printing_id": "japanese/battle-region/047",
+      "expected_painting_id": "hisuian-qwilfish-2jch",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 0,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc1": {
+          "individual": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 6,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 6,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 13,
+      "language": "ja",
+      "card": "ヘラクロス / Heracross",
+      "source_url": "https://rutube.ru/video/3e646a8769aaab23587242a8a9cd6988/",
+      "source_title": "I PULLED IT!! - Pokemon BATTLE REGION Booster Box Opening - Japanese s9a",
+      "source_date": "2024-06-23",
+      "start_s": 315.9,
+      "end_s": 316.55,
+      "source_time_approximate": false,
+      "crop_xywh": [
+        146,
+        16,
+        576,
+        456
+      ],
+      "source_dimensions_wh": [
+        854,
+        480
+      ],
+      "ground_truth_url": "https://www.pokemon-card.com/card-search/details.php/card/41257",
+      "evidence": "Blue beetle against leaf green, name and 110 HP matched to official card.",
+      "expected_printing_id": "japanese/battle-region/005",
+      "expected_painting_id": "heracross-cyel",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 4,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 0,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc1": {
+          "individual": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 6,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 14,
+      "language": "ja",
+      "card": "マンムー / Mamoswine",
+      "source_url": "https://rutube.ru/video/3e646a8769aaab23587242a8a9cd6988/",
+      "source_title": "I PULLED IT!! - Pokemon BATTLE REGION Booster Box Opening - Japanese s9a",
+      "source_date": "2024-06-23",
+      "start_s": 317.7,
+      "end_s": 318.7,
+      "source_time_approximate": false,
+      "crop_xywh": [
+        146,
+        16,
+        576,
+        456
+      ],
+      "source_dimensions_wh": [
+        854,
+        480
+      ],
+      "ground_truth_url": "https://www.pokemon-card.com/card-search/details.php/card/41267",
+      "evidence": "Light blue card with woolly mammoth and rocky background, 180 HP.",
+      "expected_printing_id": "japanese/battle-region/020",
+      "expected_painting_id": "mamoswine-kkdy",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 0,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc1": {
+          "individual": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 15,
+      "language": "ja",
+      "card": "ビリジオンV / Virizion V",
+      "source_url": "https://rutube.ru/video/3e646a8769aaab23587242a8a9cd6988/",
+      "source_title": "I PULLED IT!! - Pokemon BATTLE REGION Booster Box Opening - Japanese s9a",
+      "source_date": "2024-06-23",
+      "start_s": 322,
+      "end_s": 323.1,
+      "source_time_approximate": false,
+      "crop_xywh": [
+        146,
+        16,
+        576,
+        456
+      ],
+      "source_dimensions_wh": [
+        854,
+        480
+      ],
+      "ground_truth_url": "https://www.pokemon-card.com/card-search/details.php/card/41196/regu/all",
+      "evidence": "Vivid grass and regular V border, 200 HP; excludes silver-border full-art 074.",
+      "expected_printing_id": "japanese/battle-region/010",
+      "expected_painting_id": "virizion-v-3dga",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 2,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 0,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc1": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 1277,
+            "first_add_time_ms": 1277,
+            "recorded": [
+              {
+                "printing_id": "japanese/battle-region/010",
+                "painting_id": "virizion-v-3dga",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 4,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 1446,
+            "first_add_time_ms": 1446,
+            "recorded": [
+              {
+                "printing_id": "japanese/battle-region/010",
+                "painting_id": "virizion-v-3dga",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 1283,
+            "first_add_time_ms": 1283,
+            "recorded": [
+              {
+                "printing_id": "japanese/battle-region/010",
+                "painting_id": "virizion-v-3dga",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 4,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 16,
+      "language": "ja",
+      "card": "ツツジ / Roxanne",
+      "source_url": "https://rutube.ru/video/3e646a8769aaab23587242a8a9cd6988/",
+      "source_title": "I PULLED IT!! - Pokemon BATTLE REGION Booster Box Opening - Japanese s9a",
+      "source_date": "2024-06-23",
+      "start_s": 325.85,
+      "end_s": 327.25,
+      "source_time_approximate": false,
+      "crop_xywh": [
+        146,
+        16,
+        576,
+        456
+      ],
+      "source_dimensions_wh": [
+        854,
+        480
+      ],
+      "ground_truth_url": "https://www.pokemon-card.com/card-search/details.php/card/41251/regu/all",
+      "evidence": "White and teal Trainer border, character with laboratory rocks, matches regular 065.",
+      "expected_printing_id": "japanese/battle-region/065",
+      "expected_painting_id": "roxanne-ut4f",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 6,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 0,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc1": {
+          "individual": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 7,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 7,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    }
+  ]
+}

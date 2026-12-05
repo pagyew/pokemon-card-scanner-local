@@ -1,0 +1,1780 @@
+{
+  "schema_version": 1,
+  "protocol": {
+    "camera": "Native Chromium file-backed test camera; the scanner receives frames through getUserMedia",
+    "viewport_wh": [
+      390,
+      844
+    ],
+    "language": "auto",
+    "source_crop": "One fixed x,y,w,h crop in original source pixels; aspect fit with black padding to 720x1280 at 15 fps",
+    "exposure_seconds": 5,
+    "separator_seconds_approx": 1.5,
+    "timing": "first visible frame until HTTP response to the persisted insert, or persisted exact upgrade where applicable",
+    "unattributed_count": "New persistent SQLite rows without a causal scan started during an annotated exposure, counted at trial/protocol level only",
+    "note": "The original public footage is linked and not bundled. Missing version or protocol entries indicate trials not yet run."
+  },
+  "aggregate": {
+    "v0.4.2": {
+      "individual": {
+        "trials": 19,
+        "exact": 12,
+        "art_only": 0,
+        "wrong_only": 0,
+        "no_add": 7,
+        "wrong_copies": 0,
+        "extra_copies": 0,
+        "upgraded_previous_copies": 0,
+        "exact_save_median_ms": 943.5,
+        "exact_save_p95_ms": 1979,
+        "exact_save_timing_count": 12,
+        "reviews_without_write": 4,
+        "unattributed_count": 0,
+        "coverage": "complete"
+      },
+      "stack": {
+        "trials": 19,
+        "exact": 10,
+        "art_only": 3,
+        "wrong_only": 0,
+        "no_add": 6,
+        "wrong_copies": 0,
+        "extra_copies": 0,
+        "upgraded_previous_copies": 0,
+        "exact_save_median_ms": 958.5,
+        "exact_save_p95_ms": 2179,
+        "exact_save_timing_count": 10,
+        "reviews_without_write": 1,
+        "unattributed_count": 0,
+        "coverage": "complete"
+      }
+    },
+    "v0.5.0-rc3": {
+      "individual": {
+        "trials": 19,
+        "exact": 15,
+        "art_only": 0,
+        "wrong_only": 0,
+        "no_add": 4,
+        "wrong_copies": 0,
+        "extra_copies": 0,
+        "upgraded_previous_copies": 0,
+        "exact_save_median_ms": 923,
+        "exact_save_p95_ms": 2509,
+        "exact_save_timing_count": 15,
+        "reviews_without_write": 1,
+        "unattributed_count": 0,
+        "coverage": "complete"
+      },
+      "stack": {
+        "trials": 19,
+        "exact": 16,
+        "art_only": 1,
+        "wrong_only": 0,
+        "no_add": 2,
+        "wrong_copies": 0,
+        "extra_copies": 0,
+        "upgraded_previous_copies": 0,
+        "exact_save_median_ms": 977.0,
+        "exact_save_p95_ms": 4657,
+        "exact_save_timing_count": 16,
+        "reviews_without_write": 1,
+        "unattributed_count": 0,
+        "coverage": "complete"
+      }
+    }
+  },
+  "samples": [
+    {
+      "sample": 1,
+      "language": "en",
+      "card": "Venonat",
+      "source_url": "https://rutube.ru/video/65c9cc626823369a76872bdf00a341a7/",
+      "source_title": "I Opened 151 Packs to Catch All 151 Pokemon... Or I Lose It All",
+      "source_date": "2026-11-25",
+      "start_s": 36.8,
+      "end_s": 37.4,
+      "source_time_approximate": false,
+      "crop_xywh": [
+        542,
+        12,
+        730,
+        700
+      ],
+      "source_dimensions_wh": [
+        1280,
+        720
+      ],
+      "ground_truth_url": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/mew_web_cardlist_en.pdf",
+      "evidence": "Dark purple Venonat, green ordinary card, 70 HP.",
+      "expected_printing_id": "english/scarlet-violet-151/048",
+      "expected_painting_id": "venonat-5dj5",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 1979,
+            "first_add_time_ms": 1979,
+            "recorded": [
+              {
+                "printing_id": "english/scarlet-violet-151/048",
+                "painting_id": "venonat-5dj5",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 3,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 1420,
+            "first_add_time_ms": 1420,
+            "recorded": [
+              {
+                "printing_id": "english/scarlet-violet-151/048",
+                "painting_id": "venonat-5dj5",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 1363,
+            "first_add_time_ms": 1363,
+            "recorded": [
+              {
+                "printing_id": "english/scarlet-violet-151/048",
+                "painting_id": "venonat-5dj5",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 4,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 1539,
+            "first_add_time_ms": 1539,
+            "recorded": [
+              {
+                "printing_id": "english/scarlet-violet-151/048",
+                "painting_id": "venonat-5dj5",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 3,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 2,
+      "language": "en",
+      "card": "Pidgey",
+      "source_url": "https://rutube.ru/video/65c9cc626823369a76872bdf00a341a7/",
+      "source_title": "I Opened 151 Packs to Catch All 151 Pokemon... Or I Lose It All",
+      "source_date": "2026-11-25",
+      "start_s": 38.15,
+      "end_s": 39.1,
+      "source_time_approximate": false,
+      "crop_xywh": [
+        542,
+        12,
+        730,
+        700
+      ],
+      "source_dimensions_wh": [
+        1280,
+        720
+      ],
+      "ground_truth_url": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/mew_web_cardlist_en.pdf",
+      "evidence": "Pidgey on yellow-green vegetation, ordinary 50 HP and Call for Family; separate official illustration rare has a different drawing.",
+      "expected_printing_id": "english/scarlet-violet-151/016",
+      "expected_painting_id": "pidgey-0hse",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 1029,
+            "first_add_time_ms": 1029,
+            "recorded": [
+              {
+                "printing_id": "english/scarlet-violet-151/016",
+                "painting_id": "pidgey-0hse",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 1085,
+            "first_add_time_ms": 1085,
+            "recorded": [
+              {
+                "printing_id": "english/scarlet-violet-151/016",
+                "painting_id": "pidgey-0hse",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 726,
+            "first_add_time_ms": 726,
+            "recorded": [
+              {
+                "printing_id": "english/scarlet-violet-151/016",
+                "painting_id": "pidgey-0hse",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 1145,
+            "first_add_time_ms": 1145,
+            "recorded": [
+              {
+                "printing_id": "english/scarlet-violet-151/016",
+                "painting_id": "pidgey-0hse",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 3,
+      "language": "en",
+      "card": "Metapod",
+      "source_url": "https://rutube.ru/video/65c9cc626823369a76872bdf00a341a7/",
+      "source_title": "I Opened 151 Packs to Catch All 151 Pokemon... Or I Lose It All",
+      "source_date": "2026-11-25",
+      "start_s": 40.0,
+      "end_s": 41.15,
+      "source_time_approximate": false,
+      "crop_xywh": [
+        542,
+        12,
+        730,
+        700
+      ],
+      "source_dimensions_wh": [
+        1280,
+        720
+      ],
+      "ground_truth_url": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/mew_web_cardlist_en.pdf",
+      "evidence": "Green Metapod, Tackle and Defensive Posture, ordinary.",
+      "expected_printing_id": "english/scarlet-violet-151/011",
+      "expected_painting_id": "metapod-1sft",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 843,
+            "first_add_time_ms": 843,
+            "recorded": [
+              {
+                "printing_id": "english/scarlet-violet-151/011",
+                "painting_id": "metapod-1sft",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 776,
+            "first_add_time_ms": 776,
+            "recorded": [
+              {
+                "printing_id": "english/scarlet-violet-151/011",
+                "painting_id": "metapod-1sft",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 7,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 923,
+            "first_add_time_ms": 923,
+            "recorded": [
+              {
+                "printing_id": "english/scarlet-violet-151/011",
+                "painting_id": "metapod-1sft",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 6,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 744,
+            "first_add_time_ms": 744,
+            "recorded": [
+              {
+                "printing_id": "english/scarlet-violet-151/011",
+                "painting_id": "metapod-1sft",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 7,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 4,
+      "language": "en",
+      "card": "Ponyta",
+      "source_url": "https://rutube.ru/video/65c9cc626823369a76872bdf00a341a7/",
+      "source_title": "I Opened 151 Packs to Catch All 151 Pokemon... Or I Lose It All",
+      "source_date": "2026-11-25",
+      "start_s": 41.65,
+      "end_s": 42.85,
+      "source_time_approximate": false,
+      "crop_xywh": [
+        542,
+        12,
+        730,
+        700
+      ],
+      "source_dimensions_wh": [
+        1280,
+        720
+      ],
+      "ground_truth_url": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/mew_web_cardlist_en.pdf",
+      "evidence": "Enlarged frame at 42.2s independently shows Ponyta, 70 HP, Collect and Flop, and readable 077/165. The source interval is unchanged from the initially misread Flareon label.",
+      "expected_printing_id": "english/scarlet-violet-151/077",
+      "expected_painting_id": "ponyta-pix5",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 804,
+            "first_add_time_ms": 804,
+            "recorded": [
+              {
+                "printing_id": "english/scarlet-violet-151/077",
+                "painting_id": "ponyta-pix5",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 4,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "art",
+            "time_ms": 891,
+            "first_add_time_ms": 891,
+            "recorded": [
+              {
+                "printing_id": null,
+                "painting_id": "ponyta-pix5",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 4,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 673,
+            "first_add_time_ms": 673,
+            "recorded": [
+              {
+                "printing_id": "english/scarlet-violet-151/077",
+                "painting_id": "ponyta-pix5",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 685,
+            "first_add_time_ms": 685,
+            "recorded": [
+              {
+                "printing_id": "english/scarlet-violet-151/077",
+                "painting_id": "ponyta-pix5",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 5,
+      "language": "en",
+      "card": "Fearow",
+      "source_url": "https://rutube.ru/video/65c9cc626823369a76872bdf00a341a7/",
+      "source_title": "I Opened 151 Packs to Catch All 151 Pokemon... Or I Lose It All",
+      "source_date": "2026-11-25",
+      "start_s": 43.55,
+      "end_s": 44.38,
+      "source_time_approximate": false,
+      "crop_xywh": [
+        542,
+        12,
+        730,
+        700
+      ],
+      "source_dimensions_wh": [
+        1280,
+        720
+      ],
+      "ground_truth_url": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/mew_web_cardlist_en.pdf",
+      "evidence": "Fearow flying with the name visible and Speed Dive.",
+      "expected_printing_id": "english/scarlet-violet-151/022",
+      "expected_painting_id": "fearow-yk3d",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 824,
+            "first_add_time_ms": 824,
+            "recorded": [
+              {
+                "printing_id": "english/scarlet-violet-151/022",
+                "painting_id": "fearow-yk3d",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 6,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 900,
+            "first_add_time_ms": 900,
+            "recorded": [
+              {
+                "printing_id": "english/scarlet-violet-151/022",
+                "painting_id": "fearow-yk3d",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 6,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 657,
+            "first_add_time_ms": 657,
+            "recorded": [
+              {
+                "printing_id": "english/scarlet-violet-151/022",
+                "painting_id": "fearow-yk3d",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 7,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 709,
+            "first_add_time_ms": 709,
+            "recorded": [
+              {
+                "printing_id": "english/scarlet-violet-151/022",
+                "painting_id": "fearow-yk3d",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 6,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 6,
+      "language": "en",
+      "card": "Onix",
+      "source_url": "https://rutube.ru/video/65c9cc626823369a76872bdf00a341a7/",
+      "source_title": "I Opened 151 Packs to Catch All 151 Pokemon... Or I Lose It All",
+      "source_date": "2026-11-25",
+      "start_s": 45.27,
+      "end_s": 46.6,
+      "source_time_approximate": false,
+      "crop_xywh": [
+        542,
+        12,
+        730,
+        700
+      ],
+      "source_dimensions_wh": [
+        1280,
+        720
+      ],
+      "ground_truth_url": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/mew_web_cardlist_en.pdf",
+      "evidence": "Onix illustrated over gray rocks, orange card 120 HP.",
+      "expected_printing_id": "english/scarlet-violet-151/095",
+      "expected_painting_id": "onix-var5",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 812,
+            "first_add_time_ms": 812,
+            "recorded": [
+              {
+                "printing_id": "english/scarlet-violet-151/095",
+                "painting_id": "onix-var5",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 7,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 951,
+            "first_add_time_ms": 951,
+            "recorded": [
+              {
+                "printing_id": "english/scarlet-violet-151/095",
+                "painting_id": "onix-var5",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 6,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 886,
+            "first_add_time_ms": 886,
+            "recorded": [
+              {
+                "printing_id": "english/scarlet-violet-151/095",
+                "painting_id": "onix-var5",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 4,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 730,
+            "first_add_time_ms": 730,
+            "recorded": [
+              {
+                "printing_id": "english/scarlet-violet-151/095",
+                "painting_id": "onix-var5",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 6,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 7,
+      "language": "en",
+      "card": "Dragonair",
+      "source_url": "https://rutube.ru/video/65c9cc626823369a76872bdf00a341a7/",
+      "source_title": "I Opened 151 Packs to Catch All 151 Pokemon... Or I Lose It All",
+      "source_date": "2026-11-25",
+      "start_s": 47.55,
+      "end_s": 48.66,
+      "source_time_approximate": false,
+      "crop_xywh": [
+        542,
+        12,
+        730,
+        700
+      ],
+      "source_dimensions_wh": [
+        1280,
+        720
+      ],
+      "ground_truth_url": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/mew_web_cardlist_en.pdf",
+      "evidence": "Blue curling Dragonair against colorful sky, yellow toned card 100 HP, Beat and Aqua Slash, differs from illustration rare 181.",
+      "expected_printing_id": "english/scarlet-violet-151/148",
+      "expected_painting_id": "dragonair-nobb",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 1043,
+            "first_add_time_ms": 1043,
+            "recorded": [
+              {
+                "printing_id": "english/scarlet-violet-151/148",
+                "painting_id": "dragonair-nobb",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 966,
+            "first_add_time_ms": 966,
+            "recorded": [
+              {
+                "printing_id": "english/scarlet-violet-151/148",
+                "painting_id": "dragonair-nobb",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 4,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 938,
+            "first_add_time_ms": 938,
+            "recorded": [
+              {
+                "printing_id": "english/scarlet-violet-151/148",
+                "painting_id": "dragonair-nobb",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 885,
+            "first_add_time_ms": 885,
+            "recorded": [
+              {
+                "printing_id": "english/scarlet-violet-151/148",
+                "painting_id": "dragonair-nobb",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 4,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 8,
+      "language": "zh-Hans",
+      "card": "多龙巴鲁托ex / Dragapult ex",
+      "source_url": "https://www.hkkcs.com/en/v/UNBOX-TCG-POK-020-01",
+      "source_title": "Pokémon TCG Terastal Festival Booster Box (Simplified Chinese) | Unboxing: Eevee ex",
+      "source_date": "2026-10-23",
+      "start_s": 27.1,
+      "end_s": 28.55,
+      "source_time_approximate": false,
+      "crop_xywh": [
+        0,
+        0,
+        810,
+        1080
+      ],
+      "source_dimensions_wh": [
+        810,
+        1080
+      ],
+      "ground_truth_url": "https://cncardsupply.com/card-library/simplified-chinese/set-3cea0b0dc7f5f38eca3289ba",
+      "evidence": "Dark turquoise and red regular ex with regular card-art window; compare with SAR 243 full art.",
+      "expected_printing_id": "zh-hans/terastal-gathering/134",
+      "expected_painting_id": "dragapult-ex-5cjo",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 1,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 1160,
+            "first_add_time_ms": 1160,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/terastal-gathering/134",
+                "painting_id": "dragapult-ex-5cjo",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 4,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 2509,
+            "first_add_time_ms": 898,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/terastal-gathering/134",
+                "painting_id": "dragapult-ex-5cjo",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 4,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 3018,
+            "first_add_time_ms": 2119,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/terastal-gathering/134",
+                "painting_id": "dragapult-ex-5cjo",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 3,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 9,
+      "language": "zh-Hans",
+      "card": "火伊布 / Flareon",
+      "source_url": "https://www.hkkcs.com/en/v/UNBOX-TCG-POK-020-01",
+      "source_title": "Pokémon TCG Terastal Festival Booster Box (Simplified Chinese) | Unboxing: Eevee ex",
+      "source_date": "2026-10-23",
+      "start_s": 36.1,
+      "end_s": 37.2,
+      "source_time_approximate": false,
+      "crop_xywh": [
+        0,
+        0,
+        810,
+        1080
+      ],
+      "source_dimensions_wh": [
+        810,
+        1080
+      ],
+      "ground_truth_url": "https://cncardsupply.com/card-library/simplified-chinese/set-3cea0b0dc7f5f38eca3289ba",
+      "evidence": "130 HP orange Flareon with warm yellow flame; lacks ex, matches regular 022 under official set.",
+      "expected_printing_id": "zh-hans/terastal-gathering/022",
+      "expected_painting_id": "flareon-ryjl",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 7,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "individual": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 7,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 8,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 10,
+      "language": "zh-Hans",
+      "card": "破空焰ex / Gouging Fire ex",
+      "source_url": "https://www.hkkcs.com/en/v/UNBOX-TCG-POK-020-01",
+      "source_title": "Pokémon TCG Terastal Festival Booster Box (Simplified Chinese) | Unboxing: Eevee ex",
+      "source_date": "2026-10-23",
+      "start_s": 40.3,
+      "end_s": 41.75,
+      "source_time_approximate": false,
+      "crop_xywh": [
+        0,
+        0,
+        810,
+        1080
+      ],
+      "source_dimensions_wh": [
+        810,
+        1080
+      ],
+      "ground_truth_url": "https://cncardsupply.com/card-library/simplified-chinese/set-3cea0b0dc7f5f38eca3289ba",
+      "evidence": "230 HP red charred flames, Ancient mark, visible Chinese name and Burning Charge.",
+      "expected_printing_id": "zh-hans/terastal-gathering/030",
+      "expected_painting_id": "gouging-fire-ex-s6jl",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 776,
+            "first_add_time_ms": 776,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/terastal-gathering/030",
+                "painting_id": "gouging-fire-ex-s6jl",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 888,
+            "first_add_time_ms": 888,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/terastal-gathering/030",
+                "painting_id": "gouging-fire-ex-s6jl",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 4,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 909,
+            "first_add_time_ms": 909,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/terastal-gathering/030",
+                "painting_id": "gouging-fire-ex-s6jl",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 4,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 974,
+            "first_add_time_ms": 974,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/terastal-gathering/030",
+                "painting_id": "gouging-fire-ex-s6jl",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 6,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 11,
+      "language": "zh-Hans",
+      "card": "赛富豪ex / Gholdengo ex",
+      "source_url": "https://www.hkkcs.com/en/v/UNBOX-TCG-POK-020-01",
+      "source_title": "Pokémon TCG Terastal Festival Booster Box (Simplified Chinese) | Unboxing: Eevee ex",
+      "source_date": "2026-10-23",
+      "start_s": 48.35,
+      "end_s": 49.7,
+      "source_time_approximate": false,
+      "crop_xywh": [
+        0,
+        0,
+        810,
+        1080
+      ],
+      "source_dimensions_wh": [
+        810,
+        1080
+      ],
+      "ground_truth_url": "https://cncardsupply.com/card-library/simplified-chinese/set-3cea0b0dc7f5f38eca3289ba",
+      "evidence": "Full-art figure surfing amid coins with vivid blue background, SAR.",
+      "expected_printing_id": "zh-hans/terastal-gathering/242",
+      "expected_painting_id": "gholdengo-ex-a7bb",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 0,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 0,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "individual": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 0,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "art",
+            "time_ms": 3998,
+            "first_add_time_ms": 3998,
+            "recorded": [
+              {
+                "printing_id": null,
+                "painting_id": "gholdengo-ex-a7bb",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 1,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 12,
+      "language": "zh-Hans",
+      "card": "冰伊布ex / Glaceon ex",
+      "source_url": "https://www.hkkcs.com/en/v/UNBOX-TCG-POK-020-01",
+      "source_title": "Pokémon TCG Terastal Festival Booster Box (Simplified Chinese) | Unboxing: Eevee ex",
+      "source_date": "2026-10-23",
+      "start_s": 63.1,
+      "end_s": 64.45,
+      "source_time_approximate": false,
+      "crop_xywh": [
+        0,
+        0,
+        810,
+        1080
+      ],
+      "source_dimensions_wh": [
+        810,
+        1080
+      ],
+      "ground_truth_url": "https://cncardsupply.com/card-library/simplified-chinese/set-3cea0b0dc7f5f38eca3289ba",
+      "evidence": "Regular ex 270 HP blue jeweled Glaceon and Ice Shot, section bottom includes 047/208.",
+      "expected_printing_id": "zh-hans/terastal-gathering/047",
+      "expected_painting_id": "glaceon-ex-c93n",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 955,
+            "first_add_time_ms": 955,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/terastal-gathering/047",
+                "painting_id": "glaceon-ex-c93n",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 4,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 2179,
+            "first_add_time_ms": 2179,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/terastal-gathering/047",
+                "painting_id": "glaceon-ex-c93n",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 2,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 702,
+            "first_add_time_ms": 702,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/terastal-gathering/047",
+                "painting_id": "glaceon-ex-c93n",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 2,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 4657,
+            "first_add_time_ms": 4657,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/terastal-gathering/047",
+                "painting_id": "glaceon-ex-c93n",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 1,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 13,
+      "language": "zh-Hans",
+      "card": "厄诡椪 火灶面具ex / Hearthflame Mask Ogerpon ex",
+      "source_url": "https://www.hkkcs.com/en/v/UNBOX-TCG-POK-020-01",
+      "source_title": "Pokémon TCG Terastal Festival Booster Box (Simplified Chinese) | Unboxing: Eevee ex",
+      "source_date": "2026-10-23",
+      "start_s": 69.13,
+      "end_s": 70.28,
+      "source_time_approximate": false,
+      "crop_xywh": [
+        0,
+        0,
+        810,
+        1080
+      ],
+      "source_dimensions_wh": [
+        810,
+        1080
+      ],
+      "ground_truth_url": "https://cncardsupply.com/card-library/simplified-chinese/set-3cea0b0dc7f5f38eca3289ba",
+      "evidence": "Red faceted mask with flame background, ordinary ex art, 210 HP.",
+      "expected_printing_id": "zh-hans/terastal-gathering/029",
+      "expected_painting_id": "hearthflame-mask-ogerpon-ex-a4wp",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 1966,
+            "first_add_time_ms": 1966,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/terastal-gathering/029",
+                "painting_id": "hearthflame-mask-ogerpon-ex-a4wp",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 3,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 877,
+            "first_add_time_ms": 877,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/terastal-gathering/029",
+                "painting_id": "hearthflame-mask-ogerpon-ex-a4wp",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 4,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 760,
+            "first_add_time_ms": 760,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/terastal-gathering/029",
+                "painting_id": "hearthflame-mask-ogerpon-ex-a4wp",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 4,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 818,
+            "first_add_time_ms": 818,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/terastal-gathering/029",
+                "painting_id": "hearthflame-mask-ogerpon-ex-a4wp",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 3,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 14,
+      "language": "zh-Hans",
+      "card": "中立中心 / Neutralization Zone",
+      "source_url": "https://www.hkkcs.com/en/v/UNBOX-TCG-POK-020-01",
+      "source_title": "Pokémon TCG Terastal Festival Booster Box (Simplified Chinese) | Unboxing: Eevee ex",
+      "source_date": "2026-10-23",
+      "start_s": 79.15,
+      "end_s": 80.8,
+      "source_time_approximate": false,
+      "crop_xywh": [
+        0,
+        0,
+        810,
+        1080
+      ],
+      "source_dimensions_wh": [
+        810,
+        1080
+      ],
+      "ground_truth_url": "https://cncardsupply.com/card-library/simplified-chinese/set-3cea0b0dc7f5f38eca3289ba",
+      "evidence": "Pink ACE SPEC border and blue lobby artwork, number 205/208 visible in close-up.",
+      "expected_printing_id": "zh-hans/terastal-gathering/205",
+      "expected_painting_id": "neutralization-zone-324a",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 938,
+            "first_add_time_ms": 938,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/terastal-gathering/205",
+                "painting_id": "neutralization-zone-324a",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 6,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "art",
+            "time_ms": 897,
+            "first_add_time_ms": 897,
+            "recorded": [
+              {
+                "printing_id": null,
+                "painting_id": "neutralization-zone-324a",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 1922,
+            "first_add_time_ms": 1281,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/terastal-gathering/205",
+                "painting_id": "neutralization-zone-324a",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 6,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 980,
+            "first_add_time_ms": 980,
+            "recorded": [
+              {
+                "printing_id": "zh-hans/terastal-gathering/205",
+                "painting_id": "neutralization-zone-324a",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 6,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 15,
+      "language": "ja",
+      "card": "レジアイス / Regice",
+      "source_url": "https://rutube.ru/video/90a1b926a3447a487fbc02977cd5e5ad/",
+      "source_title": "Как проверить и распознать перепакованный японский бустер-бокс (VSTAR Universe)",
+      "source_date": "2026-10-06",
+      "start_s": 470.1,
+      "end_s": 471.25,
+      "source_time_approximate": true,
+      "crop_xywh": [
+        222,
+        0,
+        1058,
+        720
+      ],
+      "source_dimensions_wh": [
+        1280,
+        720
+      ],
+      "ground_truth_url": "https://www.pokemon-card.com/card-search/details.php/card/42446",
+      "evidence": "Ice-blue 130 HP, icy crystal artwork, first card at front of stack.",
+      "expected_printing_id": "japanese/vstar-universe/025",
+      "expected_painting_id": "regice-maec",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 949,
+            "first_add_time_ms": 949,
+            "recorded": [
+              {
+                "printing_id": "japanese/vstar-universe/025",
+                "painting_id": "regice-maec",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 6,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "art",
+            "time_ms": 977,
+            "first_add_time_ms": 977,
+            "recorded": [
+              {
+                "printing_id": null,
+                "painting_id": "regice-maec",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 4,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 1877,
+            "first_add_time_ms": 1227,
+            "recorded": [
+              {
+                "printing_id": "japanese/vstar-universe/025",
+                "painting_id": "regice-maec",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 6,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 1865,
+            "first_add_time_ms": 1865,
+            "recorded": [
+              {
+                "printing_id": "japanese/vstar-universe/025",
+                "painting_id": "regice-maec",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 7,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 16,
+      "language": "ja",
+      "card": "チルタリス / Altaria",
+      "source_url": "https://rutube.ru/video/90a1b926a3447a487fbc02977cd5e5ad/",
+      "source_title": "Как проверить и распознать перепакованный японский бустер-бокс (VSTAR Universe)",
+      "source_date": "2026-10-06",
+      "start_s": 477.6,
+      "end_s": 478.85,
+      "source_time_approximate": true,
+      "crop_xywh": [
+        222,
+        0,
+        1058,
+        720
+      ],
+      "source_dimensions_wh": [
+        1280,
+        720
+      ],
+      "ground_truth_url": "https://www.pokemon-card.com/card-search/details.php/card/42844",
+      "evidence": "Full illustration of woven blue Pokémon in light yellow room, window upper right; differs from 104 art.",
+      "expected_printing_id": "japanese/vstar-universe/194",
+      "expected_painting_id": "altaria-ofpo",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 6,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 7,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 1584,
+            "first_add_time_ms": 1584,
+            "recorded": [
+              {
+                "printing_id": "japanese/vstar-universe/194",
+                "painting_id": "altaria-ofpo",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 7,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 892,
+            "first_add_time_ms": 892,
+            "recorded": [
+              {
+                "printing_id": "japanese/vstar-universe/194",
+                "painting_id": "altaria-ofpo",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 7,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 17,
+      "language": "ja",
+      "card": "ノコッチ / Dunsparce",
+      "source_url": "https://rutube.ru/video/90a1b926a3447a487fbc02977cd5e5ad/",
+      "source_title": "Как проверить и распознать перепакованный японский бустер-бокс (VSTAR Universe)",
+      "source_date": "2026-10-06",
+      "start_s": 487.35,
+      "end_s": 488.25,
+      "source_time_approximate": true,
+      "crop_xywh": [
+        222,
+        0,
+        1058,
+        720
+      ],
+      "source_dimensions_wh": [
+        1280,
+        720
+      ],
+      "ground_truth_url": "https://www.pokemon-card.com/card-search/details.php/card/42484",
+      "evidence": "Yellow cocoon shape against brown cave, 60 HP, title readable, no illustration-rare frame.",
+      "expected_printing_id": "japanese/vstar-universe/118",
+      "expected_painting_id": "dunsparce-v7hy",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 1,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 0,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "individual": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 3,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 2211,
+            "first_add_time_ms": 2211,
+            "recorded": [
+              {
+                "printing_id": "japanese/vstar-universe/118",
+                "painting_id": "dunsparce-v7hy",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 18,
+      "language": "ja",
+      "card": "エレキブル / Electivire",
+      "source_url": "https://rutube.ru/video/90a1b926a3447a487fbc02977cd5e5ad/",
+      "source_title": "Как проверить и распознать перепакованный японский бустер-бокс (VSTAR Universe)",
+      "source_date": "2026-10-06",
+      "start_s": 498.46,
+      "end_s": 499.55,
+      "source_time_approximate": true,
+      "crop_xywh": [
+        222,
+        0,
+        1058,
+        720
+      ],
+      "source_dimensions_wh": [
+        1280,
+        720
+      ],
+      "ground_truth_url": "https://www.pokemon-card.com/card-search/details.php/card/42296",
+      "evidence": "140 HP yellow regular card with orange fire and Electivire, distinct from full illustration 180.",
+      "expected_printing_id": "japanese/vstar-universe/035",
+      "expected_painting_id": "electivire-uj9n",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 2,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 0,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "individual": {
+            "outcome": "exact",
+            "time_ms": 2091,
+            "first_add_time_ms": 2091,
+            "recorded": [
+              {
+                "printing_id": "japanese/vstar-universe/035",
+                "painting_id": "electivire-uj9n",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 4,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "exact",
+            "time_ms": 2045,
+            "first_add_time_ms": 2045,
+            "recorded": [
+              {
+                "printing_id": "japanese/vstar-universe/035",
+                "painting_id": "electivire-uj9n",
+                "created_in_this_sample": true
+              }
+            ],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    },
+    {
+      "sample": 19,
+      "language": "ja",
+      "card": "パンプジン / Gourgeist",
+      "source_url": "https://rutube.ru/video/90a1b926a3447a487fbc02977cd5e5ad/",
+      "source_title": "Как проверить и распознать перепакованный японский бустер-бокс (VSTAR Universe)",
+      "source_date": "2026-10-06",
+      "start_s": 807.35,
+      "end_s": 808.5,
+      "source_time_approximate": true,
+      "crop_xywh": [
+        222,
+        0,
+        1058,
+        720
+      ],
+      "source_dimensions_wh": [
+        1280,
+        720
+      ],
+      "ground_truth_url": "https://www.pokemon-card.com/card-search/details.php/card/42461",
+      "evidence": "Enlarged original frame clearly reads パンプジン (Gourgeist), stage 1. Its purple card art, lit pumpkin eyes and ひゃっきやこう match the official 062/172.",
+      "expected_printing_id": "japanese/vstar-universe/062",
+      "expected_painting_id": "gourgeist-0vsr",
+      "versions": {
+        "v0.4.2": {
+          "individual": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 5,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 0,
+            "previous_copy_upgrades": 0
+          }
+        },
+        "v0.5.0-rc3": {
+          "individual": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 4,
+            "previous_copy_upgrades": 0
+          },
+          "stack": {
+            "outcome": "no_record",
+            "time_ms": null,
+            "first_add_time_ms": null,
+            "recorded": [],
+            "extra_count": 0,
+            "wrong_count": 0,
+            "scan_requests": 4,
+            "previous_copy_upgrades": 0
+          }
+        }
+      }
+    }
+  ]
+}

@@ -79,6 +79,10 @@ const staging = await mkdtemp(join(dirname(output), ".pokelocal-catalog-"));
 try {
   const species = nationalDex(tables);
   const source = await buildCatalogTables(staging, manifest.cardcorpus.revision, cardFiles());
+  await writeFile(
+    join(staging, "printed-names.json"),
+    JSON.stringify(source.supplementalNames, null, 2) + "\n",
+  );
   const mappings = linkDex(species, source.corpusSpecies, source.dexCards);
   await writeFile(
     join(staging, "dex.json"),

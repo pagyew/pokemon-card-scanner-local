@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { addressCopies, handleDex } from "../lib/dex/index.mjs";
-import { generateLayout, normalizeAlbums, slots } from "../lib/dex/layout.mjs";
+import { evolutionFamilies, generateLayout, normalizeAlbums, slots } from "../lib/dex/layout.mjs";
 import { Store } from "../lib/server/store.mjs";
 
 const album = (id = "a", options = {}) => ({
@@ -169,6 +169,23 @@ test("thematic families remain distinct and deterministic", () => {
   assert.deepEqual(firstPage.slice(0, 3), [50, 51, 960]);
   assert.equal(firstPage[5], 961);
   assert.deepEqual(generateLayout(sources.reverse(), books, "thematic"), layout);
+});
+
+test("overlapping user themes keep all linked families together", () => {
+  const sources = [
+    target(50, { group_ids: ["garden-eels", "custom"] }),
+    target(51, { family: 50, stage: 1, parent: 50, group_id: "garden-eels" }),
+    target(52),
+    target(151, { group_id: "custom" }),
+    target(960, { group_id: "garden-eels" }),
+    target(961, { family: 960, stage: 1, parent: 960, group_id: "garden-eels" }),
+  ];
+  const expected = [[50, 51], [151], [960, 961], [52]];
+  assert.deepEqual(evolutionFamilies(sources, "thematic").map(numbers), expected);
+  assert.deepEqual(evolutionFamilies([...sources].reverse(), "thematic").map(numbers), expected);
+  const albumLayout = generateLayout(sources, [album()], "thematic");
+  assert.deepEqual(numbers(targets(albumLayout).slice(0, 3)), [50, 51, 151]);
+  assert.deepEqual(albumLayout.overflow, []);
 });
 
 test("three 360-pocket albums leave 180 contiguous free pockets after 900 targets", () => {

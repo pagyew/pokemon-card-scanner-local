@@ -46,6 +46,8 @@ Object.assign(process.env, {
   POKELOCAL_SESSION: secret(),
   POKELOCAL_PHONE: `https://${ip}:${phonePort}`,
   POKELOCAL_OFFLINE: values.offline ? "1" : "0",
+  // Set in the main process before the worker loads the native ONNX library.
+  ORT_DISABLE_TELEMETRY: "1",
   NEXT_TELEMETRY_DISABLED: "1",
 });
 const tls = await certificates(path.join(dataDir, "tls"), ip);

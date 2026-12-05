@@ -1,0 +1,1520 @@
+{
+  "schema_version": 1,
+  "manifest_sha256": "ae2df44417b50e5d980f98a13bc635aedd3dccebfafcf31bf86201fc7c29e716",
+  "versions": {
+    "v2 JS": {
+      "coverage": "complete",
+      "all": {
+        "total": 25,
+        "exact": 9,
+        "art_only": 7,
+        "no_record": 9,
+        "wrong_slots": 0,
+        "wrong_writes": 0,
+        "extra_writes": 0,
+        "scan_requests": 32,
+        "unscanned_slots": 7,
+        "exact_median_ms": 1948,
+        "exact_p95_ms": 5467,
+        "exact_timing_count": 9
+      },
+      "language": {
+        "en": {
+          "total": 9,
+          "exact": 1,
+          "art_only": 1,
+          "no_record": 7,
+          "wrong_slots": 0,
+          "wrong_writes": 0,
+          "extra_writes": 0,
+          "scan_requests": 6,
+          "unscanned_slots": 6,
+          "exact_median_ms": 5467,
+          "exact_p95_ms": 5467,
+          "exact_timing_count": 1
+        },
+        "ja": {
+          "total": 9,
+          "exact": 8,
+          "art_only": 0,
+          "no_record": 1,
+          "wrong_slots": 0,
+          "wrong_writes": 0,
+          "extra_writes": 0,
+          "scan_requests": 18,
+          "unscanned_slots": 0,
+          "exact_median_ms": 1926.0,
+          "exact_p95_ms": 2582,
+          "exact_timing_count": 8
+        },
+        "zh-Hans": {
+          "total": 7,
+          "exact": 0,
+          "art_only": 6,
+          "no_record": 1,
+          "wrong_slots": 0,
+          "wrong_writes": 0,
+          "extra_writes": 0,
+          "scan_requests": 8,
+          "unscanned_slots": 1,
+          "exact_median_ms": null,
+          "exact_p95_ms": null,
+          "exact_timing_count": 0
+        }
+      },
+      "unattributed_writes": 0
+    },
+    "v3 ONNX": {
+      "coverage": "complete",
+      "all": {
+        "total": 25,
+        "exact": 9,
+        "art_only": 7,
+        "no_record": 9,
+        "wrong_slots": 0,
+        "wrong_writes": 0,
+        "extra_writes": 0,
+        "scan_requests": 37,
+        "unscanned_slots": 6,
+        "exact_median_ms": 1533,
+        "exact_p95_ms": 4600,
+        "exact_timing_count": 9
+      },
+      "language": {
+        "en": {
+          "total": 9,
+          "exact": 1,
+          "art_only": 2,
+          "no_record": 6,
+          "wrong_slots": 0,
+          "wrong_writes": 0,
+          "extra_writes": 0,
+          "scan_requests": 7,
+          "unscanned_slots": 5,
+          "exact_median_ms": 4600,
+          "exact_p95_ms": 4600,
+          "exact_timing_count": 1
+        },
+        "ja": {
+          "total": 9,
+          "exact": 8,
+          "art_only": 0,
+          "no_record": 1,
+          "wrong_slots": 0,
+          "wrong_writes": 0,
+          "extra_writes": 0,
+          "scan_requests": 19,
+          "unscanned_slots": 1,
+          "exact_median_ms": 1525.5,
+          "exact_p95_ms": 4416,
+          "exact_timing_count": 8
+        },
+        "zh-Hans": {
+          "total": 7,
+          "exact": 0,
+          "art_only": 5,
+          "no_record": 2,
+          "wrong_slots": 0,
+          "wrong_writes": 0,
+          "extra_writes": 0,
+          "scan_requests": 11,
+          "unscanned_slots": 0,
+          "exact_median_ms": null,
+          "exact_p95_ms": null,
+          "exact_timing_count": 0
+        }
+      },
+      "unattributed_writes": 2
+    }
+  },
+  "cards": [
+    {
+      "id": "en-pack1-01",
+      "order": 1,
+      "language": "en",
+      "card": "Clauncher",
+      "source_url": "https://rutube.ru/video/7da4b38c63065915551dc706da2a74ae/",
+      "source_start_s": 231.57,
+      "source_end_s": 231.98,
+      "source_crop_xywh": [
+        350,
+        130,
+        500,
+        590
+      ],
+      "print_id": "english/scarlet-violet/049",
+      "painting_id": "clauncher-r5gw",
+      "reference": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/svi_web_cardlist_en.pdf",
+      "evidence": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+      "versions": {
+        "v2 JS": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 0,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v3 ONNX": {
+          "outcome": "art",
+          "time_ms": 1962,
+          "first_add_ms": 1962,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "clauncher-r5gw",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "en-pack1-02",
+      "order": 2,
+      "language": "en",
+      "card": "Dolliv",
+      "source_url": "https://rutube.ru/video/7da4b38c63065915551dc706da2a74ae/",
+      "source_start_s": 232.15,
+      "source_end_s": 232.45,
+      "source_crop_xywh": [
+        350,
+        130,
+        500,
+        590
+      ],
+      "print_id": "english/scarlet-violet/022",
+      "painting_id": "dolliv-9rp4",
+      "reference": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/svi_web_cardlist_en.pdf",
+      "evidence": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+      "versions": {
+        "v2 JS": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 0,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v3 ONNX": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 0,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "en-pack1-03",
+      "order": 3,
+      "language": "en",
+      "card": "Quaxly",
+      "source_url": "https://rutube.ru/video/7da4b38c63065915551dc706da2a74ae/",
+      "source_start_s": 232.63,
+      "source_end_s": 232.88,
+      "source_crop_xywh": [
+        350,
+        130,
+        500,
+        590
+      ],
+      "print_id": "english/scarlet-violet/052",
+      "painting_id": "quaxly-ourl",
+      "reference": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/svi_web_cardlist_en.pdf",
+      "evidence": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+      "versions": {
+        "v2 JS": {
+          "outcome": "art",
+          "time_ms": 2775,
+          "first_add_ms": 2775,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "quaxly-ourl",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v3 ONNX": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 0,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "en-pack1-04",
+      "order": 4,
+      "language": "en",
+      "card": "Pawniard",
+      "source_url": "https://rutube.ru/video/7da4b38c63065915551dc706da2a74ae/",
+      "source_start_s": 233.06,
+      "source_end_s": 233.32,
+      "source_crop_xywh": [
+        350,
+        130,
+        500,
+        590
+      ],
+      "print_id": "english/scarlet-violet/132",
+      "painting_id": "pawniard-wi64",
+      "reference": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/svi_web_cardlist_en.pdf",
+      "evidence": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+      "versions": {
+        "v2 JS": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 0,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v3 ONNX": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 0,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "en-pack1-05",
+      "order": 5,
+      "language": "en",
+      "card": "Pachirisu",
+      "source_url": "https://rutube.ru/video/7da4b38c63065915551dc706da2a74ae/",
+      "source_start_s": 233.49,
+      "source_end_s": 233.79,
+      "source_crop_xywh": [
+        350,
+        130,
+        500,
+        590
+      ],
+      "print_id": "english/scarlet-violet/068",
+      "painting_id": "pachirisu-q8k3",
+      "reference": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/svi_web_cardlist_en.pdf",
+      "evidence": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+      "versions": {
+        "v2 JS": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 0,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v3 ONNX": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "en-pack1-06",
+      "order": 6,
+      "language": "en",
+      "card": "Picnic Basket",
+      "source_url": "https://rutube.ru/video/7da4b38c63065915551dc706da2a74ae/",
+      "source_start_s": 233.92,
+      "source_end_s": 234.28,
+      "source_crop_xywh": [
+        350,
+        130,
+        500,
+        590
+      ],
+      "print_id": "english/scarlet-violet/184",
+      "painting_id": "picnic-basket-sj2u",
+      "reference": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/svi_web_cardlist_en.pdf",
+      "evidence": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+      "versions": {
+        "v2 JS": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 0,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v3 ONNX": {
+          "outcome": "art",
+          "time_ms": 2190,
+          "first_add_ms": 2190,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "picnic-basket-sj2u",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "en-pack1-07",
+      "order": 7,
+      "language": "en",
+      "card": "Bombirdier",
+      "source_url": "https://rutube.ru/video/7da4b38c63065915551dc706da2a74ae/",
+      "source_start_s": 234.52,
+      "source_end_s": 234.86,
+      "source_crop_xywh": [
+        350,
+        130,
+        500,
+        590
+      ],
+      "print_id": "english/scarlet-violet/138",
+      "painting_id": "bombirdier-lzgy",
+      "reference": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/svi_web_cardlist_en.pdf",
+      "evidence": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+      "versions": {
+        "v2 JS": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 0,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v3 ONNX": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 0,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "en-pack1-08",
+      "order": 8,
+      "language": "en",
+      "card": "Sandile",
+      "source_url": "https://rutube.ru/video/7da4b38c63065915551dc706da2a74ae/",
+      "source_start_s": 235.13,
+      "source_end_s": 235.65,
+      "source_crop_xywh": [
+        350,
+        130,
+        500,
+        590
+      ],
+      "print_id": "english/scarlet-violet/115",
+      "painting_id": "sandile-v6cy",
+      "reference": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/svi_web_cardlist_en.pdf",
+      "evidence": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+      "versions": {
+        "v2 JS": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v3 ONNX": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 0,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "en-pack1-09",
+      "order": 9,
+      "language": "en",
+      "card": "Nest Ball",
+      "source_url": "https://rutube.ru/video/7da4b38c63065915551dc706da2a74ae/",
+      "source_start_s": 236.03,
+      "source_end_s": 240.75,
+      "source_crop_xywh": [
+        350,
+        130,
+        500,
+        590
+      ],
+      "print_id": "english/scarlet-violet/255",
+      "painting_id": "nest-ball-2bvo",
+      "reference": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/svi_web_cardlist_en.pdf",
+      "evidence": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+      "versions": {
+        "v2 JS": {
+          "outcome": "exact",
+          "time_ms": 5467,
+          "first_add_ms": 1931,
+          "exact_time_ms": 5467,
+          "scan_requests": 4,
+          "printing_and_art": [
+            {
+              "printing_id": "english/scarlet-violet/255",
+              "painting_id": "nest-ball-2bvo",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v3 ONNX": {
+          "outcome": "exact",
+          "time_ms": 4600,
+          "first_add_ms": 4600,
+          "exact_time_ms": 4600,
+          "scan_requests": 4,
+          "printing_and_art": [
+            {
+              "printing_id": "english/scarlet-violet/255",
+              "painting_id": "nest-ball-2bvo",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "ja-pack1-01",
+      "order": 1,
+      "language": "ja",
+      "card": "ナミイルカ",
+      "source_url": "https://rutube.ru/shorts/18425e61a70fa8935728129c9b45df03/",
+      "source_start_s": 31.08,
+      "source_end_s": 32.26,
+      "source_crop_xywh": [
+        90,
+        435,
+        900,
+        1180
+      ],
+      "print_id": "japanese/terastal-festival-ex/044",
+      "painting_id": "finizen-71z8",
+      "reference": "https://pkm.gotemtcg.com/en/extensions/ja-SV8a",
+      "evidence": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+      "versions": {
+        "v2 JS": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 2,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v3 ONNX": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 0,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "ja-pack1-02",
+      "order": 2,
+      "language": "ja",
+      "card": "ヨマワル",
+      "source_url": "https://rutube.ru/shorts/18425e61a70fa8935728129c9b45df03/",
+      "source_start_s": 32.62,
+      "source_end_s": 33.65,
+      "source_crop_xywh": [
+        90,
+        435,
+        900,
+        1180
+      ],
+      "print_id": "japanese/terastal-festival-ex/064",
+      "painting_id": "duskull-xq0e",
+      "reference": "https://pkm.gotemtcg.com/en/extensions/ja-SV8a",
+      "evidence": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+      "versions": {
+        "v2 JS": {
+          "outcome": "exact",
+          "time_ms": 1948,
+          "first_add_ms": 1948,
+          "exact_time_ms": 1948,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": "japanese/terastal-festival-ex/064",
+              "painting_id": "duskull-xq0e",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v3 ONNX": {
+          "outcome": "exact",
+          "time_ms": 1106,
+          "first_add_ms": 1106,
+          "exact_time_ms": 1106,
+          "scan_requests": 2,
+          "printing_and_art": [
+            {
+              "printing_id": "japanese/terastal-festival-ex/064",
+              "painting_id": "duskull-xq0e",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "ja-pack1-03",
+      "order": 3,
+      "language": "ja",
+      "card": "ギルガルド",
+      "source_url": "https://rutube.ru/shorts/18425e61a70fa8935728129c9b45df03/",
+      "source_start_s": 34.08,
+      "source_end_s": 35.73,
+      "source_crop_xywh": [
+        90,
+        435,
+        900,
+        1180
+      ],
+      "print_id": "japanese/terastal-festival-ex/111",
+      "painting_id": "aegislash-i4kl",
+      "reference": "https://pkm.gotemtcg.com/en/extensions/ja-SV8a",
+      "evidence": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+      "versions": {
+        "v2 JS": {
+          "outcome": "exact",
+          "time_ms": 1726,
+          "first_add_ms": 1726,
+          "exact_time_ms": 1726,
+          "scan_requests": 2,
+          "printing_and_art": [
+            {
+              "printing_id": "japanese/terastal-festival-ex/111",
+              "painting_id": "aegislash-i4kl",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v3 ONNX": {
+          "outcome": "exact",
+          "time_ms": 1518,
+          "first_add_ms": 1518,
+          "exact_time_ms": 1518,
+          "scan_requests": 2,
+          "printing_and_art": [
+            {
+              "printing_id": "japanese/terastal-festival-ex/111",
+              "painting_id": "aegislash-i4kl",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "ja-pack1-04",
+      "order": 4,
+      "language": "ja",
+      "card": "フーディン",
+      "source_url": "https://rutube.ru/shorts/18425e61a70fa8935728129c9b45df03/",
+      "source_start_s": 36.2,
+      "source_end_s": 38.83,
+      "source_crop_xywh": [
+        90,
+        435,
+        900,
+        1180
+      ],
+      "print_id": "japanese/terastal-festival-ex/059",
+      "painting_id": "alakazam-kd2k",
+      "reference": "https://pkm.gotemtcg.com/en/extensions/ja-SV8a",
+      "evidence": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+      "versions": {
+        "v2 JS": {
+          "outcome": "exact",
+          "time_ms": 1967,
+          "first_add_ms": 1967,
+          "exact_time_ms": 1967,
+          "scan_requests": 2,
+          "printing_and_art": [
+            {
+              "printing_id": "japanese/terastal-festival-ex/059",
+              "painting_id": "alakazam-kd2k",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v3 ONNX": {
+          "outcome": "exact",
+          "time_ms": 1396,
+          "first_add_ms": 1396,
+          "exact_time_ms": 1396,
+          "scan_requests": 3,
+          "printing_and_art": [
+            {
+              "printing_id": "japanese/terastal-festival-ex/059",
+              "painting_id": "alakazam-kd2k",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "ja-pack1-05",
+      "order": 5,
+      "language": "ja",
+      "card": "キチキギスex",
+      "source_url": "https://rutube.ru/shorts/18425e61a70fa8935728129c9b45df03/",
+      "source_start_s": 39.65,
+      "source_end_s": 43.83,
+      "source_crop_xywh": [
+        90,
+        435,
+        900,
+        1180
+      ],
+      "print_id": "japanese/terastal-festival-ex/104",
+      "painting_id": "fezandipiti-ex-vvoe",
+      "reference": "https://pkm.gotemtcg.com/en/extensions/ja-SV8a",
+      "evidence": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+      "versions": {
+        "v2 JS": {
+          "outcome": "exact",
+          "time_ms": 1661,
+          "first_add_ms": 1661,
+          "exact_time_ms": 1661,
+          "scan_requests": 4,
+          "printing_and_art": [
+            {
+              "printing_id": "japanese/terastal-festival-ex/104",
+              "painting_id": "fezandipiti-ex-vvoe",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v3 ONNX": {
+          "outcome": "exact",
+          "time_ms": 4416,
+          "first_add_ms": 3433,
+          "exact_time_ms": 4416,
+          "scan_requests": 5,
+          "printing_and_art": [
+            {
+              "printing_id": "japanese/terastal-festival-ex/104",
+              "painting_id": "fezandipiti-ex-vvoe",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "ja-pack1-06",
+      "order": 6,
+      "language": "ja",
+      "card": "メタング",
+      "source_url": "https://rutube.ru/shorts/18425e61a70fa8935728129c9b45df03/",
+      "source_start_s": 44.45,
+      "source_end_s": 46.4,
+      "source_crop_xywh": [
+        90,
+        435,
+        900,
+        1180
+      ],
+      "print_id": "japanese/terastal-festival-ex/107",
+      "painting_id": "metang-ufer",
+      "reference": "https://pkm.gotemtcg.com/en/extensions/ja-SV8a",
+      "evidence": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+      "versions": {
+        "v2 JS": {
+          "outcome": "exact",
+          "time_ms": 2582,
+          "first_add_ms": 2582,
+          "exact_time_ms": 2582,
+          "scan_requests": 2,
+          "printing_and_art": [
+            {
+              "printing_id": "japanese/terastal-festival-ex/107",
+              "painting_id": "metang-ufer",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v3 ONNX": {
+          "outcome": "exact",
+          "time_ms": 1533,
+          "first_add_ms": 1533,
+          "exact_time_ms": 1533,
+          "scan_requests": 2,
+          "printing_and_art": [
+            {
+              "printing_id": "japanese/terastal-festival-ex/107",
+              "painting_id": "metang-ufer",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "ja-pack1-07",
+      "order": 7,
+      "language": "ja",
+      "card": "バチンキー",
+      "source_url": "https://rutube.ru/shorts/18425e61a70fa8935728129c9b45df03/",
+      "source_start_s": 47.13,
+      "source_end_s": 49.58,
+      "source_crop_xywh": [
+        90,
+        435,
+        900,
+        1180
+      ],
+      "print_id": "japanese/terastal-festival-ex/007",
+      "painting_id": "thwackey-xla8",
+      "reference": "https://pkm.gotemtcg.com/en/extensions/ja-SV8a",
+      "evidence": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+      "versions": {
+        "v2 JS": {
+          "outcome": "exact",
+          "time_ms": 2152,
+          "first_add_ms": 2152,
+          "exact_time_ms": 2152,
+          "scan_requests": 2,
+          "printing_and_art": [
+            {
+              "printing_id": "japanese/terastal-festival-ex/007",
+              "painting_id": "thwackey-xla8",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v3 ONNX": {
+          "outcome": "exact",
+          "time_ms": 1812,
+          "first_add_ms": 1812,
+          "exact_time_ms": 1812,
+          "scan_requests": 2,
+          "printing_and_art": [
+            {
+              "printing_id": "japanese/terastal-festival-ex/007",
+              "painting_id": "thwackey-xla8",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "ja-pack1-08",
+      "order": 8,
+      "language": "ja",
+      "card": "ブラッキー",
+      "source_url": "https://rutube.ru/shorts/18425e61a70fa8935728129c9b45df03/",
+      "source_start_s": 50.14,
+      "source_end_s": 51.7,
+      "source_crop_xywh": [
+        90,
+        435,
+        900,
+        1180
+      ],
+      "print_id": "japanese/terastal-festival-ex/092",
+      "painting_id": "umbreon-2ydq",
+      "reference": "https://pkm.gotemtcg.com/en/extensions/ja-SV8a",
+      "evidence": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+      "versions": {
+        "v2 JS": {
+          "outcome": "exact",
+          "time_ms": 1650,
+          "first_add_ms": 1650,
+          "exact_time_ms": 1650,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": "japanese/terastal-festival-ex/092",
+              "painting_id": "umbreon-2ydq",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v3 ONNX": {
+          "outcome": "exact",
+          "time_ms": 1691,
+          "first_add_ms": 1691,
+          "exact_time_ms": 1691,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": "japanese/terastal-festival-ex/092",
+              "painting_id": "umbreon-2ydq",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "ja-pack1-09",
+      "order": 9,
+      "language": "ja",
+      "card": "月明かりの丘",
+      "source_url": "https://rutube.ru/shorts/18425e61a70fa8935728129c9b45df03/",
+      "source_start_s": 52.14,
+      "source_end_s": 54.27,
+      "source_crop_xywh": [
+        90,
+        435,
+        900,
+        1180
+      ],
+      "print_id": "japanese/terastal-festival-ex/183",
+      "painting_id": "moonlit-hill-3alu",
+      "reference": "https://pkm.gotemtcg.com/en/extensions/ja-SV8a",
+      "evidence": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+      "versions": {
+        "v2 JS": {
+          "outcome": "exact",
+          "time_ms": 1904,
+          "first_add_ms": 1904,
+          "exact_time_ms": 1904,
+          "scan_requests": 2,
+          "printing_and_art": [
+            {
+              "printing_id": "japanese/terastal-festival-ex/183",
+              "painting_id": "moonlit-hill-3alu",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v3 ONNX": {
+          "outcome": "exact",
+          "time_ms": 1501,
+          "first_add_ms": 1501,
+          "exact_time_ms": 1501,
+          "scan_requests": 2,
+          "printing_and_art": [
+            {
+              "printing_id": "japanese/terastal-festival-ex/183",
+              "painting_id": "moonlit-hill-3alu",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "zh-hans-pack1-01",
+      "order": 1,
+      "language": "zh-Hans",
+      "card": "瓦斯弹",
+      "source_url": "https://rutube.ru/video/19663a8bd6ae4b4bb7bab1b9c41ffba0/",
+      "source_start_s": 176.42,
+      "source_end_s": 177.95,
+      "source_crop_xywh": [
+        400,
+        90,
+        600,
+        570
+      ],
+      "print_id": "zh-hans/primordial-arts-overgrow/076",
+      "painting_id": "koffing-ojbd",
+      "reference": "https://pktcg.app/cn/series/primordial-arts-overgrow/",
+      "evidence": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+      "versions": {
+        "v2 JS": {
+          "outcome": "art",
+          "time_ms": 1895,
+          "first_add_ms": 1895,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "koffing-ojbd",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v3 ONNX": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "zh-hans-pack1-02",
+      "order": 2,
+      "language": "zh-Hans",
+      "card": "电击兽",
+      "source_url": "https://rutube.ru/video/19663a8bd6ae4b4bb7bab1b9c41ffba0/",
+      "source_start_s": 178.58,
+      "source_end_s": 180.61,
+      "source_crop_xywh": [
+        400,
+        90,
+        600,
+        570
+      ],
+      "print_id": "zh-hans/primordial-arts-overgrow/028",
+      "painting_id": "electabuzz-g1bq",
+      "reference": "https://pktcg.app/cn/series/primordial-arts-overgrow/",
+      "evidence": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+      "versions": {
+        "v2 JS": {
+          "outcome": "art",
+          "time_ms": 5995,
+          "first_add_ms": 5995,
+          "exact_time_ms": null,
+          "scan_requests": 2,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "electabuzz-g1bq",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v3 ONNX": {
+          "outcome": "art",
+          "time_ms": 4874,
+          "first_add_ms": 4874,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "electabuzz-g1bq",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "zh-hans-pack1-03",
+      "order": 3,
+      "language": "zh-Hans",
+      "card": "幸福蛋V",
+      "source_url": "https://rutube.ru/video/19663a8bd6ae4b4bb7bab1b9c41ffba0/",
+      "source_start_s": 181.16,
+      "source_end_s": 184.43,
+      "source_crop_xywh": [
+        400,
+        90,
+        600,
+        570
+      ],
+      "print_id": "zh-hans/primordial-arts-overgrow/160",
+      "painting_id": "blissey-v-h5lu",
+      "reference": "https://pktcg.app/cn/series/primordial-arts-overgrow/",
+      "evidence": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+      "versions": {
+        "v2 JS": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 0,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v3 ONNX": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 2,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "zh-hans-pack2-01",
+      "order": 1,
+      "language": "zh-Hans",
+      "card": "可达鸭",
+      "source_url": "https://rutube.ru/video/19663a8bd6ae4b4bb7bab1b9c41ffba0/",
+      "source_start_s": 219.03,
+      "source_end_s": 221.25,
+      "source_crop_xywh": [
+        400,
+        90,
+        600,
+        570
+      ],
+      "print_id": "zh-hans/primordial-arts-overgrow/024",
+      "painting_id": "psyduck-wa32",
+      "reference": "https://pktcg.app/cn/series/primordial-arts-overgrow/",
+      "evidence": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+      "versions": {
+        "v2 JS": {
+          "outcome": "art",
+          "time_ms": 3117,
+          "first_add_ms": 3117,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "psyduck-wa32",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v3 ONNX": {
+          "outcome": "art",
+          "time_ms": 1385,
+          "first_add_ms": 1385,
+          "exact_time_ms": null,
+          "scan_requests": 2,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "psyduck-wa32",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "zh-hans-pack2-02",
+      "order": 2,
+      "language": "zh-Hans",
+      "card": "橡实果",
+      "source_url": "https://rutube.ru/video/19663a8bd6ae4b4bb7bab1b9c41ffba0/",
+      "source_start_s": 221.52,
+      "source_end_s": 223.6,
+      "source_crop_xywh": [
+        400,
+        90,
+        600,
+        570
+      ],
+      "print_id": "zh-hans/primordial-arts-overgrow/009",
+      "painting_id": "seedot-d0go",
+      "reference": "https://pktcg.app/cn/series/primordial-arts-overgrow/",
+      "evidence": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+      "versions": {
+        "v2 JS": {
+          "outcome": "art",
+          "time_ms": 2833,
+          "first_add_ms": 2833,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "seedot-d0go",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v3 ONNX": {
+          "outcome": "art",
+          "time_ms": 3384,
+          "first_add_ms": 3384,
+          "exact_time_ms": null,
+          "scan_requests": 2,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "seedot-d0go",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "zh-hans-pack2-03",
+      "order": 3,
+      "language": "zh-Hans",
+      "card": "超音蝠",
+      "source_url": "https://rutube.ru/video/19663a8bd6ae4b4bb7bab1b9c41ffba0/",
+      "source_start_s": 223.92,
+      "source_end_s": 225.65,
+      "source_crop_xywh": [
+        400,
+        90,
+        600,
+        570
+      ],
+      "print_id": "zh-hans/primordial-arts-overgrow/073",
+      "painting_id": "zubat-y07n",
+      "reference": "https://pktcg.app/cn/series/primordial-arts-overgrow/",
+      "evidence": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+      "versions": {
+        "v2 JS": {
+          "outcome": "art",
+          "time_ms": 2800,
+          "first_add_ms": 2800,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "zubat-y07n",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v3 ONNX": {
+          "outcome": "art",
+          "time_ms": 3284,
+          "first_add_ms": 3284,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "zubat-y07n",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    },
+    {
+      "id": "zh-hans-pack2-04",
+      "order": 4,
+      "language": "zh-Hans",
+      "card": "时拉比V",
+      "source_url": "https://rutube.ru/video/19663a8bd6ae4b4bb7bab1b9c41ffba0/",
+      "source_start_s": 226.18,
+      "source_end_s": 229.66,
+      "source_crop_xywh": [
+        400,
+        90,
+        600,
+        570
+      ],
+      "print_id": "zh-hans/primordial-arts-overgrow/007",
+      "painting_id": "celebi-v-1vaz",
+      "reference": "https://pktcg.app/cn/series/primordial-arts-overgrow/",
+      "evidence": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+      "versions": {
+        "v2 JS": {
+          "outcome": "art",
+          "time_ms": 2383,
+          "first_add_ms": 2383,
+          "exact_time_ms": null,
+          "scan_requests": 2,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "celebi-v-1vaz",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "v3 ONNX": {
+          "outcome": "art",
+          "time_ms": 2752,
+          "first_add_ms": 2752,
+          "exact_time_ms": null,
+          "scan_requests": 2,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "celebi-v-1vaz",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        }
+      }
+    }
+  ],
+  "boundary_review": [
+    {
+      "version": "v3 ONNX",
+      "clip": "ja-pack1",
+      "strict_slot": null,
+      "physically_correct_slot": "ja-pack1-01",
+      "frame_source_s": 30.6699,
+      "resolved_painting": "finizen-71z8",
+      "offset_before_frozen_window_ms": 410.1,
+      "resolution": "physically correct artwork before its preregistered window",
+      "source_frame_witness": "Карточка находится перед камерой лицевой стороной и целиком узнаваема."
+    },
+    {
+      "version": "v3 ONNX",
+      "clip": "zh-hans-pack1",
+      "strict_slot": null,
+      "physically_correct_slot": "zh-hans-pack1-01",
+      "frame_source_s": 176.3765,
+      "resolved_painting": "koffing-ojbd",
+      "offset_before_frozen_window_ms": 43.5,
+      "resolution": "physically correct artwork before its preregistered window",
+      "source_frame_witness": "Карточка находится перед камерой лицевой стороной и целиком узнаваема."
+    }
+  ],
+  "visually_audited_summary": {
+    "v2 JS": {
+      "exact": 9,
+      "art_only": 7,
+      "no_record": 9,
+      "wrong_slots": 0,
+      "wrong_writes": 0,
+      "duplicate_writes": 0,
+      "unattributed_writes_after_review": 0
+    },
+    "v3 ONNX": {
+      "exact": 9,
+      "art_only": 9,
+      "no_record": 7,
+      "wrong_slots": 0,
+      "wrong_writes": 0,
+      "duplicate_writes": 0,
+      "unattributed_writes_after_review": 0
+    }
+  },
+  "request_and_save_timing": {
+    "complete": {
+      "candidate2": true,
+      "candidate3": true
+    },
+    "request_timings": {
+      "candidate2": {
+        "all": {
+          "requests_inside_windows": 32,
+          "requests_total": 125,
+          "http_median_ms": 1202.5,
+          "draw_to_fetch_median_ms": 67.2,
+          "inside_window_request_spacing_median_ms": 1224.0
+        },
+        "en": {
+          "requests_inside_windows": 6,
+          "requests_total": 30,
+          "http_median_ms": 1213.5,
+          "draw_to_fetch_median_ms": 112.8,
+          "inside_window_request_spacing_median_ms": 1231
+        },
+        "ja": {
+          "requests_inside_windows": 18,
+          "requests_total": 43,
+          "http_median_ms": 1144.0,
+          "draw_to_fetch_median_ms": 54.9,
+          "inside_window_request_spacing_median_ms": 1168
+        },
+        "zh-Hans": {
+          "requests_inside_windows": 8,
+          "requests_total": 52,
+          "http_median_ms": 2267.5,
+          "draw_to_fetch_median_ms": 58.4,
+          "inside_window_request_spacing_median_ms": 2221.0
+        }
+      },
+      "candidate3": {
+        "all": {
+          "requests_inside_windows": 37,
+          "requests_total": 140,
+          "http_median_ms": 982,
+          "draw_to_fetch_median_ms": 72.7,
+          "inside_window_request_spacing_median_ms": 1097
+        },
+        "en": {
+          "requests_inside_windows": 7,
+          "requests_total": 29,
+          "http_median_ms": 1392,
+          "draw_to_fetch_median_ms": 63.3,
+          "inside_window_request_spacing_median_ms": 1400.0
+        },
+        "ja": {
+          "requests_inside_windows": 19,
+          "requests_total": 46,
+          "http_median_ms": 926,
+          "draw_to_fetch_median_ms": 73.5,
+          "inside_window_request_spacing_median_ms": 990.0
+        },
+        "zh-Hans": {
+          "requests_inside_windows": 11,
+          "requests_total": 65,
+          "http_median_ms": 1468,
+          "draw_to_fetch_median_ms": 63.1,
+          "inside_window_request_spacing_median_ms": 1725
+        }
+      }
+    },
+    "paired_exact_save": {
+      "candidate2_to_candidate3": {
+        "n": 9,
+        "median_delta_ms": -403,
+        "faster": 7,
+        "equal": 0,
+        "slower": 2
+      }
+    }
+  }
+}

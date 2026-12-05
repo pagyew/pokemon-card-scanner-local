@@ -7,6 +7,34 @@ import test from "node:test";
 import { buildCatalogTables } from "../lib/preparation/catalog-source.mjs";
 import { linkDex } from "../lib/preparation/dex-source.mjs";
 import { parseCsv } from "../lib/preparation/source-csv.mjs";
+import { Catalog, displayCard } from "../lib/server/catalog.mjs";
+
+test("the printed Japanese title is searchable on an existing metadata snapshot", async (t) => {
+  const directory = await mkdtemp(join(tmpdir(), "catalog-title-"));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const id = "japanese/ancient-roar/094";
+  const record = { printing_id: id, name: "Luxurious Cape", language: "ja" };
+  const database = new DatabaseSync(join(directory, "catalog.sqlite3"));
+  database.exec(
+    "CREATE TABLE cards(printing_id TEXT, language TEXT, search_text TEXT, record TEXT)",
+  );
+  database
+    .prepare("INSERT INTO cards VALUES(?,?,?,?)")
+    .run(id, "ja", "luxurious cape 094", JSON.stringify(record));
+  database.close();
+  const catalog = new Catalog(directory);
+  try {
+    const [card] = catalog.search("ゴージャスマント 094", { language: "ja" });
+    assert.equal(card.printing_id, id);
+    assert.equal(card.name, "ゴージャスマント");
+    assert.equal(card.english_name, "Luxurious Cape");
+    assert.deepEqual(catalog.search("Luxurious Cape"), [card]);
+    assert.deepEqual(catalog.search("ゴージャスマント", { language: "en" }), []);
+    assert.equal(displayCard({ ...record, original_name: "元の名称" }).name, "元の名称");
+  } finally {
+    catalog.db.close();
+  }
+});
 
 test("PokéAPI CSV keeps commas, quotes and multiline names in their field", () => {
   assert.deepEqual(parseCsv('\uFEFFid,name\r\n1,"A, ""B"""\r\n2,"C\nD"\r\n'), [

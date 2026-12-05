@@ -1,0 +1,473 @@
+{
+  "schema_version": 1,
+  "baseline_release": "v0.5.0",
+  "baseline_commit": "49e97c5babb773e53b03d3709cba1d31cc84e7bd",
+  "protocol": "Native original-tempo continuous video with one fixed crop per source. Frame windows visually labeled before scanner replay. Short setup and transitions are maintained.",
+  "sources": {
+    "en": {
+      "url": "https://rutube.ru/video/7da4b38c63065915551dc706da2a74ae/",
+      "title": "Рейтинг сетов Pokémon TCG Scarlet & Violet от Kyky Rips",
+      "video": "media/english-source-start.mp4",
+      "set_id": "english/scarlet-violet",
+      "catalog": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/svi_web_cardlist_en.pdf",
+      "local_offset_confirmed_s": 144.9,
+      "crop_xywh": [
+        350,
+        130,
+        500,
+        590
+      ],
+      "media_sha256": "d8a1f7e20b3a23f61504013b50dd12b4ac57e9e69b1ace151a6443a9e79be639"
+    },
+    "ja": {
+      "url": "https://rutube.ru/shorts/18425e61a70fa8935728129c9b45df03/",
+      "title": "Вскрываем первый бустер Terastal Festival",
+      "video": "media/japanese.mp4",
+      "set_id": "japanese/terastal-festival-ex",
+      "catalog": "https://pkm.gotemtcg.com/en/extensions/ja-SV8a",
+      "official": "https://www.pokemon-card.com/ex/sv8a/",
+      "crop_xywh": [
+        90,
+        435,
+        900,
+        1180
+      ],
+      "media_sha256": "7888094e92d2deef79f5cc7659a17080e8c83b3ef31ca5071750046dd149a375"
+    },
+    "zh-Hans": {
+      "url": "https://rutube.ru/video/19663a8bd6ae4b4bb7bab1b9c41ffba0/",
+      "title": "Распаковка коллекционных карточек Pokemon Пикачу V-union (на китайском)",
+      "video": "media/chinese.mp4",
+      "set_id": "zh-hans/primordial-arts-overgrow",
+      "catalog": "https://pktcg.app/cn/series/primordial-arts-overgrow/",
+      "official": "https://www.pokemon.cn/tcg/product/16063.html",
+      "crop_xywh": [
+        400,
+        90,
+        600,
+        570
+      ],
+      "media_sha256": "5e8005384b04df72d3722dc729f3875db5c34abe42b3484eeaa6d42cd6b8c6c7"
+    }
+  },
+  "clips": {
+    "en-pack1": {
+      "source_url": "https://rutube.ru/video/7da4b38c63065915551dc706da2a74ae/",
+      "source_start_s": 230.55,
+      "source_end_s": 240.85,
+      "crop_xywh": [
+        350,
+        130,
+        500,
+        590
+      ],
+      "language": "en",
+      "video": "media/english-source-start.mp4",
+      "notes": "Fast consecutive reveal from one pack at a fixed crop. A basic energy remains visible during setup and is outside the numbered denominator. Source alignment is 144.900 s after decoded frames in the earlier reconnaissance trim, matched against the source from time zero at five landmarks.",
+      "samples": [
+        {
+          "id": "en-pack1-01",
+          "order": 1,
+          "language": "en",
+          "start_s": 231.57,
+          "end_s": 231.98,
+          "expected_printing_id": "english/scarlet-violet/049",
+          "expected_painting_id": "clauncher-r5gw",
+          "card_number": "049/198",
+          "expected_name": "Clauncher",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/svi_web_cardlist_en.pdf",
+          "ground_truth": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+          "condition": "brief"
+        },
+        {
+          "id": "en-pack1-02",
+          "order": 2,
+          "language": "en",
+          "start_s": 232.15,
+          "end_s": 232.45,
+          "expected_printing_id": "english/scarlet-violet/022",
+          "expected_painting_id": "dolliv-9rp4",
+          "card_number": "022/198",
+          "expected_name": "Dolliv",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/svi_web_cardlist_en.pdf",
+          "ground_truth": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+          "condition": "brief"
+        },
+        {
+          "id": "en-pack1-03",
+          "order": 3,
+          "language": "en",
+          "start_s": 232.63,
+          "end_s": 232.88,
+          "expected_printing_id": "english/scarlet-violet/052",
+          "expected_painting_id": "quaxly-ourl",
+          "card_number": "052/198",
+          "expected_name": "Quaxly",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/svi_web_cardlist_en.pdf",
+          "ground_truth": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+          "condition": "brief"
+        },
+        {
+          "id": "en-pack1-04",
+          "order": 4,
+          "language": "en",
+          "start_s": 233.06,
+          "end_s": 233.32,
+          "expected_printing_id": "english/scarlet-violet/132",
+          "expected_painting_id": "pawniard-wi64",
+          "card_number": "132/198",
+          "expected_name": "Pawniard",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/svi_web_cardlist_en.pdf",
+          "ground_truth": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+          "condition": "brief"
+        },
+        {
+          "id": "en-pack1-05",
+          "order": 5,
+          "language": "en",
+          "start_s": 233.49,
+          "end_s": 233.79,
+          "expected_printing_id": "english/scarlet-violet/068",
+          "expected_painting_id": "pachirisu-q8k3",
+          "card_number": "068/198",
+          "expected_name": "Pachirisu",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/svi_web_cardlist_en.pdf",
+          "ground_truth": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+          "condition": "brief"
+        },
+        {
+          "id": "en-pack1-06",
+          "order": 6,
+          "language": "en",
+          "start_s": 233.92,
+          "end_s": 234.28,
+          "expected_printing_id": "english/scarlet-violet/184",
+          "expected_painting_id": "picnic-basket-sj2u",
+          "card_number": "184/198",
+          "expected_name": "Picnic Basket",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/svi_web_cardlist_en.pdf",
+          "ground_truth": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+          "condition": "brief item"
+        },
+        {
+          "id": "en-pack1-07",
+          "order": 7,
+          "language": "en",
+          "start_s": 234.52,
+          "end_s": 234.86,
+          "expected_printing_id": "english/scarlet-violet/138",
+          "expected_painting_id": "bombirdier-lzgy",
+          "card_number": "138/198",
+          "expected_name": "Bombirdier",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/svi_web_cardlist_en.pdf",
+          "ground_truth": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+          "condition": "brief"
+        },
+        {
+          "id": "en-pack1-08",
+          "order": 8,
+          "language": "en",
+          "start_s": 235.13,
+          "end_s": 235.65,
+          "expected_printing_id": "english/scarlet-violet/115",
+          "expected_painting_id": "sandile-v6cy",
+          "card_number": "115/198",
+          "expected_name": "Sandile",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/svi_web_cardlist_en.pdf",
+          "ground_truth": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+          "condition": "brief reverse holo"
+        },
+        {
+          "id": "en-pack1-09",
+          "order": 9,
+          "language": "en",
+          "start_s": 236.03,
+          "end_s": 240.75,
+          "expected_printing_id": "english/scarlet-violet/255",
+          "expected_painting_id": "nest-ball-2bvo",
+          "card_number": "255/198",
+          "expected_name": "Nest Ball",
+          "ground_truth_url": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/svi_web_cardlist_en.pdf",
+          "ground_truth": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+          "condition": "foil card brought closer"
+        }
+      ],
+      "excluded_intervals": []
+    },
+    "ja-pack1": {
+      "source_url": "https://rutube.ru/shorts/18425e61a70fa8935728129c9b45df03/",
+      "source_start_s": 30.2,
+      "source_end_s": 54.45,
+      "crop_xywh": [
+        90,
+        435,
+        900,
+        1180
+      ],
+      "language": "ja",
+      "video": "media/japanese.mp4",
+      "notes": "Consecutive live card handling within one short. Existing price overlays and colored lights are retained. Catalog renders earlier in the video and the next short reveal at the end were excluded before replay.",
+      "samples": [
+        {
+          "id": "ja-pack1-01",
+          "order": 1,
+          "language": "ja",
+          "start_s": 31.08,
+          "end_s": 32.26,
+          "expected_printing_id": "japanese/terastal-festival-ex/044",
+          "expected_painting_id": "finizen-71z8",
+          "card_number": "044/187",
+          "expected_name": "ナミイルカ",
+          "ground_truth_url": "https://pkm.gotemtcg.com/en/extensions/ja-SV8a",
+          "ground_truth": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+          "condition": "plain"
+        },
+        {
+          "id": "ja-pack1-02",
+          "order": 2,
+          "language": "ja",
+          "start_s": 32.62,
+          "end_s": 33.65,
+          "expected_printing_id": "japanese/terastal-festival-ex/064",
+          "expected_painting_id": "duskull-xq0e",
+          "card_number": "064/187",
+          "expected_name": "ヨマワル",
+          "ground_truth_url": "https://pkm.gotemtcg.com/en/extensions/ja-SV8a",
+          "ground_truth": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+          "condition": "reverse reflection"
+        },
+        {
+          "id": "ja-pack1-03",
+          "order": 3,
+          "language": "ja",
+          "start_s": 34.08,
+          "end_s": 35.73,
+          "expected_printing_id": "japanese/terastal-festival-ex/111",
+          "expected_painting_id": "aegislash-i4kl",
+          "card_number": "111/187",
+          "expected_name": "ギルガルド",
+          "ground_truth_url": "https://pkm.gotemtcg.com/en/extensions/ja-SV8a",
+          "ground_truth": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+          "condition": "foil"
+        },
+        {
+          "id": "ja-pack1-04",
+          "order": 4,
+          "language": "ja",
+          "start_s": 36.2,
+          "end_s": 38.83,
+          "expected_printing_id": "japanese/terastal-festival-ex/059",
+          "expected_painting_id": "alakazam-kd2k",
+          "card_number": "059/187",
+          "expected_name": "フーディン",
+          "ground_truth_url": "https://pkm.gotemtcg.com/en/extensions/ja-SV8a",
+          "ground_truth": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+          "condition": "foil"
+        },
+        {
+          "id": "ja-pack1-05",
+          "order": 5,
+          "language": "ja",
+          "start_s": 39.65,
+          "end_s": 43.83,
+          "expected_printing_id": "japanese/terastal-festival-ex/104",
+          "expected_painting_id": "fezandipiti-ex-vvoe",
+          "card_number": "104/187",
+          "expected_name": "キチキギスex",
+          "ground_truth_url": "https://pkm.gotemtcg.com/en/extensions/ja-SV8a",
+          "ground_truth": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+          "condition": "foil tilt"
+        },
+        {
+          "id": "ja-pack1-06",
+          "order": 6,
+          "language": "ja",
+          "start_s": 44.45,
+          "end_s": 46.4,
+          "expected_printing_id": "japanese/terastal-festival-ex/107",
+          "expected_painting_id": "metang-ufer",
+          "card_number": "107/187",
+          "expected_name": "メタング",
+          "ground_truth_url": "https://pkm.gotemtcg.com/en/extensions/ja-SV8a",
+          "ground_truth": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+          "condition": "plain"
+        },
+        {
+          "id": "ja-pack1-07",
+          "order": 7,
+          "language": "ja",
+          "start_s": 47.13,
+          "end_s": 49.58,
+          "expected_printing_id": "japanese/terastal-festival-ex/007",
+          "expected_painting_id": "thwackey-xla8",
+          "card_number": "007/187",
+          "expected_name": "バチンキー",
+          "ground_truth_url": "https://pkm.gotemtcg.com/en/extensions/ja-SV8a",
+          "ground_truth": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+          "condition": "plain"
+        },
+        {
+          "id": "ja-pack1-08",
+          "order": 8,
+          "language": "ja",
+          "start_s": 50.14,
+          "end_s": 51.7,
+          "expected_printing_id": "japanese/terastal-festival-ex/092",
+          "expected_painting_id": "umbreon-2ydq",
+          "card_number": "092/187",
+          "expected_name": "ブラッキー",
+          "ground_truth_url": "https://pkm.gotemtcg.com/en/extensions/ja-SV8a",
+          "ground_truth": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+          "condition": "plain"
+        },
+        {
+          "id": "ja-pack1-09",
+          "order": 9,
+          "language": "ja",
+          "start_s": 52.14,
+          "end_s": 54.27,
+          "expected_printing_id": "japanese/terastal-festival-ex/183",
+          "expected_painting_id": "moonlit-hill-3alu",
+          "card_number": "183/187",
+          "expected_name": "月明かりの丘",
+          "ground_truth_url": "https://pkm.gotemtcg.com/en/extensions/ja-SV8a",
+          "ground_truth": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+          "condition": "stadium"
+        }
+      ],
+      "excluded_intervals": []
+    },
+    "zh-hans-pack1": {
+      "source_url": "https://rutube.ru/video/19663a8bd6ae4b4bb7bab1b9c41ffba0/",
+      "source_start_s": 174.85,
+      "source_end_s": 184.65,
+      "crop_xywh": [
+        400,
+        90,
+        600,
+        570
+      ],
+      "language": "zh-Hans",
+      "video": "media/chinese.mp4",
+      "notes": "First three consecutive named cards centered in the overhead physical video. The chosen stretch ends during the third presentation; wrappers and other cards remain as visible background.",
+      "samples": [
+        {
+          "id": "zh-hans-pack1-01",
+          "order": 1,
+          "language": "zh-Hans",
+          "start_s": 176.42,
+          "end_s": 177.95,
+          "expected_printing_id": "zh-hans/primordial-arts-overgrow/076",
+          "expected_painting_id": "koffing-ojbd",
+          "card_number": "076/125",
+          "expected_name": "瓦斯弹",
+          "ground_truth_url": "https://pktcg.app/cn/series/primordial-arts-overgrow/",
+          "ground_truth": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+          "condition": "light glare at entry"
+        },
+        {
+          "id": "zh-hans-pack1-02",
+          "order": 2,
+          "language": "zh-Hans",
+          "start_s": 178.58,
+          "end_s": 180.61,
+          "expected_printing_id": "zh-hans/primordial-arts-overgrow/028",
+          "expected_painting_id": "electabuzz-g1bq",
+          "card_number": "028/125",
+          "expected_name": "电击兽",
+          "ground_truth_url": "https://pktcg.app/cn/series/primordial-arts-overgrow/",
+          "ground_truth": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+          "condition": "plain"
+        },
+        {
+          "id": "zh-hans-pack1-03",
+          "order": 3,
+          "language": "zh-Hans",
+          "start_s": 181.16,
+          "end_s": 184.43,
+          "expected_printing_id": "zh-hans/primordial-arts-overgrow/160",
+          "expected_painting_id": "blissey-v-h5lu",
+          "card_number": "160/125",
+          "expected_name": "幸福蛋V",
+          "ground_truth_url": "https://pktcg.app/cn/series/primordial-arts-overgrow/",
+          "ground_truth": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+          "condition": "foil with trainer illustration"
+        }
+      ],
+      "excluded_intervals": []
+    },
+    "zh-hans-pack2": {
+      "source_url": "https://rutube.ru/video/19663a8bd6ae4b4bb7bab1b9c41ffba0/",
+      "source_start_s": 218.3,
+      "source_end_s": 229.75,
+      "crop_xywh": [
+        400,
+        90,
+        600,
+        570
+      ],
+      "language": "zh-Hans",
+      "video": "media/chinese.mp4",
+      "notes": "Next stable sequence of four consecutive centered cards in the same overhead video, with previous cards visible to the right. The clip ends before the next card is fully revealed.",
+      "samples": [
+        {
+          "id": "zh-hans-pack2-01",
+          "order": 1,
+          "language": "zh-Hans",
+          "start_s": 219.03,
+          "end_s": 221.25,
+          "expected_printing_id": "zh-hans/primordial-arts-overgrow/024",
+          "expected_painting_id": "psyduck-wa32",
+          "card_number": "024/125",
+          "expected_name": "可达鸭",
+          "ground_truth_url": "https://pktcg.app/cn/series/primordial-arts-overgrow/",
+          "ground_truth": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+          "condition": "glare"
+        },
+        {
+          "id": "zh-hans-pack2-02",
+          "order": 2,
+          "language": "zh-Hans",
+          "start_s": 221.52,
+          "end_s": 223.6,
+          "expected_printing_id": "zh-hans/primordial-arts-overgrow/009",
+          "expected_painting_id": "seedot-d0go",
+          "card_number": "009/125",
+          "expected_name": "橡实果",
+          "ground_truth_url": "https://pktcg.app/cn/series/primordial-arts-overgrow/",
+          "ground_truth": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+          "condition": "plain"
+        },
+        {
+          "id": "zh-hans-pack2-03",
+          "order": 3,
+          "language": "zh-Hans",
+          "start_s": 223.92,
+          "end_s": 225.65,
+          "expected_printing_id": "zh-hans/primordial-arts-overgrow/073",
+          "expected_painting_id": "zubat-y07n",
+          "card_number": "073/125",
+          "expected_name": "超音蝠",
+          "ground_truth_url": "https://pktcg.app/cn/series/primordial-arts-overgrow/",
+          "ground_truth": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+          "condition": "plain"
+        },
+        {
+          "id": "zh-hans-pack2-04",
+          "order": 4,
+          "language": "zh-Hans",
+          "start_s": 226.18,
+          "end_s": 229.66,
+          "expected_printing_id": "zh-hans/primordial-arts-overgrow/007",
+          "expected_painting_id": "celebi-v-1vaz",
+          "card_number": "007/125",
+          "expected_name": "时拉比V",
+          "ground_truth_url": "https://pktcg.app/cn/series/primordial-arts-overgrow/",
+          "ground_truth": "Front face, localized name, set and artwork checked independently of scanner outputs against the visual source and set guide.",
+          "condition": "moving foil"
+        }
+      ],
+      "excluded_intervals": []
+    }
+  }
+}

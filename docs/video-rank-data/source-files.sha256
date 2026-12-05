@@ -1,0 +1,5 @@
+d6d3560ab6f57f3157d75004f5f95c0d06a9fd3a6a31e69a8a0d9cb95a86b9b4  lib/recognition/assets.mjs
+bfeaeaa3ab1658c9cf9e4d607da0f94baef61c0d1fc82c20773653f0385b958b  lib/recognition/index.mjs
+30c4ba4921e486e189fe438f64d64d5a5991cc6b1c49b912421e653646f3220c  lib/recognition/text.mjs
+e84fc65df09c5a020e3ecb4827f8fe6de5ae5df2981f9f063d78819f51e0cb73  lib/recognition/rank-kernel.mjs
+63ef6286c7f0cdaa2fb5618b5583084339a0cf426d8c720167825d8d75d3415a  tests/rank-kernel.test.mjs

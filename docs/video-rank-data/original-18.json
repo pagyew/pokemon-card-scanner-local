@@ -1,0 +1,362 @@
+[
+  {
+    "case": "eevee",
+    "language": "en",
+    "name": "Eevee",
+    "number": "130/185",
+    "source_url": "https://github.com/ZeeshanGeoPk/pokemon-card-detection",
+    "time_seconds": 0.5,
+    "source_frame_sha256": "e4592fb09dc9227bac6a55051c6ae9e3adfe4d9937aa9675a9254a941e73dfca",
+    "resolution": [
+      272,
+      330
+    ],
+    "expected_print": "english/vivid-voltage/130",
+    "expected_painting": "eevee-iipa",
+    "v0.4.2": "ambiguous",
+    "v0.6.1": "art",
+    "reason": "printing_unconfirmed",
+    "first_candidate": "english/vivid-voltage/130",
+    "correct_automatic": true
+  },
+  {
+    "case": "woobat",
+    "language": "en",
+    "name": "Woobat",
+    "number": "073/185",
+    "source_url": "https://github.com/ZeeshanGeoPk/pokemon-card-detection",
+    "time_seconds": 1.25,
+    "source_frame_sha256": "f6d55b051bd6d9a46ffa2ab1937281446ca12a702daa52307d6c3c6dedc0205a",
+    "resolution": [
+      272,
+      330
+    ],
+    "expected_print": "english/vivid-voltage/073",
+    "expected_painting": "woobat-oilg",
+    "v0.4.2": "art",
+    "v0.6.1": "art",
+    "reason": "printing_unconfirmed",
+    "first_candidate": "english/vivid-voltage/073",
+    "correct_automatic": true
+  },
+  {
+    "case": "arrokuda",
+    "language": "en",
+    "name": "Arrokuda",
+    "number": "041/185",
+    "source_url": "https://github.com/ZeeshanGeoPk/pokemon-card-detection",
+    "time_seconds": 1.75,
+    "source_frame_sha256": "2b9b492f168376a1fe1bd4797d45c0a711917408811a065fcb210db5dbf3ce53",
+    "resolution": [
+      272,
+      330
+    ],
+    "expected_print": "english/vivid-voltage/041",
+    "expected_painting": "arrokuda-sad9",
+    "v0.4.2": "art",
+    "v0.6.1": "art",
+    "reason": "printing_unconfirmed",
+    "first_candidate": "english/vivid-voltage/041",
+    "correct_automatic": true
+  },
+  {
+    "case": "bea",
+    "language": "en",
+    "name": "Bea",
+    "number": "147/185",
+    "source_url": "https://github.com/ZeeshanGeoPk/pokemon-card-detection",
+    "time_seconds": 2.5,
+    "source_frame_sha256": "4f5dc7ab66ca8ba7d85217215f3d929a78bb2b6ae00b23e079f0129670370cc8",
+    "resolution": [
+      272,
+      330
+    ],
+    "expected_print": "english/vivid-voltage/147",
+    "expected_painting": "bea-65u0",
+    "v0.4.2": "ambiguous",
+    "v0.6.1": "ambiguous",
+    "reason": "choose_printing",
+    "first_candidate": "english/vivid-voltage/147",
+    "correct_automatic": null
+  },
+  {
+    "case": "toucannon",
+    "language": "en",
+    "name": "Toucannon",
+    "number": "145/185",
+    "source_url": "https://github.com/ZeeshanGeoPk/pokemon-card-detection",
+    "time_seconds": 3.5,
+    "source_frame_sha256": "00d949e54e75785a3722fc503caef62dde92ea1b6740585ba0c9e7ac65557ccc",
+    "resolution": [
+      272,
+      330
+    ],
+    "expected_print": "english/vivid-voltage/145",
+    "expected_painting": "toucannon-7sbq",
+    "v0.4.2": "unknown",
+    "v0.6.1": "unknown",
+    "reason": "no_confident_match",
+    "first_candidate": null,
+    "correct_automatic": null
+  },
+  {
+    "case": "miraidon",
+    "language": "en",
+    "name": "Miraidon ex",
+    "number": "028",
+    "source_url": "https://getdexscan.com/demo/",
+    "time_seconds": 0.43,
+    "source_frame_sha256": "bb3f9556ff976df5d17e1272bbde970939789c34cdf6b87ae9775891a34baaf2",
+    "resolution": [
+      470,
+      570
+    ],
+    "expected_print": "english/sv-black-star-promos/028",
+    "expected_painting": "miraidon-ex-82a5",
+    "v0.4.2": "art",
+    "v0.6.1": "art",
+    "reason": "printing_unconfirmed",
+    "first_candidate": "english/sv-black-star-promos/028",
+    "correct_automatic": true
+  },
+  {
+    "case": "pikachu",
+    "language": "en",
+    "name": "Pikachu",
+    "number": "35/108",
+    "source_url": "https://github.com/NolanAmblard/Pokemon-Card-Scanner",
+    "time_seconds": 15.8,
+    "source_frame_sha256": "267ac94d619f29b3c8de26618f44a89d5a7c0162ab1cd98114cdaaed260fd77e",
+    "resolution": [
+      190,
+      190
+    ],
+    "expected_print": "english/evolutions/35",
+    "expected_painting": "pikachu-m07e",
+    "v0.4.2": "unknown",
+    "v0.6.1": "unknown",
+    "reason": "no_card",
+    "first_candidate": null,
+    "correct_automatic": null
+  },
+  {
+    "case": "sv8a-051",
+    "language": "ja",
+    "name": "Jolteon",
+    "number": "051/187",
+    "source_url": "https://www.bilibili.com/video/BV1a7uh6eE7a/",
+    "time_seconds": 17,
+    "source_frame_sha256": "9a8de4621ea21ed96129333398b868cf336f8891e9ef40d1e12dc5801b995038",
+    "resolution": [
+      153,
+      270
+    ],
+    "expected_print": "japanese/terastal-festival-ex/051",
+    "expected_painting": "jolteon-d7pi",
+    "v0.4.2": "unknown",
+    "v0.6.1": "unknown",
+    "reason": "no_card",
+    "first_candidate": null,
+    "correct_automatic": null
+  },
+  {
+    "case": "sv8a-152",
+    "language": "ja",
+    "name": "Sparkling Crystal",
+    "number": "152/187",
+    "source_url": "https://www.bilibili.com/video/BV1a7uh6eE7a/",
+    "time_seconds": 47,
+    "source_frame_sha256": "a4a4fbd871715839e4cbae3c3db298072d017becf6a90fbbef5b369d1b2d77c5",
+    "resolution": [
+      153,
+      270
+    ],
+    "expected_print": "japanese/terastal-festival-ex/152",
+    "expected_painting": "sparkling-crystal-9u5i",
+    "v0.4.2": "unknown",
+    "v0.6.1": "unknown",
+    "reason": "no_card",
+    "first_candidate": null,
+    "correct_automatic": null
+  },
+  {
+    "case": "sv8a-183",
+    "language": "ja",
+    "name": "Moonlit Hill",
+    "number": "183/187",
+    "source_url": "https://www.bilibili.com/video/BV1a7uh6eE7a/",
+    "time_seconds": 62,
+    "source_frame_sha256": "0969fa87a81811fe2c257a5ae60610ded27f3a8a6750859cc1699f72229b17a6",
+    "resolution": [
+      153,
+      270
+    ],
+    "expected_print": "japanese/terastal-festival-ex/183",
+    "expected_painting": "moonlit-hill-3alu",
+    "v0.4.2": "unknown",
+    "v0.6.1": "unknown",
+    "reason": "no_card",
+    "first_candidate": null,
+    "correct_automatic": null
+  },
+  {
+    "case": "m6a-113",
+    "language": "ja",
+    "name": "Lycanroc",
+    "number": "113/103",
+    "source_url": "https://www.hkkcs.com/en/v/UNBOX-POK-019-01",
+    "time_seconds": 22.35,
+    "source_frame_sha256": "3b306f14f291b6d83a766d012cbb12f59a41fb2cd6bbb2163975e1a8287f5fa4",
+    "resolution": [
+      311,
+      353
+    ],
+    "expected_print": "japanese/30th-celebration/113",
+    "expected_painting": "lycanroc-s9mi",
+    "v0.4.2": "art",
+    "v0.6.1": "art",
+    "reason": "printing_unconfirmed",
+    "first_candidate": "japanese/30th-celebration/113",
+    "correct_automatic": true
+  },
+  {
+    "case": "m6a-137",
+    "language": "ja",
+    "name": "Charizard",
+    "number": "137/103",
+    "source_url": "https://www.hkkcs.com/en/v/UNBOX-POK-019-01",
+    "time_seconds": 36.5,
+    "source_frame_sha256": "8bea01be770096ddf4f4bb6b229c7de39c3b8f6a5be3f38ab3e0c9feedc42601",
+    "resolution": [
+      309,
+      348
+    ],
+    "expected_print": "japanese/30th-celebration/137",
+    "expected_painting": "charizard-2dke",
+    "v0.4.2": "ambiguous",
+    "v0.6.1": "ambiguous",
+    "reason": "choose_printing",
+    "first_candidate": "japanese/promo-card-pack-25th-anniversary-edition/001",
+    "correct_automatic": null
+  },
+  {
+    "case": "m6a-128",
+    "language": "ja",
+    "name": "Mewtwo ex",
+    "number": "128/103",
+    "source_url": "https://www.hkkcs.com/en/v/UNBOX-POK-019-01",
+    "time_seconds": 106.15,
+    "source_frame_sha256": "13aaeb5456ac3d50ad61d94ad0ca4d62bd98fc0a6117df1c9683fb688fa01752",
+    "resolution": [
+      515,
+      596
+    ],
+    "expected_print": "japanese/30th-celebration/128",
+    "expected_painting": "mewtwo-ex-el3m",
+    "v0.4.2": "ambiguous",
+    "v0.6.1": "ambiguous",
+    "reason": "choose_printing",
+    "first_candidate": "japanese/30th-celebration/128",
+    "correct_automatic": null
+  },
+  {
+    "case": "zapdos",
+    "language": "zh-Hans",
+    "name": "Zapdos ex",
+    "number": "145/151",
+    "source_url": "https://deckdicehaven.com/deck-dice-haven-pokemon-unboxing-video/",
+    "time_seconds": 53,
+    "source_frame_sha256": "14da97339c71ea7874973e099140b8733a787898c0372b5316be1784cbf09dcf",
+    "resolution": [
+      450,
+      720
+    ],
+    "expected_print": "zh-hans/collect-151/145",
+    "expected_painting": "zapdos-ex-a7uc",
+    "v0.4.2": "art",
+    "v0.6.1": "ambiguous",
+    "reason": "check_language",
+    "first_candidate": "english/scarlet-violet-151/145",
+    "correct_automatic": null
+  },
+  {
+    "case": "bellsprout",
+    "language": "zh-Hans",
+    "name": "Bellsprout",
+    "number": "069/151",
+    "source_url": "https://deckdicehaven.com/deck-dice-haven-pokemon-unboxing-video/",
+    "time_seconds": 71,
+    "source_frame_sha256": "073e2e9efc498e8b0eb357099e2197668cb53931b96735e0c1ee2e26fcda8f3b",
+    "resolution": [
+      450,
+      720
+    ],
+    "expected_print": "zh-hans/collect-151/069",
+    "expected_painting": "bellsprout-qwqt",
+    "v0.4.2": "unknown",
+    "v0.6.1": "unknown",
+    "reason": "no_confident_match",
+    "first_candidate": null,
+    "correct_automatic": null
+  },
+  {
+    "case": "maushold",
+    "language": "zh-Hans",
+    "name": "Maushold ex",
+    "number": "158/129",
+    "source_url": "https://deckdicehaven.com/deck-dice-haven-pokemon-unboxing-video/",
+    "time_seconds": 70.5,
+    "source_frame_sha256": "f13f466813a76ee8ec5c5f5fed11543b6408aab6650af3097a2a3cd546396daf",
+    "resolution": [
+      320,
+      440
+    ],
+    "expected_print": "zh-hans/bonus-round/158",
+    "expected_painting": null,
+    "v0.4.2": "ambiguous",
+    "v0.6.1": "ambiguous",
+    "reason": "choose_printing",
+    "first_candidate": "zh-hans/bonus-round/158",
+    "correct_automatic": null
+  },
+  {
+    "case": "mabosstiff",
+    "language": "zh-Hans",
+    "name": "Mabosstiff",
+    "number": "079/129",
+    "source_url": "https://deckdicehaven.com/deck-dice-haven-pokemon-unboxing-video/",
+    "time_seconds": 153,
+    "source_frame_sha256": "ecc42cb8104659c4c1a8133d2dde711a71709942431ef1f89e283ca7db9f8508",
+    "resolution": [
+      360,
+      440
+    ],
+    "expected_print": "zh-hans/bonus-round/079",
+    "expected_painting": "mabosstiff-pzqg",
+    "v0.4.2": "unknown",
+    "v0.6.1": "unknown",
+    "reason": "multiple_cards",
+    "first_candidate": null,
+    "correct_automatic": null
+  },
+  {
+    "case": "spidops",
+    "language": "zh-Hans",
+    "name": "Spidops",
+    "number": "005/129",
+    "source_url": "https://deckdicehaven.com/deck-dice-haven-pokemon-unboxing-video/",
+    "time_seconds": 183,
+    "source_frame_sha256": "af630fc27d5fe06eea6672ee5193a1c1cba61a10be1f6cad1bb1fe62ca3c384a",
+    "resolution": [
+      360,
+      440
+    ],
+    "expected_print": "zh-hans/bonus-round/005",
+    "expected_painting": "spidops-wb0b",
+    "v0.4.2": "art",
+    "v0.6.1": "art",
+    "reason": "printing_unconfirmed",
+    "first_candidate": "zh-hans/bonus-round/005",
+    "correct_automatic": true
+  }
+]

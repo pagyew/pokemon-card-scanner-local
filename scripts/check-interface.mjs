@@ -18,6 +18,60 @@ const pickerCards = Array.from({ length: 9 }, (_, i) => ({
   set_name: "Fixture",
 }));
 
+async function checkFirstAlbum(page) {
+  const example = page.locator(".album-welcome");
+  const caption = example.locator("figcaption");
+  assert.match(await caption.innerText(), /3 × 3/u);
+  assert.match(await caption.innerText(), /ряд 2.*карман 2/isu);
+  for (const zoom of [100, 200]) {
+    const zoomStyle =
+      zoom === 200 && (await page.addStyleTag({ content: "html{font-size:200%!important}" }));
+    const geometry = await example.evaluate((node) => {
+      const rect = (element) => element.getBoundingClientRect();
+      const near = (a, b) => Math.abs(a - b) <= 1;
+      const insets = (outer, first, last = first) => [
+        first.left - outer.left,
+        outer.right - last.right,
+        first.top - outer.top,
+        outer.bottom - last.bottom,
+      ];
+      const grid = node.querySelector(".album-sample-sheet");
+      const sheet = rect(grid),
+        welcome = rect(node);
+      const pockets = [...grid.children].map(rect);
+      const entrance = rect(node.querySelector("button")),
+        caption = rect(node.querySelector("figcaption"));
+      const [first] = pockets;
+      const [left, right, top, bottom] = insets(sheet, first, pockets.at(-1));
+      const paper =
+        Math.min(left, right, top, bottom) >= 1 && near(left, right) && near(top, bottom);
+      const fits = document.documentElement.scrollWidth <= innerWidth + 1;
+      const copy = [caption, entrance].every((box) => Math.min(...insets(welcome, box)) >= -1);
+      const cells =
+        pockets.length === 9 &&
+        pockets.every(
+          (box, i) =>
+            near(box.width, first.width) &&
+            near(box.height, first.height) &&
+            near(box.left, pockets[i % 3].left) &&
+            near(box.top, pockets[i - (i % 3)].top) &&
+            (i % 3 === 0 || box.left > pockets[i - 1].right) &&
+            (i < 3 || box.top > pockets[i - 3].bottom),
+        );
+      const ratio = Math.abs(first.width / first.height - 63 / 88) < 0.035;
+      return { paper, fits, copy, cells, ratio, edgeInsets: [left, right, top, bottom] };
+    });
+    if (zoomStyle) await zoomStyle.evaluate((node) => node.remove());
+    const { edgeInsets, ...checks } = geometry;
+    assert.ok(
+      Object.values(checks).every(Boolean),
+      `First album at ${zoom}%: ${JSON.stringify(checks)}; insets ${edgeInsets}`,
+    );
+  }
+  await example.getByRole("button", { name: "Задать размеры альбома", exact: true }).press("Enter");
+  await page.locator(".binder-editor [data-album-name]:focus").waitFor();
+}
+
 async function checkBinderSpread(page, zoomed) {
   await page.getByRole("tab", { name: "Альбом", exact: true }).click();
   assert.equal(new URL(page.url()).hash, "#binder");
@@ -603,6 +657,12 @@ try {
       "connect",
       "measure",
     ]) {
+      if (name === "binder")
+        await page.route("**/api/album", (route) =>
+          route.request().method() === "GET"
+            ? route.fulfill({ json: { albums: [], mode: "family", layout: null } })
+            : route.abort(),
+        );
       await page.goto(new URL("/" + name, base).href);
       await page.locator("main h1").first().waitFor();
       await page.evaluate(() => document.fonts.ready);
@@ -708,6 +768,10 @@ try {
       }
       if (dir && name !== "connect")
         await page.screenshot({ path: path.join(dir, screen + "-" + name + ".png") });
+      if (name === "binder") {
+        await checkFirstAlbum(page);
+        await page.unroute("**/api/album");
+      }
       if (name === "collection" && width <= 390) await checkCollectionRefinement(page);
       if (name === "scan") {
         await page.evaluate(() => {

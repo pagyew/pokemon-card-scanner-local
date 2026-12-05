@@ -9,6 +9,7 @@ import {
   ChevronRight,
   Layers,
   LockKeyhole,
+  MapPin,
   Plus,
   Trash2,
 } from "lucide-react";
@@ -366,10 +367,13 @@ function FirstAlbum({ configure, action }) {
       <figure className="album-sample">
         <div className="album-sample-sheet" aria-hidden="true">
           {Array.from({ length: 9 }, (_, index) => (
-            <span key={index}>{index === 4 ? "2, 2" : null}</span>
+            <span key={index}>{index === 4 && <MapPin size={20} aria-hidden />}</span>
           ))}
         </div>
-        <figcaption>Страница 3 × 3. В центре ряд 2, карман 2.</figcaption>
+        <figcaption>
+          <strong>Страница 3 × 3</strong>
+          <span>Ряд 2 · карман 2</span>
+        </figcaption>
       </figure>
     </section>
   );

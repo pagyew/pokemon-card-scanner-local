@@ -285,7 +285,7 @@
 }
 .album-welcome {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(11rem, 0.8fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   align-items: center;
   gap: var(--k-space-8);
   padding: clamp(1rem, 4vw, 2.5rem);
@@ -310,15 +310,16 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--k-space-3);
-  width: min(100%, 14.5rem);
-  justify-self: center;
+  justify-items: center;
+  margin: 0;
   text-align: center;
 }
 .album-sample-sheet {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: min(var(--k-space-2), 5%);
-  padding: min(var(--k-space-3), 7%);
+  inline-size: min(100%, 13rem, 208px);
+  gap: var(--k-space-2);
+  padding: var(--k-space-3);
   border: 1px solid var(--k-line);
   border-radius: var(--k-radius);
   background: var(--k-paper);
@@ -329,20 +330,25 @@
 .album-sample-sheet span {
   display: grid;
   place-items: center;
+  min-inline-size: 0;
   aspect-ratio: 63 / 88;
   border: 1px solid var(--k-line);
   border-radius: 4px;
   background: var(--k-soft);
-  font-size: var(--k-caption);
-  font-weight: var(--k-weight-strong);
 }
 .album-sample-sheet span:nth-child(5) {
   border-color: var(--k-ink);
   background: var(--k-gold);
 }
 .album-sample figcaption {
+  display: grid;
+  gap: var(--k-space-1);
   font-size: var(--k-caption);
   color: var(--k-muted);
+}
+.album-sample figcaption strong {
+  color: var(--k-ink);
+  font-weight: var(--k-weight-label);
 }
 .album-book {
   display: grid;

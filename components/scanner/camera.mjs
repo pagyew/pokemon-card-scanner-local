@@ -7,7 +7,7 @@ const unsupportedConstraints = new Set([
 ]);
 const denied = new Set(["NotAllowedError", "PermissionDeniedError", "SecurityError"]);
 
-export const cameraUnavailable = "Камере нужен доверенный HTTPS. Открой подключение телефона.";
+export const cameraUnavailable = "Чтобы открыть камеру по домашней сети, подключись по HTTPS.";
 export const cameraDenied = "Разреши доступ к камере в настройках браузера и попробуй снова.";
 
 export function createCamera(video, onChange, { onOpen, onStop } = {}) {

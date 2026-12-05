@@ -5,6 +5,7 @@ import { ChevronDown, CircleStop, ScanLine, Search, Settings2 } from "lucide-rea
 import { Button, Notice } from "@/components/ui";
 import { ScanPrintingChoices, CardDescription, CardPicker, CardThumb } from "../CardPicker.jsx";
 import { ScanSettings } from "./ScanSettings.jsx";
+import { cameraUnavailable } from "./camera.mjs";
 
 const sameLanguage = (card, language) => !language || language === card.language;
 
@@ -231,7 +232,15 @@ export function ScannerControls({
       </nav>
       {view.cameraError && (
         <div className="mt-3">
-          <Notice tone="error">{view.cameraError}</Notice>
+          <Notice tone="error">
+            {view.cameraError}
+            {view.cameraError === cameraUnavailable && (
+              <>
+                {" "}
+                <Link href="/connect">Настроить подключение</Link>
+              </>
+            )}
+          </Notice>
         </div>
       )}
     </div>

@@ -60,6 +60,7 @@ export function createScanSession(
   let reader;
   let background;
   let holding;
+  let emptyView;
   let evidence;
   let pending;
   let interruptedWrite = false;
@@ -87,6 +88,7 @@ export function createScanSession(
     background?.stop();
     background = null;
     reader = null;
+    emptyView = null;
     evidence = null;
   }
 
@@ -241,10 +243,10 @@ export function createScanSession(
       const decision = decisionEpoch;
       const current = () => available() && decision === decisionEpoch;
       const source = () => visibleFrame(video, handheld.matches);
-      const confirmed = () => holding?.printing && holding.view;
-      const retained = buffered ? await buffered(confirmed()) : null;
+      const stableView = () => (holding?.printing && holding.view) || emptyView;
+      const retained = buffered ? await buffered(stableView()) : null;
       if (!current()) return;
-      const shot = retained || (await reader(video, source, current, confirmed()));
+      const shot = retained || (await reader(video, source, current, stableView()));
       if (!shot || !current()) return;
       const started = performance.now();
       update({
@@ -293,9 +295,13 @@ export function createScanSession(
             decision,
           }
         : null;
+      emptyView = null;
       if (status === "unknown" || !card) {
         if (data.reason === "no_card") {
           if (++blanks >= 2) {
+            // A changed patch wakes the sampler immediately. A quiet desk is
+            // still submitted periodically in case a low-contrast card slipped in.
+            emptyView = { pixels: shot.pixels, until: performance.now() + 900 };
             holding = null;
             pending = null;
             discardCandidates();

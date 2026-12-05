@@ -31,7 +31,7 @@ async function until(test, why) {
   assert.fail(`Timed out: ${why}`);
 }
 
-async function harness(t, { policy = "all", seed = [] } = {}) {
+async function harness(t, { policy = "all", seed = [], observeSample } = {}) {
   const dir = await mkdtemp(join(tmpdir(), "pokelocal-idempotence-"));
   const store = new Store(dir);
   store.put("duplicate_policy", policy);
@@ -67,7 +67,12 @@ async function harness(t, { policy = "all", seed = [] } = {}) {
     throw Error(`Unexpected ${path}`);
   };
   const createFrameSampler = () => {
-    const sample = async () => (frames.length ? { blob: frames.shift(), pixels: {} } : null);
+    const sample = async (_video, _source, _current, stableView) => {
+      if (!frames.length) return null;
+      const frame = frames.shift();
+      observeSample?.(stableView);
+      return { blob: frame, pixels: {} };
+    };
     sample.prefetch = () => ({ stop() {}, finish() {} });
     return sample;
   };
@@ -372,4 +377,20 @@ test("capture guidance follows the current view of an unresolved physical copy",
   await until(() => h.view.lastCopy.printing_id, "copy updated in place");
   assert.equal(h.view.lastCopy.id, id);
   assert.equal(h.store.all().length, 1);
+});
+
+test("two empty frames back off; uncertain card and camera restart clear that reference", async (t) => {
+  const hints = [];
+  const h = await harness(t, { observeSample: (hint) => hints.push(hint) });
+  const uncertain = { status: "unknown", candidates: [], reason: "no_confident_match" };
+  h.frames.push(blank, blank, uncertain, blank, blank);
+  h.session.toggleCamera();
+  await until(() => hints.length === 5, "empty and changed scenes");
+  assert.deepEqual(hints.map(Boolean), [false, false, true, false, false]);
+  assert.ok(hints[2].until > performance.now() - 900);
+  h.session.toggleCamera();
+  h.frames.push(scan(first));
+  h.session.toggleCamera();
+  await until(() => h.store.all().length === 1, "new camera records the visible card");
+  assert.equal(Boolean(hints[5]), false);
 });

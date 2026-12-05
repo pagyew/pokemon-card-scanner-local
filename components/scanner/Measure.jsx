@@ -4,6 +4,7 @@ import { Button } from "@/components/ui";
 import { Camera, Download, ScanLine } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { api } from "@/lib/client.mjs";
+import { confirmablePrinting, measurementStatus } from "@/lib/measure-metrics.mjs";
 import { createCamera } from "./camera.mjs";
 import { CardDescription, CardThumb, SearchDialog, languages } from "../CardPicker.jsx";
 import { MeasureResults } from "./MeasureResults.jsx";
@@ -113,12 +114,15 @@ export default function Measure() {
       const result = await api("/api/scan", photo, { signal: controller.signal });
       if (controller.signal.aborted) return;
       const card = result.candidates?.[0];
-      let status = Object.hasOwn(labels, result.status) ? result.status : "error";
-      if ((status === "exact" && !card?.printing_id) || (status === "art" && !card?.painting_id))
-        status = "error";
+      const observedIdentity = identity(card);
       setPending({
         card,
-        observed: { status, ...identity(card), latency_ms: performance.now() - started },
+        observed: {
+          status: measurementStatus({ status: result.status, ...observedIdentity }),
+          ...observedIdentity,
+          ...(card?.language ? { language: card.language } : {}),
+          latency_ms: performance.now() - started,
+        },
       });
       setWarm(frames.current > 0);
       frames.current++;
@@ -280,10 +284,9 @@ export default function Measure() {
                 {Math.round(pending.observed.latency_ms)} мс от кадра до ответа
               </p>
               <div className="buttons">
-                {card?.printing_id && (
+                {confirmablePrinting(pending.observed) && (
                   <Button
                     variant="primary"
-
                     onClick={() => {
                       if (language && language !== card.language)
                         setMessage("Язык отличается. Выбери фактическую карту через поиск.");

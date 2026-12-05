@@ -1,57 +1,50 @@
+import { latencySummary, summarizeMeasurements } from "@/lib/measure-metrics.mjs";
 import "./scanner.css";
 
-const percent = (n, d) =>
-  d
-    ? new Intl.NumberFormat("ru", { style: "percent", maximumFractionDigits: 1 }).format(n / d)
-    : "—";
+const knownLanguages = ["en", "ja", "zh-Hans"];
+const format = new Intl.NumberFormat("ru", { style: "percent", maximumFractionDigits: 1 });
+const portion = (n, d) => (d ? `${n} из ${d} · ${format.format(n / d)}` : "—");
 
 function stats(rows) {
-  let accepted = 0,
-    correctPrint = 0,
-    correctArt = 0,
-    falseAccept = 0,
-    errors = 0;
-  for (const { observed, expected } of rows) {
-    if (observed.status === "error") errors++;
-    if (observed.status !== "exact" && observed.status !== "art") continue;
-    accepted++;
-    if (!expected) falseAccept++;
-    else if (observed.status === "exact" && expected.printing_id) {
-      if (observed.printing_id === expected.printing_id) correctPrint++;
-      else falseAccept++;
-    } else if (expected.painting_id && observed.painting_id) {
-      if (observed.painting_id !== expected.painting_id) falseAccept++;
-      else if (observed.status === "art") correctArt++;
-    }
-  }
-  const timings = rows
-    .filter((row) => row.observed.warm && row.observed.status !== "error")
-    .map((row) => row.observed.latency_ms)
-    .sort((a, b) => a - b);
-  const known = rows.filter((row) => row.expected?.printing_id).length;
-  const count = timings.length;
-  const mid = Math.floor(count / 2);
+  const dimensions = rows.map((row) => ({
+    ...row,
+    language: row.subsets?.find((value) => knownLanguages.includes(value)),
+  }));
+  const {
+    exact,
+    art,
+    negative,
+    statuses,
+    without_automatic_match: missed,
+  } = summarizeMeasurements(dimensions);
+  const timing = latencySummary(
+    rows
+      .filter(({ observed }) => observed.warm && observed.status !== "error")
+      .map(({ observed }) => observed.latency_ms),
+  );
   return [
+    ["Точность проверяемых ответов о выпуске", portion(exact.correct, exact.correct + exact.wrong)],
     [
-      "Точный выпуск без уточнения",
-      known ? `${correctPrint} из ${known} · ${percent(correctPrint, known)}` : "—",
+      "Верные выпуски среди размеченных выпусков",
+      portion(exact.correct, exact.known_printing_cases),
     ],
-    ["Только верная иллюстрация", String(correctArt)],
-    ["Ошибочные добавления", String(falseAccept)],
-    ["Точность всех автодобавлений", percent(correctPrint + correctArt, accepted)],
-    ...(errors ? [["Ошибки запроса", String(errors)]] : []),
-    ...(count
-      ? [
-          [
-            "Медиана после прогрева",
-            `${Math.round((timings[Math.floor((count - 1) / 2)] + timings[mid]) / 2)} мс`,
-          ],
-          [
-            "95-й процентиль после прогрева",
-            `${Math.round(timings[Math.ceil(0.95 * count) - 1])} мс`,
-          ],
-        ]
+    ["Верные выпуски на всех размеченных кадрах", portion(exact.correct, rows.length)],
+    ["Только верная иллюстрация", portion(art.correct, art.correct + art.wrong)],
+    ["Карты без автоматического совпадения", portion(missed.cases, missed.known_card_cases)],
+    [
+      "Ложные совпадения на кадрах без поддерживаемой карты",
+      portion(negative.exact + negative.art, negative.cases),
+    ],
+    ...(exact.unverified
+      ? [["Точные ответы без достаточной разметки", String(exact.unverified)]]
       : []),
+    ...(statuses.error ? [["Ошибки запроса", String(statuses.error)]] : []),
+    ...(timing.median === null
+      ? []
+      : [
+          ["Медиана после прогрева", `${Math.round(timing.median)} мс`],
+          ["95-й процентиль после прогрева", `${Math.round(timing.p95_nearest_rank)} мс`],
+        ]),
   ];
 }
 
@@ -59,6 +52,9 @@ export function MeasureResults({ rows, heading: Heading = "h2", children }) {
   return (
     <aside className="panel scanner-panel">
       <Heading>Сессия</Heading>
+      <p className="scanner-small">
+        Выпуск сравнивается по ID каталога. Повторные кадры учитываются отдельно.
+      </p>
       <dl className="scanner-metrics" aria-live="polite">
         {stats(rows).map(([label, value]) => (
           <div key={label}>

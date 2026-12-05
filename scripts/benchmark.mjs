@@ -7,11 +7,17 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import sharp from "sharp";
 import { scan, warmup } from "../lib/recognition/index.mjs";
+import {
+  claimCorrectness,
+  isAutomaticClaim,
+  latencySummary,
+  measurementStatus,
+  summarizeMeasurements,
+} from "../lib/measure-metrics.mjs";
 
 const APP = fileURLToPath(new URL("../", import.meta.url));
 const LANGUAGES = ["en", "ja", "zh-Hans"];
 const IMAGE_LIMIT = 40_000_000;
-const AUTO = new Set(["exact", "art"]);
 const JPEG = { quality: 90, chromaSubsampling: "4:2:0" };
 const STRESS_JPEG = { quality: 96, chromaSubsampling: "4:4:4" };
 const ARTIFACT = "pokelocal-recognition-v1";
@@ -42,7 +48,6 @@ function relativeFile(value) {
 const shaValue = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const shaValid = (value) => typeof value === "string" && /^[a-f0-9]{64}$/u.test(value);
 const rounded = (value) => Math.round(value * 10) / 10;
-const ratio = (count, total) => (total ? Math.round((count / total) * 100000) / 100000 : null);
 
 async function shaFile(file) {
   const hash = createHash("sha256");
@@ -354,34 +359,26 @@ async function environment(dataDir, manifests, sources, warmup) {
 }
 
 function assess(row, output, milliseconds) {
-  const first = output.candidates[0];
+  const first = output.candidates?.[0];
   const printing = first?.printing_id ?? null;
   const painting = first?.painting_id ?? null;
-  const exact =
-    row.expected?.printing_id && printing ? row.expected.printing_id === printing : null;
-  const art =
-    exact === true
-      ? true
-      : row.expected?.painting_id && painting
-        ? row.expected.painting_id === painting
-        : null;
-  const correct = !AUTO.has(output.status)
-    ? null
-    : row.expected === null
-      ? false
-      : output.status === "exact"
-        ? exact
-        : art;
+  const language = first?.language ?? null;
+  const status = measurementStatus({
+    status: output.status,
+    printing_id: printing,
+    painting_id: painting,
+  });
   const evidence = output.print_evidence ?? null;
   return {
     id: row.id,
     suite: row.suite,
     language: row.language,
     expected: row.expected,
-    status: output.status,
-    reason: output.reason,
+    status,
+    reason: status !== output.status ? "invalid_claim_identity" : output.reason,
     printing_id: printing,
     painting_id: painting,
+    observed_language: language,
     print_evidence: evidence,
     print_evidence_correct: evidence
       ? row.expected === null
@@ -390,52 +387,34 @@ function assess(row, output, milliseconds) {
           ? evidence === row.expected.printing_id
           : null
       : null,
-    correct_at_claimed_depth: correct,
+    correct_at_claimed_depth: claimCorrectness(
+      row.expected,
+      { status, printing_id: printing, painting_id: painting, language },
+      row.language,
+    ),
     milliseconds,
   };
 }
 
 function summarize(rows) {
-  const statuses = Object.fromEntries(
-    ["exact", "art", "ambiguous", "unknown", "error"].map((status) => [
-      status,
-      rows.filter((row) => row.status === status).length,
-    ]),
+  const scoring = summarizeMeasurements(
+    rows.map((row) => ({
+      expected: row.expected,
+      language: row.language,
+      observed: { ...row, language: row.observed_language },
+    })),
   );
-  const claims = rows.filter((row) => AUTO.has(row.status));
-  const correct = claims.filter((row) => row.correct_at_claimed_depth === true).length;
-  const incorrect = claims.filter((row) => row.correct_at_claimed_depth === false).length;
-  const insufficient = claims.length - correct - incorrect;
   const evidence = rows.filter((row) => row.print_evidence);
-  const elapsed = rows
-    .map((row) => row.milliseconds)
-    .filter((value) => typeof value === "number")
-    .sort((a, b) => a - b);
-  const mid = Math.floor(elapsed.length / 2);
+  const { median, p95_nearest_rank } = latencySummary(rows.map((row) => row.milliseconds));
   return {
-    cases: rows.length,
-    statuses,
-    automatic: {
-      claims: claims.length,
-      correct,
-      wrong: incorrect,
-      unverified: insufficient,
-      precision_on_verifiable: ratio(correct, correct + incorrect),
-      coverage: ratio(claims.length, rows.length),
-    },
-    exact_coverage: ratio(statuses.exact, rows.length),
+    ...scoring,
     print_evidence: {
       claims: evidence.length,
       correct: evidence.filter((row) => row.print_evidence_correct === true).length,
       wrong: evidence.filter((row) => row.print_evidence_correct === false).length,
       not_counted_as_single_frame_exact: true,
     },
-    warm_ms: {
-      median: elapsed.length
-        ? rounded(elapsed.length % 2 ? elapsed[mid] : (elapsed[mid - 1] + elapsed[mid]) / 2)
-        : null,
-      p95_nearest_rank: elapsed.length ? elapsed[Math.ceil(elapsed.length * 0.95) - 1] : null,
-    },
+    warm_ms: { median: median === null ? null : rounded(median), p95_nearest_rank },
   };
 }
 
@@ -545,7 +524,7 @@ async function main() {
     wrong_or_unverified: rows
       .filter(
         (row) =>
-          (AUTO.has(row.status) && row.correct_at_claimed_depth !== true) ||
+          (isAutomaticClaim(row.status) && row.correct_at_claimed_depth !== true) ||
           row.print_evidence_correct === false,
       )
       .map((row) => row.id),

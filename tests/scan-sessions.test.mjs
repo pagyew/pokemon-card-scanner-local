@@ -14,12 +14,13 @@ test("local scan journal keeps structured feedback and real copies separate from
   const dir = mkdtempSync(join(tmpdir(), "kartoteka-scan-journal-"));
   const catalogDB = new DatabaseSync(join(dir, "catalog.sqlite3"));
   const card = { printing_id: "zh-hans/deck/皮卡丘", painting_id: "test-art", language: "zh-Hans" };
+  const singlePrint = { printing_id: "english/deck/005", painting_id: null, language: "en" };
   const secret = randomUUID();
   const phoneCookie = randomUUID();
   catalogDB.exec("CREATE TABLE cards(printing_id TEXT PRIMARY KEY,painting_id TEXT,record TEXT);");
-  catalogDB
-    .prepare("INSERT INTO cards VALUES(?,?,?)")
-    .run(card.printing_id, card.painting_id, JSON.stringify(card));
+  const insertCard = catalogDB.prepare("INSERT INTO cards VALUES(?,?,?)");
+  for (const entry of [card, singlePrint])
+    insertCard.run(entry.printing_id, entry.painting_id, JSON.stringify(entry));
   catalogDB.close();
   const catalog = new Catalog(dir);
   const store = new Store(dir);
@@ -37,11 +38,12 @@ test("local scan journal keeps structured feedback and real copies separate from
     dataDir: dir,
     store,
     catalog,
-    card: () => card,
+    card: (id) => catalog.get(id),
     cacheReference() {},
     scanner: {
       async run(bytes) {
         if (bytes[0] === 0xff) throw Object.assign(Error("busy"), { status: 429 });
+        if (bytes[0] === 1) return { status: "exact", candidates: [singlePrint] };
         return {
           status: "art",
           reason: "printing_unconfirmed",
@@ -242,6 +244,42 @@ test("local scan journal keeps structured feedback and real copies separate from
     ].every((value) => !JSON.stringify(data).includes(value)),
   );
   assert.equal(data.events.find((event) => event.id === scanId).printing_id, card.printing_id);
+  const loneFrame = await call("/scan?scan_session=" + another.id, Buffer.from([1]), "phone");
+  const loneScan = loneFrame.data.scan_event_id;
+  const loneCopy = (
+    await call(
+      "/copies?scan_session=" + another.id + "&scan_event_id=" + loneScan,
+      { request_id: randomUUID(), printing_id: singlePrint.printing_id },
+      "phone",
+    )
+  ).data;
+  assert.equal(loneCopy.painting_id, "print:" + singlePrint.printing_id);
+  const loneConfirmation = {
+    kind: "confirm",
+    scan_event_id: loneScan,
+    printing_id: loneCopy.printing_id,
+    painting_id: loneCopy.painting_id,
+  };
+  const url = "/scan-sessions/" + another.id + "/events";
+  assert.equal((await call(url, loneConfirmation, "phone")).status, 201);
+  assert.equal(
+    (await call(url, { ...loneConfirmation, printing_id: card.printing_id }, "phone")).status,
+    400,
+  );
+  assert.equal(
+    (
+      await call(
+        url,
+        {
+          ...loneConfirmation,
+          printing_id: card.printing_id,
+          painting_id: "print:" + card.printing_id,
+        },
+        "phone",
+      )
+    ).status,
+    400,
+  );
   getScanSessions(dir).close();
   delete globalThis[journal];
   const reopened = new ScanSessions(dir);

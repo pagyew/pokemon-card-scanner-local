@@ -150,7 +150,12 @@ export function createScanSession(
         presence = presenceFactory();
         if (!switching || !journal) {
           void journal?.end(preview);
-          preview = { empty: 0, settling: 0, presentations: 0 };
+          preview = {
+            empty: 0,
+            settling: 0,
+            presentations: 0,
+            capture: { attempts: 0, manual: 0, discarded: 0, submitted: 0 },
+          };
           journal = journalFactory(api, "stack", () => update({ journalError: true }));
         }
         if (
@@ -345,12 +350,19 @@ export function createScanSession(
       const current = () =>
         available(generation) && decision === decisionEpoch && !controller.signal.aborted;
       const source = () => visibleFrame(video, handheld.matches);
+      const capture = preview.capture;
+      capture.attempts++;
+      if (manualFrame) capture.manual++;
       const shot = await reader(video, source, current, {
         aim: seen.card?.quad,
         observe: manualFrame ? undefined : watch,
         flipX: view.flipX,
       });
-      if (!shot || !current()) return;
+      if (!current()) return;
+      if (!shot) {
+        capture.discarded++;
+        return;
+      }
       update({ recognizing: true, prompt: "Распознаю карту…", message: "" });
       shutter = false;
       presentation.remaining = 0;
@@ -364,6 +376,7 @@ export function createScanSession(
       }
       const url = await writePath("/api/scan?" + params, { journal: owner });
       if (!current()) return;
+      capture.submitted++;
       const data = await api(url, shot.blob, { signal: controller.signal });
       if (!current()) return;
       const ref = { journal: owner, event: data.scan_event_id };

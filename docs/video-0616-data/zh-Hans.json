@@ -1,0 +1,155 @@
+{
+  "url": "https://rutube.ru/video/1d5372cc0f61954b2091bfc86de627a3/",
+  "source_title": "ЦЕЛАЯ КОРОБКА БЛЕСТЯШЕК РАСПАКОВКА GEM PACK VOL.1",
+  "source_creator": "n00bRoot16 (GdeMoiCharizard)",
+  "language": "zh-Hans",
+  "source_offset": 59,
+  "official_catalog": "https://www.pokemon.cn/tcg/product/15582.html",
+  "method": "Continuous interval of the original public video in source time; one full-frame crop, physical cards/hand movement/reflections retained. Simplified Chinese visible on the cards, e.g. 润水鸭, 岩狗狗 and 水枪. Catalog printing IDs confirmed visually by the CBB1C number or by unique illustration/illustrator; physically separate foils have distinct collector numbers when printed. No scanner/model output consulted.",
+  "video": "clip.mp4",
+  "source_end": 90.998633,
+  "duration": 31.998633,
+  "size": [
+    1280,
+    720
+  ],
+  "crop_xywh": [
+    0,
+    0,
+    1280,
+    720
+  ],
+  "fps": "60000/1001",
+  "sha256": "7a2a0a91cb24e6fe384eeb3b93846a1b526d0a086dfbc931f88848290a1689a4",
+  "annotation_frozen_at_utc": "2026-12-05T20:12:58+00:00",
+  "entries": [
+    {
+      "start": 3.1,
+      "end": 8.74,
+      "printing_id": "zh-hans/gem-pack-volume-1/0601",
+      "name": "涌跃鸭",
+      "note": "Printed CBB1C 0601/08, Water-type symbol foil.",
+      "witness": 4.8,
+      "printed_number": "0601/08",
+      "painting_id": "quaxwell-nehn"
+    },
+    {
+      "start": 9.5,
+      "end": 11.85,
+      "printing_id": "zh-hans/gem-pack-volume-1/1202",
+      "name": "岩狗狗",
+      "note": "Printed CBB1C 1202/05, Poké Ball foil.",
+      "witness": 10.6,
+      "printed_number": "1202/05",
+      "painting_id": "rockruff-m1t7"
+    },
+    {
+      "start": 12.6,
+      "end": 15.15,
+      "printing_id": "zh-hans/gem-pack-volume-1/0703",
+      "name": "船长皮卡丘",
+      "note": "Printed CBB1C 0703/09, cap and trainer artwork, star foil.",
+      "witness": 13.7,
+      "printed_number": "0703/09",
+      "painting_id": "captain-pikachu-4bhd"
+    },
+    {
+      "start": 15.8,
+      "end": 17.85,
+      "printing_id": "zh-hans/gem-pack-volume-1/1304",
+      "name": "帕底亚 乌波",
+      "note": "Printed CBB1C 1304/05 and dark rotating Poké Ball pattern.",
+      "witness": 16.9,
+      "printed_number": "1304/05",
+      "painting_id": "paldean-wooper-odab"
+    },
+    {
+      "start": 23.5,
+      "end": 25.2,
+      "printing_id": "zh-hans/gem-pack-volume-1/1001",
+      "name": "狗仔包",
+      "note": "Printed CBB1C 1001/05, Psychic-type symbol foil.",
+      "witness": 24.1,
+      "printed_number": "1001/05",
+      "painting_id": "fidough-guz0"
+    },
+    {
+      "start": 26.0,
+      "end": 28.0,
+      "printing_id": "zh-hans/gem-pack-volume-1/0502",
+      "name": "润水鸭",
+      "note": "Printed CBB1C 0502/09, sui artwork and Poké Ball foil.",
+      "witness": 27.0,
+      "printed_number": "0502/09",
+      "painting_id": "quaxly-n4qn"
+    },
+    {
+      "start": 29.0,
+      "end": 30.6,
+      "printing_id": "zh-hans/gem-pack-volume-1/1003",
+      "name": "狗仔包",
+      "note": "Printed CBB1C 1003/05, star foil (different physical card and printing from 1001, same artwork).",
+      "witness": 29.8,
+      "printed_number": "1003/05",
+      "painting_id": "fidough-guz0"
+    },
+    {
+      "start": 31.5,
+      "end": 31.99,
+      "printing_id": "zh-hans/gem-pack-volume-1/0506",
+      "name": "润水鸭",
+      "note": "70 HP, shiny illustration with four stars and the GIDORA signature, the only CBB1C Quaxly by this artist. Number soft in this short terminal window.",
+      "witness": 31.8,
+      "printed_number": "0506/09",
+      "painting_id": "quaxly-agoz"
+    }
+  ],
+  "unscored_intervals": [
+    {
+      "start": 0.0,
+      "end": 3.1,
+      "note": "Card backs, movement, overlap or earlier cards in background; no stable new face."
+    },
+    {
+      "start": 8.74,
+      "end": 9.5,
+      "note": "Card backs, movement, overlap or earlier cards in background; no stable new face."
+    },
+    {
+      "start": 11.85,
+      "end": 12.6,
+      "note": "Card backs, movement, overlap or earlier cards in background; no stable new face."
+    },
+    {
+      "start": 15.15,
+      "end": 15.8,
+      "note": "Card backs, movement, overlap or earlier cards in background; no stable new face."
+    },
+    {
+      "start": 17.85,
+      "end": 23.5,
+      "note": "Card backs, movement, overlap or earlier cards in background; no stable new face."
+    },
+    {
+      "start": 25.2,
+      "end": 26.0,
+      "note": "Card backs, movement, overlap or earlier cards in background; no stable new face."
+    },
+    {
+      "start": 28.0,
+      "end": 29.0,
+      "note": "Card backs, movement, overlap or earlier cards in background; no stable new face."
+    },
+    {
+      "start": 30.6,
+      "end": 31.5,
+      "note": "Card backs, movement, overlap or earlier cards in background; no stable new face."
+    },
+    {
+      "start": 31.99,
+      "end": 31.998633,
+      "note": "Last card being put away, idle table or hands."
+    }
+  ],
+  "unreadable_presentations": []
+}

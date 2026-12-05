@@ -1,0 +1,595 @@
+{
+  "method": "one fixed midpoint of every previous no-submission window, standalone model, not an automatic stream",
+  "by_mode": {
+    "visible": {
+      "true_art": 8,
+      "ambiguous": 8,
+      "true_exact": 2,
+      "unknown": 7,
+      "wrong_art": 1
+    },
+    "full": {
+      "true_art": 15,
+      "ambiguous": 3,
+      "true_exact": 2,
+      "unknown": 6
+    }
+  },
+  "records": [
+    {
+      "card": "en-02",
+      "printing_id": "english/sword-shield/081",
+      "language": "en",
+      "view": "desktop",
+      "source_s": 8.61,
+      "visible": {
+        "outcome": "true_art",
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing_id": "english/sword-shield/081",
+        "painting_id": "galarian-ponyta-wb6z",
+        "jpeg_sha256": "dfacfc8c9f357bbf5bb33396c6357d0f60a7d78c87097c3c8ae8454c74f54dc5"
+      },
+      "full": {
+        "outcome": "true_art",
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing_id": "english/sword-shield/081",
+        "painting_id": "galarian-ponyta-wb6z",
+        "jpeg_sha256": "dfacfc8c9f357bbf5bb33396c6357d0f60a7d78c87097c3c8ae8454c74f54dc5"
+      }
+    },
+    {
+      "card": "en-03",
+      "printing_id": "english/sword-shield/146",
+      "language": "en",
+      "view": "desktop",
+      "source_s": 12.03,
+      "visible": {
+        "outcome": "true_art",
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing_id": "english/sword-shield/146",
+        "painting_id": "minccino-gr6j",
+        "jpeg_sha256": "d5d5d49d6bb3dd46972e04c4dbae54669e73560af0bae546739de9ee7f270a45"
+      },
+      "full": {
+        "outcome": "true_art",
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing_id": "english/sword-shield/146",
+        "painting_id": "minccino-gr6j",
+        "jpeg_sha256": "d5d5d49d6bb3dd46972e04c4dbae54669e73560af0bae546739de9ee7f270a45"
+      }
+    },
+    {
+      "card": "en-04",
+      "printing_id": "english/sword-shield/134",
+      "language": "en",
+      "view": "desktop",
+      "source_s": 15.31,
+      "visible": {
+        "outcome": "true_art",
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing_id": "english/sword-shield/134",
+        "painting_id": "bisharp-g6mc",
+        "jpeg_sha256": "e5dea9b47cbc579b234a5b3bea06cbcfee1c5cf09541708365edfbad1ec56758"
+      },
+      "full": {
+        "outcome": "true_art",
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing_id": "english/sword-shield/134",
+        "painting_id": "bisharp-g6mc",
+        "jpeg_sha256": "e5dea9b47cbc579b234a5b3bea06cbcfee1c5cf09541708365edfbad1ec56758"
+      }
+    },
+    {
+      "card": "en-05",
+      "printing_id": "english/sword-shield/126",
+      "language": "en",
+      "view": "desktop",
+      "source_s": 17.425,
+      "visible": {
+        "outcome": "true_art",
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing_id": "english/sword-shield/126",
+        "painting_id": "thievul-adke",
+        "jpeg_sha256": "e27edc0e3383891be664fea15bf62b99acee76aad57469bf928395802490d0d7"
+      },
+      "full": {
+        "outcome": "true_art",
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing_id": "english/sword-shield/126",
+        "painting_id": "thievul-adke",
+        "jpeg_sha256": "e27edc0e3383891be664fea15bf62b99acee76aad57469bf928395802490d0d7"
+      }
+    },
+    {
+      "card": "en-06",
+      "printing_id": "english/sword-shield/117",
+      "language": "en",
+      "view": "desktop",
+      "source_s": 19.35,
+      "visible": {
+        "outcome": "true_art",
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing_id": "english/sword-shield/117",
+        "painting_id": "galarian-zigzagoon-ixr8",
+        "jpeg_sha256": "43df68c3b05c9299197018daafa3fc2e1114888d0bbb76f69f615e43a33498bf"
+      },
+      "full": {
+        "outcome": "true_art",
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing_id": "english/sword-shield/117",
+        "painting_id": "galarian-zigzagoon-ixr8",
+        "jpeg_sha256": "43df68c3b05c9299197018daafa3fc2e1114888d0bbb76f69f615e43a33498bf"
+      }
+    },
+    {
+      "card": "en-07",
+      "printing_id": "english/sword-shield/107",
+      "language": "en",
+      "view": "desktop",
+      "source_s": 22.165,
+      "visible": {
+        "outcome": "true_art",
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing_id": "english/sword-shield/107",
+        "painting_id": "silicobra-c4l4",
+        "jpeg_sha256": "34751b67bbfdf5f19a432db68863ed2566fbdba483bbf0062c38610864c44917"
+      },
+      "full": {
+        "outcome": "true_art",
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing_id": "english/sword-shield/107",
+        "painting_id": "silicobra-c4l4",
+        "jpeg_sha256": "34751b67bbfdf5f19a432db68863ed2566fbdba483bbf0062c38610864c44917"
+      }
+    },
+    {
+      "card": "en-08",
+      "printing_id": "english/sword-shield/098",
+      "language": "en",
+      "view": "desktop",
+      "source_s": 25.335,
+      "visible": {
+        "outcome": "true_art",
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing_id": "english/sword-shield/098",
+        "painting_id": "rhydon-soo7",
+        "jpeg_sha256": "a5cb5e8e8de8046f01bb5d77f6723f7a3486b0b86c7d0402ac921f7e8f4d8135"
+      },
+      "full": {
+        "outcome": "true_art",
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing_id": "english/sword-shield/098",
+        "painting_id": "rhydon-soo7",
+        "jpeg_sha256": "a5cb5e8e8de8046f01bb5d77f6723f7a3486b0b86c7d0402ac921f7e8f4d8135"
+      }
+    },
+    {
+      "card": "en-09",
+      "printing_id": "english/sword-shield/089",
+      "language": "en",
+      "view": "desktop",
+      "source_s": 32.19,
+      "visible": {
+        "outcome": "true_art",
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing_id": "english/sword-shield/089",
+        "painting_id": "sinistea-fxua",
+        "jpeg_sha256": "766872be2d6cfc46835f54a6f8d90c97c10a36852c2e5c8d6315d88ee8b15a36"
+      },
+      "full": {
+        "outcome": "true_art",
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing_id": "english/sword-shield/089",
+        "painting_id": "sinistea-fxua",
+        "jpeg_sha256": "766872be2d6cfc46835f54a6f8d90c97c10a36852c2e5c8d6315d88ee8b15a36"
+      }
+    },
+    {
+      "card": "en-10",
+      "printing_id": "english/sword-shield/189",
+      "language": "en",
+      "view": "desktop",
+      "source_s": 37.7,
+      "visible": {
+        "outcome": "ambiguous",
+        "status": "ambiguous",
+        "reason": "choose_printing",
+        "printing_id": "english/sword-shield/189",
+        "painting_id": "lapras-v-rwcj",
+        "jpeg_sha256": "889668eaa36f5ffc3e67d0e51e0d5dcf5e3cb33ae45d09b981e15e54bf8eec74"
+      },
+      "full": {
+        "outcome": "ambiguous",
+        "status": "ambiguous",
+        "reason": "choose_printing",
+        "printing_id": "english/sword-shield/189",
+        "painting_id": "lapras-v-rwcj",
+        "jpeg_sha256": "889668eaa36f5ffc3e67d0e51e0d5dcf5e3cb33ae45d09b981e15e54bf8eec74"
+      }
+    },
+    {
+      "card": "ja-02",
+      "printing_id": "japanese/pokemon-card-151/079",
+      "language": "ja",
+      "view": "desktop",
+      "source_s": 9.12,
+      "visible": {
+        "outcome": "true_exact",
+        "status": "exact",
+        "reason": null,
+        "printing_id": "japanese/pokemon-card-151/079",
+        "painting_id": "slowpoke-e6ox",
+        "jpeg_sha256": "6818a8344c2da33818add8314850ed738efde1db9b04fcc70c1e6791c03a2ae0"
+      },
+      "full": {
+        "outcome": "true_exact",
+        "status": "exact",
+        "reason": null,
+        "printing_id": "japanese/pokemon-card-151/079",
+        "painting_id": "slowpoke-e6ox",
+        "jpeg_sha256": "6818a8344c2da33818add8314850ed738efde1db9b04fcc70c1e6791c03a2ae0"
+      }
+    },
+    {
+      "card": "ja-06",
+      "printing_id": "japanese/pokemon-card-151/128",
+      "language": "ja",
+      "view": "desktop",
+      "source_s": 38.13,
+      "visible": {
+        "outcome": "true_exact",
+        "status": "exact",
+        "reason": null,
+        "printing_id": "japanese/pokemon-card-151/128",
+        "painting_id": "tauros-x8tv",
+        "jpeg_sha256": "b0c7bd9311824e7be0ced9d2ab4ff7cee3d1e87b08a60def24b4d2fe66326f94"
+      },
+      "full": {
+        "outcome": "true_exact",
+        "status": "exact",
+        "reason": null,
+        "printing_id": "japanese/pokemon-card-151/128",
+        "painting_id": "tauros-x8tv",
+        "jpeg_sha256": "b0c7bd9311824e7be0ced9d2ab4ff7cee3d1e87b08a60def24b4d2fe66326f94"
+      }
+    },
+    {
+      "card": "ja-07",
+      "printing_id": "japanese/pokemon-card-151/106",
+      "language": "ja",
+      "view": "desktop",
+      "source_s": 39.65,
+      "visible": {
+        "outcome": "unknown",
+        "status": "unknown",
+        "reason": "multiple_cards",
+        "jpeg_sha256": "e5bf743ea2ebae33795a43c9b08a81ec977f154389cd8350b942293c76059c86"
+      },
+      "full": {
+        "outcome": "unknown",
+        "status": "unknown",
+        "reason": "multiple_cards",
+        "jpeg_sha256": "e5bf743ea2ebae33795a43c9b08a81ec977f154389cd8350b942293c76059c86"
+      }
+    },
+    {
+      "card": "zh-04",
+      "printing_id": "zh-hans/final-flame-dance/040",
+      "language": "zh",
+      "view": "desktop",
+      "source_s": 41.665,
+      "visible": {
+        "outcome": "unknown",
+        "status": "unknown",
+        "reason": "multiple_cards",
+        "jpeg_sha256": "d942a988c6048e42410ef227e26b0b1b9e0afd263807692449bd3d79b85634fb"
+      },
+      "full": {
+        "outcome": "unknown",
+        "status": "unknown",
+        "reason": "multiple_cards",
+        "jpeg_sha256": "d942a988c6048e42410ef227e26b0b1b9e0afd263807692449bd3d79b85634fb"
+      }
+    },
+    {
+      "card": "zh-06",
+      "printing_id": "zh-hans/final-flame-dance/042",
+      "language": "zh",
+      "view": "desktop",
+      "source_s": 64.2,
+      "visible": {
+        "outcome": "unknown",
+        "status": "unknown",
+        "reason": "multiple_cards",
+        "jpeg_sha256": "4100b78527e563c8b96c95e3200a2bc69300563d7653e9d886d182e127083b60"
+      },
+      "full": {
+        "outcome": "unknown",
+        "status": "unknown",
+        "reason": "multiple_cards",
+        "jpeg_sha256": "4100b78527e563c8b96c95e3200a2bc69300563d7653e9d886d182e127083b60"
+      }
+    },
+    {
+      "card": "en-02",
+      "printing_id": "english/sword-shield/081",
+      "language": "en",
+      "view": "phone",
+      "source_s": 8.61,
+      "visible": {
+        "outcome": "ambiguous",
+        "status": "ambiguous",
+        "reason": "check_language",
+        "printing_id": "english/sword-shield/081",
+        "painting_id": "galarian-ponyta-wb6z",
+        "jpeg_sha256": "2a4ea7071f1c74593ad1665d12c6adb37d971dc98dffbf1f4a63920af23a6b38"
+      },
+      "full": {
+        "outcome": "true_art",
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing_id": "english/sword-shield/081",
+        "painting_id": "galarian-ponyta-wb6z",
+        "jpeg_sha256": "dfacfc8c9f357bbf5bb33396c6357d0f60a7d78c87097c3c8ae8454c74f54dc5"
+      }
+    },
+    {
+      "card": "en-03",
+      "printing_id": "english/sword-shield/146",
+      "language": "en",
+      "view": "phone",
+      "source_s": 12.03,
+      "visible": {
+        "outcome": "unknown",
+        "status": "unknown",
+        "reason": "no_confident_match",
+        "jpeg_sha256": "f377ff30bd10995232f2ee16eefca520b1d3a22e577acfddf94c88cc115d188b"
+      },
+      "full": {
+        "outcome": "true_art",
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing_id": "english/sword-shield/146",
+        "painting_id": "minccino-gr6j",
+        "jpeg_sha256": "d5d5d49d6bb3dd46972e04c4dbae54669e73560af0bae546739de9ee7f270a45"
+      }
+    },
+    {
+      "card": "en-04",
+      "printing_id": "english/sword-shield/134",
+      "language": "en",
+      "view": "phone",
+      "source_s": 15.31,
+      "visible": {
+        "outcome": "ambiguous",
+        "status": "ambiguous",
+        "reason": "choose_printing",
+        "printing_id": "english/sword-shield/134",
+        "painting_id": "bisharp-g6mc",
+        "jpeg_sha256": "d3fda7cb936ca0194e3b18324236a567fe6dc46f34db7ecbb870e7cd27d7fbff"
+      },
+      "full": {
+        "outcome": "true_art",
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing_id": "english/sword-shield/134",
+        "painting_id": "bisharp-g6mc",
+        "jpeg_sha256": "e5dea9b47cbc579b234a5b3bea06cbcfee1c5cf09541708365edfbad1ec56758"
+      }
+    },
+    {
+      "card": "en-05",
+      "printing_id": "english/sword-shield/126",
+      "language": "en",
+      "view": "phone",
+      "source_s": 17.425,
+      "visible": {
+        "outcome": "ambiguous",
+        "status": "ambiguous",
+        "reason": "choose_printing",
+        "printing_id": "english/sword-shield/126",
+        "painting_id": "thievul-adke",
+        "jpeg_sha256": "344fea88bed711c938f1ac342807e201b70943014fe6e3b64bff8d3fc82a186b"
+      },
+      "full": {
+        "outcome": "true_art",
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing_id": "english/sword-shield/126",
+        "painting_id": "thievul-adke",
+        "jpeg_sha256": "e27edc0e3383891be664fea15bf62b99acee76aad57469bf928395802490d0d7"
+      }
+    },
+    {
+      "card": "en-06",
+      "printing_id": "english/sword-shield/117",
+      "language": "en",
+      "view": "phone",
+      "source_s": 19.35,
+      "visible": {
+        "outcome": "ambiguous",
+        "status": "ambiguous",
+        "reason": "choose_printing",
+        "printing_id": "english/sword-shield/117",
+        "painting_id": "galarian-zigzagoon-ixr8",
+        "jpeg_sha256": "c7858f3a1c0dcad06e6d478c57454f11a6db3b0edb7a68fbea7155493a4a37ab"
+      },
+      "full": {
+        "outcome": "true_art",
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing_id": "english/sword-shield/117",
+        "painting_id": "galarian-zigzagoon-ixr8",
+        "jpeg_sha256": "43df68c3b05c9299197018daafa3fc2e1114888d0bbb76f69f615e43a33498bf"
+      }
+    },
+    {
+      "card": "en-07",
+      "printing_id": "english/sword-shield/107",
+      "language": "en",
+      "view": "phone",
+      "source_s": 22.165,
+      "visible": {
+        "outcome": "ambiguous",
+        "status": "ambiguous",
+        "reason": "choose_printing",
+        "printing_id": "english/sword-shield/107",
+        "painting_id": "silicobra-c4l4",
+        "jpeg_sha256": "44f9402ab2667d886e6fad186829b0ba44a82029e42a3be26b44b5f9a786c722"
+      },
+      "full": {
+        "outcome": "true_art",
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing_id": "english/sword-shield/107",
+        "painting_id": "silicobra-c4l4",
+        "jpeg_sha256": "34751b67bbfdf5f19a432db68863ed2566fbdba483bbf0062c38610864c44917"
+      }
+    },
+    {
+      "card": "en-10",
+      "printing_id": "english/sword-shield/189",
+      "language": "en",
+      "view": "phone",
+      "source_s": 37.7,
+      "visible": {
+        "outcome": "unknown",
+        "status": "unknown",
+        "reason": "no_card",
+        "jpeg_sha256": "99adf0b766bcfa2a87aca3ebde1257eea19e15db7dcedeba8d300e03d48fc964"
+      },
+      "full": {
+        "outcome": "ambiguous",
+        "status": "ambiguous",
+        "reason": "choose_printing",
+        "printing_id": "english/sword-shield/189",
+        "painting_id": "lapras-v-rwcj",
+        "jpeg_sha256": "889668eaa36f5ffc3e67d0e51e0d5dcf5e3cb33ae45d09b981e15e54bf8eec74"
+      }
+    },
+    {
+      "card": "ja-07",
+      "printing_id": "japanese/pokemon-card-151/106",
+      "language": "ja",
+      "view": "phone",
+      "source_s": 39.65,
+      "visible": {
+        "outcome": "unknown",
+        "status": "unknown",
+        "reason": "multiple_cards",
+        "jpeg_sha256": "de0349c1ef3670d7287adba73f9cd590a740810a0389c6e061c987064c6093d1"
+      },
+      "full": {
+        "outcome": "unknown",
+        "status": "unknown",
+        "reason": "multiple_cards",
+        "jpeg_sha256": "e5bf743ea2ebae33795a43c9b08a81ec977f154389cd8350b942293c76059c86"
+      }
+    },
+    {
+      "card": "zh-01",
+      "printing_id": "zh-hans/final-flame-dance/043",
+      "language": "zh",
+      "view": "phone",
+      "source_s": 8.39,
+      "visible": {
+        "outcome": "ambiguous",
+        "status": "ambiguous",
+        "reason": "choose_printing",
+        "printing_id": "zh-hans/final-flame-dance/043",
+        "painting_id": "buneary-y03j",
+        "jpeg_sha256": "9c1afe5db58b9260e348628c71730a80b0db25cc43450f1f96a25775b6997277"
+      },
+      "full": {
+        "outcome": "true_art",
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing_id": "zh-hans/final-flame-dance/043",
+        "painting_id": "buneary-y03j",
+        "jpeg_sha256": "c119fe4f0d5280fa1c878240388a870626f60b9c82715d6767842b26caa44893"
+      }
+    },
+    {
+      "card": "zh-03",
+      "printing_id": "zh-hans/final-flame-dance/050",
+      "language": "zh",
+      "view": "phone",
+      "source_s": 29.065,
+      "visible": {
+        "outcome": "ambiguous",
+        "status": "ambiguous",
+        "reason": "check_language",
+        "printing_id": "english/evolving-skies/142",
+        "painting_id": "boost-shake-l3rd",
+        "jpeg_sha256": "018760d9aa8bbec56dcdc76c696feda0a0f7e57c77e0db0bd3cbae45fdd6deac"
+      },
+      "full": {
+        "outcome": "ambiguous",
+        "status": "ambiguous",
+        "reason": "choose_printing",
+        "printing_id": "zh-hans/final-flame-dance/050",
+        "painting_id": "boost-shake-l3rd",
+        "jpeg_sha256": "bf9dadacb1028d9bc366009058d3e9696020b70cf34b7c45a3b59f54b6a146db"
+      }
+    },
+    {
+      "card": "zh-04",
+      "printing_id": "zh-hans/final-flame-dance/040",
+      "language": "zh",
+      "view": "phone",
+      "source_s": 41.665,
+      "visible": {
+        "outcome": "wrong_art",
+        "status": "art",
+        "reason": "printing_unconfirmed",
+        "printing_id": "zh-hans/final-flame-dance/049",
+        "painting_id": "cross-switcher-amol",
+        "jpeg_sha256": "091a9ca47e759d3ca71f27424c1561e3ab56273af2f0ea506dce03582b3c9d26"
+      },
+      "full": {
+        "outcome": "unknown",
+        "status": "unknown",
+        "reason": "multiple_cards",
+        "jpeg_sha256": "d942a988c6048e42410ef227e26b0b1b9e0afd263807692449bd3d79b85634fb"
+      }
+    },
+    {
+      "card": "zh-06",
+      "printing_id": "zh-hans/final-flame-dance/042",
+      "language": "zh",
+      "view": "phone",
+      "source_s": 64.2,
+      "visible": {
+        "outcome": "unknown",
+        "status": "unknown",
+        "reason": "no_confident_match",
+        "jpeg_sha256": "95c5d004125f9c96d33f5366716bcb46f5220e750cfafb1b19519513f4ed5515"
+      },
+      "full": {
+        "outcome": "unknown",
+        "status": "unknown",
+        "reason": "multiple_cards",
+        "jpeg_sha256": "4100b78527e563c8b96c95e3200a2bc69300563d7653e9d886d182e127083b60"
+      }
+    }
+  ],
+  "recognizer_commit": "4fe1fda8a7c0e3a97e84620f99814dffd0ed6b52",
+  "scope": "26 presentations with no model request on the 0.6.14 recording; offline fixed midpoint in seconds from released annotated clip start. Input decode scaled to at most 1280px; FFmpeg JPEG q2. Mobile visible frame is centered cover crop derived from the viewport and re-encoded with FFmpeg JPEG q2. Some full-frame images are intentionally reused across views.",
+  "source_artifacts": "video-0614-data/"
+}

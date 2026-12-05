@@ -825,7 +825,12 @@ export default function BinderPage({ source = localAlbums, embedded = false }) {
         mode,
         ...(keep ? { preview_key: previewKey } : {}),
       });
-      setResult({ layout: generated.layout, id: ++layoutId.current, preview: !keep });
+      // Saving the current preview keeps the same album, pages and viewing mode.
+      setResult({
+        layout: generated.layout,
+        id: keep ? result.id : ++layoutId.current,
+        preview: !keep,
+      });
       setPreviewKey(keep ? null : generated.preview_key);
       setNotice("");
       if (details.current) details.current.open = false;

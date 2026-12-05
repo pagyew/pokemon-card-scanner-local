@@ -119,6 +119,23 @@ export function ScanJournalSummary({ summary }) {
             {asTime(summary.latency_ms.p95)}.
           </p>
         )}
+        {summary.preview?.capture && (
+          <details className="scan-journal-capture">
+            <summary>Захват кадров камерой</summary>
+            <Counts
+              items={[
+                ["Устойчивые контуры карт", summary.preview.presentations],
+                ["Начатые серии кадров", summary.preview.capture.attempts],
+                ["Из них по кнопке съёмки", summary.preview.capture.manual],
+                ["Серии без подходящего кадра", summary.preview.capture.discarded],
+                ["Кадры, отправленные на распознавание", summary.preview.capture.submitted],
+              ]}
+            />
+            <p className="scan-journal-muted">
+              Во время ожидания подтверждения камера не начинает новые серии.
+            </p>
+          </details>
+        )}
       </section>
       <section aria-labelledby={heading + "-reviewed"}>
         <h3 id={heading + "-reviewed"}>Ручная проверка</h3>

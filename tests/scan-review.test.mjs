@@ -94,3 +94,27 @@ test("review separates actual linked corrections, manual choices, and raw gaps",
   assert.equal(groups.cancelled.count, 1);
   assert.deepEqual(readFileSync(file), bytes);
 });
+
+test("capture counters preserve older sessions and distinguish unavailable data from zero", (t) => {
+  const { dir } = fixture(t);
+  const journal = new ScanSessions(dir);
+  t.after(() => journal.close());
+  const preview = { empty: 3, settling: 2, presentations: 1 };
+  const old = journal.open("desktop", "stack", "0.6.15");
+  journal.end(old.id, "desktop", preview);
+  assert.deepEqual({ ...journal.summary(old).preview }, preview);
+  assert.equal(reviewScans(dir).capture, undefined);
+  const next = journal.open("phone", "stack", "0.6.16");
+  const capture = { attempts: 5, manual: 1, discarded: 2, submitted: 2 };
+  for (const invalid of [
+    { ...capture, raw: "private" },
+    { ...capture, attempts: 1 },
+  ])
+    assert.throws(
+      () => journal.end(next.id, "phone", { ...preview, capture: invalid }),
+      /счётчики/,
+    );
+  journal.end(next.id, "phone", { ...preview, capture });
+  assert.deepEqual({ ...journal.summary(next).preview.capture }, capture);
+  assert.deepEqual(reviewScans(dir).capture, { sessions: 1, ...capture });
+});

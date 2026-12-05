@@ -168,8 +168,27 @@ async function checkWorkspaceExamples(page) {
     await page.getByRole("heading", { name: "Предпросмотр", exact: true }).waitFor();
     await page.getByRole("button", { name: "Следующие страницы", exact: true }).click();
     assert.equal(await page.locator(".album-spread .album-page").count(), 2);
+    const spreadSelect = page.getByRole("combobox", { name: "Открытые страницы" });
+    const viewedSpread = await spreadSelect.inputValue();
+    const viewSelect = page.getByRole("combobox", { name: "Вид", exact: true });
+    const viewedSide = await viewSelect.getByRole("option").last().getAttribute("value");
+    await viewSelect.selectOption(viewedSide);
+    const inspectedPocket = page.locator(".album-spread .album-pocket button").first();
+    const getAddress = async () => {
+      await inspectedPocket.press("Enter");
+      const dialog = page.getByRole("dialog");
+      await dialog.waitFor();
+      const address = await dialog.locator(".binder-pocket-address").innerText();
+      await page.keyboard.press("Escape");
+      await dialog.waitFor({ state: "hidden" });
+      return address;
+    };
+    const address = await getAddress();
     await page.getByRole("button", { name: "Сохранить раскладку" }).click();
     await page.getByRole("heading", { name: "Сохранённая раскладка" }).waitFor();
+    assert.equal(await spreadSelect.inputValue(), viewedSpread);
+    assert.equal(await viewSelect.inputValue(), viewedSide);
+    assert.equal(await getAddress(), address);
     await page.getByRole("button", { name: "Линия Diglett и Wiglett" }).click();
     const spread = page.locator(".album-spread");
     await spread.getByRole("button", { name: /Wugtrio/ }).waitFor();

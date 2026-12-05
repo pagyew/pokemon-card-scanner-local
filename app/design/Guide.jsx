@@ -58,6 +58,12 @@ const sampleScanSummary = {
   reviews: { confirmed_requests: 2, manual_choice_requests: 1, unlinked_choices: 0 },
   reasons: { no_card: 2, printing_unconfirmed: 2, choose_printing: 1, busy: 1 },
   latency_ms: { count: 8, p50: 680, p95: 1350 },
+  preview: {
+    empty: 30,
+    settling: 12,
+    presentations: 9,
+    capture: { attempts: 10, manual: 1, discarded: 2, submitted: 8 },
+  },
 };
 const isChapter = (value) => chapters.some(([id]) => id === value);
 const variants = [

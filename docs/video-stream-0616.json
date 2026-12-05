@@ -1,0 +1,1604 @@
+{
+  "version": "0.6.16",
+  "build": "19b09843202130e5ad0a45a416dfccd3b0f44d18994a253ac4bc5bf5c0323d08",
+  "build_source_sha256": {
+    "components/scanner/Measure.jsx": "8038b4cfb6a99a71baa5333a3487be41ed09343ea123980337e40a34f96592c9",
+    "components/scanner/MeasureResults.jsx": "3561c6ed3b70f43d3f251d16e458aa620ae68e9a09cdac3d36a57c99fe832a7e",
+    "components/scanner/ScanGuide.jsx": "487ba0680ea3f4cb72882b5db2752fe1f643549cb194eb59aef594f952f2b07a",
+    "components/scanner/ScanSettings.jsx": "0fcae481da88fdbd00b7332335f6f12b699137cb4f8c010b92710fdc93c62c8d",
+    "components/scanner/Scanner.jsx": "a0a304925249672a29bf63d18665d7db54fab20382df8700a7269b8cb48fa4cb",
+    "components/scanner/ScannerPanels.jsx": "03dd4d92a2a89931af58b6720b1b1c56ded916c53b15eba4073f47135ff49297",
+    "components/scanner/camera-frame.mjs": "ee393038908f3a00bacd9fbd7644da85f85651b30bfaaa7b0d2b682fa6d56552",
+    "components/scanner/camera.mjs": "3d70fc628aa7de4691c30c74b504d38b2a761e775a4632e329597abac3060b7b",
+    "components/scanner/capture-burst.mjs": "20e21bc049e670197773dac8a48c1c33e948fa352400166e596b2d46dcaac3a4",
+    "components/scanner/card-presence.mjs": "94dcf0ac247c47e4da339c7b300f6d62d2218cc553f4cdb097d9d3fc30473f2d",
+    "components/scanner/copy-write.mjs": "e727f48c707e4d41b2d2f6830946015537db266b69d4f96dfc5abdd44f24ae93",
+    "components/scanner/orientation.mjs": "1bc4c790bb8b75468586810dfba3b499ab06153eef05358f65fb8747fccd5aa9",
+    "components/scanner/scan-guide.css": "b82553e74f7860b97d2c6242be19bc994d54968a7215a9447f8ec296fc8cb203",
+    "components/scanner/scan-journal.mjs": "15be78328d77328f90364f2a7e412a44c37c60d73296a75510170df3103a728d",
+    "components/scanner/scan-session.mjs": "35fcd2b77a31c7b7dcbd2740a0d8e377791d5a1ceec519b7c9bb6f3413e9e03b",
+    "components/scanner/scanner.css": "822a746ddfa4119fc3ee053484b7f6a82c3c3d38cfad1654a2a3ff27a921de61",
+    "lib/recognition/assets.mjs": "d6d3560ab6f57f3157d75004f5f95c0d06a9fd3a6a31e69a8a0d9cb95a86b9b4",
+    "lib/recognition/geometry.mjs": "0bb29aede20946035286629002ede03660070d2c18969fe22b5d8a8aee5fc477",
+    "lib/recognition/index.mjs": "ab47096d96dd9f8ad206e1555d7cdfc1dd6a042bf8291ab9a7d0a98a53e87f96",
+    "lib/recognition/padded-number.mjs": "838e558afce0c918ef8b45c9342e3fe0cd3f2414795c3bd327ef5b5b5a0146b1",
+    "lib/recognition/pixels.mjs": "f0b56ac6fb04f024ef8e6486478f35759a93935989bb1f0acc0e3f7319f00c59",
+    "lib/recognition/rank-kernel.mjs": "e84fc65df09c5a020e3ecb4827f8fe6de5ae5df2981f9f063d78819f51e0cb73",
+    "lib/recognition/readers.mjs": "afe52e0f667d822dbadd277cf385d4d3a3bf25dbbc86dfd9ce526d95b03c5dc4",
+    "lib/recognition/text.mjs": "69db1e0de284ed5e963a5ca1e8fee7ed26e25a0ac543bb4749c5bb317efc5da4",
+    "lib/server/scan-review.mjs": "b5a9d50726da2f2d50ba38e8e1b2613fb30211e798745f25f409be3011962781",
+    "lib/server/scan-sessions.mjs": "f2bff6a9f8599d576c8d7e985fb9c924cfb43fedb72189fa1b11f91e272db0a0",
+    "lib/server/scanner-worker.mjs": "979d12593c343a6887a6273beef54db74829b71928f1868e1aa26bd4937bebb1",
+    "lib/server/scanner.mjs": "5fcdc15731f009e2430b41ae47ba4f6117dd3b9b43331a69e42cc61011ec16a7"
+  },
+  "protocol": {
+    "mode": "stack",
+    "language": "auto",
+    "single_host_sequential": true,
+    "camera": "Chromium native fake camera",
+    "media_redistributed": false,
+    "layout_is_physical_phone": false
+  },
+  "sources": {
+    "en": {
+      "url": "https://rutube.ru/video/362186a1a5c6d18349c5cc7edf96d0e4/",
+      "source_creator": "Onion & Fizzy's Cards",
+      "source_title": "Жестяные наборы Pokemon в честь 30-летия! Что вытянет Физзи?",
+      "source_offset": 178.5,
+      "source_end": 210.5,
+      "official_catalog": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/30th/",
+      "manifest": "video-0616-data/en.json",
+      "manifest_sha256": "32ff1f034dd302900f1f703c7f557a3bdb3a7d419d27bb61b5fe71a2ce5edf26",
+      "clip_sha256": "1a8cb19e7c87d3e37bd4e3857c4c693f6cff237868ff0b792cf890085213968f"
+    },
+    "ja": {
+      "url": "https://api.hkkcs.com/img/products/videos/202610/1791987606931-wjqucu.mp4",
+      "source_page": "https://www.hkkcs.com/en/videos",
+      "source_creator": "KCS",
+      "source_title": "Pokémon 30th Celebration Booster",
+      "source_offset": 27.5,
+      "source_end": 40.0,
+      "official_catalog": "https://www.30th.pokemon-card.com/product/m6a",
+      "video_page": "https://www.hkkcs.com/en/v/UNBOX-POK-019-01",
+      "manifest": "video-0616-data/ja.json",
+      "manifest_sha256": "34840eb80d3c2f3c70ac5cfddd9dc39fe262fc44ebf7c6f654605d929fcdd8a2",
+      "clip_sha256": "de7f712b403d80a86d7baa77fae49533e5e10ebae07e6d767a5bd559de615ff4"
+    },
+    "zh-Hans": {
+      "url": "https://rutube.ru/video/1d5372cc0f61954b2091bfc86de627a3/",
+      "source_creator": "n00bRoot16 (GdeMoiCharizard)",
+      "source_title": "ЦЕЛАЯ КОРОБКА БЛЕСТЯШЕК РАСПАКОВКА GEM PACK VOL.1",
+      "source_offset": 59,
+      "source_end": 90.998633,
+      "official_catalog": "https://www.pokemon.cn/tcg/product/15582.html",
+      "manifest": "video-0616-data/zh-Hans.json",
+      "manifest_sha256": "cb65931ef0c4e3edecb33cd421dd658eac9e53392eb04b602186a4b66f9ef38c",
+      "clip_sha256": "7a2a0a91cb24e6fe384eeb3b93846a1b526d0a086dfbc931f88848290a1689a4"
+    }
+  },
+  "runs": [
+    {
+      "language": "en",
+      "layout": "desktop",
+      "viewport": [
+        1360,
+        900
+      ],
+      "protocol_transport": "HTTP / local",
+      "browser": "158.0.8127.108",
+      "camera_size": [
+        1280,
+        720
+      ],
+      "camera_fps": 15,
+      "mappings": {
+        "source_offset_s": 178.5,
+        "clip_s": 32.0
+      },
+      "physical": 6,
+      "known": 5,
+      "capture": {
+        "attempts": 5,
+        "manual": 0,
+        "discarded": 0,
+        "submitted": 5
+      },
+      "preview": {
+        "empty": 169,
+        "settling": 41,
+        "presentations": 5
+      },
+      "all_outcomes": {
+        "no_submission": 2,
+        "rejected": 3,
+        "correct_art": 1
+      },
+      "known_outcomes": {
+        "rejected": 3,
+        "correct_art": 1,
+        "no_submission": 1
+      },
+      "before_first_click_outcomes": {},
+      "all_writes": 1,
+      "response_counts": {
+        "unknown": 4,
+        "art": 1
+      },
+      "request_reasons": {
+        "multiple_cards": 4,
+        "printing_unconfirmed": 1
+      },
+      "write_outcomes": {
+        "correct_art": 1
+      },
+      "timestamp_duplicate_writes": 0,
+      "advance_actions": {
+        "Пропустить": 4,
+        "Рисунок верен": 1
+      },
+      "first_advance_approx_clip_s": 5.048,
+      "journal_event_counts": {
+        "add": 1,
+        "confirm": 1,
+        "scan": 5,
+        "skip": 4
+      },
+      "request_ms": {
+        "count": 5,
+        "min": 638,
+        "p50": 747,
+        "max": 5150
+      },
+      "exact_capture_to_saved_ms": null,
+      "episodes": [
+        {
+          "probe_samples": 12,
+          "index": 1,
+          "start": 1.5,
+          "end": 2.85,
+          "name": "Basic Grass Energy",
+          "expected": null,
+          "outcome": "no_submission",
+          "submissions": 0,
+          "additions": 0,
+          "statuses": {},
+          "expected_painting_id": null,
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 19,
+          "index": 2,
+          "start": 3.5,
+          "end": 7.2,
+          "name": "Unown",
+          "expected": "english/30th-celebration/072",
+          "outcome": "rejected",
+          "submissions": 2,
+          "additions": 0,
+          "statuses": {
+            "unknown": 2
+          },
+          "expected_painting_id": "unown-h6vg",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 26,
+          "index": 3,
+          "start": 7.6,
+          "end": 10.55,
+          "name": "Switch",
+          "expected": "english/30th-celebration/127",
+          "outcome": "rejected",
+          "submissions": 1,
+          "additions": 0,
+          "statuses": {
+            "unknown": 1
+          },
+          "expected_painting_id": "switch-s7td",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 42,
+          "index": 4,
+          "start": 11.2,
+          "end": 16.85,
+          "name": "Kommo-o",
+          "expected": "english/30th-celebration/143",
+          "outcome": "rejected",
+          "submissions": 1,
+          "additions": 0,
+          "statuses": {
+            "unknown": 1
+          },
+          "expected_painting_id": "kommo-o-ukx3",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 22,
+          "index": 5,
+          "start": 18.95,
+          "end": 23.2,
+          "name": "Yveltal",
+          "expected": "english/30th-celebration/100-yveltal",
+          "outcome": "correct_art",
+          "submissions": 1,
+          "additions": 1,
+          "statuses": {
+            "art": 1
+          },
+          "expected_painting_id": "yveltal-oew6",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 28,
+          "index": 6,
+          "start": 23.55,
+          "end": 29.85,
+          "name": "Pikachu",
+          "expected": "english/30th-celebration/032",
+          "outcome": "no_submission",
+          "submissions": 0,
+          "additions": 0,
+          "statuses": {},
+          "expected_painting_id": "pikachu-gve8",
+          "before_first_click": null
+        }
+      ],
+      "writes": [
+        {
+          "interval": 5,
+          "printing_id": null,
+          "painting_id": "yveltal-oew6",
+          "capture_to_save_ms": 5381,
+          "before_first_click": false,
+          "verdict": "correct_art",
+          "clip_s": 21.068,
+          "request": 5
+        }
+      ],
+      "scans": [
+        {
+          "n": 1,
+          "clip_s": 3.951,
+          "time_window": 2,
+          "response": "unknown",
+          "reason": "multiple_cards",
+          "leading_printing_id": null,
+          "leading_painting_id": null,
+          "request_ms": 638,
+          "sent_approx_clip_s": 4.282,
+          "answered_approx_clip_s": 4.92,
+          "capture_samples": 5,
+          "jpeg_sha256": "2f37dc37a20bb3f266fb242bae633af1e318a25dab45b16959833c96da34e232",
+          "sent_before_first_click": true,
+          "answered_before_first_click": true,
+          "visual_review": {
+            "foreground": "Unown",
+            "scene": "Several other full or partial cards remain visible across the tabletop/background. No record."
+          }
+        },
+        {
+          "n": 2,
+          "clip_s": 6.083,
+          "time_window": 2,
+          "response": "unknown",
+          "reason": "multiple_cards",
+          "leading_printing_id": null,
+          "leading_painting_id": null,
+          "request_ms": 1081,
+          "sent_approx_clip_s": 6.18,
+          "answered_approx_clip_s": 7.261,
+          "capture_samples": 2,
+          "jpeg_sha256": "6be2225b55eda4a7b86de9d47882e16b48369525a413fee0292f1a5ab68c67fd",
+          "sent_before_first_click": false,
+          "answered_before_first_click": false,
+          "visual_review": {
+            "foreground": "Unown",
+            "scene": "Same physical card a second time; the position of the hands has changed. No record."
+          }
+        },
+        {
+          "n": 3,
+          "clip_s": 10.481,
+          "time_window": 3,
+          "response": "unknown",
+          "reason": "multiple_cards",
+          "leading_printing_id": null,
+          "leading_painting_id": null,
+          "request_ms": 696,
+          "sent_approx_clip_s": 10.57,
+          "answered_approx_clip_s": 11.266,
+          "capture_samples": 2,
+          "jpeg_sha256": "5e0337012e486290cbf97530a9ed2f3a435e99f5ad35590b01ef2321c1c272c1",
+          "sent_before_first_click": false,
+          "answered_before_first_click": false,
+          "visual_review": {
+            "foreground": "Switch",
+            "scene": "Still Switch near the end of its marked interval. A finger covers part of its front; Unown and other cards stay on the table. No record."
+          }
+        },
+        {
+          "n": 4,
+          "clip_s": 14.576,
+          "time_window": 4,
+          "response": "unknown",
+          "reason": "multiple_cards",
+          "leading_printing_id": null,
+          "leading_painting_id": null,
+          "request_ms": 747,
+          "sent_approx_clip_s": 14.664,
+          "answered_approx_clip_s": 15.411,
+          "capture_samples": 5,
+          "jpeg_sha256": "6050fc1591be78e4ec1f0356b46eb87cce62881e416c5797c3f2b2a97c8e5316",
+          "sent_before_first_click": false,
+          "answered_before_first_click": false,
+          "visual_review": {
+            "foreground": "Kommo-o",
+            "scene": "Gold card in the hands with original price overlay and other cards below. No record."
+          }
+        },
+        {
+          "n": 5,
+          "clip_s": 21.068,
+          "time_window": 5,
+          "response": "art",
+          "reason": "printing_unconfirmed",
+          "leading_printing_id": "english/30th-celebration/100-yveltal",
+          "leading_painting_id": "yveltal-oew6",
+          "request_ms": 5150,
+          "sent_approx_clip_s": 21.371,
+          "answered_approx_clip_s": 26.521,
+          "capture_samples": 5,
+          "jpeg_sha256": "5c7c544ea004e7e98a5250f3905d660d52e428d170cee84affc9c883ba29ea73",
+          "sent_before_first_click": false,
+          "answered_before_first_click": false,
+          "visual_review": {
+            "foreground": "Yveltal",
+            "scene": "Correct Yveltal artwork in hand, with original eBay overlay and cards below. Leading printing ID matches the label, but the result and SQLite record do not confirm a printing."
+          }
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "layout": "phone",
+      "viewport": [
+        390,
+        844
+      ],
+      "protocol_transport": "HTTPS / paired",
+      "browser": "158.0.8127.108",
+      "camera_size": [
+        1280,
+        720
+      ],
+      "camera_fps": 15,
+      "mappings": {
+        "source_offset_s": 178.5,
+        "clip_s": 32.0
+      },
+      "physical": 6,
+      "known": 5,
+      "capture": {
+        "attempts": 6,
+        "manual": 0,
+        "discarded": 2,
+        "submitted": 4
+      },
+      "preview": {
+        "empty": 197,
+        "settling": 52,
+        "presentations": 6
+      },
+      "all_outcomes": {
+        "no_submission": 2,
+        "correct_art": 3,
+        "offered": 1
+      },
+      "known_outcomes": {
+        "correct_art": 3,
+        "offered": 1,
+        "no_submission": 1
+      },
+      "before_first_click_outcomes": {
+        "correct_art": 1
+      },
+      "all_writes": 3,
+      "response_counts": {
+        "art": 3,
+        "ambiguous": 1
+      },
+      "request_reasons": {
+        "printing_unconfirmed": 3,
+        "choose_printing": 1
+      },
+      "write_outcomes": {
+        "correct_art": 3
+      },
+      "timestamp_duplicate_writes": 0,
+      "advance_actions": {
+        "Рисунок верен": 3,
+        "Пропустить": 1
+      },
+      "first_advance_approx_clip_s": 7.163,
+      "journal_event_counts": {
+        "add": 3,
+        "confirm": 3,
+        "scan": 4,
+        "skip": 1
+      },
+      "request_ms": {
+        "count": 4,
+        "min": 1110,
+        "p50": 1327.5,
+        "max": 1986
+      },
+      "exact_capture_to_saved_ms": null,
+      "episodes": [
+        {
+          "probe_samples": 13,
+          "index": 1,
+          "start": 1.5,
+          "end": 2.85,
+          "name": "Basic Grass Energy",
+          "expected": null,
+          "outcome": "no_submission",
+          "submissions": 0,
+          "additions": 0,
+          "statuses": {},
+          "expected_painting_id": null,
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 19,
+          "index": 2,
+          "start": 3.5,
+          "end": 7.2,
+          "name": "Unown",
+          "expected": "english/30th-celebration/072",
+          "outcome": "correct_art",
+          "submissions": 1,
+          "additions": 1,
+          "statuses": {
+            "art": 1
+          },
+          "expected_painting_id": "unown-h6vg",
+          "before_first_click": "correct_art"
+        },
+        {
+          "probe_samples": 23,
+          "index": 3,
+          "start": 7.6,
+          "end": 10.55,
+          "name": "Switch",
+          "expected": "english/30th-celebration/127",
+          "outcome": "correct_art",
+          "submissions": 1,
+          "additions": 1,
+          "statuses": {
+            "art": 1
+          },
+          "expected_painting_id": "switch-s7td",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 38,
+          "index": 4,
+          "start": 11.2,
+          "end": 16.85,
+          "name": "Kommo-o",
+          "expected": "english/30th-celebration/143",
+          "outcome": "offered",
+          "submissions": 1,
+          "additions": 0,
+          "statuses": {
+            "ambiguous": 1
+          },
+          "expected_painting_id": "kommo-o-ukx3",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 40,
+          "index": 5,
+          "start": 18.95,
+          "end": 23.2,
+          "name": "Yveltal",
+          "expected": "english/30th-celebration/100-yveltal",
+          "outcome": "correct_art",
+          "submissions": 1,
+          "additions": 1,
+          "statuses": {
+            "art": 1
+          },
+          "expected_painting_id": "yveltal-oew6",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 39,
+          "index": 6,
+          "start": 23.55,
+          "end": 29.85,
+          "name": "Pikachu",
+          "expected": "english/30th-celebration/032",
+          "outcome": "no_submission",
+          "submissions": 0,
+          "additions": 0,
+          "statuses": {},
+          "expected_painting_id": "pikachu-gve8",
+          "before_first_click": null
+        }
+      ],
+      "writes": [
+        {
+          "interval": 2,
+          "printing_id": null,
+          "painting_id": "unown-h6vg",
+          "capture_to_save_ms": 1777,
+          "before_first_click": true,
+          "verdict": "correct_art",
+          "clip_s": 5.185,
+          "request": 1
+        },
+        {
+          "interval": 3,
+          "printing_id": null,
+          "painting_id": "switch-s7td",
+          "capture_to_save_ms": 1195,
+          "before_first_click": false,
+          "verdict": "correct_art",
+          "clip_s": 9.988,
+          "request": 2
+        },
+        {
+          "interval": 5,
+          "printing_id": null,
+          "painting_id": "yveltal-oew6",
+          "capture_to_save_ms": 1996,
+          "before_first_click": false,
+          "verdict": "correct_art",
+          "clip_s": 23.122,
+          "request": 4
+        }
+      ],
+      "scans": [
+        {
+          "n": 1,
+          "clip_s": 5.185,
+          "time_window": 2,
+          "response": "art",
+          "reason": "printing_unconfirmed",
+          "leading_printing_id": "english/30th-celebration/072",
+          "leading_painting_id": "unown-h6vg",
+          "request_ms": 1471,
+          "sent_approx_clip_s": 5.559,
+          "answered_approx_clip_s": 7.03,
+          "capture_samples": 5,
+          "jpeg_sha256": "74defe9bf9e913422f8142fdfd15fbaf83eecd2dbb761f0f34282fd4346a56a0",
+          "sent_before_first_click": true,
+          "answered_before_first_click": true,
+          "visual_review": {
+            "foreground": "Unown",
+            "scene": "The same Unown foreground as desktop, now framed tighter; fingers partially obstruct the text area, and the footer is small. Correct artwork saved."
+          }
+        },
+        {
+          "n": 2,
+          "clip_s": 9.988,
+          "time_window": 3,
+          "response": "art",
+          "reason": "printing_unconfirmed",
+          "leading_printing_id": "english/30th-celebration/127",
+          "leading_painting_id": "switch-s7td",
+          "request_ms": 1110,
+          "sent_approx_clip_s": 10.14,
+          "answered_approx_clip_s": 11.25,
+          "capture_samples": 2,
+          "jpeg_sha256": "16a614a4a4fd06085b1e7f27e53e47373cd24c7408da1d3d5f7940e42f00f441",
+          "sent_before_first_click": false,
+          "answered_before_first_click": false,
+          "visual_review": {
+            "foreground": "Switch",
+            "scene": "Switch foreground, thumb over its text and Unown remaining on table below. Correct artwork saved."
+          }
+        },
+        {
+          "n": 3,
+          "clip_s": 14.655,
+          "time_window": 4,
+          "response": "ambiguous",
+          "reason": "choose_printing",
+          "leading_printing_id": "english/30th-celebration/143",
+          "leading_painting_id": "kommo-o-ukx3",
+          "request_ms": 1184,
+          "sent_approx_clip_s": 14.877,
+          "answered_approx_clip_s": 16.061,
+          "capture_samples": 5,
+          "jpeg_sha256": "f5e30d978894e1d934e0f9e1cd7777d09bd7ff6a1b04b7d4d060297557c577e9",
+          "sent_before_first_click": false,
+          "answered_before_first_click": false,
+          "visual_review": {
+            "foreground": "Kommo-o",
+            "scene": "Gold Kommo-o foreground, source price overlay obscures its top. Correct print leads an ambiguous response, so no printing or illustration was saved."
+          }
+        },
+        {
+          "n": 4,
+          "clip_s": 23.122,
+          "time_window": 5,
+          "response": "art",
+          "reason": "printing_unconfirmed",
+          "leading_printing_id": "english/30th-celebration/100-yveltal",
+          "leading_painting_id": "yveltal-oew6",
+          "request_ms": 1986,
+          "sent_approx_clip_s": 23.199,
+          "answered_approx_clip_s": 25.185,
+          "capture_samples": 2,
+          "jpeg_sha256": "77d04cee36d54e01e4ca17fbdf492599c2253a1026893be78dcc98be139a5bbc",
+          "sent_before_first_click": false,
+          "answered_before_first_click": false,
+          "visual_review": {
+            "foreground": "Yveltal",
+            "scene": "Yveltal remains the foreground card near the end of the marked window; a thumb covers part of the text while earlier cards remain on the table. Correct artwork saved."
+          }
+        }
+      ]
+    },
+    {
+      "language": "ja",
+      "layout": "desktop",
+      "viewport": [
+        1360,
+        900
+      ],
+      "protocol_transport": "HTTP / local",
+      "browser": "158.0.8127.108",
+      "camera_size": [
+        720,
+        960
+      ],
+      "camera_fps": 15,
+      "mappings": {
+        "source_offset_s": 27.5,
+        "clip_s": 12.533333333333333
+      },
+      "physical": 9,
+      "known": 9,
+      "capture": {
+        "attempts": 4,
+        "manual": 0,
+        "discarded": 1,
+        "submitted": 3
+      },
+      "preview": {
+        "empty": 96,
+        "settling": 30,
+        "presentations": 4
+      },
+      "all_outcomes": {
+        "no_submission": 7,
+        "rejected": 1,
+        "offered": 1
+      },
+      "known_outcomes": {
+        "no_submission": 7,
+        "rejected": 1,
+        "offered": 1
+      },
+      "before_first_click_outcomes": {},
+      "all_writes": 0,
+      "response_counts": {
+        "unknown": 2,
+        "ambiguous": 1
+      },
+      "request_reasons": {
+        "multiple_cards": 2,
+        "choose_printing": 1
+      },
+      "write_outcomes": {},
+      "timestamp_duplicate_writes": 0,
+      "advance_actions": {
+        "Пропустить": 3
+      },
+      "first_advance_approx_clip_s": 5.199,
+      "journal_event_counts": {
+        "scan": 3,
+        "skip": 3
+      },
+      "request_ms": {
+        "count": 3,
+        "min": 723,
+        "p50": 890,
+        "max": 1784
+      },
+      "exact_capture_to_saved_ms": null,
+      "episodes": [
+        {
+          "probe_samples": 7,
+          "index": 1,
+          "start": 0.65,
+          "end": 1.48,
+          "name": "イルミーゼ",
+          "expected": "japanese/30th-celebration/004",
+          "outcome": "no_submission",
+          "submissions": 0,
+          "additions": 0,
+          "statuses": {},
+          "expected_painting_id": "illumise-e8u1",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 6,
+          "index": 2,
+          "start": 1.73,
+          "end": 2.53,
+          "name": "アローラ ニャース",
+          "expected": "japanese/30th-celebration/075",
+          "outcome": "no_submission",
+          "submissions": 0,
+          "additions": 0,
+          "statuses": {},
+          "expected_painting_id": "alolan-meowth-tj9s",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 4,
+          "index": 3,
+          "start": 2.67,
+          "end": 3.2,
+          "name": "エーフィ",
+          "expected": "japanese/30th-celebration/058",
+          "outcome": "no_submission",
+          "submissions": 0,
+          "additions": 0,
+          "statuses": {},
+          "expected_painting_id": "espeon-08yi",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 9,
+          "index": 4,
+          "start": 3.38,
+          "end": 4.65,
+          "name": "ゼルネアス",
+          "expected": "japanese/30th-celebration/063",
+          "outcome": "rejected",
+          "submissions": 1,
+          "additions": 0,
+          "statuses": {
+            "unknown": 1
+          },
+          "expected_painting_id": "xerneas-97qp",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 0,
+          "index": 5,
+          "start": 4.72,
+          "end": 5.2,
+          "name": "ピカチュウ",
+          "expected": "japanese/30th-celebration/024",
+          "outcome": "no_submission",
+          "submissions": 0,
+          "additions": 0,
+          "statuses": {},
+          "expected_painting_id": "pikachu-ujzg",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 4,
+          "index": 6,
+          "start": 5.82,
+          "end": 6.29,
+          "name": "バルビート",
+          "expected": "japanese/30th-celebration/003",
+          "outcome": "no_submission",
+          "submissions": 0,
+          "additions": 0,
+          "statuses": {},
+          "expected_painting_id": "volbeat-1lc1",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 4,
+          "index": 7,
+          "start": 6.36,
+          "end": 6.79,
+          "name": "ブラッキー",
+          "expected": "japanese/30th-celebration/077",
+          "outcome": "no_submission",
+          "submissions": 0,
+          "additions": 0,
+          "statuses": {},
+          "expected_painting_id": "umbreon-t3i2",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 9,
+          "index": 8,
+          "start": 6.87,
+          "end": 7.98,
+          "name": "イッカネズミ",
+          "expected": "japanese/30th-celebration/100",
+          "outcome": "no_submission",
+          "submissions": 0,
+          "additions": 0,
+          "statuses": {},
+          "expected_painting_id": "maushold-ktgy",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 27,
+          "index": 9,
+          "start": 8.14,
+          "end": 12.49,
+          "name": "リザードン",
+          "expected": "japanese/30th-celebration/137",
+          "outcome": "offered",
+          "submissions": 2,
+          "additions": 0,
+          "statuses": {
+            "unknown": 1,
+            "ambiguous": 1
+          },
+          "expected_painting_id": "charizard-2dke",
+          "before_first_click": null
+        }
+      ],
+      "writes": [],
+      "scans": [
+        {
+          "n": 1,
+          "clip_s": 3.897,
+          "time_window": 4,
+          "response": "unknown",
+          "reason": "multiple_cards",
+          "leading_printing_id": null,
+          "leading_painting_id": null,
+          "request_ms": 890,
+          "sent_approx_clip_s": 4.213,
+          "answered_approx_clip_s": 5.103,
+          "capture_samples": 5,
+          "jpeg_sha256": "a3e99982530b473147321d5beb8fae0647eada7887d6c943356dc861b353b09e",
+          "sent_before_first_click": true,
+          "answered_before_first_click": true,
+          "visual_review": {
+            "foreground": "Xerneas",
+            "scene": "Xerneas foremost, booster and multiple cards left on the table. No record."
+          }
+        },
+        {
+          "n": 2,
+          "clip_s": 9.121,
+          "time_window": 9,
+          "response": "unknown",
+          "reason": "multiple_cards",
+          "leading_printing_id": null,
+          "leading_painting_id": null,
+          "request_ms": 723,
+          "sent_approx_clip_s": 9.434,
+          "answered_approx_clip_s": 10.157,
+          "capture_samples": 5,
+          "jpeg_sha256": "849102a861642c6acc5c8f8fe0eb957a1dbd0470e026535e83e3e5fa32fe7704",
+          "sent_before_first_click": false,
+          "answered_before_first_click": false,
+          "visual_review": {
+            "foreground": "Charizard",
+            "scene": "First exposure of the same Charizard seen later: Pikachu underneath plus tabletop cards. No record."
+          }
+        },
+        {
+          "n": 3,
+          "clip_s": 11.514,
+          "time_window": 9,
+          "response": "ambiguous",
+          "reason": "choose_printing",
+          "leading_printing_id": "japanese/expansion-pack-base-set/no-006",
+          "leading_painting_id": "charizard-2dke",
+          "request_ms": 1784,
+          "sent_approx_clip_s": 11.686,
+          "answered_approx_clip_s": 13.47,
+          "capture_samples": 5,
+          "jpeg_sha256": "f985a99f5779eb039b1dcef405f42c15efe244fe6f794654d8c058b6e0efca8c",
+          "sent_before_first_click": false,
+          "answered_before_first_click": false,
+          "visual_review": {
+            "foreground": "Charizard",
+            "scene": "Author’s close-up of the same card with printed anniversary stamp. Candidate leads with Japanese Base Set no. 006 sharing the illustration. It was an ambiguous response, not a record."
+          }
+        }
+      ]
+    },
+    {
+      "language": "ja",
+      "layout": "phone",
+      "viewport": [
+        390,
+        844
+      ],
+      "protocol_transport": "HTTPS / paired",
+      "browser": "158.0.8127.108",
+      "camera_size": [
+        720,
+        960
+      ],
+      "camera_fps": 15,
+      "mappings": {
+        "source_offset_s": 27.5,
+        "clip_s": 12.533333333333333
+      },
+      "physical": 9,
+      "known": 9,
+      "capture": {
+        "attempts": 1,
+        "manual": 0,
+        "discarded": 0,
+        "submitted": 1
+      },
+      "preview": {
+        "empty": 114,
+        "settling": 45,
+        "presentations": 1
+      },
+      "all_outcomes": {
+        "no_submission": 8,
+        "rejected": 1
+      },
+      "known_outcomes": {
+        "no_submission": 8,
+        "rejected": 1
+      },
+      "before_first_click_outcomes": {},
+      "all_writes": 0,
+      "response_counts": {
+        "unknown": 1
+      },
+      "request_reasons": {
+        "multiple_cards": 1
+      },
+      "write_outcomes": {},
+      "timestamp_duplicate_writes": 0,
+      "advance_actions": {
+        "Пропустить": 1
+      },
+      "first_advance_approx_clip_s": 5.128,
+      "journal_event_counts": {
+        "scan": 1,
+        "skip": 1
+      },
+      "request_ms": {
+        "count": 1,
+        "min": 888,
+        "p50": 888,
+        "max": 888
+      },
+      "exact_capture_to_saved_ms": null,
+      "episodes": [
+        {
+          "probe_samples": 7,
+          "index": 1,
+          "start": 0.65,
+          "end": 1.48,
+          "name": "イルミーゼ",
+          "expected": "japanese/30th-celebration/004",
+          "outcome": "no_submission",
+          "submissions": 0,
+          "additions": 0,
+          "statuses": {},
+          "expected_painting_id": "illumise-e8u1",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 7,
+          "index": 2,
+          "start": 1.73,
+          "end": 2.53,
+          "name": "アローラ ニャース",
+          "expected": "japanese/30th-celebration/075",
+          "outcome": "no_submission",
+          "submissions": 0,
+          "additions": 0,
+          "statuses": {},
+          "expected_painting_id": "alolan-meowth-tj9s",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 5,
+          "index": 3,
+          "start": 2.67,
+          "end": 3.2,
+          "name": "エーフィ",
+          "expected": "japanese/30th-celebration/058",
+          "outcome": "no_submission",
+          "submissions": 0,
+          "additions": 0,
+          "statuses": {},
+          "expected_painting_id": "espeon-08yi",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 9,
+          "index": 4,
+          "start": 3.38,
+          "end": 4.65,
+          "name": "ゼルネアス",
+          "expected": "japanese/30th-celebration/063",
+          "outcome": "rejected",
+          "submissions": 1,
+          "additions": 0,
+          "statuses": {
+            "unknown": 1
+          },
+          "expected_painting_id": "xerneas-97qp",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 1,
+          "index": 5,
+          "start": 4.72,
+          "end": 5.2,
+          "name": "ピカチュウ",
+          "expected": "japanese/30th-celebration/024",
+          "outcome": "no_submission",
+          "submissions": 0,
+          "additions": 0,
+          "statuses": {},
+          "expected_painting_id": "pikachu-ujzg",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 4,
+          "index": 6,
+          "start": 5.82,
+          "end": 6.29,
+          "name": "バルビート",
+          "expected": "japanese/30th-celebration/003",
+          "outcome": "no_submission",
+          "submissions": 0,
+          "additions": 0,
+          "statuses": {},
+          "expected_painting_id": "volbeat-1lc1",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 4,
+          "index": 7,
+          "start": 6.36,
+          "end": 6.79,
+          "name": "ブラッキー",
+          "expected": "japanese/30th-celebration/077",
+          "outcome": "no_submission",
+          "submissions": 0,
+          "additions": 0,
+          "statuses": {},
+          "expected_painting_id": "umbreon-t3i2",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 10,
+          "index": 8,
+          "start": 6.87,
+          "end": 7.98,
+          "name": "イッカネズミ",
+          "expected": "japanese/30th-celebration/100",
+          "outcome": "no_submission",
+          "submissions": 0,
+          "additions": 0,
+          "statuses": {},
+          "expected_painting_id": "maushold-ktgy",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 38,
+          "index": 9,
+          "start": 8.14,
+          "end": 12.49,
+          "name": "リザードン",
+          "expected": "japanese/30th-celebration/137",
+          "outcome": "no_submission",
+          "submissions": 0,
+          "additions": 0,
+          "statuses": {},
+          "expected_painting_id": "charizard-2dke",
+          "before_first_click": null
+        }
+      ],
+      "writes": [],
+      "scans": [
+        {
+          "n": 1,
+          "clip_s": 3.83,
+          "time_window": 4,
+          "response": "unknown",
+          "reason": "multiple_cards",
+          "leading_printing_id": null,
+          "leading_painting_id": null,
+          "request_ms": 888,
+          "sent_approx_clip_s": 4.141,
+          "answered_approx_clip_s": 5.029,
+          "capture_samples": 5,
+          "jpeg_sha256": "79152f508ec128166a52d57d38cb431cf5a9fedee695328557a45ac8d95288a3",
+          "sent_before_first_click": true,
+          "answered_before_first_click": true,
+          "visual_review": {
+            "foreground": "Xerneas",
+            "scene": "Japanese Xerneas in hand; earlier cards remain visible immediately behind and below, with the original price overlay above. No record."
+          }
+        }
+      ]
+    },
+    {
+      "language": "zh-Hans",
+      "layout": "desktop",
+      "viewport": [
+        1360,
+        900
+      ],
+      "protocol_transport": "HTTP / local",
+      "browser": "158.0.8127.108",
+      "camera_size": [
+        1280,
+        720
+      ],
+      "camera_fps": 15,
+      "mappings": {
+        "source_offset_s": 59,
+        "clip_s": 32.0
+      },
+      "physical": 8,
+      "known": 8,
+      "capture": {
+        "attempts": 5,
+        "manual": 0,
+        "discarded": 1,
+        "submitted": 4
+      },
+      "preview": {
+        "empty": 128,
+        "settling": 38,
+        "presentations": 5
+      },
+      "all_outcomes": {
+        "no_submission": 5,
+        "correct_art": 1,
+        "correct_exact": 1,
+        "rejected": 1
+      },
+      "known_outcomes": {
+        "no_submission": 5,
+        "correct_art": 1,
+        "correct_exact": 1,
+        "rejected": 1
+      },
+      "before_first_click_outcomes": {},
+      "all_writes": 2,
+      "response_counts": {
+        "unknown": 2,
+        "art": 1,
+        "exact": 1
+      },
+      "request_reasons": {
+        "no_card": 1,
+        "printing_unconfirmed": 1,
+        "no_confident_match": 1
+      },
+      "write_outcomes": {
+        "correct_art": 1,
+        "correct_exact": 1
+      },
+      "timestamp_duplicate_writes": 0,
+      "advance_actions": {
+        "Пропустить": 2,
+        "Рисунок верен": 1,
+        "Карта верна": 1
+      },
+      "first_advance_approx_clip_s": 3.824,
+      "journal_event_counts": {
+        "add": 2,
+        "confirm": 2,
+        "scan": 4,
+        "skip": 2
+      },
+      "request_ms": {
+        "count": 4,
+        "min": 1566,
+        "p50": 2126.5,
+        "max": 4710
+      },
+      "exact_capture_to_saved_ms": {
+        "count": 1,
+        "min": 2729,
+        "p50": 2729,
+        "max": 2729
+      },
+      "episodes": [
+        {
+          "probe_samples": 43,
+          "index": 1,
+          "start": 3.1,
+          "end": 8.74,
+          "name": "涌跃鸭",
+          "expected": "zh-hans/gem-pack-volume-1/0601",
+          "outcome": "no_submission",
+          "submissions": 0,
+          "additions": 0,
+          "statuses": {},
+          "expected_painting_id": "quaxwell-nehn",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 11,
+          "index": 2,
+          "start": 9.5,
+          "end": 11.85,
+          "name": "岩狗狗",
+          "expected": "zh-hans/gem-pack-volume-1/1202",
+          "outcome": "correct_art",
+          "submissions": 1,
+          "additions": 1,
+          "statuses": {
+            "art": 1
+          },
+          "expected_painting_id": "rockruff-m1t7",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 0,
+          "index": 3,
+          "start": 12.6,
+          "end": 15.15,
+          "name": "船长皮卡丘",
+          "expected": "zh-hans/gem-pack-volume-1/0703",
+          "outcome": "no_submission",
+          "submissions": 0,
+          "additions": 0,
+          "statuses": {},
+          "expected_painting_id": "captain-pikachu-4bhd",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 18,
+          "index": 4,
+          "start": 15.8,
+          "end": 17.85,
+          "name": "帕底亚 乌波",
+          "expected": "zh-hans/gem-pack-volume-1/1304",
+          "outcome": "no_submission",
+          "submissions": 0,
+          "additions": 0,
+          "statuses": {},
+          "expected_painting_id": "paldean-wooper-odab",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 15,
+          "index": 5,
+          "start": 23.5,
+          "end": 25.2,
+          "name": "狗仔包",
+          "expected": "zh-hans/gem-pack-volume-1/1001",
+          "outcome": "no_submission",
+          "submissions": 0,
+          "additions": 0,
+          "statuses": {},
+          "expected_painting_id": "fidough-guz0",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 10,
+          "index": 6,
+          "start": 26.0,
+          "end": 28.0,
+          "name": "润水鸭",
+          "expected": "zh-hans/gem-pack-volume-1/0502",
+          "outcome": "correct_exact",
+          "submissions": 1,
+          "additions": 1,
+          "statuses": {
+            "exact": 1
+          },
+          "expected_painting_id": "quaxly-n4qn",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 9,
+          "index": 7,
+          "start": 29.0,
+          "end": 30.6,
+          "name": "狗仔包",
+          "expected": "zh-hans/gem-pack-volume-1/1003",
+          "outcome": "rejected",
+          "submissions": 1,
+          "additions": 0,
+          "statuses": {
+            "unknown": 1
+          },
+          "expected_painting_id": "fidough-guz0",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 1,
+          "index": 8,
+          "start": 31.5,
+          "end": 31.99,
+          "name": "润水鸭",
+          "expected": "zh-hans/gem-pack-volume-1/0506",
+          "outcome": "no_submission",
+          "submissions": 0,
+          "additions": 0,
+          "statuses": {},
+          "expected_painting_id": "quaxly-agoz",
+          "before_first_click": null
+        }
+      ],
+      "writes": [
+        {
+          "interval": 2,
+          "printing_id": null,
+          "painting_id": "rockruff-m1t7",
+          "capture_to_save_ms": 4940,
+          "before_first_click": false,
+          "verdict": "correct_art",
+          "clip_s": 10.188,
+          "request": 2
+        },
+        {
+          "interval": 6,
+          "printing_id": "zh-hans/gem-pack-volume-1/0502",
+          "painting_id": "quaxly-n4qn",
+          "capture_to_save_ms": 2729,
+          "before_first_click": false,
+          "verdict": "correct_exact",
+          "clip_s": 26.582,
+          "request": 3
+        }
+      ],
+      "scans": [
+        {
+          "n": 1,
+          "clip_s": 1.478,
+          "time_window": "gap",
+          "response": "unknown",
+          "reason": "no_card",
+          "leading_printing_id": null,
+          "leading_painting_id": null,
+          "request_ms": 1843,
+          "sent_approx_clip_s": 1.876,
+          "answered_approx_clip_s": 3.719,
+          "capture_samples": 5,
+          "jpeg_sha256": "4dc8474e60400ace5f4cee98abb5846942c88827d52db2a2fd324787aed116a9",
+          "sent_before_first_click": true,
+          "answered_before_first_click": true,
+          "visual_review": {
+            "foreground": "Card back",
+            "scene": "Blue Pokémon card back in hand during the opening gap; it is not a labelled face and got no_card with no record."
+          }
+        },
+        {
+          "n": 2,
+          "clip_s": 10.188,
+          "time_window": 2,
+          "response": "art",
+          "reason": "printing_unconfirmed",
+          "leading_printing_id": "zh-hans/gem-pack-volume-1/1202",
+          "leading_painting_id": "rockruff-m1t7",
+          "request_ms": 4710,
+          "sent_approx_clip_s": 10.49,
+          "answered_approx_clip_s": 15.2,
+          "capture_samples": 5,
+          "jpeg_sha256": "0598f8438ccf67d98fcb786f9c73936236cebbb01361e6db29415b4cff95967a",
+          "sent_before_first_click": false,
+          "answered_before_first_click": false,
+          "visual_review": {
+            "foreground": "Rockruff",
+            "scene": "Visible Rockruff with a gold foil section; creator overlay covers the lower right of the video. Record confirms the artwork only, although the lead candidate string is the annotated 1202/05."
+          }
+        },
+        {
+          "n": 3,
+          "clip_s": 26.582,
+          "time_window": 6,
+          "response": "exact",
+          "reason": null,
+          "leading_printing_id": "zh-hans/gem-pack-volume-1/0502",
+          "leading_painting_id": "quaxly-n4qn",
+          "request_ms": 2410,
+          "sent_approx_clip_s": 26.974,
+          "answered_approx_clip_s": 29.384,
+          "capture_samples": 5,
+          "jpeg_sha256": "b146b4c120c8607c4c45a8b217507c4e6ea537c73fa0c29df1374cd288c678ce",
+          "sent_before_first_click": false,
+          "answered_before_first_click": false,
+          "visual_review": {
+            "foreground": "Quaxly 0502/09",
+            "scene": "Single front with visible collector-number area and large Poké Ball foil. Correct printing saved."
+          }
+        },
+        {
+          "n": 4,
+          "clip_s": 29.834,
+          "time_window": 7,
+          "response": "unknown",
+          "reason": "no_confident_match",
+          "leading_printing_id": null,
+          "leading_painting_id": null,
+          "request_ms": 1566,
+          "sent_approx_clip_s": 30.231,
+          "answered_approx_clip_s": 31.797,
+          "capture_samples": 5,
+          "jpeg_sha256": "09257d4a29cfa9bddde8d20e4a52c53a4bda5de444a90a8a0365640e1ebd184c",
+          "sent_before_first_click": false,
+          "answered_before_first_click": false,
+          "visual_review": {
+            "foreground": "Fidough 1003/05",
+            "scene": "The star-foil Fidough, not the energy-symbol 1001/05 seen earlier. No record."
+          }
+        }
+      ]
+    },
+    {
+      "language": "zh-Hans",
+      "layout": "phone",
+      "viewport": [
+        390,
+        844
+      ],
+      "protocol_transport": "HTTPS / paired",
+      "browser": "158.0.8127.108",
+      "camera_size": [
+        1280,
+        720
+      ],
+      "camera_fps": 15,
+      "mappings": {
+        "source_offset_s": 59,
+        "clip_s": 32.0
+      },
+      "physical": 8,
+      "known": 8,
+      "capture": {
+        "attempts": 1,
+        "manual": 0,
+        "discarded": 1,
+        "submitted": 0
+      },
+      "preview": {
+        "empty": 317,
+        "settling": 23,
+        "presentations": 1
+      },
+      "all_outcomes": {
+        "no_submission": 8
+      },
+      "known_outcomes": {
+        "no_submission": 8
+      },
+      "before_first_click_outcomes": {},
+      "all_writes": 0,
+      "response_counts": {},
+      "request_reasons": {},
+      "write_outcomes": {},
+      "timestamp_duplicate_writes": 0,
+      "advance_actions": {},
+      "first_advance_approx_clip_s": null,
+      "journal_event_counts": {},
+      "request_ms": null,
+      "exact_capture_to_saved_ms": null,
+      "episodes": [
+        {
+          "probe_samples": 49,
+          "index": 1,
+          "start": 3.1,
+          "end": 8.74,
+          "name": "涌跃鸭",
+          "expected": "zh-hans/gem-pack-volume-1/0601",
+          "outcome": "no_submission",
+          "submissions": 0,
+          "additions": 0,
+          "statuses": {},
+          "expected_painting_id": "quaxwell-nehn",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 21,
+          "index": 2,
+          "start": 9.5,
+          "end": 11.85,
+          "name": "岩狗狗",
+          "expected": "zh-hans/gem-pack-volume-1/1202",
+          "outcome": "no_submission",
+          "submissions": 0,
+          "additions": 0,
+          "statuses": {},
+          "expected_painting_id": "rockruff-m1t7",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 23,
+          "index": 3,
+          "start": 12.6,
+          "end": 15.15,
+          "name": "船长皮卡丘",
+          "expected": "zh-hans/gem-pack-volume-1/0703",
+          "outcome": "no_submission",
+          "submissions": 0,
+          "additions": 0,
+          "statuses": {},
+          "expected_painting_id": "captain-pikachu-4bhd",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 18,
+          "index": 4,
+          "start": 15.8,
+          "end": 17.85,
+          "name": "帕底亚 乌波",
+          "expected": "zh-hans/gem-pack-volume-1/1304",
+          "outcome": "no_submission",
+          "submissions": 0,
+          "additions": 0,
+          "statuses": {},
+          "expected_painting_id": "paldean-wooper-odab",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 15,
+          "index": 5,
+          "start": 23.5,
+          "end": 25.2,
+          "name": "狗仔包",
+          "expected": "zh-hans/gem-pack-volume-1/1001",
+          "outcome": "no_submission",
+          "submissions": 0,
+          "additions": 0,
+          "statuses": {},
+          "expected_painting_id": "fidough-guz0",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 17,
+          "index": 6,
+          "start": 26.0,
+          "end": 28.0,
+          "name": "润水鸭",
+          "expected": "zh-hans/gem-pack-volume-1/0502",
+          "outcome": "no_submission",
+          "submissions": 0,
+          "additions": 0,
+          "statuses": {},
+          "expected_painting_id": "quaxly-n4qn",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 14,
+          "index": 7,
+          "start": 29.0,
+          "end": 30.6,
+          "name": "狗仔包",
+          "expected": "zh-hans/gem-pack-volume-1/1003",
+          "outcome": "no_submission",
+          "submissions": 0,
+          "additions": 0,
+          "statuses": {},
+          "expected_painting_id": "fidough-guz0",
+          "before_first_click": null
+        },
+        {
+          "probe_samples": 5,
+          "index": 8,
+          "start": 31.5,
+          "end": 31.99,
+          "name": "润水鸭",
+          "expected": "zh-hans/gem-pack-volume-1/0506",
+          "outcome": "no_submission",
+          "submissions": 0,
+          "additions": 0,
+          "statuses": {},
+          "expected_painting_id": "quaxly-agoz",
+          "before_first_click": null
+        }
+      ],
+      "writes": [],
+      "scans": []
+    }
+  ]
+}

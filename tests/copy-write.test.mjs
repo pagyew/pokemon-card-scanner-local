@@ -31,7 +31,7 @@ async function until(test, why) {
   assert.fail(`Timed out: ${why}`);
 }
 
-async function harness(t, { policy = "all", seed = [], observeSample } = {}) {
+async function harness(t, { policy = "all", seed = [], observeSample, journal = null } = {}) {
   const dir = await mkdtemp(join(tmpdir(), "pokelocal-idempotence-"));
   const store = new Store(dir);
   store.put("duplicate_policy", policy);
@@ -148,7 +148,7 @@ async function harness(t, { policy = "all", seed = [], observeSample } = {}) {
       cameraFactory: createCamera,
       frameSampler: createFrameSampler,
       presenceFactory: () => (localProbe = presenceFactory()),
-      journalFactory: () => null,
+      journalFactory: () => journal,
       retryWait: async () => {},
     },
   );
@@ -433,7 +433,16 @@ test("unconfirmed artwork stays available without continually rereading the came
 
 test("blank preview and a held card do not request the model; a hand-triggered retry still works", async (t) => {
   const calls = [];
-  const h = await harness(t, { observeSample: () => calls.push(1) });
+  let captured;
+  const journal = {
+    path: (url) => url,
+    event() {},
+    end(preview) {
+      captured = structuredClone(preview);
+      return Promise.resolve({});
+    },
+  };
+  const h = await harness(t, { observeSample: () => calls.push(1), journal });
   h.frames.push(blank, blank);
   h.session.toggleCamera();
   await sleep(330);
@@ -447,4 +456,6 @@ test("blank preview and a held card do not request the model; a hand-triggered r
   h.session.captureFrame();
   await until(() => calls.length === 2, "one explicit shutter");
   assert.equal(h.writes.length, 1);
+  h.session.toggleCamera();
+  assert.deepEqual(captured.capture, { attempts: 2, manual: 1, discarded: 0, submitted: 2 });
 });

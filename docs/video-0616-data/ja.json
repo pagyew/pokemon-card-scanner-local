@@ -1,0 +1,171 @@
+{
+  "url": "https://api.hkkcs.com/img/products/videos/202610/1791987606931-wjqucu.mp4",
+  "source_page": "https://www.hkkcs.com/en/videos",
+  "source_title": "Pokémon 30th Celebration Booster",
+  "source_creator": "KCS",
+  "language": "ja",
+  "source_offset": 27.5,
+  "official_catalog": "https://www.30th.pokemon-card.com/product/m6a",
+  "method": "Continuous 12.5-second section of the published vertical opening, full frame at source presentation speed. The source has price overlays, hard edits, occasional zoom and several overlapping cards. Japanese katakana and attacks on the physical cards are visible. Independent identification via M6a set branding and visible names, attack, HP and artwork against the local CardCorpus catalog. Partial or overlapped cards in the stack are included where identified, with the overlap noted. No scanner/model output consulted.",
+  "video": "clip.mp4",
+  "source_end": 40.0,
+  "duration": 12.5,
+  "size": [
+    720,
+    960
+  ],
+  "crop_xywh": [
+    0,
+    0,
+    720,
+    960
+  ],
+  "fps": "30/1",
+  "sha256": "de7f712b403d80a86d7baa77fae49533e5e10ebae07e6d767a5bd559de615ff4",
+  "annotation_frozen_at_utc": "2026-12-05T20:13:32+00:00",
+  "entries": [
+    {
+      "start": 0.65,
+      "end": 1.48,
+      "printing_id": "japanese/30th-celebration/004",
+      "name": "イルミーゼ",
+      "note": "Held in front, blue Pokémon on a leafy background, 80 HP.",
+      "witness": 1.0,
+      "printed_number": "004/103",
+      "painting_id": "illumise-e8u1"
+    },
+    {
+      "start": 1.73,
+      "end": 2.53,
+      "printing_id": "japanese/30th-celebration/075",
+      "name": "アローラ ニャース",
+      "note": "Standard-layout Alolan Meowth with a yellow backdrop; several faces overlap during the flip, and number is soft.",
+      "witness": 2.25,
+      "printed_number": "075/103",
+      "painting_id": "alolan-meowth-tj9s"
+    },
+    {
+      "start": 2.67,
+      "end": 3.2,
+      "printing_id": "japanese/30th-celebration/058",
+      "name": "エーフィ",
+      "note": "Pink Pokémon against a geometric backdrop, 110 HP and ミラクルシャイン. Brief overlap at entry and exit.",
+      "witness": 2.8,
+      "printed_number": "058/103",
+      "painting_id": "espeon-08yi"
+    },
+    {
+      "start": 3.38,
+      "end": 4.65,
+      "printing_id": "japanese/30th-celebration/063",
+      "name": "ゼルネアス",
+      "note": "Blue silhouette with branching pink-light background, オーロラホーン and 120 HP.",
+      "witness": 4.1,
+      "printed_number": "063/103",
+      "painting_id": "xerneas-97qp"
+    },
+    {
+      "start": 4.72,
+      "end": 5.2,
+      "printing_id": "japanese/30th-celebration/024",
+      "name": "ピカチュウ",
+      "note": "60 HP and sole attack マッハボルト 30; the other yellow cards remain on the table.",
+      "witness": 4.9,
+      "printed_number": "024/103",
+      "painting_id": "pikachu-ujzg"
+    },
+    {
+      "start": 5.82,
+      "end": 6.29,
+      "printing_id": "japanese/30th-celebration/003",
+      "name": "バルビート",
+      "note": "Red and blue body in a green illustration; fast physical reveal, stack and fingers cover part of the text.",
+      "witness": 6.1,
+      "printed_number": "003/103",
+      "painting_id": "volbeat-1lc1"
+    },
+    {
+      "start": 6.36,
+      "end": 6.79,
+      "printing_id": "japanese/30th-celebration/077",
+      "name": "ブラッキー",
+      "note": "Readable name, 110 HP, dark border, yellow ring art and やみのキバ in a partly overlapped fan.",
+      "witness": 6.58,
+      "printed_number": "077/103",
+      "painting_id": "umbreon-t3i2"
+    },
+    {
+      "start": 6.87,
+      "end": 7.98,
+      "printing_id": "japanese/30th-celebration/100",
+      "name": "イッカネズミ",
+      "note": "Standard-layout gray card with the mice, 80 HP. Behind Umbreon and Volbeat through part of the reveal.",
+      "witness": 7.36,
+      "printed_number": "100/103",
+      "painting_id": "maushold-ktgy"
+    },
+    {
+      "start": 8.14,
+      "end": 12.49,
+      "printing_id": "japanese/30th-celebration/137",
+      "name": "リザードン",
+      "note": "Gold-bordered vintage artwork, 120 HP, エナジーバーン and ほのおのうず. Same physical card across the editor's zoom; remaining Pikachu mostly background or only partially visible.",
+      "witness": 11.5,
+      "printed_number": "137/103",
+      "painting_id": "charizard-2dke"
+    }
+  ],
+  "unscored_intervals": [
+    {
+      "start": 0.0,
+      "end": 0.65,
+      "note": "Card backs, movement, overlap or earlier cards in background; no stable new face."
+    },
+    {
+      "start": 1.48,
+      "end": 1.73,
+      "note": "Card backs, movement, overlap or earlier cards in background; no stable new face."
+    },
+    {
+      "start": 2.53,
+      "end": 2.67,
+      "note": "Card backs, movement, overlap or earlier cards in background; no stable new face."
+    },
+    {
+      "start": 3.2,
+      "end": 3.38,
+      "note": "Card backs, movement, overlap or earlier cards in background; no stable new face."
+    },
+    {
+      "start": 4.65,
+      "end": 4.72,
+      "note": "Card backs, movement, overlap or earlier cards in background; no stable new face."
+    },
+    {
+      "start": 5.2,
+      "end": 5.82,
+      "note": "Card backs, movement, overlap or earlier cards in background; no stable new face."
+    },
+    {
+      "start": 6.29,
+      "end": 6.36,
+      "note": "Card backs, movement, overlap or earlier cards in background; no stable new face."
+    },
+    {
+      "start": 6.79,
+      "end": 6.87,
+      "note": "Card backs, movement, overlap or earlier cards in background; no stable new face."
+    },
+    {
+      "start": 7.98,
+      "end": 8.14,
+      "note": "Card backs, movement, overlap or earlier cards in background; no stable new face."
+    },
+    {
+      "start": 12.49,
+      "end": 12.5,
+      "note": "Last card being put away, idle table or hands."
+    }
+  ],
+  "unreadable_presentations": []
+}

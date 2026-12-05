@@ -1,0 +1,132 @@
+{
+  "url": "https://rutube.ru/video/362186a1a5c6d18349c5cc7edf96d0e4/",
+  "source_title": "Жестяные наборы Pokemon в честь 30-летия! Что вытянет Физзи?",
+  "source_creator": "Onion & Fizzy's Cards",
+  "language": "en",
+  "source_offset": 178.5,
+  "official_catalog": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/30th/",
+  "method": "One continuous 32-second source interval in native speed and framing, with video-only H.264 encode and no crop. 1080p/30. Hands, foil reflections, the original price overlays, and visible previously opened cards remain. English confirmed from the card face. Boundaries are stable primary face intervals with about 0.15 seconds uncertainty. Names, attacks and artwork checked visually against the publisher listing and local CardCorpus; the first energy has insufficient printing evidence. No model used.",
+  "video": "clip.mp4",
+  "source_end": 210.5,
+  "duration": 32.0,
+  "size": [
+    1920,
+    1080
+  ],
+  "crop_xywh": [
+    0,
+    0,
+    1920,
+    1080
+  ],
+  "fps": "30/1",
+  "sha256": "1a8cb19e7c87d3e37bd4e3857c4c693f6cff237868ff0b792cf890085213968f",
+  "annotation_frozen_at_utc": "2026-12-05T20:07:46+00:00",
+  "entries": [
+    {
+      "start": 1.5,
+      "end": 2.85,
+      "printing_id": null,
+      "name": "Basic Grass Energy",
+      "note": "English title and leaf visible; fingers cover the footer. The shared Basic Energy image does not establish a unique printing. Count as one physical face with unknown printing.",
+      "witness": 2.2
+    },
+    {
+      "start": 3.5,
+      "end": 7.2,
+      "printing_id": "english/30th-celebration/072",
+      "name": "Unown",
+      "note": "80 HP and Mysterious Signal with bright letterforms and matching 30th stamp.",
+      "witness": 4.7,
+      "printed_number": "072/128",
+      "painting_id": "unown-h6vg"
+    },
+    {
+      "start": 7.6,
+      "end": 10.55,
+      "printing_id": "english/30th-celebration/127",
+      "name": "Switch",
+      "note": "English Trainer item; two domed Poké Ball switches and 30th stamp.",
+      "witness": 8.5,
+      "printed_number": "127/128",
+      "painting_id": "switch-s7td"
+    },
+    {
+      "start": 11.2,
+      "end": 16.85,
+      "printing_id": "english/30th-celebration/143",
+      "name": "Kommo-o",
+      "note": "Gold city full art, 180 HP and Blazing Uppercut; distinguishes the Art Rare from 112. The same still-held card briefly overlaps the next card at 17–18.5.",
+      "witness": 14.5,
+      "printed_number": "143/128",
+      "painting_id": "kommo-o-ukx3"
+    },
+    {
+      "start": 18.95,
+      "end": 23.2,
+      "printing_id": "english/30th-celebration/100-yveltal",
+      "name": "Yveltal",
+      "note": "120 HP, Dark Cutter and red-black artwork with 30th stamp. Source eBay overlay does not change the physically held card.",
+      "witness": 21.0,
+      "printed_number": "100/128",
+      "painting_id": "yveltal-oew6"
+    },
+    {
+      "start": 23.55,
+      "end": 29.85,
+      "printing_id": "english/30th-celebration/032",
+      "name": "Pikachu",
+      "note": "50 HP, Scurry About, scarf-composition artwork and large 30th emblem match Tomokazu Komiya’s 032/128.",
+      "witness": 26.5,
+      "printed_number": "032/128",
+      "painting_id": "pikachu-gve8"
+    }
+  ],
+  "unscored_intervals": [
+    {
+      "start": 0.0,
+      "end": 1.5,
+      "note": "Card backs, movement, overlap or earlier cards in background; no stable new face."
+    },
+    {
+      "start": 2.85,
+      "end": 3.5,
+      "note": "Card backs, movement, overlap or earlier cards in background; no stable new face."
+    },
+    {
+      "start": 7.2,
+      "end": 7.6,
+      "note": "Card backs, movement, overlap or earlier cards in background; no stable new face."
+    },
+    {
+      "start": 10.55,
+      "end": 11.2,
+      "note": "Card backs, movement, overlap or earlier cards in background; no stable new face."
+    },
+    {
+      "start": 16.85,
+      "end": 18.95,
+      "note": "Card backs, movement, overlap or earlier cards in background; no stable new face."
+    },
+    {
+      "start": 23.2,
+      "end": 23.55,
+      "note": "Card backs, movement, overlap or earlier cards in background; no stable new face."
+    },
+    {
+      "start": 29.85,
+      "end": 32.0,
+      "note": "Last card being put away, idle table or hands."
+    }
+  ],
+  "unreadable_presentations": [
+    {
+      "start": 1.5,
+      "end": 2.85,
+      "printing_id": null,
+      "name": "Basic Grass Energy",
+      "note": "English title and leaf visible; fingers cover the footer. The shared Basic Energy image does not establish a unique printing. Count as one physical face with unknown printing.",
+      "witness": 2.2
+    }
+  ]
+}

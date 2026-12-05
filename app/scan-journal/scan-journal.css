@@ -99,6 +99,17 @@
   min-inline-size: 0;
 }
 
+.scan-journal-capture {
+  border-block-start: 1px solid var(--k-line);
+  margin-block-start: var(--k-space-3);
+}
+
+.scan-journal-capture summary {
+  cursor: pointer;
+  min-block-size: 44px;
+  padding-block: var(--k-space-3);
+}
+
 .scan-journal-counts {
   margin-block: 0 var(--k-space-2);
 }

@@ -39,6 +39,12 @@ try {
       console.log(
         `Завершённых сеансов ${report.completed_sessions}. Запросов сканера ${report.scans}.`,
       );
+      if (report.capture) {
+        const { sessions, attempts, manual, discarded, submitted } = report.capture;
+        console.log(
+          `Захват в стопках со счётчиками (${sessions}). Начато серий ${attempts}, из них вручную ${manual}. Без подходящего кадра ${discarded}. Отправлено кадров ${submitted}.`,
+        );
+      }
       for (const item of report.reviewed) {
         const previous = item.printing_id ?? item.painting_id ?? "без результата";
         const selected = item.choice.printing_id ?? "нет поддерживаемой карты";

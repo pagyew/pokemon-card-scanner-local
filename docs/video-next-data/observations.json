@@ -125,6 +125,68 @@
         }
       },
       "unattributed_writes": 0
+    },
+    "Next timing #2": {
+      "coverage": "complete",
+      "all": {
+        "total": 27,
+        "exact": 10,
+        "art_only": 9,
+        "no_record": 7,
+        "wrong_slots": 1,
+        "wrong_writes": 1,
+        "extra_writes": 0,
+        "scan_requests": 64,
+        "unscanned_slots": 4,
+        "exact_median_ms": 2427.0,
+        "exact_p95_ms": 8300,
+        "exact_timing_count": 10
+      },
+      "language": {
+        "en": {
+          "total": 9,
+          "exact": 9,
+          "art_only": 0,
+          "no_record": 0,
+          "wrong_slots": 0,
+          "wrong_writes": 0,
+          "extra_writes": 0,
+          "scan_requests": 39,
+          "unscanned_slots": 0,
+          "exact_median_ms": 2547,
+          "exact_p95_ms": 8300,
+          "exact_timing_count": 9
+        },
+        "ja": {
+          "total": 10,
+          "exact": 0,
+          "art_only": 5,
+          "no_record": 4,
+          "wrong_slots": 1,
+          "wrong_writes": 1,
+          "extra_writes": 0,
+          "scan_requests": 16,
+          "unscanned_slots": 1,
+          "exact_median_ms": null,
+          "exact_p95_ms": null,
+          "exact_timing_count": 0
+        },
+        "zh-Hans": {
+          "total": 8,
+          "exact": 1,
+          "art_only": 4,
+          "no_record": 3,
+          "wrong_slots": 0,
+          "wrong_writes": 0,
+          "extra_writes": 0,
+          "scan_requests": 9,
+          "unscanned_slots": 3,
+          "exact_median_ms": 1972,
+          "exact_p95_ms": 1972,
+          "exact_timing_count": 1
+        }
+      },
+      "unattributed_writes": 0
     }
   },
   "cards": [
@@ -170,6 +232,23 @@
           "first_add_ms": 6764,
           "exact_time_ms": 6764,
           "scan_requests": 6,
+          "printing_and_art": [
+            {
+              "printing_id": "english/delta-reign/006",
+              "painting_id": "combee-ag1n",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "Next timing #2": {
+          "outcome": "exact",
+          "time_ms": 8300,
+          "first_add_ms": 7075,
+          "exact_time_ms": 8300,
+          "scan_requests": 4,
           "printing_and_art": [
             {
               "printing_id": "english/delta-reign/006",
@@ -235,6 +314,23 @@
           "wrong_count": 0,
           "extra_count": 0,
           "previous_copy_upgrades": 0
+        },
+        "Next timing #2": {
+          "outcome": "exact",
+          "time_ms": 3216,
+          "first_add_ms": 3216,
+          "exact_time_ms": 3216,
+          "scan_requests": 2,
+          "printing_and_art": [
+            {
+              "printing_id": "english/delta-reign/050",
+              "painting_id": "sandslash-qc9c",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
         }
       }
     },
@@ -281,6 +377,23 @@
           "exact_time_ms": null,
           "scan_requests": 1,
           "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "Next timing #2": {
+          "outcome": "exact",
+          "time_ms": 2193,
+          "first_add_ms": 2193,
+          "exact_time_ms": 2193,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": "english/delta-reign/083",
+              "painting_id": "kecleon-o6ld",
+              "added_in_window": true
+            }
+          ],
           "wrong_count": 0,
           "extra_count": 0,
           "previous_copy_upgrades": 0
@@ -344,6 +457,23 @@
           "wrong_count": 1,
           "extra_count": 0,
           "previous_copy_upgrades": 0
+        },
+        "Next timing #2": {
+          "outcome": "exact",
+          "time_ms": 2106,
+          "first_add_ms": 2106,
+          "exact_time_ms": 2106,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": "english/delta-reign/037",
+              "painting_id": "pawmi-513r",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
         }
       }
     },
@@ -389,6 +519,23 @@
           "first_add_ms": 1870,
           "exact_time_ms": 1870,
           "scan_requests": 3,
+          "printing_and_art": [
+            {
+              "printing_id": "english/delta-reign/020",
+              "painting_id": "magmar-phy1",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "Next timing #2": {
+          "outcome": "exact",
+          "time_ms": 2307,
+          "first_add_ms": 2307,
+          "exact_time_ms": 2307,
+          "scan_requests": 4,
           "printing_and_art": [
             {
               "printing_id": "english/delta-reign/020",
@@ -454,6 +601,23 @@
           "wrong_count": 0,
           "extra_count": 0,
           "previous_copy_upgrades": 0
+        },
+        "Next timing #2": {
+          "outcome": "exact",
+          "time_ms": 3765,
+          "first_add_ms": 2641,
+          "exact_time_ms": 3765,
+          "scan_requests": 3,
+          "printing_and_art": [
+            {
+              "printing_id": "english/delta-reign/042",
+              "painting_id": "miraidon-ozhl",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
         }
       }
     },
@@ -499,6 +663,23 @@
           "first_add_ms": 3038,
           "exact_time_ms": 3038,
           "scan_requests": 3,
+          "printing_and_art": [
+            {
+              "printing_id": "english/delta-reign/085",
+              "painting_id": "tornadus-eo76",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "Next timing #2": {
+          "outcome": "exact",
+          "time_ms": 2547,
+          "first_add_ms": 2547,
+          "exact_time_ms": 2547,
+          "scan_requests": 4,
           "printing_and_art": [
             {
               "printing_id": "english/delta-reign/085",
@@ -564,6 +745,23 @@
           "wrong_count": 0,
           "extra_count": 0,
           "previous_copy_upgrades": 0
+        },
+        "Next timing #2": {
+          "outcome": "exact",
+          "time_ms": 2118,
+          "first_add_ms": 2118,
+          "exact_time_ms": 2118,
+          "scan_requests": 17,
+          "printing_and_art": [
+            {
+              "printing_id": "english/delta-reign/075",
+              "painting_id": "kommo-o-15cc",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
         }
       }
     },
@@ -619,6 +817,23 @@
           "wrong_count": 0,
           "extra_count": 0,
           "previous_copy_upgrades": 0
+        },
+        "Next timing #2": {
+          "outcome": "exact",
+          "time_ms": 3207,
+          "first_add_ms": 3207,
+          "exact_time_ms": 3207,
+          "scan_requests": 3,
+          "printing_and_art": [
+            {
+              "printing_id": "english/delta-reign/137",
+              "painting_id": "mega-golurk-ex-2nr3",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
         }
       }
     },
@@ -653,6 +868,17 @@
           "previous_copy_upgrades": 0
         },
         "v0.6.0": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "Next timing #2": {
           "outcome": "no_record",
           "time_ms": null,
           "first_add_ms": null,
@@ -711,6 +937,23 @@
           "wrong_count": 0,
           "extra_count": 0,
           "previous_copy_upgrades": 0
+        },
+        "Next timing #2": {
+          "outcome": "wrong",
+          "time_ms": 1841,
+          "first_add_ms": 1841,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "herdier-ugow",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 1,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
         }
       }
     },
@@ -766,6 +1009,23 @@
           "wrong_count": 0,
           "extra_count": 0,
           "previous_copy_upgrades": 0
+        },
+        "Next timing #2": {
+          "outcome": "art",
+          "time_ms": 2587,
+          "first_add_ms": 2587,
+          "exact_time_ms": null,
+          "scan_requests": 2,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "araquanid-0jqq",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
         }
       }
     },
@@ -800,6 +1060,17 @@
           "previous_copy_upgrades": 0
         },
         "v0.6.0": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 2,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "Next timing #2": {
           "outcome": "no_record",
           "time_ms": null,
           "first_add_ms": null,
@@ -858,6 +1129,23 @@
           "wrong_count": 0,
           "extra_count": 0,
           "previous_copy_upgrades": 0
+        },
+        "Next timing #2": {
+          "outcome": "art",
+          "time_ms": 3199,
+          "first_add_ms": 3199,
+          "exact_time_ms": null,
+          "scan_requests": 2,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "empoleon-8m4u",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
         }
       }
     },
@@ -907,6 +1195,17 @@
           "wrong_count": 0,
           "extra_count": 0,
           "previous_copy_upgrades": 0
+        },
+        "Next timing #2": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 0,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
         }
       }
     },
@@ -946,6 +1245,17 @@
           "first_add_ms": null,
           "exact_time_ms": null,
           "scan_requests": 0,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "Next timing #2": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 1,
           "printing_and_art": [],
           "wrong_count": 0,
           "extra_count": 0,
@@ -1005,6 +1315,23 @@
           "wrong_count": 0,
           "extra_count": 0,
           "previous_copy_upgrades": 0
+        },
+        "Next timing #2": {
+          "outcome": "art",
+          "time_ms": 4938,
+          "first_add_ms": 4938,
+          "exact_time_ms": null,
+          "scan_requests": 5,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "excadrill-jx2t",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
         }
       }
     },
@@ -1042,6 +1369,23 @@
           "outcome": "art",
           "time_ms": 2199,
           "first_add_ms": 2199,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "raichu-n9e9",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "Next timing #2": {
+          "outcome": "art",
+          "time_ms": 2542,
+          "first_add_ms": 2542,
           "exact_time_ms": null,
           "scan_requests": 1,
           "printing_and_art": [
@@ -1109,6 +1453,23 @@
           "wrong_count": 0,
           "extra_count": 0,
           "previous_copy_upgrades": 0
+        },
+        "Next timing #2": {
+          "outcome": "art",
+          "time_ms": 1869,
+          "first_add_ms": 1869,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "n-s-resolve-myah",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
         }
       }
     },
@@ -1164,6 +1525,23 @@
           "wrong_count": 0,
           "extra_count": 0,
           "previous_copy_upgrades": 0
+        },
+        "Next timing #2": {
+          "outcome": "exact",
+          "time_ms": 1972,
+          "first_add_ms": 1972,
+          "exact_time_ms": 1972,
+          "scan_requests": 2,
+          "printing_and_art": [
+            {
+              "printing_id": "zh-hans/gem-pack-volume-5/0701",
+              "painting_id": "skarmory-uy6t",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
         }
       }
     },
@@ -1207,6 +1585,23 @@
           "outcome": "art",
           "time_ms": 3305,
           "first_add_ms": 3305,
+          "exact_time_ms": null,
+          "scan_requests": 1,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "ceruledge-3azz",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "Next timing #2": {
+          "outcome": "art",
+          "time_ms": 2954,
+          "first_add_ms": 2954,
           "exact_time_ms": null,
           "scan_requests": 1,
           "printing_and_art": [
@@ -1274,6 +1669,17 @@
           "wrong_count": 0,
           "extra_count": 0,
           "previous_copy_upgrades": 0
+        },
+        "Next timing #2": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 0,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
         }
       }
     },
@@ -1329,6 +1735,23 @@
           "wrong_count": 0,
           "extra_count": 0,
           "previous_copy_upgrades": 0
+        },
+        "Next timing #2": {
+          "outcome": "art",
+          "time_ms": 4062,
+          "first_add_ms": 4062,
+          "exact_time_ms": null,
+          "scan_requests": 2,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "horsea-mi1n",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
         }
       }
     },
@@ -1363,6 +1786,17 @@
           "previous_copy_upgrades": 0
         },
         "v0.6.0": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 0,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "Next timing #2": {
           "outcome": "no_record",
           "time_ms": null,
           "first_add_ms": null,
@@ -1427,6 +1861,17 @@
           "wrong_count": 0,
           "extra_count": 0,
           "previous_copy_upgrades": 0
+        },
+        "Next timing #2": {
+          "outcome": "no_record",
+          "time_ms": null,
+          "first_add_ms": null,
+          "exact_time_ms": null,
+          "scan_requests": 0,
+          "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
         }
       }
     },
@@ -1467,6 +1912,23 @@
           "exact_time_ms": null,
           "scan_requests": 2,
           "printing_and_art": [],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
+        },
+        "Next timing #2": {
+          "outcome": "art",
+          "time_ms": 3606,
+          "first_add_ms": 3606,
+          "exact_time_ms": null,
+          "scan_requests": 2,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "skarmory-uy6t",
+              "added_in_window": true
+            }
+          ],
           "wrong_count": 0,
           "extra_count": 0,
           "previous_copy_upgrades": 0
@@ -1519,6 +1981,23 @@
           "wrong_count": 0,
           "extra_count": 0,
           "previous_copy_upgrades": 0
+        },
+        "Next timing #2": {
+          "outcome": "art",
+          "time_ms": 3525,
+          "first_add_ms": 3525,
+          "exact_time_ms": null,
+          "scan_requests": 2,
+          "printing_and_art": [
+            {
+              "printing_id": null,
+              "painting_id": "vivillon-3746",
+              "added_in_window": true
+            }
+          ],
+          "wrong_count": 0,
+          "extra_count": 0,
+          "previous_copy_upgrades": 0
         }
       }
     }
@@ -1548,6 +2027,16 @@
       "expected_in_strict_slot": "english/delta-reign/037",
       "resolution": "physically correct exact card in previous slot, earlier start time assigned to next card",
       "source_frame_witness": "Kecleon is fully visible on top at capture. Only Pawmi's bottom border is visible underneath. The later exact Pawmi write is separate. Keep frozen-window counts and supply the visually verified attribution in parallel."
+    },
+    {
+      "version": "Next timing #2",
+      "clip": "ja-pack2",
+      "strict_slot": "ja-pack2-02",
+      "physically_correct_slot": "ja-pack2-01",
+      "frame_source_s": 250.586,
+      "resolved_painting": "herdier-ugow",
+      "resolution": "physically correct artwork of previous front-facing card",
+      "source_frame_witness": "Herdier лежит сверху целиком, следующая карта не видна."
     }
   ],
   "visually_audited_summary": {
@@ -1555,15 +2044,28 @@
       "exact": 9,
       "art_only": 12,
       "no_record": 6,
+      "wrong_slots": 0,
       "wrong_writes": 0,
-      "duplicate_writes": 0
+      "duplicate_writes": 0,
+      "unattributed_writes_after_review": 0
     },
     "v0.6.0": {
       "exact": 11,
       "art_only": 8,
       "no_record": 8,
+      "wrong_slots": 0,
       "wrong_writes": 0,
-      "duplicate_writes": 0
+      "duplicate_writes": 0,
+      "unattributed_writes_after_review": 0
+    },
+    "Next timing #2": {
+      "exact": 10,
+      "art_only": 10,
+      "no_record": 7,
+      "wrong_slots": 0,
+      "wrong_writes": 0,
+      "duplicate_writes": 0,
+      "unattributed_writes_after_review": 0
     }
   }
 }

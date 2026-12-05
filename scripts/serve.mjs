@@ -6,6 +6,7 @@ import { isIPv4 } from "node:net";
 import { randomBytes } from "node:crypto";
 import path from "node:path";
 import next from "next";
+import { stopScanner } from "../lib/server/scanner.mjs";
 import { certificates } from "../lib/server/tls.mjs";
 
 // Local models may be downloaded, so always verify the upstream HTTPS certificate.
@@ -107,11 +108,33 @@ console.log(
   `Картотека: http://127.0.0.1:${desktopPort}/scan\nПодключить телефон: http://127.0.0.1:${desktopPort}/connect`,
 );
 fetch(`http://127.0.0.1:${desktopPort}/api/status`).catch(() => {});
+let stopping = false;
 async function stop() {
-  desktop.close();
-  phone.close();
-  await app.close();
-  process.exit(0);
+  if (stopping) return;
+  stopping = true;
+  const sockets = [desktop, phone];
+  const listeners = sockets.map(
+    (server) =>
+      new Promise((resolve, reject) =>
+        server.close((error) => (error ? reject(error) : resolve())),
+      ),
+  );
+  // An idle client or unfinished upload must not keep either listener open.
+  const deadline = setTimeout(() => {
+    for (const server of sockets) server.closeAllConnections();
+  }, 5000);
+  const outcomes = await Promise.allSettled([...listeners, stopScanner()]);
+  clearTimeout(deadline);
+  try {
+    await app.close();
+  } catch (reason) {
+    outcomes.push({ status: "rejected", reason });
+  }
+  for (const outcome of outcomes) {
+    if (outcome.status !== "rejected") continue;
+    process.exitCode = 1;
+    console.error(outcome.reason);
+  }
 }
-process.once("SIGINT", stop);
-process.once("SIGTERM", stop);
+process.on("SIGINT", stop);
+process.on("SIGTERM", stop);

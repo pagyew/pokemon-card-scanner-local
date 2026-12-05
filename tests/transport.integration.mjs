@@ -2,12 +2,12 @@ import assert from "node:assert/strict";
 import { once } from "node:events";
 import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm, symlink } from "node:fs/promises";
 import { request as httpRequest } from "node:http";
 import { request as httpsRequest } from "node:https";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { setTimeout as delay } from "node:timers/promises";
 import test from "node:test";
@@ -47,16 +47,16 @@ async function ports() {
   }
 }
 
-function call(origin, path, { ca, cookie, body, originHeader } = {}) {
+function call(origin, path, { ca, cookie, body, jpeg, originHeader } = {}) {
   const url = new URL(path, origin);
   const connect = url.protocol === "https:" ? httpsRequest : httpRequest;
   return new Promise((resolve, reject) => {
-    const payload = body === undefined ? undefined : JSON.stringify(body);
+    const payload = jpeg ?? (body === undefined ? undefined : JSON.stringify(body));
     const headers = {};
     if (cookie) headers.Cookie = cookie;
     if (originHeader) headers.Origin = originHeader;
     if (payload !== undefined) {
-      headers["Content-Type"] = "application/json";
+      headers["Content-Type"] = jpeg ? "image/jpeg" : "application/json";
       headers["Content-Length"] = Buffer.byteLength(payload);
     }
     const req = connect(
@@ -107,11 +107,18 @@ async function start(directory, desktopPort, phonePort) {
       logs = (logs + chunk).slice(-4096);
     });
   }
-  async function stop() {
-    if (child.exitCode === null && child.signalCode === null) child.kill();
-    const timeout = setTimeout(() => child.kill("SIGKILL"), 3000);
+  let stopping;
+  function stop() {
+    return (stopping ??= terminate());
+  }
+  async function terminate() {
+    if (child.exitCode === null && child.signalCode === null) child.kill("SIGTERM");
+    const timeout = setTimeout(() => child.kill("SIGKILL"), 15000);
     try {
-      await done;
+      const [code, signal] = await done;
+      assert.equal(signal, null, logs);
+      assert.equal(code, 0, logs);
+      assert.doesNotMatch(logs, /Napi::Error|terminating due to uncaught exception/);
     } finally {
       clearTimeout(timeout);
     }
@@ -122,7 +129,7 @@ async function start(directory, desktopPort, phonePort) {
     if (child.exitCode !== null) break;
     await delay(50);
   }
-  await stop();
+  await stop().catch(() => {});
   assert.fail("Production transport did not start. Run npm run build first.\n" + logs);
 }
 
@@ -237,5 +244,47 @@ test(
     stop = await start(directory, desktopPort, phonePort);
     assert.equal((await call(phone, "/api/status", authenticated)).status, 401);
     assert.deepEqual((await call(desktop, "/api/export")).json(), backup);
+  },
+);
+
+const realModels = process.env.POKELOCAL_TEST_MODELS;
+const realFrame = process.env.POKELOCAL_TEST_FRAME;
+test(
+  "SIGTERM drains an in-flight scan and releases real ONNX models",
+  { skip: !realModels && !realFrame, timeout: 50000 },
+  async (t) => {
+    assert.ok(realModels && realFrame, "Set both POKELOCAL_TEST_MODELS and POKELOCAL_TEST_FRAME.");
+    const directory = await mkdtemp(join(tmpdir(), "kartoteka-onnx-stop-"));
+    let stop;
+    t.after(async () => {
+      try {
+        await stop?.();
+      } finally {
+        await rm(directory, { force: true, recursive: true });
+      }
+    });
+    for (const name of ["catalog.sqlite3", "printed-text.sqlite3", "models", "onnx", "ocr"])
+      await symlink(resolve(realModels, name), join(directory, name));
+    const jpeg = await readFile(realFrame);
+    const [desktopPort, phonePort] = await ports();
+    const desktop = `http://${ip}:${desktopPort}`;
+    stop = await start(directory, desktopPort, phonePort);
+    let status;
+    const deadline = Date.now() + 20000;
+    do {
+      status = (await call(desktop, "/api/status")).json();
+      if (["ready", "error"].includes(status.model_state)) break;
+      await delay(100);
+    } while (Date.now() < deadline);
+    assert.equal(status.model_state, "ready", JSON.stringify(status));
+    const recognized = await call(desktop, "/api/scan", { jpeg });
+    assert.equal(recognized.status, 200, recognized.bytes.toString("utf8"));
+    assert.ok(
+      recognized.json().candidates.length,
+      "Supply a public JPEG with a recognizable card.",
+    );
+    const draining = call(desktop, "/api/scan", { jpeg });
+    const [finished] = await Promise.all([draining, delay(150).then(stop)]);
+    assert.equal(finished.status, 200, finished.bytes.toString("utf8"));
   },
 );

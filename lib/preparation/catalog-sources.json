@@ -1,0 +1,65 @@
+{
+  "cardcorpus": {
+    "revision": "28ee9506f4c291c3f219600c0231a0724744f6b3",
+    "archive": "https://codeload.github.com/cardcorpus/pokemon-card-dataset/tar.gz/28ee9506f4c291c3f219600c0231a0724744f6b3",
+    "license": "CC BY 4.0",
+    "bytes": 120739870,
+    "sha256": "477fb8e08b71c5a543f79fba8887aaf3bfaadcc4d066e30f648dbd82b4a4333b"
+  },
+  "pokeapi": {
+    "revision": "5787c890a4d0650e4c624bf1d17e5e7286b4500c",
+    "csv": "https://raw.githubusercontent.com/PokeAPI/pokeapi/5787c890a4d0650e4c624bf1d17e5e7286b4500c/data/v2/csv/",
+    "license_url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/5787c890a4d0650e4c624bf1d17e5e7286b4500c/LICENSE.md",
+    "license": "BSD 3-Clause",
+    "license_file": {
+      "bytes": 1621,
+      "sha256": "1c04595dc662981c20956ae4251dfa7b62b475c345eddf98bc9b904cb2373f2c"
+    },
+    "files": {
+      "languages.csv": {
+        "bytes": 291,
+        "sha256": "fbb60019a6a461783d5671a995d5f590db61792a273e90faa0ed630d102a19b8"
+      },
+      "pokemon.csv": {
+        "bytes": 47082,
+        "sha256": "eb8a7f59134bf3763a0f3072a7794cb097413e6f6027c380a92dd8d63082ab80"
+      },
+      "pokemon_dex_numbers.csv": {
+        "bytes": 80636,
+        "sha256": "a4bf39df460f40a72af05c27c06b475783b21298692efb970ccf60b2eac1bd89"
+      },
+      "pokemon_evolution.csv": {
+        "bytes": 39198,
+        "sha256": "a7a57fe79c076264e4895c889a736114ee57061d539ead236d8ab2e9ac3a5efa"
+      },
+      "pokemon_form_names.csv": {
+        "bytes": 149264,
+        "sha256": "5457a891b86d476c94f625418878e3b09fe847dbf26ee1e13f199ac815e3789f"
+      },
+      "pokemon_form_types.csv": {
+        "bytes": 401,
+        "sha256": "da360b00a6dc50dff6cc2a71f6d4b6706bdf7b5e941de84ed6866d6b9531a6b2"
+      },
+      "pokemon_forms.csv": {
+        "bytes": 63721,
+        "sha256": "99bf8f7ad4dc1f2e291357a090cef6a575623ec3cbf9030d0e33656e6e608ae2"
+      },
+      "pokemon_species.csv": {
+        "bytes": 56884,
+        "sha256": "e66e2eeb25fd3836b0ebab6bf87bbf01960aa3c0555e2bac495fa8393c5e0c45"
+      },
+      "pokemon_species_names.csv": {
+        "bytes": 414652,
+        "sha256": "dccdc3dfaae50ab69802b97eeeb7418d5aadf00664366d0c91f73c02345850ce"
+      },
+      "pokemon_types.csv": {
+        "bytes": 19058,
+        "sha256": "f1fc4bfd657a034ea3bf6972423b10276424aa068577b304a78a08996425ba05"
+      },
+      "types.csv": {
+        "bytes": 321,
+        "sha256": "37f039c8d722f47d51ba1c5c5ecf9b7007235b1a9a1af2827645c777b70307c8"
+      }
+    }
+  }
+}

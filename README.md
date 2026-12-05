@@ -62,6 +62,6 @@ npm start -- --offline
 
 Приложение целиком на Next.js App Router, React и Node.js. Для вёрстки используется локальная Bulma. Для разработки — `npm run dev`, для форматирования — `npm run format`, для доменной регрессии — `npm test`. Браузерный аудит `npm run check:ui` работает с запущенным сервером и Chromium из Playwright (`npx playwright install chromium` или `CHROMIUM_PATH`).
 
-[Бренд](docs/brand.md) · [Дизайн-система](docs/design-system.md) · [Архитектура](docs/architecture.md) · [Стиль кода](docs/code-style.md) · [Зависимости](docs/dependencies.md) · [Состояние первоначального плана](docs/release-next.md)
+[Бренд](docs/brand.md) · [Дизайн-система](docs/design-system.md) · [Архитектура](docs/architecture.md) · [Стиль кода](docs/code-style.md) · [Зависимости](docs/dependencies.md) · [Сборка каталога из исходников](docs/catalog.md) · [Состояние первоначального плана](docs/release-next.md)
 
 Код под [Apache-2.0](LICENSE). Built with DINOv3. Каталог и визуальный индекс CardCorpus — CC BY 4.0, виды и эволюции из PokéAPI — BSD-3-Clause. Веса, шрифты и компоненты сохраняют собственные лицензии. Права на изображения карт принадлежат правообладателям. Проект независимый. [Атрибуция](NOTICE) · [Каталог и ONNX](https://github.com/pagyew/pokemon-card-scanner-local/releases/tag/data-node-v1) · [Визуальный индекс](https://github.com/pagyew/pokemon-card-scanner-local/releases/tag/v0.1.0) · [Интерфейс изображений CardCorpus](https://www.cardcorpus.com/docs/images)

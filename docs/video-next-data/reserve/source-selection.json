@@ -1,0 +1,77 @@
+{
+  "selection": "Chosen from image framing and continuity only. No recognition results. Individual exact labels and conservative intervals are a later separate freeze.",
+  "sources": [
+    {
+      "language": "en",
+      "title": "Pokemon Cards TCG Pokemon GO Bulbasaur Pin Collection Box Opening",
+      "source_url": "https://rutube.ru/video/e83c1af8e2f170533d83410251fc1022/",
+      "source_media": "media/english-alternative.mp4",
+      "source_media_sha256": "0f5b3d09df5d1a93b1748a89af9ea70bd15ddcbe92ddcaef544e88d9d32b5f4a",
+      "fixed_crop_xywh": [
+        120,
+        20,
+        400,
+        320
+      ],
+      "selection_intervals_s": [
+        [
+          99,
+          123
+        ],
+        [
+          155,
+          179
+        ],
+        [
+          194,
+          226
+        ]
+      ],
+      "notes": "Three consecutive pack reveal sequences. Exclude the repeated display after the filmed insertion in sleeve from the primary exact counts unless separately labeled; backgrounds have stock packages. The first card in each reveal is an unnumbered basic energy pending catalog verification."
+    },
+    {
+      "language": "ja",
+      "title": "Pokémon TCG SM12a Tag Team GX All Stars Japanese Booster Box Opening 1",
+      "source_url": "https://rutube.ru/video/3dbd79cab393e2c6ae3cbb97a264b773/",
+      "source_media": "media/japanese-continuous.mp4",
+      "source_media_sha256": "0c0648ccae3cdb5594b05629620abffd5966c85f84a27b9e691d5910150031b7",
+      "fixed_crop_xywh": [
+        125,
+        0,
+        410,
+        360
+      ],
+      "selection_intervals_s": [
+        [
+          149,
+          207
+        ],
+        [
+          231,
+          303
+        ]
+      ],
+      "notes": "The first two consecutive pack reveals. The first centered basic energy and previously displayed card between packs must be treated according to their source context. Intentional cycling colored lighting and collector cards in background remain in video."
+    },
+    {
+      "language": "zh-Hans",
+      "title": "⚡ТАК! Pokemon. Радужный VMAX! Открываю китайский Great Ball.",
+      "source_url": "https://rutube.ru/video/55455c05508aa9316279304e6af5019c/",
+      "source_media": "media/chinese-continuous.mp4",
+      "source_media_sha256": "50f51c9c78fb25d5f5c104cd79f83393062b33dd3d0dd8430d3d3816c826322a",
+      "fixed_crop_xywh": [
+        420,
+        0,
+        860,
+        1080
+      ],
+      "selection_intervals_s": [
+        [
+          192,
+          280
+        ]
+      ],
+      "notes": "All consecutive centered reveals of the 25-card jumbo pack. Earlier promos are excluded because both are held simultaneously. Full foil reflections are kept."
+    }
+  ]
+}

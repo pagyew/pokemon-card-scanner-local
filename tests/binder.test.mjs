@@ -708,6 +708,30 @@ test("centered Eevee block remains one physical 3×3 page area in a larger mixed
   assert.deepEqual(layout.overflow, []);
 });
 
+test("Eevee uses the only square when an earlier line fits another album", () => {
+  const evolutions = [
+    target(1, { name: "Bulbasaur" }),
+    target(2, { name: "Ivysaur", family: 1, stage: 1, parent: 1 }),
+    target(3, { name: "Venusaur", family: 1, stage: 2, parent: 2 }),
+  ];
+  const square = album("square", { sides: 1, sheet_count: 1 });
+  const strip = album("strip", { rows: 1, sides: 1, sheet_count: 1 });
+  for (const mode of ["family", "thematic"]) {
+    const layout = generateLayout([...evolutions, ...eeveeFamily], [square, strip], mode);
+    const [[first], [second]] = layout.albums.map(({ pages }) => pages);
+    assert.equal(first.slots[4].target.species_id, 133);
+    assert.deepEqual(
+      numbers(first.slots.map(({ target }) => target)),
+      [134, 135, 136, 196, 133, 197, 470, 471, 700],
+    );
+    assert.deepEqual(numbers(second.slots.map(({ target }) => target)), [1, 2, 3]);
+    assert.deepEqual(layout.overflow, []);
+  }
+  const full = generateLayout([...evolutions, ...eeveeFamily], [square], "family");
+  assert.deepEqual(numbers(targets(full).slice(0, 3)), [1, 2, 3]);
+  assert.deepEqual(numbers(full.overflow), [133, ...eeveelutions]);
+});
+
 test("a virtual link anchored to Gallade uses that branch instead of a different path", () => {
   const sources = [
     target(280),

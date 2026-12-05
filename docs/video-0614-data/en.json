@@ -1,0 +1,180 @@
+{
+  "url": "https://rutube.ru/video/ffe30aef6a66ccfb7cc20d6a9ac8ebc9/",
+  "source_title": "Открываю Бустеры Покемон | TCG Pokemon | Распаковка Карточек",
+  "source_channel": "Львиное Сердце",
+  "language": "en",
+  "video": "clip.mp4",
+  "source_offset": 42.0,
+  "source_end": 80.0,
+  "duration": 38.0,
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "crop_xywh": [
+    0,
+    0,
+    1920,
+    1080
+  ],
+  "sha256": "89d7495a40e76a0183aac03aded19ab818cec28e6979243fcd40960c229415d8",
+  "annotation_frozen_at_utc": "2026-12-05T19:49:58+00:00",
+  "method": "One continuous unaltered-speed public 1080p Rutube HLS passage, source 00:42–01:20. Video only, no crop, 30 fps. Times are seconds relative to the zero-based clip; endpoints are hand-labeled stable primary faces (roughly ±0.1 s). English is verified from titles and attack text. IDs are verified by printed numbers where readable, otherwise by matching visible art, HP, attacks, and expansion to the official checklist and local CardCorpus; the notes distinguish cues. No recognition model or output was used. Labels describe visible print identity, not authentication. This was the first consecutive usable reveal in the inspected part of the source; transitional and clipped frames remain in the video.",
+  "official_checklist": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh1_web_cardlist_en.pdf",
+  "entries": [
+    {
+      "start": 2.4,
+      "end": 6.85,
+      "printing_id": "english/sword-shield/090",
+      "name": "Polteageist",
+      "note": "Face, 090/202, Teatime and Poltergeist visible. Ordinary art box without the Halloween stamp.",
+      "witness": 2.5,
+      "printed_number": "090/202",
+      "painting_id": "polteageist-i738"
+    },
+    {
+      "start": 7.4,
+      "end": 9.82,
+      "printing_id": "english/sword-shield/081",
+      "name": "Galarian Ponyta",
+      "note": "70 HP, Psy Bolt and flowered forest art visible; footer partially clipped, exact checklist match.",
+      "witness": 8.0,
+      "printed_number": "081/202",
+      "painting_id": "galarian-ponyta-wb6z"
+    },
+    {
+      "start": 10.13,
+      "end": 13.93,
+      "printing_id": "english/sword-shield/146",
+      "name": "Minccino",
+      "note": "60 HP, Tail Whap 30 and painted table setting distinguish 146 from 145. Footer enters at 14.06 while moving.",
+      "witness": 11.0,
+      "printed_number": "146/202",
+      "painting_id": "minccino-gr6j"
+    },
+    {
+      "start": 14.4,
+      "end": 16.22,
+      "printing_id": "english/sword-shield/134",
+      "name": "Bisharp",
+      "note": "120 HP with Charge Order and Slicing Blade over the set-matching art; footer enters when turning.",
+      "witness": 15.0,
+      "printed_number": "134/202",
+      "painting_id": "bisharp-g6mc"
+    },
+    {
+      "start": 16.6,
+      "end": 18.25,
+      "printing_id": "english/sword-shield/126",
+      "name": "Thievul",
+      "note": "100 HP, Thief 20 and Darkness Fang 90; footer briefly visible when lifting at 18.42.",
+      "witness": 17.2,
+      "printed_number": "126/202",
+      "painting_id": "thievul-adke"
+    },
+    {
+      "start": 18.7,
+      "end": 20.0,
+      "printing_id": "english/sword-shield/117",
+      "name": "Galarian Zigzagoon",
+      "note": "70 HP, Headbutt Tantrum and Surprise Attack 30. Clear art box without a Play! Pokémon stamp; moving footer at 20.30.",
+      "witness": 19.2,
+      "printed_number": "117/202",
+      "painting_id": "galarian-zigzagoon-ixr8"
+    },
+    {
+      "start": 20.6,
+      "end": 23.73,
+      "printing_id": "english/sword-shield/107",
+      "name": "Silicobra",
+      "note": "80 HP and Sand Attack alone with sunset art identify 107; 108 has 70 HP. Lower edge usually cropped.",
+      "witness": 21.1,
+      "printed_number": "107/202",
+      "painting_id": "silicobra-c4l4"
+    },
+    {
+      "start": 24.0,
+      "end": 26.67,
+      "printing_id": "english/sword-shield/098",
+      "name": "Rhydon",
+      "note": "120 HP, Horn Drill and Rock Slide with angular forest art; footer moves into view at 26.91.",
+      "witness": 25.0,
+      "printed_number": "098/202",
+      "painting_id": "rhydon-soo7"
+    },
+    {
+      "start": 27.2,
+      "end": 37.18,
+      "printing_id": "english/sword-shield/089",
+      "name": "Sinistea",
+      "note": "30 HP, Teatime and 089/202 region visible while tipped. No Halloween stamp in the clear illustration. Other cards handled underneath, but Sinistea remains in the left hand.",
+      "witness": 31.2,
+      "printed_number": "089/202",
+      "painting_id": "sinistea-fxua"
+    },
+    {
+      "start": 37.4,
+      "end": 38.0,
+      "printing_id": "english/sword-shield/189",
+      "name": "Lapras V",
+      "note": "210 HP and foil full art portrait with green/gold holographic background identify 189 over 049; footer below frame. Clip ends during this short, stable reveal.",
+      "witness": 37.8,
+      "printed_number": "189/202",
+      "painting_id": "lapras-v-rwcj"
+    }
+  ],
+  "unscored_intervals": [
+    {
+      "start": 0.0,
+      "end": 2.4,
+      "note": "Backs and hands while rotating the stack; first face comes into view."
+    },
+    {
+      "start": 6.85,
+      "end": 7.4,
+      "note": "Short physical transition, with motion blur or two faces visible."
+    },
+    {
+      "start": 9.82,
+      "end": 10.13,
+      "note": "Short physical transition, with motion blur or two faces visible."
+    },
+    {
+      "start": 13.93,
+      "end": 14.4,
+      "note": "Short physical transition, with motion blur or two faces visible."
+    },
+    {
+      "start": 16.22,
+      "end": 16.6,
+      "note": "Short physical transition, with motion blur or two faces visible."
+    },
+    {
+      "start": 18.25,
+      "end": 18.7,
+      "note": "Short physical transition, with motion blur or two faces visible."
+    },
+    {
+      "start": 20.0,
+      "end": 20.6,
+      "note": "Short physical transition, with motion blur or two faces visible."
+    },
+    {
+      "start": 23.73,
+      "end": 24.0,
+      "note": "Short physical transition, with motion blur or two faces visible."
+    },
+    {
+      "start": 26.67,
+      "end": 27.2,
+      "note": "Short physical transition, with motion blur or two faces visible."
+    },
+    {
+      "start": 37.18,
+      "end": 37.4,
+      "note": "Short physical transition, with motion blur or two faces visible."
+    }
+  ],
+  "unreadable_presentations": []
+}

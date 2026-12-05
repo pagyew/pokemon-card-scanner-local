@@ -53,6 +53,21 @@ test("manual corrections survive recognition retries and backup restore", (t) =>
   assert.throws(() => other.restore(bad));
   assert.deepEqual(other.backup(), backup);
 });
+test("a contradictory printing at the end of a backup leaves the destination and request history intact", (t) => {
+  const store = open(t);
+  const originalRequest = { request_id: randomUUID() };
+  const original = store.add(card, originalRequest);
+  store.preferences({ split_languages: true, duplicate_policy: "ask" });
+  const before = store.backup();
+  const artOnly = { ...before.copies[0], id: randomUUID(), printing_id: null, language: null };
+  const invalid = { ...before.copies[0], printing_id: "en/sample/2", id: randomUUID() };
+  const backup = { ...before, copies: [artOnly, invalid], settings: {} };
+  assert.throws(() => store.restore(backup), /Повреждена запись карты/);
+  assert.deepEqual(store.backup(), before);
+  assert.equal(store.add(card, originalRequest).id, original.id);
+  assert.deepEqual(store.restore({ ...backup, copies: [artOnly] }), { restored: true });
+  assert.deepEqual(store.all(), [artOnly]);
+});
 test("ask and skip handle retried decisions without double counting", (t) => {
   const store = open(t);
   store.add(card, { request_id: randomUUID() });

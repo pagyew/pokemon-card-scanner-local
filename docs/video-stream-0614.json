@@ -1,0 +1,1831 @@
+{
+  "schema": "kartoteka-video-stream-v1",
+  "version": "0.6.14",
+  "commit": "2412e84f0f532f6044fc5f1332d7716c33a1f944",
+  "experiment": {
+    "recorded_public_physical_presentations": 23,
+    "capture_fps": 15,
+    "source_adapted_by_viewport": true,
+    "user_camera": false,
+    "hands_off_policy": "Until first real UI confirmation or skip; successful saved records predate their confirmation. Later sections are assisted progression, never manually choosing card or edition.",
+    "replay_ordered_sequentially": true,
+    "repeat_count_per_clip_and_view": 1,
+    "https_phone": true,
+    "transport": "Desktop local HTTP; mobile viewport via HTTPS with pairing and simulator certificate accepted."
+  },
+  "sources": {
+    "en": {
+      "url": "https://rutube.ru/video/ffe30aef6a66ccfb7cc20d6a9ac8ebc9/",
+      "title": "Открываю Бустеры Покемон | TCG Pokemon | Распаковка Карточек",
+      "creator": "Львиное Сердце",
+      "start_s": 42.0,
+      "end_s": 80.0,
+      "clip_sha256": "89d7495a40e76a0183aac03aded19ab818cec28e6979243fcd40960c229415d8",
+      "manifest_sha256": "639b5fb9adaac0e2369558234ec851e77bdf78f80d36811850676a33e9b8f7c0",
+      "verification_source": "https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/swsh1_web_cardlist_en.pdf",
+      "physical": 10,
+      "known_printings": 10
+    },
+    "ja": {
+      "url": "https://www.dailymotion.com/video/x9qqivs",
+      "title": "Ouverture Booster Pokémon 151 ! #30 #Pokemon #Booster #TCG",
+      "creator": "EQ_Valou",
+      "start_s": 35.5,
+      "end_s": 76.95,
+      "clip_sha256": "ddc2d149f064ccef0add245ec25b6b3e8720cefac47026f0f101932d64a944bd",
+      "manifest_sha256": "6d31f293760c14490040834dd3b3c7d8b5b80ba4630b501e476a3322a68940fe",
+      "verification_source": "https://www.pokemon-card.com/ex/sv2a/",
+      "physical": 7,
+      "known_printings": 7
+    },
+    "zh-Hans": {
+      "url": "https://rutube.ru/video/87387e6fc1d9242b50b7e2b9165138/",
+      "title": "Открываю официальные карточки покемон на китайском. Очередная посылка из Китая.",
+      "creator": "Ремонтные мистерии",
+      "start_s": 430.0,
+      "end_s": 507.0,
+      "clip_sha256": "3e4f6f3c693f505ce757cb6bf3ff5f1c50ba54ff451cdeb879943ce6b52ad58a",
+      "manifest_sha256": "944882841647afe71f7788f27523beb3b237a0d70e26f5b27627854c54f1bb7e",
+      "verification_source": "https://www.pokemon.cn/tcg/product/15899.html",
+      "physical": 6,
+      "known_printings": 6
+    }
+  },
+  "runs": [
+    {
+      "language": "en",
+      "view": "desktop",
+      "viewport_px": [
+        1360,
+        900
+      ],
+      "input_size": [
+        1280,
+        720
+      ],
+      "chrome_version": "158.0.8127.108",
+      "duration_s": 38.0,
+      "preview": {
+        "empty": 336,
+        "settling": 28,
+        "presentations": 5
+      },
+      "stats": {
+        "physical": 10,
+        "known_printings": 10,
+        "exact": 0,
+        "art_only": 1,
+        "unknown": 0,
+        "ambiguous": 0,
+        "no_submission": 9,
+        "no_submission_with_preview": 9,
+        "exact_writes": 0,
+        "correct_exact_writes": 0,
+        "correct_auto_writes": 1,
+        "total_writes": 1,
+        "wrong_writes": 0,
+        "unresolved_writes": 0,
+        "duplicate_writes": 0,
+        "scan_requests": 1,
+        "hands_off_exact": 0,
+        "hands_off_correct_writes": 1,
+        "first_click_clip_s": 6.931,
+        "p50_exact_capture_to_saved_ms": null,
+        "p50_http_scan_ms": 1525,
+        "p50_any_correct_capture_to_saved_ms": 1767
+      },
+      "actions": {
+        "Рисунок верен": 1
+      },
+      "action_details": [
+        {
+          "label": "Рисунок верен",
+          "approx_clip_s": 6.931
+        }
+      ],
+      "presentations": [
+        {
+          "index": 1,
+          "start": 2.4,
+          "end": 6.85,
+          "name": "Polteageist",
+          "expected_printing_id": "english/sword-shield/090",
+          "truth_note": "Face, 090/202, Teatime and Poltergeist visible. Ordinary art box without the Halloween stamp.",
+          "outcome": "correct_art",
+          "preview_samples": 29,
+          "requests": [
+            1
+          ],
+          "response_counts": {
+            "art": 1
+          },
+          "write_count": 1
+        },
+        {
+          "index": 2,
+          "start": 7.4,
+          "end": 9.82,
+          "name": "Galarian Ponyta",
+          "expected_printing_id": "english/sword-shield/081",
+          "truth_note": "70 HP, Psy Bolt and flowered forest art visible; footer partially clipped, exact checklist match.",
+          "outcome": "no_submission",
+          "preview_samples": 22,
+          "requests": [],
+          "response_counts": {},
+          "write_count": 0,
+          "no_submission_with_preview_samples": true
+        },
+        {
+          "index": 3,
+          "start": 10.13,
+          "end": 13.93,
+          "name": "Minccino",
+          "expected_printing_id": "english/sword-shield/146",
+          "truth_note": "60 HP, Tail Whap 30 and painted table setting distinguish 146 from 145. Footer enters at 14.06 while moving.",
+          "outcome": "no_submission",
+          "preview_samples": 33,
+          "requests": [],
+          "response_counts": {},
+          "write_count": 0,
+          "no_submission_with_preview_samples": true
+        },
+        {
+          "index": 4,
+          "start": 14.4,
+          "end": 16.22,
+          "name": "Bisharp",
+          "expected_printing_id": "english/sword-shield/134",
+          "truth_note": "120 HP with Charge Order and Slicing Blade over the set-matching art; footer enters when turning.",
+          "outcome": "no_submission",
+          "preview_samples": 15,
+          "requests": [],
+          "response_counts": {},
+          "write_count": 0,
+          "no_submission_with_preview_samples": true
+        },
+        {
+          "index": 5,
+          "start": 16.6,
+          "end": 18.25,
+          "name": "Thievul",
+          "expected_printing_id": "english/sword-shield/126",
+          "truth_note": "100 HP, Thief 20 and Darkness Fang 90; footer briefly visible when lifting at 18.42.",
+          "outcome": "no_submission",
+          "preview_samples": 14,
+          "requests": [],
+          "response_counts": {},
+          "write_count": 0,
+          "no_submission_with_preview_samples": true
+        },
+        {
+          "index": 6,
+          "start": 18.7,
+          "end": 20.0,
+          "name": "Galarian Zigzagoon",
+          "expected_printing_id": "english/sword-shield/117",
+          "truth_note": "70 HP, Headbutt Tantrum and Surprise Attack 30. Clear art box without a Play! Pokémon stamp; moving footer at 20.30.",
+          "outcome": "no_submission",
+          "preview_samples": 11,
+          "requests": [],
+          "response_counts": {},
+          "write_count": 0,
+          "no_submission_with_preview_samples": true
+        },
+        {
+          "index": 7,
+          "start": 20.6,
+          "end": 23.73,
+          "name": "Silicobra",
+          "expected_printing_id": "english/sword-shield/107",
+          "truth_note": "80 HP and Sand Attack alone with sunset art identify 107; 108 has 70 HP. Lower edge usually cropped.",
+          "outcome": "no_submission",
+          "preview_samples": 27,
+          "requests": [],
+          "response_counts": {},
+          "write_count": 0,
+          "no_submission_with_preview_samples": true
+        },
+        {
+          "index": 8,
+          "start": 24.0,
+          "end": 26.67,
+          "name": "Rhydon",
+          "expected_printing_id": "english/sword-shield/098",
+          "truth_note": "120 HP, Horn Drill and Rock Slide with angular forest art; footer moves into view at 26.91.",
+          "outcome": "no_submission",
+          "preview_samples": 24,
+          "requests": [],
+          "response_counts": {},
+          "write_count": 0,
+          "no_submission_with_preview_samples": true
+        },
+        {
+          "index": 9,
+          "start": 27.2,
+          "end": 37.18,
+          "name": "Sinistea",
+          "expected_printing_id": "english/sword-shield/089",
+          "truth_note": "30 HP, Teatime and 089/202 region visible while tipped. No Halloween stamp in the clear illustration. Other cards handled underneath, but Sinistea remains in the left hand.",
+          "outcome": "no_submission",
+          "preview_samples": 89,
+          "requests": [],
+          "response_counts": {},
+          "write_count": 0,
+          "no_submission_with_preview_samples": true
+        },
+        {
+          "index": 10,
+          "start": 37.4,
+          "end": 38.0,
+          "name": "Lapras V",
+          "expected_printing_id": "english/sword-shield/189",
+          "truth_note": "210 HP and foil full art portrait with green/gold holographic background identify 189 over 049; footer below frame. Clip ends during this short, stable reveal.",
+          "outcome": "no_submission",
+          "preview_samples": 5,
+          "requests": [],
+          "response_counts": {},
+          "write_count": 0,
+          "no_submission_with_preview_samples": true
+        }
+      ],
+      "scans": [
+        {
+          "id": 1,
+          "source_s": 4.96,
+          "absolute_source_s": 46.96,
+          "primary_window": 1,
+          "response": "art",
+          "reason": "printing_unconfirmed",
+          "lead_printing_id": "english/sword-shield/090",
+          "lead_painting_id": "polteageist-i738",
+          "http_roundtrip_ms": 1525,
+          "jpeg_sha256": "6bf12593e80d59155d7cc2f1539640484452b3e66c8c7b0ca0c272132a985c36",
+          "burst_samples": 5,
+          "glare_per_mille": 0,
+          "peak_glare_per_mille": 2
+        }
+      ],
+      "writes": [
+        {
+          "scan": 1,
+          "source_s": 4.96,
+          "primary_window": 1,
+          "physical_presentation": 1,
+          "printing_id": null,
+          "painting_id": "polteageist-i738",
+          "verdict": "correct_art",
+          "initial_verdict": "correct_art",
+          "capture_to_saved_ms": 1767,
+          "before_first_click": true
+        }
+      ]
+    },
+    {
+      "language": "ja",
+      "view": "desktop",
+      "viewport_px": [
+        1360,
+        900
+      ],
+      "input_size": [
+        720,
+        1280
+      ],
+      "chrome_version": "158.0.8127.108",
+      "duration_s": 41.46666666666667,
+      "preview": {
+        "empty": 103,
+        "settling": 36,
+        "presentations": 5
+      },
+      "stats": {
+        "physical": 7,
+        "known_printings": 7,
+        "exact": 4,
+        "art_only": 0,
+        "unknown": 0,
+        "ambiguous": 0,
+        "no_submission": 3,
+        "no_submission_with_preview": 3,
+        "exact_writes": 4,
+        "correct_exact_writes": 4,
+        "correct_auto_writes": 4,
+        "total_writes": 4,
+        "wrong_writes": 0,
+        "unresolved_writes": 0,
+        "duplicate_writes": 0,
+        "scan_requests": 5,
+        "hands_off_exact": 1,
+        "hands_off_correct_writes": 1,
+        "first_click_clip_s": 5.466,
+        "p50_exact_capture_to_saved_ms": 1810.5,
+        "p50_http_scan_ms": 1670,
+        "p50_any_correct_capture_to_saved_ms": 1810.5
+      },
+      "actions": {
+        "Карта верна": 4,
+        "Пропустить": 1
+      },
+      "action_details": [
+        {
+          "label": "Карта верна",
+          "approx_clip_s": 5.466
+        },
+        {
+          "label": "Карта верна",
+          "approx_clip_s": 13.273
+        },
+        {
+          "label": "Карта верна",
+          "approx_clip_s": 24.538
+        },
+        {
+          "label": "Пропустить",
+          "approx_clip_s": 27.522
+        },
+        {
+          "label": "Карта верна",
+          "approx_clip_s": 33.54
+        }
+      ],
+      "presentations": [
+        {
+          "index": 1,
+          "start": 3.05,
+          "end": 6.78,
+          "name": "ナゾノクサ (Oddish)",
+          "expected_printing_id": "japanese/pokemon-card-151/043",
+          "truth_note": "Visible artwork, Japanese attack text and SV2a 043/165; held by edges, then starts sliding.",
+          "outcome": "correct_exact",
+          "preview_samples": 19,
+          "requests": [
+            1
+          ],
+          "response_counts": {
+            "exact": 1
+          },
+          "write_count": 1
+        },
+        {
+          "index": 2,
+          "start": 7.12,
+          "end": 11.12,
+          "name": "ヤドン (Slowpoke)",
+          "expected_printing_id": "japanese/pokemon-card-151/079",
+          "truth_note": "Visible Japanese name, water illustration and SV2a 079/165; preceding card leaves upper-left, then this card slides.",
+          "outcome": "no_submission",
+          "preview_samples": 35,
+          "requests": [],
+          "response_counts": {},
+          "write_count": 0,
+          "no_submission_with_preview_samples": true
+        },
+        {
+          "index": 3,
+          "start": 11.45,
+          "end": 16.24,
+          "name": "ニョロゾ (Poliwhirl)",
+          "expected_printing_id": "japanese/pokemon-card-151/061",
+          "truth_note": "Visible Japanese name, rainy reflection illustration and SV2a 061/165. The spoken species name is less specific than the physical label.",
+          "outcome": "correct_exact",
+          "preview_samples": 31,
+          "requests": [
+            2
+          ],
+          "response_counts": {
+            "exact": 1
+          },
+          "write_count": 1
+        },
+        {
+          "index": 4,
+          "start": 16.48,
+          "end": 29.12,
+          "name": "マルマイン (Electrode)",
+          "expected_printing_id": "japanese/pokemon-card-151/101",
+          "truth_note": "Visible name and SV2a 101/165. Mirror foil shows Poké Ball patterns; the catalog printing ID is shared by the foil variants. A thumb and second foil edge enter later.",
+          "outcome": "correct_exact",
+          "preview_samples": 82,
+          "requests": [
+            3,
+            4
+          ],
+          "response_counts": {
+            "exact": 1,
+            "ambiguous": 1
+          },
+          "write_count": 1
+        },
+        {
+          "index": 5,
+          "start": 29.34,
+          "end": 36.75,
+          "name": "ミュウex (Mew ex)",
+          "expected_printing_id": "japanese/pokemon-card-151/151",
+          "truth_note": "Visible Japanese name, ゲノムハック and SV2a 151/165 RR. Strong moving foil reflections and nearby cards.",
+          "outcome": "correct_exact",
+          "preview_samples": 50,
+          "requests": [
+            5
+          ],
+          "response_counts": {
+            "exact": 1
+          },
+          "write_count": 1
+        },
+        {
+          "index": 6,
+          "start": 37.58,
+          "end": 38.68,
+          "name": "ケンタロス (Tauros)",
+          "expected_printing_id": "japanese/pokemon-card-151/128",
+          "truth_note": "Visible illustration, Japanese text and SV2a 128/165. Hitmonlee is physically behind it, and the previous Mew briefly remains to the left.",
+          "outcome": "no_submission",
+          "preview_samples": 10,
+          "requests": [],
+          "response_counts": {},
+          "write_count": 0,
+          "no_submission_with_preview_samples": true
+        },
+        {
+          "index": 7,
+          "start": 38.68,
+          "end": 40.62,
+          "name": "サワムラー (Hitmonlee)",
+          "expected_printing_id": "japanese/pokemon-card-151/106",
+          "truth_note": "Two simultaneous faces. Hitmonlee's Japanese title, attack line and artwork match the official SV2a 106/165 reference; its numeric footer is occluded. Tauros overlaps its left portion. Included despite no clean solo hold.",
+          "outcome": "no_submission",
+          "preview_samples": 17,
+          "requests": [],
+          "response_counts": {},
+          "write_count": 0,
+          "no_submission_with_preview_samples": true
+        }
+      ],
+      "scans": [
+        {
+          "id": 1,
+          "source_s": 3.377,
+          "absolute_source_s": 38.877,
+          "primary_window": 1,
+          "response": "exact",
+          "reason": null,
+          "lead_printing_id": "japanese/pokemon-card-151/043",
+          "lead_painting_id": "oddish-6lir",
+          "http_roundtrip_ms": 1412,
+          "jpeg_sha256": "39d52b58b8cffbcfee54a7c44a7d7813449d2d4d5ca0eb9e4708a920a87702da",
+          "burst_samples": 5,
+          "glare_per_mille": 8,
+          "peak_glare_per_mille": 29
+        },
+        {
+          "id": 2,
+          "source_s": 11.55,
+          "absolute_source_s": 47.05,
+          "primary_window": 3,
+          "response": "exact",
+          "reason": null,
+          "lead_printing_id": "japanese/pokemon-card-151/061",
+          "lead_painting_id": "poliwhirl-7y7w",
+          "http_roundtrip_ms": 1202,
+          "jpeg_sha256": "6d3d0280a12e1b3944d0155e6f794869176f221b3f6b9e5539dae485c3b45c18",
+          "burst_samples": 5,
+          "glare_per_mille": 0,
+          "peak_glare_per_mille": 21
+        },
+        {
+          "id": 3,
+          "source_s": 22.31,
+          "absolute_source_s": 57.81,
+          "primary_window": 4,
+          "response": "exact",
+          "reason": null,
+          "lead_printing_id": "japanese/pokemon-card-151/101",
+          "lead_painting_id": "electrode-p72r",
+          "http_roundtrip_ms": 1810,
+          "jpeg_sha256": "1793ba7c1c553108018d1b66cb37f5e847c7d69e96b0cb826a40a443387d47bb",
+          "burst_samples": 5,
+          "glare_per_mille": 21,
+          "peak_glare_per_mille": 26
+        },
+        {
+          "id": 4,
+          "source_s": 25.37,
+          "absolute_source_s": 60.87,
+          "primary_window": 4,
+          "response": "ambiguous",
+          "reason": "choose_printing",
+          "lead_printing_id": "japanese/pokemon-card-151/101",
+          "lead_painting_id": "electrode-p72r",
+          "http_roundtrip_ms": 1670,
+          "jpeg_sha256": "ba74d3c03f6b65c46e5d3ac90f4b2e39017b1aba15ccec7e1446a1bfcb4d0d17",
+          "burst_samples": 5,
+          "glare_per_mille": 14,
+          "peak_glare_per_mille": 17
+        },
+        {
+          "id": 5,
+          "source_s": 31.559,
+          "absolute_source_s": 67.059,
+          "primary_window": 5,
+          "response": "exact",
+          "reason": null,
+          "lead_printing_id": "japanese/pokemon-card-151/151",
+          "lead_painting_id": "mew-ex-2ant",
+          "http_roundtrip_ms": 1753,
+          "jpeg_sha256": "85e4dad9bd0d53cb24de1fd7ae415f38ec05e31a8d4e0b925f56240fd1598fad",
+          "burst_samples": 5,
+          "glare_per_mille": 0,
+          "peak_glare_per_mille": 0
+        }
+      ],
+      "writes": [
+        {
+          "scan": 1,
+          "source_s": 3.377,
+          "primary_window": 1,
+          "physical_presentation": 1,
+          "printing_id": "japanese/pokemon-card-151/043",
+          "painting_id": "oddish-6lir",
+          "verdict": "correct_exact",
+          "initial_verdict": "correct_exact",
+          "capture_to_saved_ms": 1777,
+          "before_first_click": true
+        },
+        {
+          "scan": 2,
+          "source_s": 11.55,
+          "primary_window": 3,
+          "physical_presentation": 3,
+          "printing_id": "japanese/pokemon-card-151/061",
+          "painting_id": "poliwhirl-7y7w",
+          "verdict": "correct_exact",
+          "initial_verdict": "correct_exact",
+          "capture_to_saved_ms": 1508,
+          "before_first_click": false
+        },
+        {
+          "scan": 3,
+          "source_s": 22.31,
+          "primary_window": 4,
+          "physical_presentation": 4,
+          "printing_id": "japanese/pokemon-card-151/101",
+          "painting_id": "electrode-p72r",
+          "verdict": "correct_exact",
+          "initial_verdict": "correct_exact",
+          "capture_to_saved_ms": 2046,
+          "before_first_click": false
+        },
+        {
+          "scan": 5,
+          "source_s": 31.559,
+          "primary_window": 5,
+          "physical_presentation": 5,
+          "printing_id": "japanese/pokemon-card-151/151",
+          "painting_id": "mew-ex-2ant",
+          "verdict": "correct_exact",
+          "initial_verdict": "correct_exact",
+          "capture_to_saved_ms": 1844,
+          "before_first_click": false
+        }
+      ]
+    },
+    {
+      "language": "zh-Hans",
+      "view": "desktop",
+      "viewport_px": [
+        1360,
+        900
+      ],
+      "input_size": [
+        1280,
+        720
+      ],
+      "chrome_version": "158.0.8127.108",
+      "duration_s": 77.0,
+      "preview": {
+        "empty": 489,
+        "settling": 89,
+        "presentations": 9
+      },
+      "stats": {
+        "physical": 6,
+        "known_printings": 6,
+        "exact": 1,
+        "art_only": 2,
+        "unknown": 1,
+        "ambiguous": 0,
+        "no_submission": 2,
+        "no_submission_with_preview": 2,
+        "exact_writes": 1,
+        "correct_exact_writes": 1,
+        "correct_auto_writes": 3,
+        "total_writes": 3,
+        "wrong_writes": 0,
+        "unresolved_writes": 0,
+        "duplicate_writes": 0,
+        "scan_requests": 5,
+        "hands_off_exact": 0,
+        "hands_off_correct_writes": 1,
+        "first_click_clip_s": 10.549,
+        "p50_exact_capture_to_saved_ms": 1544,
+        "p50_http_scan_ms": 1499,
+        "p50_any_correct_capture_to_saved_ms": 1878
+      },
+      "actions": {
+        "Рисунок верен": 2,
+        "Карта верна": 1,
+        "Пропустить": 2
+      },
+      "action_details": [
+        {
+          "label": "Рисунок верен",
+          "approx_clip_s": 10.549
+        },
+        {
+          "label": "Карта верна",
+          "approx_clip_s": 19.719
+        },
+        {
+          "label": "Пропустить",
+          "approx_clip_s": 32.403
+        },
+        {
+          "label": "Пропустить",
+          "approx_clip_s": 37.486
+        },
+        {
+          "label": "Рисунок верен",
+          "approx_clip_s": 80.014
+        }
+      ],
+      "presentations": [
+        {
+          "index": 1,
+          "start": 3.75,
+          "end": 13.03,
+          "name": "卷卷耳",
+          "expected_printing_id": "zh-hans/final-flame-dance/043",
+          "truth_note": "At 10.25 s the footer reads CS4.5C · E · 043/063 C. At the start the same card briefly faces the camera upside-down and is turned upright by 5.75 s. Hands obscure the body on the way out.",
+          "outcome": "correct_art",
+          "preview_samples": 68,
+          "requests": [
+            1
+          ],
+          "response_counts": {
+            "art": 1
+          },
+          "write_count": 1
+        },
+        {
+          "index": 2,
+          "start": 13.05,
+          "end": 21.05,
+          "name": "拉普拉斯",
+          "expected_printing_id": "zh-hans/final-flame-dance/005",
+          "truth_note": "At 18.50 s the footer reads CS4.5C · E · 005/063 C. Headline 拉普拉斯, Rapid Strike mark, two printed attacks with simplified characters, and the water illustration are visible.",
+          "outcome": "correct_exact",
+          "preview_samples": 59,
+          "requests": [
+            2
+          ],
+          "response_counts": {
+            "exact": 1
+          },
+          "write_count": 1
+        },
+        {
+          "index": 3,
+          "start": 21.08,
+          "end": 37.05,
+          "name": "摇摇奶昔",
+          "expected_printing_id": "zh-hans/final-flame-dance/050",
+          "truth_note": "At 32.00 s the lower-left CS4.5C mark and 050/063 U are readable. The yellow-and-purple bottle, simplified name 摇摇奶昔, metallic reverse pattern and moving white glare are visible. The same copy is held up again during the fan.",
+          "outcome": "rejected",
+          "preview_samples": 121,
+          "requests": [
+            3,
+            4
+          ],
+          "response_counts": {
+            "unknown": 2
+          },
+          "write_count": 0
+        },
+        {
+          "index": 4,
+          "start": 37.08,
+          "end": 46.25,
+          "name": "雷吉铎拉戈",
+          "expected_printing_id": "zh-hans/final-flame-dance/040",
+          "truth_note": "At 44.75 s the number 040/063 R, name and art are visible. At first reveal the prior Boost Shake partly covers the card. From 38 s the creator fans several originals from the same pack and swings Regidrago back to front.",
+          "outcome": "no_submission",
+          "preview_samples": 77,
+          "requests": [],
+          "response_counts": {},
+          "write_count": 0,
+          "no_submission_with_preview_samples": true
+        },
+        {
+          "index": 5,
+          "start": 51.67,
+          "end": 61.85,
+          "name": "交错切换机",
+          "expected_printing_id": "zh-hans/final-flame-dance/049",
+          "truth_note": "First main hold of Cross Switcher in front of partially visible Blissey. At 65.25 s its own printed bottom line reads CS4.5C · E · 049/063 U. Title uses simplified 错, 换 and 机, and art shows two pink consoles.",
+          "outcome": "correct_art",
+          "preview_samples": 89,
+          "requests": [
+            5
+          ],
+          "response_counts": {
+            "art": 1
+          },
+          "write_count": 1
+        },
+        {
+          "index": 6,
+          "start": 61.85,
+          "end": 66.55,
+          "name": "幸福蛋",
+          "expected_printing_id": "zh-hans/final-flame-dance/042",
+          "truth_note": "Shown next to Cross Switcher. The printed CS4.5C box, pink illustration, 130 HP, full name and simplified 浑圆高手 are visible. The glove masks the collector digits. Identity derives from the only Blissey in CS4.5C and matching art, not a reading of the covered number. This was not an isolated single-card view.",
+          "outcome": "no_submission",
+          "preview_samples": 41,
+          "requests": [],
+          "response_counts": {},
+          "write_count": 0,
+          "no_submission_with_preview_samples": true
+        }
+      ],
+      "scans": [
+        {
+          "id": 1,
+          "source_s": 8.436,
+          "absolute_source_s": 438.436,
+          "primary_window": 1,
+          "response": "art",
+          "reason": "printing_unconfirmed",
+          "lead_printing_id": "zh-hans/final-flame-dance/043",
+          "lead_painting_id": "buneary-y03j",
+          "http_roundtrip_ms": 1788,
+          "jpeg_sha256": "62f1ccbed753e8b178634a5fb4088d3aab6a4e14638ddbe2977d8a856c4e1ef9",
+          "burst_samples": 5,
+          "glare_per_mille": 16,
+          "peak_glare_per_mille": 33
+        },
+        {
+          "id": 2,
+          "source_s": 18.026,
+          "absolute_source_s": 448.026,
+          "primary_window": 2,
+          "response": "exact",
+          "reason": null,
+          "lead_printing_id": "zh-hans/final-flame-dance/005",
+          "lead_painting_id": "lapras-27g3",
+          "http_roundtrip_ms": 1383,
+          "jpeg_sha256": "55a0c004c7f165b584cdab9a92b8862292e7928f01f0a865cacd82102efbb085",
+          "burst_samples": 5,
+          "glare_per_mille": 5,
+          "peak_glare_per_mille": 17
+        },
+        {
+          "id": 3,
+          "source_s": 30.996,
+          "absolute_source_s": 460.996,
+          "primary_window": 3,
+          "response": "unknown",
+          "reason": "no_confident_match",
+          "lead_printing_id": null,
+          "lead_painting_id": null,
+          "http_roundtrip_ms": 1143,
+          "jpeg_sha256": "69d4ff886330713203bc9c2d53cbd20a5bfb05b10baf331dc626a90d0778a23b",
+          "burst_samples": 5,
+          "glare_per_mille": 0,
+          "peak_glare_per_mille": 5
+        },
+        {
+          "id": 4,
+          "source_s": 35.611,
+          "absolute_source_s": 465.611,
+          "primary_window": 3,
+          "response": "unknown",
+          "reason": "no_confident_match",
+          "lead_printing_id": null,
+          "lead_painting_id": null,
+          "http_roundtrip_ms": 1499,
+          "jpeg_sha256": "e33efe25a645672b59e398a9007c76680f5eb38c3a0c854a79d49d2910f6f444",
+          "burst_samples": 5,
+          "glare_per_mille": 53,
+          "peak_glare_per_mille": 76
+        },
+        {
+          "id": 5,
+          "source_s": 74.744,
+          "absolute_source_s": 504.744,
+          "primary_window": null,
+          "response": "art",
+          "reason": "printing_unconfirmed",
+          "lead_printing_id": "zh-hans/mew-advanced-deck-building-gift-box/008",
+          "lead_painting_id": "cross-switcher-amol",
+          "http_roundtrip_ms": 5160,
+          "jpeg_sha256": "1d3e76756125c039a21640c6f22248e077970a59497644dd9fc2013fe04ac9cb",
+          "burst_samples": 3,
+          "glare_per_mille": 0,
+          "peak_glare_per_mille": 0,
+          "primary_window_relation": "gap"
+        }
+      ],
+      "writes": [
+        {
+          "scan": 1,
+          "source_s": 8.436,
+          "primary_window": 1,
+          "physical_presentation": 1,
+          "printing_id": null,
+          "painting_id": "buneary-y03j",
+          "verdict": "correct_art",
+          "initial_verdict": "correct_art",
+          "capture_to_saved_ms": 1878,
+          "before_first_click": true
+        },
+        {
+          "scan": 2,
+          "source_s": 18.026,
+          "primary_window": 2,
+          "physical_presentation": 2,
+          "printing_id": "zh-hans/final-flame-dance/005",
+          "painting_id": "lapras-27g3",
+          "verdict": "correct_exact",
+          "initial_verdict": "correct_exact",
+          "capture_to_saved_ms": 1544,
+          "before_first_click": false
+        },
+        {
+          "scan": 5,
+          "source_s": 74.744,
+          "primary_window": null,
+          "physical_presentation": 5,
+          "printing_id": null,
+          "painting_id": "cross-switcher-amol",
+          "verdict": "correct_art",
+          "initial_verdict": "outside_label",
+          "capture_to_saved_ms": 5127,
+          "before_first_click": false,
+          "review_note": "В JPEG 74,744 с Cross Switcher на переднем плане, позади частично видна Blissey. Это повторный показ того же физического экземпляра из единственного пакета. Результат сохранён как арт, первым кандидатом был другой выпуск этого же арта."
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "view": "phone",
+      "viewport_px": [
+        390,
+        844
+      ],
+      "input_size": [
+        1280,
+        720
+      ],
+      "chrome_version": "158.0.8127.108",
+      "duration_s": 38.0,
+      "preview": {
+        "empty": 289,
+        "settling": 58,
+        "presentations": 3
+      },
+      "stats": {
+        "physical": 10,
+        "known_printings": 10,
+        "exact": 0,
+        "art_only": 1,
+        "unknown": 2,
+        "ambiguous": 0,
+        "no_submission": 7,
+        "no_submission_with_preview": 7,
+        "exact_writes": 0,
+        "correct_exact_writes": 0,
+        "correct_auto_writes": 1,
+        "total_writes": 1,
+        "wrong_writes": 0,
+        "unresolved_writes": 0,
+        "duplicate_writes": 0,
+        "scan_requests": 3,
+        "hands_off_exact": 0,
+        "hands_off_correct_writes": 1,
+        "first_click_clip_s": 5.839,
+        "p50_exact_capture_to_saved_ms": null,
+        "p50_http_scan_ms": 821,
+        "p50_any_correct_capture_to_saved_ms": 1369
+      },
+      "actions": {
+        "Рисунок верен": 1,
+        "Пропустить": 2
+      },
+      "action_details": [
+        {
+          "label": "Рисунок верен",
+          "approx_clip_s": 5.839
+        },
+        {
+          "label": "Пропустить",
+          "approx_clip_s": 27.338
+        },
+        {
+          "label": "Пропустить",
+          "approx_clip_s": 30.567
+        }
+      ],
+      "presentations": [
+        {
+          "index": 1,
+          "start": 2.4,
+          "end": 6.85,
+          "name": "Polteageist",
+          "expected_printing_id": "english/sword-shield/090",
+          "truth_note": "Face, 090/202, Teatime and Poltergeist visible. Ordinary art box without the Halloween stamp.",
+          "outcome": "correct_art",
+          "preview_samples": 28,
+          "requests": [
+            1
+          ],
+          "response_counts": {
+            "art": 1
+          },
+          "write_count": 1
+        },
+        {
+          "index": 2,
+          "start": 7.4,
+          "end": 9.82,
+          "name": "Galarian Ponyta",
+          "expected_printing_id": "english/sword-shield/081",
+          "truth_note": "70 HP, Psy Bolt and flowered forest art visible; footer partially clipped, exact checklist match.",
+          "outcome": "no_submission",
+          "preview_samples": 21,
+          "requests": [],
+          "response_counts": {},
+          "write_count": 0,
+          "no_submission_with_preview_samples": true
+        },
+        {
+          "index": 3,
+          "start": 10.13,
+          "end": 13.93,
+          "name": "Minccino",
+          "expected_printing_id": "english/sword-shield/146",
+          "truth_note": "60 HP, Tail Whap 30 and painted table setting distinguish 146 from 145. Footer enters at 14.06 while moving.",
+          "outcome": "no_submission",
+          "preview_samples": 33,
+          "requests": [],
+          "response_counts": {},
+          "write_count": 0,
+          "no_submission_with_preview_samples": true
+        },
+        {
+          "index": 4,
+          "start": 14.4,
+          "end": 16.22,
+          "name": "Bisharp",
+          "expected_printing_id": "english/sword-shield/134",
+          "truth_note": "120 HP with Charge Order and Slicing Blade over the set-matching art; footer enters when turning.",
+          "outcome": "no_submission",
+          "preview_samples": 15,
+          "requests": [],
+          "response_counts": {},
+          "write_count": 0,
+          "no_submission_with_preview_samples": true
+        },
+        {
+          "index": 5,
+          "start": 16.6,
+          "end": 18.25,
+          "name": "Thievul",
+          "expected_printing_id": "english/sword-shield/126",
+          "truth_note": "100 HP, Thief 20 and Darkness Fang 90; footer briefly visible when lifting at 18.42.",
+          "outcome": "no_submission",
+          "preview_samples": 14,
+          "requests": [],
+          "response_counts": {},
+          "write_count": 0,
+          "no_submission_with_preview_samples": true
+        },
+        {
+          "index": 6,
+          "start": 18.7,
+          "end": 20.0,
+          "name": "Galarian Zigzagoon",
+          "expected_printing_id": "english/sword-shield/117",
+          "truth_note": "70 HP, Headbutt Tantrum and Surprise Attack 30. Clear art box without a Play! Pokémon stamp; moving footer at 20.30.",
+          "outcome": "no_submission",
+          "preview_samples": 11,
+          "requests": [],
+          "response_counts": {},
+          "write_count": 0,
+          "no_submission_with_preview_samples": true
+        },
+        {
+          "index": 7,
+          "start": 20.6,
+          "end": 23.73,
+          "name": "Silicobra",
+          "expected_printing_id": "english/sword-shield/107",
+          "truth_note": "80 HP and Sand Attack alone with sunset art identify 107; 108 has 70 HP. Lower edge usually cropped.",
+          "outcome": "no_submission",
+          "preview_samples": 28,
+          "requests": [],
+          "response_counts": {},
+          "write_count": 0,
+          "no_submission_with_preview_samples": true
+        },
+        {
+          "index": 8,
+          "start": 24.0,
+          "end": 26.67,
+          "name": "Rhydon",
+          "expected_printing_id": "english/sword-shield/098",
+          "truth_note": "120 HP, Horn Drill and Rock Slide with angular forest art; footer moves into view at 26.91.",
+          "outcome": "rejected",
+          "preview_samples": 22,
+          "requests": [
+            2
+          ],
+          "response_counts": {
+            "unknown": 1
+          },
+          "write_count": 0
+        },
+        {
+          "index": 9,
+          "start": 27.2,
+          "end": 37.18,
+          "name": "Sinistea",
+          "expected_printing_id": "english/sword-shield/089",
+          "truth_note": "30 HP, Teatime and 089/202 region visible while tipped. No Halloween stamp in the clear illustration. Other cards handled underneath, but Sinistea remains in the left hand.",
+          "outcome": "rejected",
+          "preview_samples": 82,
+          "requests": [
+            3
+          ],
+          "response_counts": {
+            "unknown": 1
+          },
+          "write_count": 0
+        },
+        {
+          "index": 10,
+          "start": 37.4,
+          "end": 38.0,
+          "name": "Lapras V",
+          "expected_printing_id": "english/sword-shield/189",
+          "truth_note": "210 HP and foil full art portrait with green/gold holographic background identify 189 over 049; footer below frame. Clip ends during this short, stable reveal.",
+          "outcome": "no_submission",
+          "preview_samples": 5,
+          "requests": [],
+          "response_counts": {},
+          "write_count": 0,
+          "no_submission_with_preview_samples": true
+        }
+      ],
+      "scans": [
+        {
+          "id": 1,
+          "source_s": 4.305,
+          "absolute_source_s": 46.305,
+          "primary_window": 1,
+          "response": "art",
+          "reason": "printing_unconfirmed",
+          "lead_printing_id": "english/sword-shield/090",
+          "lead_painting_id": "polteageist-i738",
+          "http_roundtrip_ms": 1282,
+          "jpeg_sha256": "ff4781d08db9157d37d21cc4d84bb29c156eb7f81fe61602e0d73a6a8c98f124",
+          "burst_samples": 5,
+          "glare_per_mille": 0,
+          "peak_glare_per_mille": 0
+        },
+        {
+          "id": 2,
+          "source_s": 26.143,
+          "absolute_source_s": 68.143,
+          "primary_window": 8,
+          "response": "unknown",
+          "reason": "no_confident_match",
+          "lead_printing_id": null,
+          "lead_painting_id": null,
+          "http_roundtrip_ms": 821,
+          "jpeg_sha256": "c2813c41c3283e8c0a4823281f9d5b694dfaf02b06c2a70a518790b6a026e156",
+          "burst_samples": 5,
+          "glare_per_mille": 3,
+          "peak_glare_per_mille": 7
+        },
+        {
+          "id": 3,
+          "source_s": 29.746,
+          "absolute_source_s": 71.746,
+          "primary_window": 9,
+          "response": "unknown",
+          "reason": "no_confident_match",
+          "lead_printing_id": null,
+          "lead_painting_id": null,
+          "http_roundtrip_ms": 599,
+          "jpeg_sha256": "7c93d8958f94b8ec85329982588a6d182f5de1bd401a3072965298c76646e3f8",
+          "burst_samples": 5,
+          "glare_per_mille": 0,
+          "peak_glare_per_mille": 0
+        }
+      ],
+      "writes": [
+        {
+          "scan": 1,
+          "source_s": 4.305,
+          "primary_window": 1,
+          "physical_presentation": 1,
+          "printing_id": null,
+          "painting_id": "polteageist-i738",
+          "verdict": "correct_art",
+          "initial_verdict": "correct_art",
+          "capture_to_saved_ms": 1369,
+          "before_first_click": true
+        }
+      ]
+    },
+    {
+      "language": "ja",
+      "view": "phone",
+      "viewport_px": [
+        390,
+        844
+      ],
+      "input_size": [
+        720,
+        1280
+      ],
+      "chrome_version": "158.0.8127.108",
+      "duration_s": 41.46666666666667,
+      "preview": {
+        "empty": 144,
+        "settling": 83,
+        "presentations": 10
+      },
+      "stats": {
+        "physical": 7,
+        "known_printings": 7,
+        "exact": 5,
+        "art_only": 0,
+        "unknown": 0,
+        "ambiguous": 1,
+        "no_submission": 1,
+        "no_submission_with_preview": 1,
+        "exact_writes": 5,
+        "correct_exact_writes": 5,
+        "correct_auto_writes": 6,
+        "total_writes": 6,
+        "wrong_writes": 0,
+        "unresolved_writes": 0,
+        "duplicate_writes": 1,
+        "scan_requests": 7,
+        "hands_off_exact": 1,
+        "hands_off_correct_writes": 1,
+        "first_click_clip_s": 5.31,
+        "p50_exact_capture_to_saved_ms": 1618,
+        "p50_http_scan_ms": 1385,
+        "p50_any_correct_capture_to_saved_ms": 1569.5
+      },
+      "actions": {
+        "Карта верна": 5,
+        "Рисунок верен": 1,
+        "Пропустить": 1
+      },
+      "action_details": [
+        {
+          "label": "Карта верна",
+          "approx_clip_s": 5.31
+        },
+        {
+          "label": "Карта верна",
+          "approx_clip_s": 9.012
+        },
+        {
+          "label": "Карта верна",
+          "approx_clip_s": 13.425
+        },
+        {
+          "label": "Рисунок верен",
+          "approx_clip_s": 16.691
+        },
+        {
+          "label": "Пропустить",
+          "approx_clip_s": 25.61
+        },
+        {
+          "label": "Карта верна",
+          "approx_clip_s": 31.057
+        },
+        {
+          "label": "Карта верна",
+          "approx_clip_s": 40.191
+        }
+      ],
+      "presentations": [
+        {
+          "index": 1,
+          "start": 3.05,
+          "end": 6.78,
+          "name": "ナゾノクサ (Oddish)",
+          "expected_printing_id": "japanese/pokemon-card-151/043",
+          "truth_note": "Visible artwork, Japanese attack text and SV2a 043/165; held by edges, then starts sliding.",
+          "outcome": "correct_exact",
+          "preview_samples": 23,
+          "requests": [
+            1
+          ],
+          "response_counts": {
+            "exact": 1
+          },
+          "write_count": 1
+        },
+        {
+          "index": 2,
+          "start": 7.12,
+          "end": 11.12,
+          "name": "ヤドン (Slowpoke)",
+          "expected_printing_id": "japanese/pokemon-card-151/079",
+          "truth_note": "Visible Japanese name, water illustration and SV2a 079/165; preceding card leaves upper-left, then this card slides.",
+          "outcome": "correct_exact",
+          "preview_samples": 25,
+          "requests": [
+            2
+          ],
+          "response_counts": {
+            "exact": 1
+          },
+          "write_count": 1
+        },
+        {
+          "index": 3,
+          "start": 11.45,
+          "end": 16.24,
+          "name": "ニョロゾ (Poliwhirl)",
+          "expected_printing_id": "japanese/pokemon-card-151/061",
+          "truth_note": "Visible Japanese name, rainy reflection illustration and SV2a 061/165. The spoken species name is less specific than the physical label.",
+          "outcome": "correct_exact",
+          "preview_samples": 24,
+          "requests": [
+            3,
+            4
+          ],
+          "response_counts": {
+            "exact": 1,
+            "art": 1
+          },
+          "write_count": 2
+        },
+        {
+          "index": 4,
+          "start": 16.48,
+          "end": 29.12,
+          "name": "マルマイン (Electrode)",
+          "expected_printing_id": "japanese/pokemon-card-151/101",
+          "truth_note": "Visible name and SV2a 101/165. Mirror foil shows Poké Ball patterns; the catalog printing ID is shared by the foil variants. A thumb and second foil edge enter later.",
+          "outcome": "offered",
+          "preview_samples": 88,
+          "requests": [
+            5
+          ],
+          "response_counts": {
+            "ambiguous": 1
+          },
+          "write_count": 0
+        },
+        {
+          "index": 5,
+          "start": 29.34,
+          "end": 36.75,
+          "name": "ミュウex (Mew ex)",
+          "expected_printing_id": "japanese/pokemon-card-151/151",
+          "truth_note": "Visible Japanese name, ゲノムハック and SV2a 151/165 RR. Strong moving foil reflections and nearby cards.",
+          "outcome": "correct_exact",
+          "preview_samples": 54,
+          "requests": [
+            6
+          ],
+          "response_counts": {
+            "exact": 1
+          },
+          "write_count": 1
+        },
+        {
+          "index": 6,
+          "start": 37.58,
+          "end": 38.68,
+          "name": "ケンタロス (Tauros)",
+          "expected_printing_id": "japanese/pokemon-card-151/128",
+          "truth_note": "Visible illustration, Japanese text and SV2a 128/165. Hitmonlee is physically behind it, and the previous Mew briefly remains to the left.",
+          "outcome": "correct_exact",
+          "preview_samples": 9,
+          "requests": [
+            7
+          ],
+          "response_counts": {
+            "exact": 1
+          },
+          "write_count": 1
+        },
+        {
+          "index": 7,
+          "start": 38.68,
+          "end": 40.62,
+          "name": "サワムラー (Hitmonlee)",
+          "expected_printing_id": "japanese/pokemon-card-151/106",
+          "truth_note": "Two simultaneous faces. Hitmonlee's Japanese title, attack line and artwork match the official SV2a 106/165 reference; its numeric footer is occluded. Tauros overlaps its left portion. Included despite no clean solo hold.",
+          "outcome": "no_submission",
+          "preview_samples": 4,
+          "requests": [],
+          "response_counts": {},
+          "write_count": 0,
+          "no_submission_with_preview_samples": true
+        }
+      ],
+      "scans": [
+        {
+          "id": 1,
+          "source_s": 3.653,
+          "absolute_source_s": 39.153,
+          "primary_window": 1,
+          "response": "exact",
+          "reason": null,
+          "lead_printing_id": "japanese/pokemon-card-151/043",
+          "lead_painting_id": "oddish-6lir",
+          "http_roundtrip_ms": 1215,
+          "jpeg_sha256": "858ac54124781cf8afd0702c597f064d9a0378ee849f1cd9b143972925b5e88b",
+          "burst_samples": 5,
+          "glare_per_mille": 16,
+          "peak_glare_per_mille": 140
+        },
+        {
+          "id": 2,
+          "source_s": 7.255,
+          "absolute_source_s": 42.755,
+          "primary_window": 2,
+          "response": "exact",
+          "reason": null,
+          "lead_printing_id": "japanese/pokemon-card-151/079",
+          "lead_painting_id": "slowpoke-e6ox",
+          "http_roundtrip_ms": 1385,
+          "jpeg_sha256": "53bec394408f744edcc848c713ab134a03f7ce4d228b3b86cae29641351db024",
+          "burst_samples": 5,
+          "glare_per_mille": 0,
+          "peak_glare_per_mille": 20
+        },
+        {
+          "id": 3,
+          "source_s": 11.504,
+          "absolute_source_s": 47.004,
+          "primary_window": 3,
+          "response": "exact",
+          "reason": null,
+          "lead_printing_id": "japanese/pokemon-card-151/061",
+          "lead_painting_id": "poliwhirl-7y7w",
+          "http_roundtrip_ms": 1444,
+          "jpeg_sha256": "c2c1ab28c53344cf1ac8fe8315a6b1389d245efb4b77373458626c1ec8bf6879",
+          "burst_samples": 5,
+          "glare_per_mille": 0,
+          "peak_glare_per_mille": 5
+        },
+        {
+          "id": 4,
+          "source_s": 15.096,
+          "absolute_source_s": 50.596,
+          "primary_window": 3,
+          "response": "art",
+          "reason": "printing_unconfirmed",
+          "lead_printing_id": "japanese/pokemon-card-151/061",
+          "lead_painting_id": "poliwhirl-7y7w",
+          "http_roundtrip_ms": 1263,
+          "jpeg_sha256": "7ab779a2636f04af7db9d8540404b8fad0030704e233681ebfd9e1a3a362016a",
+          "burst_samples": 5,
+          "glare_per_mille": 19,
+          "peak_glare_per_mille": 21
+        },
+        {
+          "id": 5,
+          "source_s": 22.822,
+          "absolute_source_s": 58.322,
+          "primary_window": 4,
+          "response": "ambiguous",
+          "reason": "choose_printing",
+          "lead_printing_id": "japanese/pokemon-card-151/101",
+          "lead_painting_id": "electrode-p72r",
+          "http_roundtrip_ms": 2630,
+          "jpeg_sha256": "c0c0a3707f4ff55910942ca5f28d0b29bcaaf2f73ed42a80bfec130017feb8d0",
+          "burst_samples": 3,
+          "glare_per_mille": 15,
+          "peak_glare_per_mille": 18
+        },
+        {
+          "id": 6,
+          "source_s": 29.517,
+          "absolute_source_s": 65.017,
+          "primary_window": 5,
+          "response": "exact",
+          "reason": null,
+          "lead_printing_id": "japanese/pokemon-card-151/151",
+          "lead_painting_id": "mew-ex-2ant",
+          "http_roundtrip_ms": 1308,
+          "jpeg_sha256": "360e1eef2fbd59156adff511f255c34c0fce0b507e79b02d40e798ef97828da7",
+          "burst_samples": 5,
+          "glare_per_mille": 0,
+          "peak_glare_per_mille": 0
+        },
+        {
+          "id": 7,
+          "source_s": 38.368,
+          "absolute_source_s": 73.868,
+          "primary_window": 6,
+          "response": "exact",
+          "reason": null,
+          "lead_printing_id": "japanese/pokemon-card-151/128",
+          "lead_painting_id": "tauros-x8tv",
+          "http_roundtrip_ms": 1596,
+          "jpeg_sha256": "d98b20f2b423da873c33b2be3bbb9e668dd01867093cc1a2bd42a316ba013e1f",
+          "burst_samples": 5,
+          "glare_per_mille": 0,
+          "peak_glare_per_mille": 4
+        }
+      ],
+      "writes": [
+        {
+          "scan": 1,
+          "source_s": 3.653,
+          "primary_window": 1,
+          "physical_presentation": 1,
+          "printing_id": "japanese/pokemon-card-151/043",
+          "painting_id": "oddish-6lir",
+          "verdict": "correct_exact",
+          "initial_verdict": "correct_exact",
+          "capture_to_saved_ms": 1521,
+          "before_first_click": true
+        },
+        {
+          "scan": 2,
+          "source_s": 7.255,
+          "primary_window": 2,
+          "physical_presentation": 2,
+          "printing_id": "japanese/pokemon-card-151/079",
+          "painting_id": "slowpoke-e6ox",
+          "verdict": "correct_exact",
+          "initial_verdict": "correct_exact",
+          "capture_to_saved_ms": 1618,
+          "before_first_click": false
+        },
+        {
+          "scan": 3,
+          "source_s": 11.504,
+          "primary_window": 3,
+          "physical_presentation": 3,
+          "printing_id": "japanese/pokemon-card-151/061",
+          "painting_id": "poliwhirl-7y7w",
+          "verdict": "correct_exact",
+          "initial_verdict": "correct_exact",
+          "capture_to_saved_ms": 1758,
+          "before_first_click": false
+        },
+        {
+          "scan": 4,
+          "source_s": 15.096,
+          "primary_window": 3,
+          "physical_presentation": 3,
+          "printing_id": null,
+          "painting_id": "poliwhirl-7y7w",
+          "verdict": "correct_art",
+          "initial_verdict": "correct_art",
+          "capture_to_saved_ms": 1417,
+          "before_first_click": false
+        },
+        {
+          "scan": 6,
+          "source_s": 29.517,
+          "primary_window": 5,
+          "physical_presentation": 5,
+          "printing_id": "japanese/pokemon-card-151/151",
+          "painting_id": "mew-ex-2ant",
+          "verdict": "correct_exact",
+          "initial_verdict": "correct_exact",
+          "capture_to_saved_ms": 1406,
+          "before_first_click": false
+        },
+        {
+          "scan": 7,
+          "source_s": 38.368,
+          "primary_window": 6,
+          "physical_presentation": 6,
+          "printing_id": "japanese/pokemon-card-151/128",
+          "painting_id": "tauros-x8tv",
+          "verdict": "correct_exact",
+          "initial_verdict": "correct_exact",
+          "capture_to_saved_ms": 1685,
+          "before_first_click": false
+        }
+      ]
+    },
+    {
+      "language": "zh-Hans",
+      "view": "phone",
+      "viewport_px": [
+        390,
+        844
+      ],
+      "input_size": [
+        1280,
+        720
+      ],
+      "chrome_version": "158.0.8127.108",
+      "duration_s": 77.0,
+      "preview": {
+        "empty": 470,
+        "settling": 78,
+        "presentations": 9
+      },
+      "stats": {
+        "physical": 6,
+        "known_printings": 6,
+        "exact": 0,
+        "art_only": 1,
+        "unknown": 0,
+        "ambiguous": 1,
+        "no_submission": 4,
+        "no_submission_with_preview": 4,
+        "exact_writes": 0,
+        "correct_exact_writes": 0,
+        "correct_auto_writes": 1,
+        "total_writes": 1,
+        "wrong_writes": 0,
+        "unresolved_writes": 0,
+        "duplicate_writes": 0,
+        "scan_requests": 7,
+        "hands_off_exact": 0,
+        "hands_off_correct_writes": 0,
+        "first_click_clip_s": 16.064,
+        "p50_exact_capture_to_saved_ms": null,
+        "p50_http_scan_ms": 1804,
+        "p50_any_correct_capture_to_saved_ms": 5528
+      },
+      "actions": {
+        "Пропустить": 6,
+        "Рисунок верен": 1
+      },
+      "action_details": [
+        {
+          "label": "Пропустить",
+          "approx_clip_s": 16.064
+        },
+        {
+          "label": "Пропустить",
+          "approx_clip_s": 22.178
+        },
+        {
+          "label": "Пропустить",
+          "approx_clip_s": 60.029
+        },
+        {
+          "label": "Пропустить",
+          "approx_clip_s": 65.694
+        },
+        {
+          "label": "Пропустить",
+          "approx_clip_s": 68.844
+        },
+        {
+          "label": "Пропустить",
+          "approx_clip_s": 71.378
+        },
+        {
+          "label": "Рисунок верен",
+          "approx_clip_s": 77.96
+        }
+      ],
+      "presentations": [
+        {
+          "index": 1,
+          "start": 3.75,
+          "end": 13.03,
+          "name": "卷卷耳",
+          "expected_printing_id": "zh-hans/final-flame-dance/043",
+          "truth_note": "At 10.25 s the footer reads CS4.5C · E · 043/063 C. At the start the same card briefly faces the camera upside-down and is turned upright by 5.75 s. Hands obscure the body on the way out.",
+          "outcome": "no_submission",
+          "preview_samples": 82,
+          "requests": [],
+          "response_counts": {},
+          "write_count": 0,
+          "no_submission_with_preview_samples": true
+        },
+        {
+          "index": 2,
+          "start": 13.05,
+          "end": 21.05,
+          "name": "拉普拉斯",
+          "expected_printing_id": "zh-hans/final-flame-dance/005",
+          "truth_note": "At 18.50 s the footer reads CS4.5C · E · 005/063 C. Headline 拉普拉斯, Rapid Strike mark, two printed attacks with simplified characters, and the water illustration are visible.",
+          "outcome": "offered",
+          "preview_samples": 46,
+          "requests": [
+            1,
+            2
+          ],
+          "response_counts": {
+            "ambiguous": 2
+          },
+          "write_count": 0
+        },
+        {
+          "index": 3,
+          "start": 21.08,
+          "end": 37.05,
+          "name": "摇摇奶昔",
+          "expected_printing_id": "zh-hans/final-flame-dance/050",
+          "truth_note": "At 32.00 s the lower-left CS4.5C mark and 050/063 U are readable. The yellow-and-purple bottle, simplified name 摇摇奶昔, metallic reverse pattern and moving white glare are visible. The same copy is held up again during the fan.",
+          "outcome": "no_submission",
+          "preview_samples": 129,
+          "requests": [],
+          "response_counts": {},
+          "write_count": 0,
+          "no_submission_with_preview_samples": true
+        },
+        {
+          "index": 4,
+          "start": 37.08,
+          "end": 46.25,
+          "name": "雷吉铎拉戈",
+          "expected_printing_id": "zh-hans/final-flame-dance/040",
+          "truth_note": "At 44.75 s the number 040/063 R, name and art are visible. At first reveal the prior Boost Shake partly covers the card. From 38 s the creator fans several originals from the same pack and swings Regidrago back to front.",
+          "outcome": "no_submission",
+          "preview_samples": 79,
+          "requests": [],
+          "response_counts": {},
+          "write_count": 0,
+          "no_submission_with_preview_samples": true
+        },
+        {
+          "index": 5,
+          "start": 51.67,
+          "end": 61.85,
+          "name": "交错切换机",
+          "expected_printing_id": "zh-hans/final-flame-dance/049",
+          "truth_note": "First main hold of Cross Switcher in front of partially visible Blissey. At 65.25 s its own printed bottom line reads CS4.5C · E · 049/063 U. Title uses simplified 错, 换 and 机, and art shows two pink consoles.",
+          "outcome": "correct_art",
+          "preview_samples": 73,
+          "requests": [
+            3,
+            4,
+            7
+          ],
+          "response_counts": {
+            "unknown": 1,
+            "ambiguous": 1,
+            "art": 1
+          },
+          "write_count": 1
+        },
+        {
+          "index": 6,
+          "start": 61.85,
+          "end": 66.55,
+          "name": "幸福蛋",
+          "expected_printing_id": "zh-hans/final-flame-dance/042",
+          "truth_note": "Shown next to Cross Switcher. The printed CS4.5C box, pink illustration, 130 HP, full name and simplified 浑圆高手 are visible. The glove masks the collector digits. Identity derives from the only Blissey in CS4.5C and matching art, not a reading of the covered number. This was not an isolated single-card view.",
+          "outcome": "no_submission",
+          "preview_samples": 8,
+          "requests": [],
+          "response_counts": {},
+          "write_count": 0,
+          "no_submission_with_preview_samples": true
+        }
+      ],
+      "scans": [
+        {
+          "id": 1,
+          "source_s": 13.779,
+          "absolute_source_s": 443.779,
+          "primary_window": 2,
+          "response": "ambiguous",
+          "reason": "choose_printing",
+          "lead_printing_id": "zh-hans/final-flame-dance/005",
+          "lead_painting_id": "lapras-27g3",
+          "http_roundtrip_ms": 1804,
+          "jpeg_sha256": "a0a224f055d2796f288a16d78dd26feddc06579a99ac93457901fe92912f77c1",
+          "burst_samples": 5,
+          "glare_per_mille": 13,
+          "peak_glare_per_mille": 39
+        },
+        {
+          "id": 2,
+          "source_s": 19.51,
+          "absolute_source_s": 449.51,
+          "primary_window": 2,
+          "response": "ambiguous",
+          "reason": "check_language",
+          "lead_printing_id": "zh-hans/final-flame-dance/005",
+          "lead_painting_id": "lapras-27g3",
+          "http_roundtrip_ms": 2221,
+          "jpeg_sha256": "57b39756085ccdff1825bce11e97e3bf659f5f52e60e6c051859821e5f176cc6",
+          "burst_samples": 5,
+          "glare_per_mille": 13,
+          "peak_glare_per_mille": 24
+        },
+        {
+          "id": 3,
+          "source_s": 58.124,
+          "absolute_source_s": 488.124,
+          "primary_window": 5,
+          "response": "unknown",
+          "reason": "no_card",
+          "lead_printing_id": null,
+          "lead_painting_id": null,
+          "http_roundtrip_ms": 1469,
+          "jpeg_sha256": "0dcc771ca1484ae3e89455b59b471519df3c674925473e541c43a8307f7267a0",
+          "burst_samples": 5,
+          "glare_per_mille": 11,
+          "peak_glare_per_mille": 12
+        },
+        {
+          "id": 4,
+          "source_s": 60.973,
+          "absolute_source_s": 490.973,
+          "primary_window": 5,
+          "response": "ambiguous",
+          "reason": "choose_printing",
+          "lead_printing_id": "zh-hans/mew-advanced-deck-building-gift-box/008",
+          "lead_painting_id": "cross-switcher-amol",
+          "http_roundtrip_ms": 4220,
+          "jpeg_sha256": "b8a35d9b42a547da3952b7827b9885c72874116df98d8fd73fe41a91e9cb4856",
+          "burst_samples": 5,
+          "glare_per_mille": 0,
+          "peak_glare_per_mille": 8
+        },
+        {
+          "id": 5,
+          "source_s": 67.663,
+          "absolute_source_s": 497.663,
+          "primary_window": null,
+          "response": "unknown",
+          "reason": "no_confident_match",
+          "lead_printing_id": null,
+          "lead_painting_id": null,
+          "http_roundtrip_ms": 688,
+          "jpeg_sha256": "a7657fda4e23822bcd1fe78639e91f1537e4eceb7ce133a28579611d671eb5aa",
+          "burst_samples": 5,
+          "glare_per_mille": 11,
+          "peak_glare_per_mille": 16,
+          "primary_window_relation": "gap"
+        },
+        {
+          "id": 6,
+          "source_s": 70.326,
+          "absolute_source_s": 500.326,
+          "primary_window": null,
+          "response": "unknown",
+          "reason": "no_confident_match",
+          "lead_printing_id": null,
+          "lead_painting_id": null,
+          "http_roundtrip_ms": 626,
+          "jpeg_sha256": "28db456a52e2118805b6ed375e06708cc645a314e2e2b016e0f3bde958ec1727",
+          "burst_samples": 5,
+          "glare_per_mille": 0,
+          "peak_glare_per_mille": 22,
+          "primary_window_relation": "gap"
+        },
+        {
+          "id": 7,
+          "source_s": 72.208,
+          "absolute_source_s": 502.208,
+          "primary_window": null,
+          "response": "art",
+          "reason": "printing_unconfirmed",
+          "lead_printing_id": "zh-hans/mew-advanced-deck-building-gift-box/008",
+          "lead_painting_id": "cross-switcher-amol",
+          "http_roundtrip_ms": 5214,
+          "jpeg_sha256": "10afb6bd6aaf00f68bc46fcc30e9d8f4013671fd19e7281cb584f4331660f42b",
+          "burst_samples": 5,
+          "glare_per_mille": 6,
+          "peak_glare_per_mille": 29,
+          "primary_window_relation": "gap"
+        }
+      ],
+      "writes": [
+        {
+          "scan": 7,
+          "source_s": 72.208,
+          "primary_window": null,
+          "physical_presentation": 5,
+          "printing_id": null,
+          "painting_id": "cross-switcher-amol",
+          "verdict": "correct_art",
+          "initial_verdict": "outside_label",
+          "capture_to_saved_ms": 5528,
+          "before_first_click": false,
+          "review_note": "В JPEG 72,208 с видны две розовые консоли Cross Switcher и часть её напечатанного текста; край Blissey позади. Это поздний показ той же карты. В SQLite сохранилась только иллюстрация, первым предложен другой выпуск с тем же рисунком."
+        }
+      ]
+    }
+  ]
+}

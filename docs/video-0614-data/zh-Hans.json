@@ -1,0 +1,162 @@
+{
+  "url": "https://rutube.ru/video/87387e6fc1d9242b50b7e2b9165138/",
+  "source_title": "Открываю официальные карточки покемон на китайском. Очередная посылка из Китая.",
+  "source_channel": "Ремонтные мистерии",
+  "source_offset": 430.0,
+  "source_end": 507.0,
+  "source_media_sha256": "4359bdabb69e8e88911a76fd8920ecd00a787b5af88e90d825d3a74f20e90676",
+  "source_media_note": "Public HLS highest bandwidth, starting at source 430.000 s, first 98 s remuxed locally for checking and extraction. Seek alignment independently checked against an overlapping previous excerpt: matching downsampled grayscale frames at exactly 2.000 s displacement when previous excerpt started at source 428 s.",
+  "clip": "clip.mp4",
+  "sha256": "3e4f6f3c693f505ce757cb6bf3ff5f1c50ba54ff451cdeb879943ce6b52ad58a",
+  "clip_sha256": "3e4f6f3c693f505ce757cb6bf3ff5f1c50ba54ff451cdeb879943ce6b52ad58a",
+  "duration": 77.0,
+  "language": "zh-Hans",
+  "fps": 30,
+  "width": 1280,
+  "height": 720,
+  "crop_xywh": [
+    0,
+    0,
+    1280,
+    720
+  ],
+  "method": "Before inference, fixed a complete first six-card booster from packet turnover to removal. Cut the single original public segment with FFmpeg, preserving all pixels in the captured field of view, 30 fps, no crop, no gaps, no audio. Body of the first pack is entirely included, even when cards overlap, are upside down, appear again, or cannot be read. In-game painting and language/edition truth were visually read from the full-size source, then cross-checked against the local CardCorpus catalog. Entries are nonoverlapping primary evaluation windows for unique physical copies; secondary and shared visibility is described separately so those moments are not given a wrong single-card label.",
+  "product": "剑&盾 强化包 终末炎舞 (CS4.5C)",
+  "language_evidence": "Official product is marked 简中版; simplified-only printed glyphs include 摇 (vs 搖), 铎 (vs 鐸), 幸福蛋 ability 浑圆高手 (vs 渾圓高手), and 交错切换机 (vs 交錯切換機). The black CS4.5C footer marker was visible on multiple cards. The separate boxed E is a regulation mark and the trailing C/U/R is a rarity, not a language signal.",
+  "product_source": "https://www.pokemon.cn/tcg/product/15899.html",
+  "catalog_revision": "28ee9506f4c291c3f219600c0231a0724744f6b3",
+  "entries": [
+    {
+      "start": 3.75,
+      "end": 13.03,
+      "printing_id": "zh-hans/final-flame-dance/043",
+      "language": "zh-Hans",
+      "name": "卷卷耳",
+      "english_name": "Buneary",
+      "card_number": "043/063 C",
+      "note": "At 10.25 s the footer reads CS4.5C · E · 043/063 C. At the start the same card briefly faces the camera upside-down and is turned upright by 5.75 s. Hands obscure the body on the way out."
+    },
+    {
+      "start": 13.05,
+      "end": 21.05,
+      "printing_id": "zh-hans/final-flame-dance/005",
+      "language": "zh-Hans",
+      "name": "拉普拉斯",
+      "english_name": "Lapras",
+      "card_number": "005/063 C",
+      "note": "At 18.50 s the footer reads CS4.5C · E · 005/063 C. Headline 拉普拉斯, Rapid Strike mark, two printed attacks with simplified characters, and the water illustration are visible."
+    },
+    {
+      "start": 21.08,
+      "end": 37.05,
+      "printing_id": "zh-hans/final-flame-dance/050",
+      "language": "zh-Hans",
+      "name": "摇摇奶昔",
+      "english_name": "Boost Shake",
+      "card_number": "050/063 U",
+      "note": "At 32.00 s the lower-left CS4.5C mark and 050/063 U are readable. The yellow-and-purple bottle, simplified name 摇摇奶昔, metallic reverse pattern and moving white glare are visible. The same copy is held up again during the fan."
+    },
+    {
+      "start": 37.08,
+      "end": 46.25,
+      "printing_id": "zh-hans/final-flame-dance/040",
+      "language": "zh-Hans",
+      "name": "雷吉铎拉戈",
+      "english_name": "Regidrago",
+      "card_number": "040/063 R",
+      "note": "At 44.75 s the number 040/063 R, name and art are visible. At first reveal the prior Boost Shake partly covers the card. From 38 s the creator fans several originals from the same pack and swings Regidrago back to front."
+    },
+    {
+      "start": 51.67,
+      "end": 61.85,
+      "printing_id": "zh-hans/final-flame-dance/049",
+      "language": "zh-Hans",
+      "name": "交错切换机",
+      "english_name": "Cross Switcher",
+      "card_number": "049/063 U",
+      "note": "First main hold of Cross Switcher in front of partially visible Blissey. At 65.25 s its own printed bottom line reads CS4.5C · E · 049/063 U. Title uses simplified 错, 换 and 机, and art shows two pink consoles."
+    },
+    {
+      "start": 61.85,
+      "end": 66.55,
+      "printing_id": "zh-hans/final-flame-dance/042",
+      "language": "zh-Hans",
+      "name": "幸福蛋",
+      "english_name": "Blissey",
+      "card_number": "042/063 C (catalog)",
+      "note": "Shown next to Cross Switcher. The printed CS4.5C box, pink illustration, 130 HP, full name and simplified 浑圆高手 are visible. The glove masks the collector digits. Identity derives from the only Blissey in CS4.5C and matching art, not a reading of the covered number. This was not an isolated single-card view."
+    }
+  ],
+  "scene_notes": [
+    {
+      "start": 0,
+      "end": 3.75,
+      "kind": "no_front",
+      "note": "Booster opening, face-down stack and card turn."
+    },
+    {
+      "start": 3.75,
+      "end": 5.75,
+      "kind": "orientation",
+      "note": "Same Buneary initially upside-down, briefly occluded by glove. No additional copy."
+    },
+    {
+      "start": 37.08,
+      "end": 38.0,
+      "kind": "overlap",
+      "note": "Regidrago appears behind outgoing Boost Shake."
+    },
+    {
+      "start": 38.0,
+      "end": 46.25,
+      "kind": "overlap",
+      "possible_printing_ids": [
+        "zh-hans/final-flame-dance/040",
+        "zh-hans/final-flame-dance/050",
+        "zh-hans/final-flame-dance/049",
+        "zh-hans/final-flame-dance/042"
+      ],
+      "note": "Regidrago/Boost Shake periodically move to front. Cross Switcher and Blissey are first visible behind them. Treat earlier exact sightings as the corresponding first physical copies if the selected frame visibly shows them."
+    },
+    {
+      "start": 46.25,
+      "end": 51.67,
+      "kind": "overlap",
+      "possible_printing_ids": [
+        "zh-hans/final-flame-dance/050",
+        "zh-hans/final-flame-dance/040",
+        "zh-hans/final-flame-dance/049",
+        "zh-hans/final-flame-dance/042"
+      ],
+      "note": "Repeat views of the same four physical cards; no new unknown copy."
+    },
+    {
+      "start": 51.67,
+      "end": 66.55,
+      "kind": "overlap",
+      "possible_printing_ids": [
+        "zh-hans/final-flame-dance/049",
+        "zh-hans/final-flame-dance/042"
+      ],
+      "note": "Covering and then side-by-side views of Cross Switcher and Blissey. A valid exact result for either visible physical copy does not imply the other copy was recognized."
+    },
+    {
+      "start": 66.55,
+      "end": 75.83,
+      "kind": "repeat",
+      "possible_printing_ids": [
+        "zh-hans/final-flame-dance/049",
+        "zh-hans/final-flame-dance/042"
+      ],
+      "note": "Cross Switcher placed back over Blissey, same physical copies. Both leave view together."
+    },
+    {
+      "start": 75.83,
+      "end": 77.0,
+      "kind": "no_front",
+      "note": "Only countertop and sealed booster wrappers remain. Next booster is outside the segment."
+    }
+  ],
+  "unknown_printings": 0,
+  "independence": "Video identifier and title absent from older repository docs and work manifests. Final Flame Dance as a set has been used before in other videos. No recognizer or model output consulted."
+}

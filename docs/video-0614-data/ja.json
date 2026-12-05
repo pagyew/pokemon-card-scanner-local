@@ -1,0 +1,147 @@
+{
+  "url": "https://www.dailymotion.com/video/x9qqivs",
+  "language": "ja",
+  "title": "Ouverture Booster Pokémon 151 ! #30 #Pokemon #Booster #TCG",
+  "author": "EQ_Valou",
+  "source_offset": 35.5,
+  "source_end": 76.95,
+  "clip": "clip.mp4",
+  "duration": 41.45,
+  "width": 720,
+  "height": 1280,
+  "fps": 60,
+  "source_sha256": "c0e14df87201f5233bc47bf3cec6151e3c4f059c1d0f60d2d12ec3dd64b079f8",
+  "clip_sha256": "ddc2d149f064ccef0add245ec25b6b3e8720cefac47026f0f101932d64a944bd",
+  "official_product_url": "https://www.pokemon-card.com/ex/sv2a/",
+  "method": "New URL and original video episode #30. No matches for its ID in prior project evaluation manifests/docs; adjacent episode #31 by the same author was used previously. One complete consecutive seven-card reveal from extraction/backs through putting the last two cards down, fixed 35.50–76.95 source seconds. Captured the public 1080×1920 / 60-fps rendition and downscaled the complete frame to 720×1280 without cropping, gaps, rescheduling, skipping glare, enhancing or per-card adjustment. Clip times are half-open seconds relative to the zero-based clip; entry windows and transition boundaries are visually reviewed to approximately 0.15 s. Identification independently verified from printed Japanese titles, catalogue numbers, artwork and official set references, without scanner or model outputs. The two overlapping last cards are assigned by the leading reveal, while neither is assumed isolated.",
+  "entries": [
+    {
+      "start": 3.05,
+      "end": 6.78,
+      "printing_id": "japanese/pokemon-card-151/043",
+      "name": "ナゾノクサ (Oddish)",
+      "note": "Visible artwork, Japanese attack text and SV2a 043/165; held by edges, then starts sliding.",
+      "language": "ja",
+      "painting_id": "oddish-6lir",
+      "number": "043/165",
+      "witness_source_s": 40.3,
+      "reference_url": "https://www.pokemon-card.com/card-search/details.php/card/43364"
+    },
+    {
+      "start": 7.12,
+      "end": 11.12,
+      "printing_id": "japanese/pokemon-card-151/079",
+      "name": "ヤドン (Slowpoke)",
+      "note": "Visible Japanese name, water illustration and SV2a 079/165; preceding card leaves upper-left, then this card slides.",
+      "language": "ja",
+      "painting_id": "slowpoke-e6ox",
+      "number": "079/165",
+      "witness_source_s": 43.2,
+      "reference_url": "https://www.pokemon-card.com/card-search/details.php/card/43400"
+    },
+    {
+      "start": 11.45,
+      "end": 16.24,
+      "printing_id": "japanese/pokemon-card-151/061",
+      "name": "ニョロゾ (Poliwhirl)",
+      "note": "Visible Japanese name, rainy reflection illustration and SV2a 061/165. The spoken species name is less specific than the physical label.",
+      "language": "ja",
+      "painting_id": "poliwhirl-7y7w",
+      "number": "061/165",
+      "witness_source_s": 47.4,
+      "reference_url": "https://www.pokemon-card.com/card-search/details.php/card/43382"
+    },
+    {
+      "start": 16.48,
+      "end": 29.12,
+      "printing_id": "japanese/pokemon-card-151/101",
+      "name": "マルマイン (Electrode)",
+      "note": "Visible name and SV2a 101/165. Mirror foil shows Poké Ball patterns; the catalog printing ID is shared by the foil variants. A thumb and second foil edge enter later.",
+      "language": "ja",
+      "painting_id": "electrode-p72r",
+      "number": "101/165",
+      "witness_source_s": 54.1,
+      "reference_url": "https://www.pokemon-card.com/card-search/details.php/card/43422"
+    },
+    {
+      "start": 29.34,
+      "end": 36.75,
+      "printing_id": "japanese/pokemon-card-151/151",
+      "name": "ミュウex (Mew ex)",
+      "note": "Visible Japanese name, ゲノムハック and SV2a 151/165 RR. Strong moving foil reflections and nearby cards.",
+      "language": "ja",
+      "painting_id": "mew-ex-2ant",
+      "number": "151/165",
+      "witness_source_s": 67.1,
+      "reference_url": "https://www.pokemon-card.com/card-search/details.php/card/43472"
+    },
+    {
+      "start": 37.58,
+      "end": 38.68,
+      "printing_id": "japanese/pokemon-card-151/128",
+      "name": "ケンタロス (Tauros)",
+      "note": "Visible illustration, Japanese text and SV2a 128/165. Hitmonlee is physically behind it, and the previous Mew briefly remains to the left.",
+      "language": "ja",
+      "painting_id": "tauros-x8tv",
+      "number": "128/165",
+      "witness_source_s": 73.3,
+      "reference_url": "https://www.pokemon-card.com/card-search/details.php/card/43604"
+    },
+    {
+      "start": 38.68,
+      "end": 40.62,
+      "printing_id": "japanese/pokemon-card-151/106",
+      "name": "サワムラー (Hitmonlee)",
+      "note": "Two simultaneous faces. Hitmonlee's Japanese title, attack line and artwork match the official SV2a 106/165 reference; its numeric footer is occluded. Tauros overlaps its left portion. Included despite no clean solo hold.",
+      "language": "ja",
+      "painting_id": "hitmonlee-w1f1",
+      "number": "106/165",
+      "witness_source_s": 75.4,
+      "reference_url": "https://www.pokemon-card.com/card-search/details.php/card/43584"
+    }
+  ],
+  "excluded_intervals": [
+    {
+      "start": 0.0,
+      "end": 3.05,
+      "kind": "back_and_flip",
+      "note": "Opening tail, Japanese card backs and first face moving into position."
+    },
+    {
+      "start": 6.78,
+      "end": 7.12,
+      "kind": "transition",
+      "note": "Oddish slides across Slowpoke."
+    },
+    {
+      "start": 11.12,
+      "end": 11.45,
+      "kind": "transition",
+      "note": "Slowpoke slides across Poliwhirl."
+    },
+    {
+      "start": 16.24,
+      "end": 16.48,
+      "kind": "transition",
+      "note": "Poliwhirl slides across Electrode."
+    },
+    {
+      "start": 29.12,
+      "end": 29.34,
+      "kind": "transition",
+      "note": "Electrode overlaps Mew ex while moving away."
+    },
+    {
+      "start": 36.75,
+      "end": 37.58,
+      "kind": "transition",
+      "note": "Mew ex slides left while Tauros and Hitmonlee become visible."
+    },
+    {
+      "start": 40.62,
+      "end": 41.45,
+      "kind": "put_down",
+      "note": "Last two cards are put down and obscured by the hand. A subsequent repeat of the same Mew ex begins after the fixed clip, at about 77.2 s."
+    }
+  ]
+}

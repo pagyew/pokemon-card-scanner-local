@@ -16,6 +16,7 @@ import {
 } from "../../lib/dex/client.jsx";
 import { categories, DexRules } from "@/components/pokedex/DexRules";
 import { matchesQuery } from "@/lib/dex/search.mjs";
+import { formPlacement } from "@/lib/dex/form-placement.mjs";
 import { DexFilters, DexTile } from "@/components/pokedex/DexVisuals.jsx";
 
 const types = {
@@ -40,6 +41,13 @@ const types = {
 };
 const times = { day: "днём", night: "ночью", dusk: "в сумерках" };
 const pageSize = 24;
+const placementLabels = {
+  included: "Включена",
+  species: "Общая цель вида",
+  reserved: "Место без подтверждённой карты",
+  waiting_for_card: "Вне раскладки",
+  excluded: "Вне раскладки",
+};
 function PrintingSearch({ target, onPick, onBack, busy }) {
   const [inventory, setInventory] = useState(false);
   const owned = target.owned_prints || [];
@@ -170,6 +178,7 @@ function SpeciesProfile({ dex, species, targets, byId, save, busy, showPrintings
   const groups = dex.thematic_groups.filter((group) => group.species_ids.includes(id));
   const byTarget = new Map(targets.map((target) => [target.id, target]));
   const base = byTarget.get(species.target_id);
+  const included = !settings.excluded_species.includes(id);
   const targetProps = { save, busy, showPrintings };
   return (
     <div className="card-desk-profile">
@@ -183,7 +192,7 @@ function SpeciesProfile({ dex, species, targets, byId, save, busy, showPrintings
       <CheckField
         title="Включать этот вид в покедекс"
         disabled={busy}
-        checked={!settings.excluded_species.includes(id)}
+        checked={included}
         onChange={(value) =>
           save((draft) => {
             const ids = new Set(draft.excluded_species);
@@ -212,6 +221,19 @@ function SpeciesProfile({ dex, species, targets, byId, save, busy, showPrintings
             {species.forms.map((form) => {
               const target = byTarget.get(form.target_id);
               const override = settings.form_overrides[id]?.[form.id];
+              const reserved = settings.reserved_form_ids.includes(form.target_id);
+              const mayReserve =
+                included &&
+                settings.known_cards_only &&
+                !form.known_card &&
+                (override === true || reserved);
+              const placement = formPlacement(form, {
+                target,
+                generalTarget: base,
+                knownOnly: settings.known_cards_only,
+                included,
+                override,
+              });
               const evo = (species.evolutions || [])
                 .filter((edge) => edge.form_id === form.id)
                 .map((edge) => {
@@ -232,8 +254,7 @@ function SpeciesProfile({ dex, species, targets, byId, save, busy, showPrintings
                   <div className="card-desk-form-title">
                     <strong>{form.name}</strong>
                     <span className="card-desk-muted">
-                      {categories[form.category] || form.category} ·{" "}
-                      {target ? "Включена" : "Вне раскладки"}
+                      {categories[form.category] || form.category} · {placementLabels[placement]}
                     </span>
                   </div>
                   {evo.map((label, index) => (
@@ -252,6 +273,10 @@ function SpeciesProfile({ dex, species, targets, byId, save, busy, showPrintings
                           if (value === "auto") delete overrides[form.id];
                           else overrides[form.id] = value === "yes";
                           if (!Object.keys(overrides).length) delete draft.form_overrides[id];
+                          if (value !== "yes")
+                            draft.reserved_form_ids = draft.reserved_form_ids.filter(
+                              (targetId) => targetId !== form.target_id,
+                            );
                         })
                       }
                     >
@@ -260,13 +285,30 @@ function SpeciesProfile({ dex, species, targets, byId, save, busy, showPrintings
                       <option value="no">Выключить</option>
                     </SelectField>
                   )}
+                  {mayReserve && (
+                    <CheckField
+                      title={`Оставить место для ${form.name} без подтверждённой карты`}
+                      checked={reserved}
+                      disabled={busy}
+                      onChange={(value) =>
+                        save((draft) => {
+                          const ids = new Set(draft.reserved_form_ids);
+                          if (value) ids.add(form.target_id);
+                          else ids.delete(form.target_id);
+                          draft.reserved_form_ids = [...ids];
+                        })
+                      }
+                    />
+                  )}
                   {target ? (
                     <TargetChoices target={target} {...targetProps} />
                   ) : (
                     <p className="card-desk-muted">
                       {form.known_card
                         ? `Подтверждённых вариантов · ${numberFormat.format(form.card_count)}`
-                        : "Карта формы не подтверждена"}
+                        : placement === "waiting_for_card"
+                          ? "Правило подтверждённых карт скрывает эту цель. Можно оставить для неё отдельное место."
+                          : "Карта формы не подтверждена"}
                     </p>
                   )}
                 </li>

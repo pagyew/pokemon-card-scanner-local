@@ -66,9 +66,9 @@ export default function Collection() {
   );
   const selected = stacks.find((s) => s.key === current);
   const refining =
-    editing?.type === "card" && selected?.rows.find((copy) => copy.id === editing.id);
+    editing?.type === "card" ? selected?.rows.find((copy) => copy.id === editing.id) : null;
   const originalArt =
-    typeof refining?.card.painting_id === "string" ? refining.card.painting_id.trim() : "";
+    typeof refining?.card?.painting_id === "string" ? refining.card.painting_id.trim() : "";
   const canRefineArt = Boolean(originalArt && !originalArt.startsWith("print:"));
   const wholeCatalog = !canRefineArt || Boolean(editing?.wholeCatalog);
   const arts = new Set((copies || []).map((c) => c.painting_id)).size;

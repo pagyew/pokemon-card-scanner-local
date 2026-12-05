@@ -314,11 +314,15 @@ main {
   position: absolute;
   inset: 7% 0 8%;
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   justify-items: center;
   align-items: center;
 }
 .sample-art img {
   height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  object-fit: contain;
   max-width: 75%;
   transform: rotate(-7deg);
   border-radius: 5%;

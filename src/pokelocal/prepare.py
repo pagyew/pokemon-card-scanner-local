@@ -13,6 +13,7 @@ from urllib.request import Request, urlopen
 import zipfile
 
 from .catalog import CORE_LANGUAGES, Catalog, build_catalog, normalize_language
+from .dex_prepare import prepare_dex_from_sources
 
 SCANNER_REVISION = "f5363cb51363078b3e58a568ddededacec24a820"
 CATALOG_REVISION = "28ee9506f4c291c3f219600c0231a0724744f6b3"
@@ -26,6 +27,10 @@ INDEX_NAME = "cardcorpus-index-2026-11-27.zip"
 
 def default_data_dir():
     return Path(os.environ.get("POKELOCAL_DATA", Path.home() / ".local/share/pokelocal")).expanduser()
+
+
+def cardcorpus_source(data_dir):
+    return data_dir / "sources" / f"cardcorpus-{CATALOG_REVISION}" / "v1"
 
 
 def sha256(path):
@@ -108,7 +113,8 @@ def prepare_catalog(data_dir, source_archive=None, *, extra_languages=()):
     archive = source_archive or _download(CATALOG_URL, sources / "cardcorpus.tar.gz", CATALOG_CHECKSUM)
     if sha256(archive) != CATALOG_CHECKSUM:
         raise ValueError("The CardCorpus archive checksum did not match the pinned snapshot")
-    base = sources / f"cardcorpus-{CATALOG_REVISION}"
+    catalog_data = cardcorpus_source(data_dir)
+    base = catalog_data.parent
     if not base.is_dir():
         with tempfile.TemporaryDirectory(dir=sources) as temp:
             root = Path(temp)
@@ -130,7 +136,7 @@ def prepare_catalog(data_dir, source_archive=None, *, extra_languages=()):
                 raise ValueError("No set files found in the pinned CardCorpus archive")
             root.rename(base)
     languages = set(CORE_LANGUAGES) | {normalize_language(value) for value in extra_languages}
-    sets = base / "v1/sets"
+    sets = catalog_data / "sets"
     sources = []
     for folder in sorted(sets.iterdir()):
         files = sorted(folder.glob("*.json"))
@@ -185,6 +191,8 @@ def main(argv=None):
     if not (args.models_only or args.images_only):
         count = prepare_catalog(args.data_dir, args.catalog_archive, extra_languages=args.include_language)
         print(f"Imported {count:,} printings from CardCorpus")
+        dex = prepare_dex_from_sources(args.data_dir, cardcorpus_source(args.data_dir))
+        print(f"Prepared Pokédex for {len(dex['species']):,} species")
     if args.cache_image or args.cache_language or args.cache_limit:
         catalog = Catalog(args.data_dir)
         if not catalog.ready:

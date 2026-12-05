@@ -54,7 +54,25 @@ class Application:
             raise HTTPError(404, "Карты пока нет в локальном каталоге.")
         return card
 
+    def dex_state(self, settings=None):
+        from .pokedex import get_dex_state
+        if settings is None:
+            settings = self.store.option("dex", {})
+        return get_dex_state(self.directory, settings, self.store.all())
+
     def feature(self, path, body):
+        if path == "/api/pokedex":
+            if body is None:
+                state = self.dex_state()
+            else:
+                if not isinstance(body.get("settings"), dict):
+                    raise ValueError("Нужны настройки покедекса.")
+                state = self.dex_state(body["settings"])
+                self.store.put("dex", state["settings"])
+            for target in state["targets"]:
+                target["card_count"] = len(target["card_ids"])
+                target["card_ids"] = target["card_ids"][:1]
+            return state
         raise HTTPError(404, "Раздел недоступен.")
 
     def json_api(self, path, query, body):

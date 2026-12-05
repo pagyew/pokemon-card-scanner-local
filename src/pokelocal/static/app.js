@@ -96,6 +96,10 @@ async function route() {
     }
     if (tab === "collection") await renderCollection(main);
     else if (tab === "connect") await connect(main, status);
+    else if (tab === "measure") {
+      const { renderMeasure } = await import("./measure.js");
+      if (mine === generation) dispose = renderMeasure(main);
+    }
     else if (tab === "pokedex" && status.features.pokedex)
       await (await import("./pokedex.js")).renderPokedex(main);
     else if (tab === "binder" && status.features.binder)

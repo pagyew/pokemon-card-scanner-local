@@ -47,7 +47,10 @@ export function renderScanner(main, status, owned) {
       src: "/api/catalog/image?printing_id=english%2Fbase-set%2F58",
       alt: "",
     });
-    art.addEventListener("load", () => sample.replaceChildren(art), {
+    art.addEventListener("load", () => {
+      sample.replaceChildren(art);
+      if (!stream) lamp.textContent = "Пример карты · камера выключена";
+    }, {
       once: true,
     });
   }
@@ -403,7 +406,8 @@ export function renderScanner(main, status, owned) {
         el("div", {}, frame, controls),
         choices,
       ),
-      el("aside", { class: "aside" }, last, history),
+      el("aside", { class: "aside" }, last, history,
+        el("a", { href: "#measure", class: "mini" }, "Замерить точность на своих картах →")),
     ),
   );
   if (!status.scanner)

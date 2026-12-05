@@ -7,7 +7,7 @@ import {
   numpyMatrix,
 } from "../lib/recognition/assets.mjs";
 import { coverage, cutOff, orderQuad } from "../lib/recognition/geometry.mjs";
-import { InvalidFrame, ScannerUnavailable, scan, warmup } from "../lib/recognition/index.mjs";
+import { InvalidFrame, ScannerUnavailable, hint, scan, warmup } from "../lib/recognition/index.mjs";
 import { warp } from "../lib/recognition/pixels.mjs";
 
 function matrix() {
@@ -62,6 +62,62 @@ test("retains a full card beyond the edge hint while detecting a separate sliver
   ];
   assert.ok(coverage(enclosed, full.quad) > 0.9);
   assert.equal(coverage(sliver.quad, full.quad), 0);
+});
+
+test("suggests moving closer for only a small, complete art match with room in the source frame", () => {
+  const frame = { width: 720, height: 720 };
+  const result = {
+    status: "art",
+    reason: "printing_unconfirmed",
+    candidates: [{ printing_id: "english/double-crisis/9", painting_id: "example" }],
+  };
+  const box = {
+    confidence: 0.7,
+    quad: [
+      [180, 120],
+      [520, 120],
+      [520, 600],
+      [180, 600],
+    ],
+  };
+  const closer = hint(result, box, false, frame);
+  assert.deepEqual(closer, { ...result, capture_hint: "card_too_small" });
+  assert.equal(closer.candidates, result.candidates);
+  assert.deepEqual(
+    hint(result, { ...box, quad: [...box.quad.slice(1), box.quad[0]] }, false, frame),
+    closer,
+  );
+
+  for (const [candidate, detection, cutOff, image] of [
+    [result, box, true, frame],
+    [result, { ...box, cutOff: true }, false, frame],
+    [result, { ...box, confidence: 0.67 }, false, frame],
+    [result, { ...box, quad: box.quad.slice(1) }, false, frame],
+    [result, { ...box, quad: box.quad.map(([x, y]) => [x, y === 600 ? 601 : y]) }, false, frame],
+    [result, box, false, { width: 720, height: 630 }],
+    [{ ...result, print_evidence: "english/double-crisis/9" }, box, false, frame],
+    [{ ...result, reason: "check_language" }, box, false, frame],
+    [{ ...result, status: "exact" }, box, false, frame],
+  ])
+    assert.equal(hint(candidate, detection, cutOff, image), candidate);
+});
+
+test("keeps the existing unknown and ambiguous guidance below 240 source pixels", () => {
+  const frame = { width: 161, height: 240 };
+  const detected = {
+    confidence: 0.68,
+    quad: [
+      [0, 0],
+      [161, 0],
+      [161, 239],
+      [0, 239],
+    ],
+  };
+  for (const status of ["unknown", "ambiguous"]) {
+    const result = { status, candidates: [] };
+    assert.equal(hint(result, detected, false, frame).capture_hint, "card_too_small");
+    assert.equal(hint(result, detected, true, frame), result);
+  }
 });
 
 test("rectifies a complete axis-aligned view without shifting its pixels", () => {

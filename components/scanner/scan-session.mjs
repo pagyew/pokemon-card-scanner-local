@@ -76,22 +76,8 @@ export function createScanSession(
 
   function update(patch = {}) {
     if (!alive) return;
-    view = { ...view, ...patch };
-    const last = view.lastCopy;
-    const latest = last?.card ? captureState(last.card, !last.printing_id) : null;
-    const quickCopy =
-      view.phase === "live" &&
-      !view.manual &&
-      !view.candidates &&
-      !view.duplicate &&
-      !view.retryCount &&
-      view.editId !== last?.id &&
-      holding?.fromCamera &&
-      latest?.artwork === holding.artwork &&
-      (!latest.printing || latest.printing === holding.printing)
-        ? last
-        : null;
-    render({ ...view, quickCopy });
+    view = { ...view, ...("message" in patch && { messageIsReceipt: false }), ...patch };
+    render(view);
   }
 
   function cancelFrames() {
@@ -208,7 +194,10 @@ export function createScanSession(
         } else if (result) {
           onAdded?.(result);
           recordCopy(result);
-          update({ message: artOnly ? "Иллюстрация добавлена" : "Карта добавлена" });
+          update({
+            message: artOnly ? "Иллюстрация добавлена" : "Карта добавлена",
+            messageIsReceipt: true,
+          });
         }
         onSettled?.(result && (result.disposition || "added"));
       },
@@ -317,7 +306,7 @@ export function createScanSession(
         });
       } else {
         blanks = 0;
-        const identity = { ...captureState(card, status !== "exact"), fromCamera: true };
+        const identity = captureState(card, status !== "exact");
         if (status === "exact" || status === "art") {
           if (view.candidates) update({ candidates: null });
           if (sameCapture(holding, identity)) {
@@ -334,6 +323,7 @@ export function createScanSession(
                     if (camera.current(generation))
                       update({
                         message: "Издание уточнено",
+                        messageIsReceipt: true,
                         prompt: "Можно поднести следующую карту",
                       });
                   }
@@ -341,6 +331,8 @@ export function createScanSession(
               );
               if (!current()) return;
             } else if (identity.printing) holding = { ...identity, copyId };
+            else if (!holding.printing && copyId)
+              update({ prompt: closeHint || "Для уточнения издания покажи номер на карте" });
           } else {
             const key = identity.printing || identity.artwork;
             if (pending?.key !== key) pending = { key, id: crypto.randomUUID() };
@@ -357,7 +349,7 @@ export function createScanSession(
                   update({
                     prompt: identity.printing
                       ? "Можно поднести следующую карту"
-                      : "Для уточнения издания покажи номер на карте",
+                      : closeHint || "Для уточнения издания покажи номер на карте",
                   });
               },
             });
@@ -490,7 +482,7 @@ export function createScanSession(
     chooseCandidate: (data, card, artOnly) =>
       withSave(async () => {
         if (view.candidates !== data) return;
-        const identity = { ...captureState(card, artOnly), fromCamera: true };
+        const identity = captureState(card, artOnly);
         await add(card, artOnly, {
           onAdded: (copy) => {
             identity.copyId = copy.id;
@@ -526,7 +518,7 @@ export function createScanSession(
       }),
     edit(copy) {
       invalidateDecision();
-      update({ editId: view.editId === copy.id ? null : copy.id });
+      update({ editId: view.editId === copy.id ? null : copy.id, message: "" });
     },
     editPrinting: (copy, card) =>
       withSave(async () => {

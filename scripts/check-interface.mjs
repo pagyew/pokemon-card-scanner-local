@@ -197,6 +197,15 @@ async function checkWorkspaceExamples(page) {
     await page.getByRole("tab", { name: "Сканер", exact: true }).click();
     await page.getByRole("button", { name: "Повтор", exact: true }).click();
     await page.getByRole("button", { name: "Пропустить", exact: true }).click();
+    await page.getByRole("button", { name: "Только иллюстрация", exact: true }).click();
+    const editionAction = page.getByRole("button", { name: "Выбрать издание", exact: true });
+    await editionAction.press("Enter");
+    const editions = page.getByRole("dialog", { name: "Уточнить издание" });
+    await editions.waitFor();
+    await page.keyboard.press("Escape");
+    await editions.waitFor({ state: "hidden" });
+    assert.equal(await editionAction.evaluate((button) => button === document.activeElement), true);
+    assert.equal(await page.getByRole("button", { name: /^Ещё одна/ }).count(), 1);
     assert.equal(await page.locator("video").count(), 0);
     assert.deepEqual(writes, [], "The design guide must not write to the collection");
   } finally {

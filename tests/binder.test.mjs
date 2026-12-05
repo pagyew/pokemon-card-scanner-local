@@ -577,6 +577,36 @@ test("National order explains incompatible interleaved relatives and still place
   assert.ok(layout.overflow.every((row) => row.overflow_reason === "dex_order_conflict"));
 });
 
+test("National order keeps the contiguous Tyrogue branch when earlier Pokédex branches interleave", () => {
+  const rows = [
+    target(106, { family: 236, stage: 1, parent: 236 }),
+    target(107, { family: 236, stage: 1, parent: 236 }),
+    target(108),
+    target(235),
+    target(236),
+    target(237, { family: 236, stage: 1, parent: 236 }),
+    target(238),
+  ];
+  const books = [album()];
+  const layout = generateLayout(rows, books, "dex");
+  assert.deepEqual(
+    placedIds(layout),
+    rows.map(({ id }) => id),
+  );
+  assert.deepEqual(layout.overflow, []);
+  const branch = [...slots(layout)].filter(({ slot }) =>
+    [236, 237].includes(slot.target?.species_id),
+  );
+  assert.deepEqual(
+    branch.map(({ page, slot }) => [page.number, slot.row, slot.col]),
+    [
+      [1, 2, 2],
+      [1, 2, 3],
+    ],
+  );
+  assert.deepEqual(generateLayout([...rows].reverse(), books, "dex"), layout);
+});
+
 test("Ralts and Kirlia stay on the same straight row as the primary branch", () => {
   const branch = [
     target(280),

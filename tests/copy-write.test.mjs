@@ -354,3 +354,22 @@ test("restarting while a lost print clarification is queued retains the existing
     [first.printing_id, next.printing_id],
   );
 });
+
+test("capture guidance follows the current view of an unresolved physical copy", async (t) => {
+  const h = await harness(t);
+  const art = scan(first, "art");
+  const small = { ...art, capture_hint: "card_too_small" };
+  h.frames.push(small);
+  h.session.toggleCamera();
+  await until(() => h.view.lastCopy, "artwork added");
+  const id = h.view.lastCopy.id;
+  assert.match(h.view.prompt, /Поднеси карту ближе/);
+  h.frames.push(art);
+  await until(() => h.view.prompt.includes("покажи номер"), "closer view");
+  h.frames.push(small);
+  await until(() => h.view.prompt.includes("Поднеси карту ближе"), "card moved away again");
+  h.frames.push(scan(first));
+  await until(() => h.view.lastCopy.printing_id, "copy updated in place");
+  assert.equal(h.view.lastCopy.id, id);
+  assert.equal(h.store.all().length, 1);
+});

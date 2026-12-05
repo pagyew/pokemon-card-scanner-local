@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronDown, CircleStop, ScanLine, Search, Settings2 } from "lucide-react";
-import { Button, Notice } from "@/components/ui";
+import { ChevronDown, CircleStop, Layers, ScanLine, Search, Settings2, Undo2 } from "lucide-react";
+import { Button, Dialog, Notice } from "@/components/ui";
 import { ScanPrintingChoices, CardDescription, CardPicker, CardThumb } from "../CardPicker.jsx";
 import { ScanSettings } from "./ScanSettings.jsx";
 import { cameraUnavailable } from "./camera.mjs";
@@ -77,11 +77,11 @@ export function LatestCard({ view, session }) {
   ).length;
   return (
     <section className="panel scanner-panel scanner-latest">
-      <h2>Последняя карта</h2>
-      {!card ? (
-        <p className="scanner-small">Здесь появится карта после первого добавления.</p>
-      ) : (
-        <>
+      <div className="scanner-last-info">
+        <h2>{view.messageIsReceipt ? view.message : "Последняя карта"}</h2>
+        {!card ? (
+          <p className="scanner-small">Здесь появится карта после первого добавления.</p>
+        ) : (
           <div className="scanner-latest-card">
             <CardThumb card={card} key={card.printing_id} />
             <div>
@@ -92,41 +92,53 @@ export function LatestCard({ view, session }) {
               {copy.address && <small className="scanner-pocket">{copy.address}</small>}
             </div>
           </div>
-          <div className="buttons">
-            {card.painting_id && (
-              <Button
-                aria-expanded={Boolean(editionOpen)}
-                onClick={() => session.current?.edit(copy)}
-              >
-                {editionOpen
-                  ? "Скрыть издания"
-                  : copy.printing_id
-                    ? "Уточнить издание"
-                    : "Выбрать издание"}
-              </Button>
-            )}
+        )}
+      </div>
+      {card && (
+        <div className="buttons scanner-last-actions">
+          <Button
+            variant="primary"
+            aria-label={`Ещё одна — ${card.name}${copy.printing_id && card.number ? " · " + card.number : ""}`}
+            disabled={view.saving || view.retryCount > 0}
+            onClick={() => session.current?.addOne(copy)}
+          >
+            Ещё одна
+          </Button>
+          <Button
+            disabled={view.saving}
+            title="Отменить добавление"
+            aria-label="Отменить добавление"
+            onClick={() => session.current?.undo(copy)}
+          >
+            <Undo2 aria-hidden className="scanner-last-icon" size={20} />
+            <span>Отменить</span>
+          </Button>
+          {card.painting_id && (
             <Button
-              disabled={view.saving || view.retryCount > 0}
-              onClick={() => session.current?.addOne(copy)}
+              variant="quiet"
+              title={copy.printing_id ? "Уточнить издание" : "Выбрать издание"}
+              aria-haspopup="dialog"
+              aria-expanded={Boolean(editionOpen)}
+              aria-label={copy.printing_id ? "Уточнить издание" : "Выбрать издание"}
+              onClick={() => session.current?.edit(copy)}
             >
-              Ещё одна · +1
+              <Layers aria-hidden className="scanner-last-icon" size={20} />
+              <span>Издание</span>
             </Button>
-            <Button disabled={view.saving} onClick={() => session.current?.undo(copy)}>
-              Отменить
-            </Button>
-          </div>
-          {editionOpen && (
-            <div data-scan-review className="scanner-editions">
-              <CardPicker
-                painting={card.painting_id}
-                language={view.language}
-                skip={copy.printing_id}
-                disabled={view.saving}
-                onPick={(selected) => session.current?.editPrinting(copy, selected)}
-              />
-            </div>
           )}
-        </>
+        </div>
+      )}
+      {editionOpen && (
+        <Dialog wide title="Уточнить издание" onClose={() => session.current?.edit(copy)}>
+          {view.message && !view.messageIsReceipt && <Notice>{view.message}</Notice>}
+          <CardPicker
+            painting={card.painting_id}
+            selected={copy.printing_id}
+            compactArt
+            disabled={view.saving}
+            onPick={(selected) => session.current?.editPrinting(copy, selected)}
+          />
+        </Dialog>
       )}
     </section>
   );
@@ -247,7 +259,7 @@ export function ScannerControls({
   );
 }
 
-export function ScannerFrame({ view, session, video }) {
+export function ScannerFrame({ view, video }) {
   const running = view.phase !== "idle";
   const displayedLive = view.phase === "live";
   return (
@@ -262,16 +274,6 @@ export function ScannerFrame({ view, session, video }) {
       <div className="scanner-camera-message">
         <div className="scanner-lamp">{view.lamp}</div>
         <div role="status">{view.prompt}</div>
-        {view.quickCopy && (
-          <Button
-            className="scanner-quick"
-            disabled={view.saving}
-            aria-label={`Добавить ещё один экземпляр: ${view.quickCopy.card.name} · ${view.quickCopy.card.number}`}
-            onClick={() => session.current?.addOne(view.quickCopy)}
-          >
-            +1
-          </Button>
-        )}
       </div>
     </div>
   );
@@ -304,7 +306,7 @@ export function ScannerAside({ view, session }) {
       <div role="status" className="is-sr-only">
         {[view.retryCount ? retryMessage : "", view.message].filter(Boolean).join(" ")}
       </div>
-      {!reviewing && message}
+      {!reviewing && !view.messageIsReceipt && message}
       {view.retryCount > 0 && (
         <section className="panel scanner-panel" aria-label="Восстановление сохранения">
           <div aria-hidden="true">

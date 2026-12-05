@@ -55,7 +55,7 @@ export default function Scanner() {
             settingsAction={settingsAction}
             sectionsAction={sectionsAction}
           />
-          <ScannerFrame view={view} session={session} video={video} />
+          <ScannerFrame view={view} video={video} />
 
           {!running && (
             <div className="scanner-onboarding">

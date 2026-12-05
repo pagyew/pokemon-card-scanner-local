@@ -145,7 +145,9 @@ export function ScanGuide() {
       scenario === "duplicate"
         ? { card: leafeon, result: { duplicate_count: duplicateCount, match: "printing" } }
         : null,
-    quickCopy: overlay && ["saved", "art"].includes(scenario) ? lastCopy : null,
+    messageIsReceipt: Boolean(
+      message && ["art", "saved"].includes(scenario) && /добавлен/.test(message),
+    ),
   };
   const session = {
     current: {
@@ -257,7 +259,7 @@ export function ScanGuide() {
             startLabel="Показать наложение"
             stopLabel="Скрыть наложение"
           />
-          <ScannerFrame view={view} session={session} />
+          <ScannerFrame view={view} />
         </section>
         <ScannerAside view={view} session={session} />
       </div>

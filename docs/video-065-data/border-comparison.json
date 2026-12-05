@@ -1,0 +1,1890 @@
+{
+  "production_version": "0.6.6",
+  "candidate": "experimental single-pass border crop",
+  "manifest_sha256": "5bd3bc78dc6fbb44c62e4ea149ac24900cac95ac26ea2b9d61ea7291dc77eaa3",
+  "baseline_80": {
+    "manifest_sha256": "5bd3bc78dc6fbb44c62e4ea149ac24900cac95ac26ea2b9d61ea7291dc77eaa3",
+    "finished_clips": 11,
+    "total_clips": 11,
+    "total": {
+      "presentations": 80,
+      "unique_printings": 78,
+      "strict": {
+        "art_only": 14,
+        "exact": 34,
+        "no_add": 31,
+        "wrong": 1
+      },
+      "reviewed": {
+        "art_only": 16,
+        "exact": 44,
+        "no_add": 20
+      },
+      "windows_without_request": 1,
+      "sqlite_writes": 61,
+      "wrong_writes": 0,
+      "unassigned_writes": 0,
+      "visually_verified_outside_manifest": 1,
+      "late_mutations": 0,
+      "strict_wrong_writes": 2,
+      "strict_duplicates_in_windows": 0,
+      "reviewed_duplicates_in_windows": 0,
+      "strict_median_exact_to_sqlite_ms": 1535.5
+    },
+    "languages": {
+      "en": {
+        "presentations": 20,
+        "unique_printings": 20,
+        "strict": {
+          "art_only": 5,
+          "exact": 8,
+          "no_add": 7
+        },
+        "reviewed": {
+          "art_only": 7,
+          "exact": 13
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 20,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 1,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 1613.0
+      },
+      "ja": {
+        "presentations": 24,
+        "unique_printings": 24,
+        "strict": {
+          "exact": 12,
+          "art_only": 4,
+          "no_add": 8
+        },
+        "reviewed": {
+          "exact": 13,
+          "art_only": 4,
+          "no_add": 7
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 17,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 1496.0
+      },
+      "zh-Hans": {
+        "presentations": 36,
+        "unique_printings": 34,
+        "strict": {
+          "no_add": 16,
+          "art_only": 5,
+          "exact": 14,
+          "wrong": 1
+        },
+        "reviewed": {
+          "no_add": 13,
+          "exact": 18,
+          "art_only": 5
+        },
+        "windows_without_request": 1,
+        "sqlite_writes": 24,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 1,
+        "late_mutations": 0,
+        "strict_wrong_writes": 1,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 2230.5
+      }
+    },
+    "clips": {
+      "en-dark-a": {
+        "presentations": 10,
+        "unique_printings": 10,
+        "strict": {
+          "art_only": 3,
+          "exact": 3,
+          "no_add": 4
+        },
+        "reviewed": {
+          "art_only": 5,
+          "exact": 5
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 10,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 1299
+      },
+      "en-mega-a": {
+        "presentations": 10,
+        "unique_printings": 10,
+        "strict": {
+          "exact": 5,
+          "no_add": 3,
+          "art_only": 2
+        },
+        "reviewed": {
+          "exact": 8,
+          "art_only": 2
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 10,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 1,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 1927
+      },
+      "ja-arcana-a": {
+        "presentations": 12,
+        "unique_printings": 12,
+        "strict": {
+          "exact": 6,
+          "art_only": 4,
+          "no_add": 2
+        },
+        "reviewed": {
+          "exact": 6,
+          "art_only": 4,
+          "no_add": 2
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 10,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 1509.5
+      },
+      "zh-anniv-a": {
+        "presentations": 7,
+        "unique_printings": 7,
+        "strict": {
+          "no_add": 4,
+          "art_only": 3
+        },
+        "reviewed": {
+          "no_add": 3,
+          "exact": 1,
+          "art_only": 3
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 4,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": null
+      },
+      "ja-arcana-b": {
+        "presentations": 6,
+        "unique_printings": 6,
+        "strict": {
+          "exact": 5,
+          "no_add": 1
+        },
+        "reviewed": {
+          "exact": 5,
+          "no_add": 1
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 5,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 1480
+      },
+      "ja-dark-a": {
+        "presentations": 6,
+        "unique_printings": 6,
+        "strict": {
+          "no_add": 5,
+          "exact": 1
+        },
+        "reviewed": {
+          "no_add": 4,
+          "exact": 2
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 2,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 4981
+      },
+      "zh-anniv-b": {
+        "presentations": 10,
+        "unique_printings": 10,
+        "strict": {
+          "no_add": 6,
+          "exact": 2,
+          "art_only": 2
+        },
+        "reviewed": {
+          "no_add": 6,
+          "exact": 2,
+          "art_only": 2
+        },
+        "windows_without_request": 1,
+        "sqlite_writes": 4,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 4301.0
+      },
+      "zh-anniv2-a": {
+        "presentations": 2,
+        "unique_printings": 2,
+        "strict": {
+          "exact": 2
+        },
+        "reviewed": {
+          "exact": 2
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 3,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 1,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 2437.0
+      },
+      "zh-anniv2-b": {
+        "presentations": 6,
+        "unique_printings": 6,
+        "strict": {
+          "exact": 3,
+          "no_add": 3
+        },
+        "reviewed": {
+          "exact": 5,
+          "no_add": 1
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 5,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 2073
+      },
+      "zh-anniv2-c": {
+        "presentations": 8,
+        "unique_printings": 8,
+        "strict": {
+          "exact": 5,
+          "wrong": 1,
+          "no_add": 2
+        },
+        "reviewed": {
+          "exact": 6,
+          "no_add": 2
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 6,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 1,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 2388
+      },
+      "zh-gem7-a": {
+        "presentations": 3,
+        "unique_printings": 3,
+        "strict": {
+          "exact": 2,
+          "no_add": 1
+        },
+        "reviewed": {
+          "exact": 2,
+          "no_add": 1
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 2,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 1436.5
+      }
+    }
+  },
+  "candidate_80": {
+    "manifest_sha256": "5bd3bc78dc6fbb44c62e4ea149ac24900cac95ac26ea2b9d61ea7291dc77eaa3",
+    "finished_clips": 11,
+    "total_clips": 11,
+    "total": {
+      "presentations": 80,
+      "unique_printings": 78,
+      "strict": {
+        "art_only": 16,
+        "exact": 35,
+        "no_add": 29
+      },
+      "reviewed": {
+        "art_only": 22,
+        "exact": 44,
+        "no_add": 14
+      },
+      "windows_without_request": 8,
+      "sqlite_writes": 72,
+      "wrong_writes": 0,
+      "unassigned_writes": 0,
+      "visually_verified_outside_manifest": 2,
+      "background_writes": 2,
+      "late_mutations": 1,
+      "strict_wrong_writes": 0,
+      "strict_duplicates_in_windows": 0,
+      "reviewed_duplicates_in_windows": 2,
+      "strict_median_exact_to_sqlite_ms": 1601
+    },
+    "languages": {
+      "en": {
+        "presentations": 20,
+        "unique_printings": 20,
+        "strict": {
+          "art_only": 5,
+          "exact": 12,
+          "no_add": 3
+        },
+        "reviewed": {
+          "art_only": 5,
+          "exact": 15
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 20,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "background_writes": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 1751.5
+      },
+      "ja": {
+        "presentations": 24,
+        "unique_printings": 24,
+        "strict": {
+          "no_add": 12,
+          "exact": 8,
+          "art_only": 4
+        },
+        "reviewed": {
+          "exact": 10,
+          "art_only": 7,
+          "no_add": 7
+        },
+        "windows_without_request": 2,
+        "sqlite_writes": 19,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "background_writes": 0,
+        "late_mutations": 1,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 2,
+        "strict_median_exact_to_sqlite_ms": 1467.5
+      },
+      "zh-Hans": {
+        "presentations": 36,
+        "unique_printings": 34,
+        "strict": {
+          "no_add": 14,
+          "exact": 15,
+          "art_only": 7
+        },
+        "reviewed": {
+          "art_only": 10,
+          "exact": 19,
+          "no_add": 7
+        },
+        "windows_without_request": 6,
+        "sqlite_writes": 33,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 2,
+        "background_writes": 2,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 1970
+      }
+    },
+    "clips": {
+      "en-dark-a": {
+        "presentations": 10,
+        "unique_printings": 10,
+        "strict": {
+          "art_only": 3,
+          "exact": 6,
+          "no_add": 1
+        },
+        "reviewed": {
+          "art_only": 3,
+          "exact": 7
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 10,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "background_writes": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 2110.5
+      },
+      "en-mega-a": {
+        "presentations": 10,
+        "unique_printings": 10,
+        "strict": {
+          "exact": 6,
+          "art_only": 2,
+          "no_add": 2
+        },
+        "reviewed": {
+          "exact": 8,
+          "art_only": 2
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 10,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "background_writes": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 1373.5
+      },
+      "ja-arcana-a": {
+        "presentations": 12,
+        "unique_printings": 12,
+        "strict": {
+          "no_add": 4,
+          "exact": 6,
+          "art_only": 2
+        },
+        "reviewed": {
+          "exact": 7,
+          "art_only": 3,
+          "no_add": 2
+        },
+        "windows_without_request": 1,
+        "sqlite_writes": 12,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "background_writes": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 2,
+        "strict_median_exact_to_sqlite_ms": 1521.0
+      },
+      "zh-anniv-a": {
+        "presentations": 7,
+        "unique_printings": 7,
+        "strict": {
+          "no_add": 2,
+          "exact": 1,
+          "art_only": 4
+        },
+        "reviewed": {
+          "art_only": 6,
+          "exact": 1
+        },
+        "windows_without_request": 2,
+        "sqlite_writes": 8,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 1,
+        "background_writes": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 2736
+      },
+      "ja-arcana-b": {
+        "presentations": 6,
+        "unique_printings": 6,
+        "strict": {
+          "art_only": 1,
+          "exact": 1,
+          "no_add": 4
+        },
+        "reviewed": {
+          "art_only": 3,
+          "exact": 2,
+          "no_add": 1
+        },
+        "windows_without_request": 1,
+        "sqlite_writes": 5,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "background_writes": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 1111
+      },
+      "ja-dark-a": {
+        "presentations": 6,
+        "unique_printings": 6,
+        "strict": {
+          "no_add": 4,
+          "exact": 1,
+          "art_only": 1
+        },
+        "reviewed": {
+          "no_add": 4,
+          "exact": 1,
+          "art_only": 1
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 2,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "background_writes": 0,
+        "late_mutations": 1,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 1432
+      },
+      "zh-anniv-b": {
+        "presentations": 10,
+        "unique_printings": 10,
+        "strict": {
+          "no_add": 6,
+          "art_only": 2,
+          "exact": 2
+        },
+        "reviewed": {
+          "no_add": 5,
+          "art_only": 3,
+          "exact": 2
+        },
+        "windows_without_request": 4,
+        "sqlite_writes": 6,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "background_writes": 1,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 3416.5
+      },
+      "zh-anniv2-a": {
+        "presentations": 2,
+        "unique_printings": 2,
+        "strict": {
+          "exact": 2
+        },
+        "reviewed": {
+          "exact": 2
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 3,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 1,
+        "background_writes": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 1749.5
+      },
+      "zh-anniv2-b": {
+        "presentations": 6,
+        "unique_printings": 6,
+        "strict": {
+          "exact": 4,
+          "no_add": 2
+        },
+        "reviewed": {
+          "exact": 5,
+          "no_add": 1
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 6,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "background_writes": 1,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 1697.0
+      },
+      "zh-anniv2-c": {
+        "presentations": 8,
+        "unique_printings": 8,
+        "strict": {
+          "no_add": 4,
+          "exact": 3,
+          "art_only": 1
+        },
+        "reviewed": {
+          "exact": 6,
+          "no_add": 1,
+          "art_only": 1
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 7,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "background_writes": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 1698
+      },
+      "zh-gem7-a": {
+        "presentations": 3,
+        "unique_printings": 3,
+        "strict": {
+          "exact": 3
+        },
+        "reviewed": {
+          "exact": 3
+        },
+        "windows_without_request": 0,
+        "sqlite_writes": 3,
+        "wrong_writes": 0,
+        "unassigned_writes": 0,
+        "visually_verified_outside_manifest": 0,
+        "background_writes": 0,
+        "late_mutations": 0,
+        "strict_wrong_writes": 0,
+        "strict_duplicates_in_windows": 0,
+        "reviewed_duplicates_in_windows": 0,
+        "strict_median_exact_to_sqlite_ms": 1537
+      }
+    }
+  },
+  "comparison_80": {
+    "all": {
+      "strict": {
+        "baseline": {
+          "art_only": 14,
+          "exact": 34,
+          "no_add": 31,
+          "wrong": 1
+        },
+        "one_pass": {
+          "art_only": 16,
+          "exact": 35,
+          "no_add": 29
+        }
+      },
+      "reviewed": {
+        "baseline": {
+          "art_only": 16,
+          "exact": 44,
+          "no_add": 20
+        },
+        "one_pass": {
+          "art_only": 22,
+          "exact": 44,
+          "no_add": 14
+        }
+      },
+      "lost_after_review": [
+        {
+          "sample": "ja-arcana-b-01",
+          "clip": "ja-arcana-b",
+          "language": "ja",
+          "expected": "japanese/incandescent-arcana/058",
+          "baseline": {
+            "reviewed_outcome": "exact",
+            "final": "exact",
+            "scans": 1
+          },
+          "one_pass": {
+            "reviewed_outcome": "art_only",
+            "final": "art_only",
+            "scans": 1
+          }
+        },
+        {
+          "sample": "ja-arcana-b-04",
+          "clip": "ja-arcana-b",
+          "language": "ja",
+          "expected": "japanese/incandescent-arcana/060",
+          "baseline": {
+            "reviewed_outcome": "exact",
+            "final": "exact",
+            "scans": 1
+          },
+          "one_pass": {
+            "reviewed_outcome": "no_add",
+            "final": "no_add",
+            "scans": 0
+          }
+        },
+        {
+          "sample": "ja-arcana-b-05",
+          "clip": "ja-arcana-b",
+          "language": "ja",
+          "expected": "japanese/incandescent-arcana/024",
+          "baseline": {
+            "reviewed_outcome": "exact",
+            "final": "exact",
+            "scans": 2
+          },
+          "one_pass": {
+            "reviewed_outcome": "art_only",
+            "final": "no_add",
+            "scans": 1
+          }
+        },
+        {
+          "sample": "ja-dark-a-06",
+          "clip": "ja-dark-a",
+          "language": "ja",
+          "expected": "japanese/dark-phantasma/076",
+          "baseline": {
+            "reviewed_outcome": "exact",
+            "final": "exact",
+            "scans": 4
+          },
+          "one_pass": {
+            "reviewed_outcome": "art_only",
+            "final": "art_only",
+            "scans": 3
+          }
+        },
+        {
+          "sample": "zh-anniv-b-03",
+          "clip": "zh-anniv-b",
+          "language": "zh-Hans",
+          "expected": "zh-hans/30th-celebration/111",
+          "baseline": {
+            "reviewed_outcome": "exact",
+            "final": "exact",
+            "scans": 4
+          },
+          "one_pass": {
+            "reviewed_outcome": "art_only",
+            "final": "art_only",
+            "scans": 4
+          }
+        }
+      ],
+      "new_exact_after_review": [
+        {
+          "sample": "en-dark-a-09",
+          "clip": "en-dark-a",
+          "language": "en",
+          "expected": "english/darkness-ablaze/016",
+          "baseline": {
+            "reviewed_outcome": "art_only",
+            "final": "no_add",
+            "scans": 1
+          },
+          "one_pass": {
+            "reviewed_outcome": "exact",
+            "final": "exact",
+            "scans": 2
+          }
+        },
+        {
+          "sample": "en-dark-a-10",
+          "clip": "en-dark-a",
+          "language": "en",
+          "expected": "english/darkness-ablaze/123",
+          "baseline": {
+            "reviewed_outcome": "art_only",
+            "final": "no_add",
+            "scans": 1
+          },
+          "one_pass": {
+            "reviewed_outcome": "exact",
+            "final": "exact",
+            "scans": 2
+          }
+        },
+        {
+          "sample": "ja-arcana-a-05",
+          "clip": "ja-arcana-a",
+          "language": "ja",
+          "expected": "japanese/incandescent-arcana/019",
+          "baseline": {
+            "reviewed_outcome": "art_only",
+            "final": "art_only",
+            "scans": 2
+          },
+          "one_pass": {
+            "reviewed_outcome": "exact",
+            "final": "exact",
+            "scans": 2
+          }
+        },
+        {
+          "sample": "zh-anniv-b-09",
+          "clip": "zh-anniv-b",
+          "language": "zh-Hans",
+          "expected": "zh-hans/30th-celebration/109",
+          "baseline": {
+            "reviewed_outcome": "art_only",
+            "final": "art_only",
+            "scans": 4
+          },
+          "one_pass": {
+            "reviewed_outcome": "exact",
+            "final": "exact",
+            "scans": 5
+          }
+        },
+        {
+          "sample": "zh-gem7-a-02",
+          "clip": "zh-gem7-a",
+          "language": "zh-Hans",
+          "expected": "zh-hans/gem-pack-volume-7/0301",
+          "baseline": {
+            "reviewed_outcome": "no_add",
+            "final": "no_add",
+            "scans": 2
+          },
+          "one_pass": {
+            "reviewed_outcome": "exact",
+            "final": "exact",
+            "scans": 2
+          }
+        }
+      ]
+    },
+    "en": {
+      "strict": {
+        "baseline": {
+          "art_only": 5,
+          "exact": 8,
+          "no_add": 7
+        },
+        "one_pass": {
+          "art_only": 5,
+          "exact": 12,
+          "no_add": 3
+        }
+      },
+      "reviewed": {
+        "baseline": {
+          "art_only": 7,
+          "exact": 13
+        },
+        "one_pass": {
+          "art_only": 5,
+          "exact": 15
+        }
+      },
+      "lost_after_review": [],
+      "new_exact_after_review": [
+        {
+          "sample": "en-dark-a-09",
+          "clip": "en-dark-a",
+          "language": "en",
+          "expected": "english/darkness-ablaze/016",
+          "baseline": {
+            "reviewed_outcome": "art_only",
+            "final": "no_add",
+            "scans": 1
+          },
+          "one_pass": {
+            "reviewed_outcome": "exact",
+            "final": "exact",
+            "scans": 2
+          }
+        },
+        {
+          "sample": "en-dark-a-10",
+          "clip": "en-dark-a",
+          "language": "en",
+          "expected": "english/darkness-ablaze/123",
+          "baseline": {
+            "reviewed_outcome": "art_only",
+            "final": "no_add",
+            "scans": 1
+          },
+          "one_pass": {
+            "reviewed_outcome": "exact",
+            "final": "exact",
+            "scans": 2
+          }
+        }
+      ]
+    },
+    "ja": {
+      "strict": {
+        "baseline": {
+          "exact": 12,
+          "art_only": 4,
+          "no_add": 8
+        },
+        "one_pass": {
+          "no_add": 12,
+          "exact": 8,
+          "art_only": 4
+        }
+      },
+      "reviewed": {
+        "baseline": {
+          "exact": 13,
+          "art_only": 4,
+          "no_add": 7
+        },
+        "one_pass": {
+          "exact": 10,
+          "art_only": 7,
+          "no_add": 7
+        }
+      },
+      "lost_after_review": [
+        {
+          "sample": "ja-arcana-b-01",
+          "clip": "ja-arcana-b",
+          "language": "ja",
+          "expected": "japanese/incandescent-arcana/058",
+          "baseline": {
+            "reviewed_outcome": "exact",
+            "final": "exact",
+            "scans": 1
+          },
+          "one_pass": {
+            "reviewed_outcome": "art_only",
+            "final": "art_only",
+            "scans": 1
+          }
+        },
+        {
+          "sample": "ja-arcana-b-04",
+          "clip": "ja-arcana-b",
+          "language": "ja",
+          "expected": "japanese/incandescent-arcana/060",
+          "baseline": {
+            "reviewed_outcome": "exact",
+            "final": "exact",
+            "scans": 1
+          },
+          "one_pass": {
+            "reviewed_outcome": "no_add",
+            "final": "no_add",
+            "scans": 0
+          }
+        },
+        {
+          "sample": "ja-arcana-b-05",
+          "clip": "ja-arcana-b",
+          "language": "ja",
+          "expected": "japanese/incandescent-arcana/024",
+          "baseline": {
+            "reviewed_outcome": "exact",
+            "final": "exact",
+            "scans": 2
+          },
+          "one_pass": {
+            "reviewed_outcome": "art_only",
+            "final": "no_add",
+            "scans": 1
+          }
+        },
+        {
+          "sample": "ja-dark-a-06",
+          "clip": "ja-dark-a",
+          "language": "ja",
+          "expected": "japanese/dark-phantasma/076",
+          "baseline": {
+            "reviewed_outcome": "exact",
+            "final": "exact",
+            "scans": 4
+          },
+          "one_pass": {
+            "reviewed_outcome": "art_only",
+            "final": "art_only",
+            "scans": 3
+          }
+        }
+      ],
+      "new_exact_after_review": [
+        {
+          "sample": "ja-arcana-a-05",
+          "clip": "ja-arcana-a",
+          "language": "ja",
+          "expected": "japanese/incandescent-arcana/019",
+          "baseline": {
+            "reviewed_outcome": "art_only",
+            "final": "art_only",
+            "scans": 2
+          },
+          "one_pass": {
+            "reviewed_outcome": "exact",
+            "final": "exact",
+            "scans": 2
+          }
+        }
+      ]
+    },
+    "zh-Hans": {
+      "strict": {
+        "baseline": {
+          "no_add": 16,
+          "art_only": 5,
+          "exact": 14,
+          "wrong": 1
+        },
+        "one_pass": {
+          "no_add": 14,
+          "exact": 15,
+          "art_only": 7
+        }
+      },
+      "reviewed": {
+        "baseline": {
+          "no_add": 13,
+          "exact": 18,
+          "art_only": 5
+        },
+        "one_pass": {
+          "art_only": 10,
+          "exact": 19,
+          "no_add": 7
+        }
+      },
+      "lost_after_review": [
+        {
+          "sample": "zh-anniv-b-03",
+          "clip": "zh-anniv-b",
+          "language": "zh-Hans",
+          "expected": "zh-hans/30th-celebration/111",
+          "baseline": {
+            "reviewed_outcome": "exact",
+            "final": "exact",
+            "scans": 4
+          },
+          "one_pass": {
+            "reviewed_outcome": "art_only",
+            "final": "art_only",
+            "scans": 4
+          }
+        }
+      ],
+      "new_exact_after_review": [
+        {
+          "sample": "zh-anniv-b-09",
+          "clip": "zh-anniv-b",
+          "language": "zh-Hans",
+          "expected": "zh-hans/30th-celebration/109",
+          "baseline": {
+            "reviewed_outcome": "art_only",
+            "final": "art_only",
+            "scans": 4
+          },
+          "one_pass": {
+            "reviewed_outcome": "exact",
+            "final": "exact",
+            "scans": 5
+          }
+        },
+        {
+          "sample": "zh-gem7-a-02",
+          "clip": "zh-gem7-a",
+          "language": "zh-Hans",
+          "expected": "zh-hans/gem-pack-volume-7/0301",
+          "baseline": {
+            "reviewed_outcome": "no_add",
+            "final": "no_add",
+            "scans": 2
+          },
+          "one_pass": {
+            "reviewed_outcome": "exact",
+            "final": "exact",
+            "scans": 2
+          }
+        }
+      ]
+    },
+    "same_sampler": {
+      "checkpoint": "52b94bb",
+      "camera_frame_sha256": "dbf88ca2611c2622fc5d1b7fd35064b8e66c67c9418627bb20687cc32e6baf1b",
+      "session_sha256": "d2e281ec0ad59322a6103e766ff6d81f8dda9ed10441a96110a7544e4e299eb1"
+    },
+    "complete": true
+  },
+  "boundary_reviews_80": {
+    "en-dark-a-write-04": {
+      "sample_id": "en-dark-a-04",
+      "frame_sha256": "3e536702066422e935d29668157336756ad9275d7e74bc93e46879c94fa36458",
+      "reason": "На отправленном JPEG в 120.799 с Shelmet уже по центру, целиком видна лицевая сторона, читается название. Замороженное окно начинается через 0.151 с."
+    },
+    "en-mega-a-write-07": {
+      "sample_id": "en-mega-a-07",
+      "frame_sha256": "dccd640afba30a7ed0509fdd56aaf7a5a1166130a83b56c33b9ee837578d2be6",
+      "reason": "На JPEG в 50.964 с в центре полностью лицевая Centiskorch, карточка предыдущего предъявления уходит вверх. Окно Centiskorch открывается через 0.186 с."
+    },
+    "en-mega-a-write-10": {
+      "sample_id": "en-mega-a-10",
+      "frame_sha256": "a77183780325d75ffac3e4da7a853e71494be582fab503f530f4b78e59d9e58c",
+      "reason": "На JPEG в 63.759 с доминирует целиком лицевая Raikou, надпись читается. Окно начинается через 0.041 с."
+    },
+    "ja-arcana-a-write-01": {
+      "sample_id": "ja-arcana-a-01",
+      "frame_sha256": "08a84110af5523602cd0ba3708e720a7c42d0961d88d20ac49d9882cd03e72e2",
+      "reason": "JPEG 129.709: лицевая Smeargle уверенно различима и уже по центру. Замороженное окно начинается 0.091 с позже."
+    },
+    "ja-arcana-a-write-03": {
+      "sample_id": "ja-arcana-a-03",
+      "frame_sha256": "f91fcd6310d51788a852cc294b689b9b1831bbf3d7973acf4cc3a7d2644eb393",
+      "reason": "JPEG 138.684: целиком видна лицевая V Guard Energy, печатное имя читается. Это 0.116 с до замороженного окна."
+    },
+    "ja-arcana-a-write-06": {
+      "sample_id": "ja-arcana-a-05",
+      "frame_sha256": "c54f7d58527cd1a940a76c1643a6d310c18c2a5d09ed429378ec26152ab79262",
+      "reason": "JPEG 147.016 показывает тот же Volcanion 019, который уже записан в 142.015. Замороженный исходник помечает этот интервал как повторное появление для помещения карты в протектор. Это второй UUID одной физической карты, а не новый экземпляр."
+    },
+    "ja-arcana-a-write-12": {
+      "sample_id": "ja-arcana-a-11",
+      "frame_sha256": "e1800a382da6cb13bbf740d06a3ac7c7fb5fe5e4755d180ea3df5338b9db169f",
+      "reason": "JPEG 161.666 показывает тот же Reshiram V, который уже записан в 158.219. Замороженный исходник помечает этот интервал как повторное появление для помещения карты в протектор. Это второй UUID одной физической карты."
+    },
+    "zh-anniv-a-write-01": {
+      "sample_id": "zh-anniv-a-01",
+      "frame_sha256": "ed5d8f0266f14f31d7407eed0da0340f2f3d5228f84a3b4669ca043573561ab5",
+      "reason": "В JPEG 21.648 с в центре лицевая Cosmog, верх карты и иллюстрация хорошо видны. Окно начинается через 0.202 с."
+    },
+    "zh-anniv-a-write-02": {
+      "sample_id": "zh-anniv-a-02",
+      "frame_sha256": "7310b2a1f3aebddc17774d71c7fc4158df96f34828757b6766a65c8d7e452ccf",
+      "reason": "В JPEG 22.740 с по центру лицевая Mewtwo с читаемым именем, предыдущая карта уже сдвинута. Окно начинается через 0.010 с."
+    },
+    "zh-anniv-a-write-05": {
+      "extra_painting_id": "seismitoad-y0nf",
+      "frame_sha256": "4ce6351fb50161389343ae54cf334d82614d5f97c0f1da2e91fc9c50ab763188",
+      "reason": "На JPEG 36.918 с видна лицевая Seismitoad из того же неразмеченного эпизода, где в 065 был 070/103. Кандидат сохранил правильный арт, выпуск оставил пустым. Карта не входит в исходные 80."
+    },
+    "ja-arcana-b-write-03": {
+      "sample_id": "ja-arcana-b-03",
+      "frame_sha256": "1f2a12a58c67023855be23c10bd24a8694632fad4ef1c65c032acae9a662249f",
+      "reason": "На JPEG 171.952 с целиком различима лицевая Jynx, предыдущая карта уходит вверх справа. Замороженная граница позже на 0.198 с."
+    },
+    "ja-arcana-b-write-04": {
+      "sample_id": "ja-arcana-b-06",
+      "frame_sha256": "d32075d71b82a5787fc6a98e749e13a390763437004c77f3ddaf0de2a619cf7d",
+      "reason": "На JPEG 176.262 с полностью видна лицевая Smeargle с иллюстрацией 073/068. Замороженное окно начинается 0.098 с позже."
+    },
+    "ja-arcana-b-write-05": {
+      "sample_id": "ja-arcana-b-05",
+      "frame_sha256": "5648eac30368f60d3c7873fbd5dc3cf379cb1a8711a282d4b3a90a6275858a00",
+      "reason": "JPEG 187.481 показывает ту же Articuno 024, которую ранее предъявили в 174.200–175.850. Замороженный интервал 185.750–190.200 описывает помещение этой физической карты в протектор. Другой строки по Articuno нет: это позднее первое сохранение по иллюстрации."
+    },
+    "zh-anniv-b-write-01": {
+      "background_painting_id": "pikachu-th2o",
+      "frame_sha256": "b3904aa732eb48e53ee51660776adbdd5f869efc3262f37dae47b500f315e940",
+      "reason": "Во время перелистывания на 58.165 с в руке находится другая смазанная карта. Pikachu различим на столе среди уже лежащих карт. Сервер сохранил арт фонового Pikachu, никакого нового предъявления Pikachu в этом промежутке нет. Номер фоновой карты не подтверждён."
+    },
+    "zh-anniv-b-write-02": {
+      "sample_id": "zh-anniv-b-02",
+      "frame_sha256": "ff5512c1c8a5afe1f28991f311ad4d6c2b1671b95372c4c8b63fe0037f936322",
+      "reason": "В JPEG 59.302 с целиком различима лицевая Hisuian Zoroark в руке, центр кадра. Окно начинается на 0.148 с позже."
+    },
+    "zh-anniv2-a-write-01": {
+      "extra_printing_id": "zh-hans/30th-celebration/070",
+      "frame_sha256": "55da8fc347a4637551e413316f89cc7c9808f10ac72922be78eac28721e4ce7d",
+      "reason": "В JPEG 21.114 с на основном фронте Seismitoad видны номер 070/103 и расположение атак. Карта показана отдельно, но отсутствует среди исходных 80. Это тот же неразмеченный фронт, который засчитан вне таблицы в 065."
+    },
+    "zh-anniv2-b-write-04": {
+      "sample_id": "zh-anniv2-b-04",
+      "frame_sha256": "baa0483523597c7b1803c926ce95a1573971725dcf94bd8d81109d9a14f4155b",
+      "reason": "На JPEG 60.152 с в кадре крупная лицевая Pikachu с иллюстрацией 019/103, предыдущий фронт ушёл. Это на 0.288 с раньше размеченного окна."
+    },
+    "zh-anniv2-b-write-05": {
+      "background_painting_id": "pikachu-ex-dk0o",
+      "frame_sha256": "c25bb59044be5cd733d3c167180c3324c182a39e75aef623c691f5bbaeda88f4",
+      "reason": "На JPEG 66.159 с автор держит другие карты. Иллюстрация Pikachu ex видна только на столе слева. Такой же арт 047/103 уже записан в 40.007 с, но между сценами нельзя доказать тождество физического экземпляра. Учитывается как фоновая запись, а не как подтверждённый дубль."
+    },
+    "zh-anniv2-c-write-01": {
+      "sample_id": "zh-anniv2-c-01",
+      "frame_sha256": "59cd7e09e0545c8b4070a23d11ac55400af1f137713b5df3eab40aac2510eebd",
+      "reason": "На отправленном JPEG 95.852 с читается имя Palkia, лицевая целиком занимает центр. Замороженное окно начинается через 0.028 с."
+    },
+    "zh-anniv2-c-write-03": {
+      "sample_id": "zh-anniv2-c-04",
+      "frame_sha256": "d3e2d5a3789f062e704da2a9d05fe4c79a78a96197814fe56423f16c775777f1",
+      "reason": "В JPEG 107.795 с лицевая Charizard доминирует, хорошо читается её имя и видна иллюстрация. Окно Charizard начинается через 0.055 с."
+    },
+    "zh-anniv2-c-write-04": {
+      "sample_id": "zh-anniv2-c-05",
+      "frame_sha256": "67bc2f34f0e22b9653da2d1a938126bc867fc87254234f2e0f0c06d9775684b1",
+      "reason": "В JPEG 124.644 с различима лицевая Ditto 121/103, напечатанное имя и рисунок видны слева, другие карты уходят вправо. Окно начинается через 0.096 с."
+    }
+  },
+  "independent_pair_28": {
+    "manifest_sha256": "c9fce1cae47884538457cff969faed2c7a4e4972951ed7a62bdf06645b53685d",
+    "runs": {
+      "baseline": {
+        "build_id": "f-dyZnTrLQIWFPhX2NUwG",
+        "languages": {
+          "en": {
+            "clip": "en-151",
+            "cards": 10,
+            "strict": {
+              "exact": 7,
+              "no_add": 3
+            },
+            "wrong_writes": 0,
+            "extra_copies_within_window": 0,
+            "unmatched_writes": 2,
+            "unmatched": [
+              {
+                "id": "en-151-write-02",
+                "source_s": 213.304251,
+                "outcome": "transition",
+                "sample": null,
+                "printing": "english/scarlet-violet-151/052",
+                "painting": "meowth-pu83",
+                "printed_in_same_window": "english/scarlet-violet-151/052",
+                "art_in_same_window": "meowth-pu83",
+                "late_mutation": false,
+                "write_epoch": 7156,
+                "submitted_frame": "baseline/submitted/en-151/020.jpg",
+                "submitted_sha256": "91b7809aa7203119cb1190fcbe12ea259a226c17b159293e3ba50c2434c8c04f",
+                "candidate_printing": "english/scarlet-violet-151/052",
+                "candidates": [
+                  "en-151-01",
+                  "en-151-02"
+                ],
+                "events": [
+                  {
+                    "kind": "write",
+                    "at": 7156,
+                    "source_s": 213.304251,
+                    "printing": "english/scarlet-violet-151/052",
+                    "painting": "meowth-pu83"
+                  }
+                ]
+              },
+              {
+                "id": "en-151-write-09",
+                "source_s": 221.405621,
+                "outcome": "transition",
+                "sample": null,
+                "printing": "english/scarlet-violet-151/184",
+                "painting": "blastoise-ex-2n6i",
+                "printed_in_same_window": "english/scarlet-violet-151/184",
+                "art_in_same_window": "blastoise-ex-2n6i",
+                "late_mutation": false,
+                "write_epoch": 15318,
+                "submitted_frame": "baseline/submitted/en-151/029.jpg",
+                "submitted_sha256": "7e015198a8fb9ec790c16d79a2a9cb7fd476638edfe5b7a296d0057941b12be1",
+                "candidate_printing": "english/scarlet-violet-151/184",
+                "candidates": [
+                  "en-151-09",
+                  "en-151-10"
+                ],
+                "events": [
+                  {
+                    "kind": "write",
+                    "at": 15318,
+                    "source_s": 221.405621,
+                    "printing": "english/scarlet-violet-151/184",
+                    "painting": "blastoise-ex-2n6i"
+                  }
+                ]
+              }
+            ],
+            "wrong": [],
+            "scan_response_in_windows": {
+              "n": 14,
+              "p50_ms": 819.5,
+              "p95_ms": 1702
+            },
+            "exact_save_from_window_start": {
+              "n": 7,
+              "p50_ms": 1304,
+              "p95_ms": 2118
+            },
+            "all_scans": 45,
+            "unscanned_windows": 1,
+            "copies": 9,
+            "reviewed": {
+              "exact": 9,
+              "no_add": 1
+            }
+          },
+          "ja": {
+            "clip": "ja-two-packs",
+            "cards": 10,
+            "strict": {
+              "no_add": 5,
+              "art_only": 2,
+              "exact": 3
+            },
+            "wrong_writes": 0,
+            "extra_copies_within_window": 0,
+            "unmatched_writes": 0,
+            "unmatched": [],
+            "wrong": [],
+            "scan_response_in_windows": {
+              "n": 7,
+              "p50_ms": 922,
+              "p95_ms": 2028
+            },
+            "exact_save_from_window_start": {
+              "n": 3,
+              "p50_ms": 1267,
+              "p95_ms": 1281
+            },
+            "all_scans": 36,
+            "unscanned_windows": 3,
+            "copies": 5,
+            "reviewed": {
+              "no_add": 5,
+              "art_only": 2,
+              "exact": 3
+            }
+          },
+          "zh-Hans": {
+            "clip": "zh-terastal",
+            "cards": 8,
+            "strict": {
+              "exact": 8
+            },
+            "wrong_writes": 0,
+            "extra_copies_within_window": 0,
+            "unmatched_writes": 0,
+            "unmatched": [],
+            "wrong": [],
+            "scan_response_in_windows": {
+              "n": 40,
+              "p50_ms": 936.0,
+              "p95_ms": 1284
+            },
+            "exact_save_from_window_start": {
+              "n": 8,
+              "p50_ms": 1372.0,
+              "p95_ms": 3354
+            },
+            "all_scans": 66,
+            "unscanned_windows": 0,
+            "copies": 8,
+            "reviewed": {
+              "exact": 8
+            }
+          }
+        },
+        "total": {
+          "cards": 28,
+          "strict": {
+            "exact": 18,
+            "no_add": 8,
+            "art_only": 2
+          },
+          "copies": 22,
+          "wrong_writes": 0,
+          "extra_copies_within_window": 0,
+          "unmatched_writes": 2,
+          "scan_response_in_windows": {
+            "n": 61,
+            "p50_ms": 924,
+            "p95_ms": 1372
+          },
+          "exact_save_from_window_start": {
+            "n": 18,
+            "p50_ms": 1298.5,
+            "p95_ms": 3354
+          },
+          "reviewed": {
+            "exact": 20,
+            "no_add": 6,
+            "art_only": 2
+          }
+        }
+      },
+      "candidate": {
+        "build_id": "Xt3Cl0Oq17wvSLJbKAi25",
+        "languages": {
+          "en": {
+            "clip": "en-151",
+            "cards": 10,
+            "strict": {
+              "exact": 7,
+              "no_add": 3
+            },
+            "wrong_writes": 0,
+            "extra_copies_within_window": 0,
+            "unmatched_writes": 2,
+            "unmatched": [
+              {
+                "id": "en-151-write-07",
+                "source_s": 218.44954299999998,
+                "outcome": "transition",
+                "sample": null,
+                "printing": "english/scarlet-violet-151/028",
+                "painting": "sandslash-iwsr",
+                "printed_in_same_window": "english/scarlet-violet-151/028",
+                "art_in_same_window": "sandslash-iwsr",
+                "late_mutation": false,
+                "write_epoch": 12426,
+                "submitted_frame": "candidate/submitted/en-151/024.jpg",
+                "submitted_sha256": "804096a88ced8f629370d957ca47a771ba2dd899ca302fb9e511ce36ccd514f3",
+                "candidate_printing": "english/scarlet-violet-151/028",
+                "candidates": [
+                  "en-151-06",
+                  "en-151-07"
+                ],
+                "events": [
+                  {
+                    "kind": "write",
+                    "at": 12426,
+                    "source_s": 218.44954299999998,
+                    "printing": "english/scarlet-violet-151/028",
+                    "painting": "sandslash-iwsr"
+                  }
+                ]
+              },
+              {
+                "id": "en-151-write-08",
+                "source_s": 219.324724,
+                "outcome": "transition",
+                "sample": null,
+                "printing": "english/scarlet-violet-151/066",
+                "painting": "machop-xwjy",
+                "printed_in_same_window": "english/scarlet-violet-151/066",
+                "art_in_same_window": "machop-xwjy",
+                "late_mutation": false,
+                "write_epoch": 13323,
+                "submitted_frame": "candidate/submitted/en-151/025.jpg",
+                "submitted_sha256": "7ac0b124e6621ef9895d87cf5e6abc0119bf087c77a62f52529d60234ab021c3",
+                "candidate_printing": "english/scarlet-violet-151/066",
+                "candidates": [
+                  "en-151-07",
+                  "en-151-08"
+                ],
+                "events": [
+                  {
+                    "kind": "write",
+                    "at": 13323,
+                    "source_s": 219.324724,
+                    "printing": "english/scarlet-violet-151/066",
+                    "painting": "machop-xwjy"
+                  }
+                ]
+              }
+            ],
+            "wrong": [],
+            "scan_response_in_windows": {
+              "n": 13,
+              "p50_ms": 892,
+              "p95_ms": 1593
+            },
+            "exact_save_from_window_start": {
+              "n": 7,
+              "p50_ms": 1492,
+              "p95_ms": 1817
+            },
+            "all_scans": 39,
+            "unscanned_windows": 2,
+            "copies": 9,
+            "reviewed": {
+              "exact": 9,
+              "no_add": 1
+            }
+          },
+          "ja": {
+            "clip": "ja-two-packs",
+            "cards": 10,
+            "strict": {
+              "no_add": 5,
+              "exact": 5
+            },
+            "wrong_writes": 0,
+            "extra_copies_within_window": 0,
+            "unmatched_writes": 1,
+            "unmatched": [
+              {
+                "id": "ja-two-packs-write-02",
+                "source_s": 12.616834,
+                "outcome": "transition",
+                "sample": null,
+                "printing": null,
+                "painting": "ludicolo-is2y",
+                "printed_in_same_window": null,
+                "art_in_same_window": "ludicolo-is2y",
+                "late_mutation": false,
+                "write_epoch": 6787,
+                "submitted_frame": "candidate/submitted/ja-two-packs/016.jpg",
+                "submitted_sha256": "5616000c5524c6c716ac6fd3eecd1934d0359d6e04b66e6b086ad9201e05dc45",
+                "candidate_printing": "japanese/battle-partners/023",
+                "candidates": [
+                  "ja-two-packs-04",
+                  "ja-two-packs-05"
+                ],
+                "events": [
+                  {
+                    "kind": "write",
+                    "at": 6787,
+                    "source_s": 12.616834,
+                    "printing": null,
+                    "painting": "ludicolo-is2y"
+                  }
+                ]
+              }
+            ],
+            "wrong": [],
+            "scan_response_in_windows": {
+              "n": 7,
+              "p50_ms": 940,
+              "p95_ms": 1459
+            },
+            "exact_save_from_window_start": {
+              "n": 5,
+              "p50_ms": 1439,
+              "p95_ms": 1606
+            },
+            "all_scans": 34,
+            "unscanned_windows": 3,
+            "copies": 6,
+            "reviewed": {
+              "no_add": 4,
+              "exact": 5,
+              "art_only": 1
+            }
+          },
+          "zh-Hans": {
+            "clip": "zh-terastal",
+            "cards": 8,
+            "strict": {
+              "exact": 7,
+              "no_add": 1
+            },
+            "wrong_writes": 0,
+            "extra_copies_within_window": 0,
+            "unmatched_writes": 1,
+            "unmatched": [
+              {
+                "id": "zh-terastal-write-07",
+                "source_s": 263.538515,
+                "outcome": "transition",
+                "sample": null,
+                "printing": "zh-hans/terastal-gathering/134",
+                "painting": "dragapult-ex-5cjo",
+                "printed_in_same_window": "zh-hans/terastal-gathering/134",
+                "art_in_same_window": "dragapult-ex-5cjo",
+                "late_mutation": false,
+                "write_epoch": 31066,
+                "submitted_frame": "candidate/submitted/zh-terastal/041.jpg",
+                "submitted_sha256": "eeebd2a35dad3e756e4b9307f27dfae79e6d85581ac5f2c5c3195307208e7147",
+                "candidate_printing": "zh-hans/terastal-gathering/134",
+                "candidates": [
+                  "zh-terastal-06",
+                  "zh-terastal-07"
+                ],
+                "events": [
+                  {
+                    "kind": "write",
+                    "at": 31066,
+                    "source_s": 263.538515,
+                    "printing": "zh-hans/terastal-gathering/134",
+                    "painting": "dragapult-ex-5cjo"
+                  }
+                ]
+              }
+            ],
+            "wrong": [],
+            "scan_response_in_windows": {
+              "n": 37,
+              "p50_ms": 984,
+              "p95_ms": 1450
+            },
+            "exact_save_from_window_start": {
+              "n": 7,
+              "p50_ms": 1792,
+              "p95_ms": 2258
+            },
+            "all_scans": 63,
+            "unscanned_windows": 0,
+            "copies": 8,
+            "reviewed": {
+              "exact": 8,
+              "no_add": 0
+            }
+          }
+        },
+        "total": {
+          "cards": 28,
+          "strict": {
+            "exact": 19,
+            "no_add": 9
+          },
+          "copies": 23,
+          "wrong_writes": 0,
+          "extra_copies_within_window": 0,
+          "unmatched_writes": 4,
+          "scan_response_in_windows": {
+            "n": 57,
+            "p50_ms": 969,
+            "p95_ms": 1453
+          },
+          "exact_save_from_window_start": {
+            "n": 19,
+            "p50_ms": 1498,
+            "p95_ms": 2258
+          },
+          "reviewed": {
+            "exact": 22,
+            "no_add": 5,
+            "art_only": 1
+          }
+        }
+      }
+    },
+    "changed": [
+      {
+        "sample": "en-151-02",
+        "language": "en",
+        "printing": "english/scarlet-violet-151/052",
+        "baseline": "no_add",
+        "candidate": "exact",
+        "baseline_scans": 1,
+        "candidate_scans": 1
+      },
+      {
+        "sample": "en-151-07",
+        "language": "en",
+        "printing": "english/scarlet-violet-151/028",
+        "baseline": "exact",
+        "candidate": "no_add",
+        "baseline_scans": 1,
+        "candidate_scans": 0
+      },
+      {
+        "sample": "en-151-08",
+        "language": "en",
+        "printing": "english/scarlet-violet-151/066",
+        "baseline": "exact",
+        "candidate": "no_add",
+        "baseline_scans": 1,
+        "candidate_scans": 1
+      },
+      {
+        "sample": "en-151-10",
+        "language": "en",
+        "printing": "english/scarlet-violet-151/184",
+        "baseline": "no_add",
+        "candidate": "exact",
+        "baseline_scans": 3,
+        "candidate_scans": 3
+      },
+      {
+        "sample": "ja-two-packs-02",
+        "language": "ja",
+        "printing": "japanese/battle-partners/045",
+        "baseline": "art_only",
+        "candidate": "no_add",
+        "baseline_scans": 1,
+        "candidate_scans": 0
+      },
+      {
+        "sample": "ja-two-packs-03",
+        "language": "ja",
+        "printing": "japanese/battle-partners/082",
+        "baseline": "no_add",
+        "candidate": "exact",
+        "baseline_scans": 0,
+        "candidate_scans": 1
+      },
+      {
+        "sample": "ja-two-packs-06",
+        "language": "ja",
+        "printing": "japanese/mega-symphonia/001",
+        "baseline": "art_only",
+        "candidate": "no_add",
+        "baseline_scans": 1,
+        "candidate_scans": 1
+      },
+      {
+        "sample": "ja-two-packs-07",
+        "language": "ja",
+        "printing": "japanese/mega-symphonia/012",
+        "baseline": "no_add",
+        "candidate": "exact",
+        "baseline_scans": 1,
+        "candidate_scans": 1
+      },
+      {
+        "sample": "zh-terastal-07",
+        "language": "zh-Hans",
+        "printing": "zh-hans/terastal-gathering/134",
+        "baseline": "exact",
+        "candidate": "no_add",
+        "baseline_scans": 6,
+        "candidate_scans": 5
+      }
+    ],
+    "paired_exact_save_delta_candidate_minus_baseline": {
+      "n": 15,
+      "p50_ms": 107,
+      "p95_ms": 891
+    },
+    "boundary_adjudications": [
+      {
+        "run": "baseline",
+        "write": "en-151-write-02",
+        "sample": "en-151-02",
+        "outcome": "exact",
+        "printing": "english/scarlet-violet-151/052",
+        "painting": "meowth-pu83",
+        "observation": "Meowth front is centered and fully visible.",
+        "camera_source_s": 213.304251,
+        "frozen_window": [
+          213.46,
+          214.15
+        ],
+        "outside_ms": -155.7,
+        "submitted_sha256": "91b7809aa7203119cb1190fcbe12ea259a226c17b159293e3ba50c2434c8c04f"
+      },
+      {
+        "run": "baseline",
+        "write": "en-151-write-09",
+        "sample": "en-151-10",
+        "outcome": "exact",
+        "printing": "english/scarlet-violet-151/184",
+        "painting": "blastoise-ex-2n6i",
+        "observation": "Blastoise ex front is centered and fully visible.",
+        "camera_source_s": 221.405621,
+        "frozen_window": [
+          221.41,
+          224.23
+        ],
+        "outside_ms": -4.4,
+        "submitted_sha256": "7e015198a8fb9ec790c16d79a2a9cb7fd476638edfe5b7a296d0057941b12be1"
+      },
+      {
+        "run": "candidate",
+        "write": "en-151-write-07",
+        "sample": "en-151-07",
+        "outcome": "exact",
+        "printing": "english/scarlet-violet-151/028",
+        "painting": "sandslash-iwsr",
+        "observation": "Sandslash front dominates and the number is visible.",
+        "camera_source_s": 218.449543,
+        "frozen_window": [
+          218.5,
+          219.26
+        ],
+        "outside_ms": -50.5,
+        "submitted_sha256": "804096a88ced8f629370d957ca47a771ba2dd899ca302fb9e511ce36ccd514f3"
+      },
+      {
+        "run": "candidate",
+        "write": "en-151-write-08",
+        "sample": "en-151-08",
+        "outcome": "exact",
+        "printing": "english/scarlet-violet-151/066",
+        "painting": "machop-xwjy",
+        "observation": "Machop front dominates; outgoing yellow card only crosses the top-right corner.",
+        "camera_source_s": 219.324724,
+        "frozen_window": [
+          219.39,
+          220.09
+        ],
+        "outside_ms": -65.3,
+        "submitted_sha256": "7ac0b124e6621ef9895d87cf5e6abc0119bf087c77a62f52529d60234ab021c3"
+      },
+      {
+        "run": "candidate",
+        "write": "ja-two-packs-write-02",
+        "sample": "ja-two-packs-05",
+        "outcome": "art_only",
+        "printing": null,
+        "painting": "ludicolo-is2y",
+        "observation": "Ludicolo is the complete green and blue front in the foreground; outgoing card is partial above it.",
+        "camera_source_s": 12.616834,
+        "frozen_window": [
+          12.69,
+          13.04
+        ],
+        "outside_ms": -73.2,
+        "submitted_sha256": "5616000c5524c6c716ac6fd3eecd1934d0359d6e04b66e6b086ad9201e05dc45"
+      },
+      {
+        "run": "candidate",
+        "write": "zh-terastal-write-07",
+        "sample": "zh-terastal-07",
+        "outcome": "exact",
+        "printing": "zh-hans/terastal-gathering/134",
+        "painting": "dragapult-ex-5cjo",
+        "observation": "Dragapult ex front dominates in hand; a prior card is behind it.",
+        "camera_source_s": 263.538515,
+        "frozen_window": [
+          263.64,
+          269.58
+        ],
+        "outside_ms": -101.5,
+        "submitted_sha256": "eeebd2a35dad3e756e4b9307f27dfae79e6d85581ac5f2c5c3195307208e7147"
+      }
+    ]
+  }
+}

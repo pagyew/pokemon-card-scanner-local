@@ -33,6 +33,14 @@
 
 .scanner-manual-feedback .k-notice {
   width: 100%;
+  padding: var(--k-space-2) var(--k-space-3);
+}
+
+@media (min-width: 681px) {
+  .scanner-manual-feedback:has(> .scanner-manual-announcement + .button:last-child) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
 }
 
 .scanner-manual-feedback .k-notice svg {

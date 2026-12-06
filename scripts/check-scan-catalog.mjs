@@ -109,8 +109,13 @@ export async function checkScanCatalog(page) {
     await expect(counter(0)).toBeVisible();
 
     await add.click();
-    await expect(status(/Добавлено: 1 экз\..*Pikachu.*001\/100.*Fixture/u)).toBeVisible();
+    const receipt = status(/Добавлено: 1 экз\..*Pikachu.*001\/100.*Fixture/u);
+    await expect(receipt).toBeVisible();
     await expect(counter(1)).toBeVisible();
+    // The desktop and mobile layouts tested here use standard text size.
+    await expect(preview.locator("img")).toBeInViewport({ ratio: 1 });
+    await expect(receipt).toBeInViewport({ ratio: 1 });
+    await expect(undo).toBeInViewport({ ratio: 1 });
     assert.deepEqual(
       writes.map(({ path, body }) => [path, body.printing_id, body.art_only]),
       Array(2).fill(["/api/copies", pikachu.printing_id, false]),

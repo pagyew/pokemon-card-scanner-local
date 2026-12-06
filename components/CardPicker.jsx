@@ -590,8 +590,10 @@ export function CardPicker({
             {onPick && pickButton(preview, true)}
             {previewControls?.(preview)}
           </div>
-          <CardThumb card={preview} large reference={reference} />
-          {reference && <p className="is-size-7">Эталон рисунка. Возможно другое издание.</p>}
+          <div className="card-preview-media">
+            <CardThumb card={preview} large reference={reference} />
+            {reference && <p className="is-size-7">Эталон рисунка. Возможно другое издание.</p>}
+          </div>
         </section>
       )}
     </div>

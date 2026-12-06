@@ -885,7 +885,9 @@ try {
             overflow,
             violations: report.violations.map((v) => ({
               id: v.id,
-              targets: v.nodes.slice(0, 5).map((n) => n.target),
+              targets: v.nodes
+                .slice(0, 5)
+                .map((n) => ({ element: n.target, text: n.html.slice(0, 220) })),
             })),
           }),
         );

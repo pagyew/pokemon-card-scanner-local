@@ -1,5 +1,6 @@
 .dex-rules {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-inline-size: 0;
   gap: var(--k-space-6);
   padding: clamp(var(--k-space-4), 3vw, var(--k-space-6));
@@ -23,6 +24,7 @@
   gap: var(--k-space-2);
   font-weight: var(--k-weight-heading);
   line-height: 1.24;
+  overflow-wrap: anywhere;
 }
 
 .dex-rules-heading :is(h2, h3) svg,
@@ -77,6 +79,7 @@
 .dex-rules-block,
 .dex-rules-themes {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-inline-size: 0;
   align-content: start;
   gap: var(--k-space-4);
@@ -124,6 +127,11 @@
 
 .dex-rule-profile:has(:disabled) {
   cursor: default;
+}
+
+.dex-rule-profile > span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 
 .dex-rules input:is([type="radio"], [type="checkbox"]) {
@@ -211,6 +219,7 @@
 }
 
 .dex-rules .button {
+  min-inline-size: 0;
   max-inline-size: 100%;
   block-size: auto;
   min-block-size: var(--k-action-height);

@@ -394,7 +394,7 @@ export default function PokedexPage() {
       </header>
       {notice && <p role="status">{notice}</p>}
       {!species && error && (
-        <p role="alert" className="has-text-danger">
+        <p role="alert" className="issue">
           {error}
         </p>
       )}
@@ -476,7 +476,7 @@ export default function PokedexPage() {
           }}
         >
           {error && (
-            <p role="alert" className="has-text-danger">
+            <p role="alert" className="issue">
               {error}
             </p>
           )}

@@ -7,7 +7,7 @@
 
 .dex-overview {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, max-content);
   align-items: center;
   gap: var(--k-space-4);
 }
@@ -20,7 +20,13 @@
 }
 
 .dex-rules-jump {
-  display: none;
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-block-size: var(--k-action-height);
+  color: var(--k-focus);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
 }
 
 #dex-rules,
@@ -65,13 +71,5 @@
 @media (max-width: 960px) {
   .dex-content {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .dex-rules-jump {
-    display: inline-flex;
-    align-items: center;
-    justify-self: start;
-    min-block-size: var(--k-action-height);
-    color: var(--k-focus);
-    text-decoration: underline;
   }
 }

@@ -27,11 +27,7 @@ export function frameQuality(now, previous) {
       const i = y * PROBE_WIDTH + x;
       motion += Math.abs(now[i] - previous[i]);
       detail += Math.abs(
-        4 * now[i] -
-          now[i + 1] -
-          now[i - 1] -
-          now[i + PROBE_WIDTH] -
-          now[i - PROBE_WIDTH],
+        4 * now[i] - now[i + 1] - now[i - 1] - now[i + PROBE_WIDTH] - now[i - PROBE_WIDTH],
       );
       count++;
     }
@@ -48,8 +44,7 @@ function sameView(now, previous) {
       let patch = 0;
       for (let row = y; row < y + 8; row++) {
         const pos = row * PROBE_WIDTH + x;
-        for (let col = 0; col < 8; col++)
-          patch += Math.abs(now[pos + col] - previous[pos + col]);
+        for (let col = 0; col < 8; col++) patch += Math.abs(now[pos + col] - previous[pos + col]);
       }
       if (patch > 64 * 8) return false;
       total += patch;
@@ -91,15 +86,9 @@ export function createFrameSampler() {
   async function encode(frame, pixels, confirmed) {
     if (frame === lastCaptured) return null;
     lastCaptured = frame;
-    if (
-      confirmed &&
-      performance.now() < confirmed.until &&
-      sameView(pixels, confirmed.pixels)
-    )
+    if (confirmed && performance.now() < confirmed.until && sameView(pixels, confirmed.pixels))
       return null;
-    const blob = await new Promise((resolve) =>
-      canvas.toBlob(resolve, "image/jpeg", 0.92),
-    );
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.92));
     if (!blob) throw new Error("Камера не передала кадр.");
     return { blob, pixels };
   }
@@ -186,12 +175,7 @@ export function createFrameSampler() {
       if (frame === lastCaptured) return;
       const now = performance.now();
       const score = sharpness - 1.5 * motion;
-      if (
-        candidate &&
-        now - candidate.at < CANDIDATE_WINDOW_MS &&
-        score <= candidate.score
-      )
-        return;
+      if (candidate && now - candidate.at < CANDIDATE_WINDOW_MS && score <= candidate.score) return;
       const size = sizeCapture(rect);
       if (!size) return;
       capture.drawImage(video, ...rect, 0, 0, ...size);
@@ -202,9 +186,7 @@ export function createFrameSampler() {
       finish() {
         const selected = candidate;
         const fresh = (shot) =>
-          current() &&
-          aligned() &&
-          performance.now() - shot.at <= MAX_FRAME_AGE_MS;
+          current() && aligned() && performance.now() - shot.at <= MAX_FRAME_AGE_MS;
         const usable = active && selected && fresh(selected);
         stop();
         // Encode only the selected frame. No frame or JPEG queue is kept during inference.

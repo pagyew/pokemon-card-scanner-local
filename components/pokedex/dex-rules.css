@@ -7,6 +7,7 @@
   border: 1px solid var(--k-line);
   border-radius: calc(var(--k-radius) + 4px);
   background: var(--k-paper);
+  overflow-wrap: anywhere;
 }
 
 .dex-rules-heading {
@@ -24,7 +25,6 @@
   gap: var(--k-space-2);
   font-weight: var(--k-weight-heading);
   line-height: 1.24;
-  overflow-wrap: anywhere;
 }
 
 .dex-rules-heading :is(h2, h3) svg,
@@ -131,7 +131,6 @@
 
 .dex-rule-profile > span {
   min-inline-size: 0;
-  overflow-wrap: anywhere;
 }
 
 .dex-rules input:is([type="radio"], [type="checkbox"]) {
@@ -162,8 +161,8 @@
   border-block-end: 1px solid var(--k-line);
 }
 
-.dex-rule-category .checkbox {
-  overflow-wrap: anywhere;
+.dex-rules .card-desk-check {
+  max-inline-size: 100%;
 }
 
 .dex-rule-category .dex-rule-help {

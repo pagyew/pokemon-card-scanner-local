@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "source": {
+    "language": "zh-Hans",
+    "url": "https://jingxuan.douyin.com/m/video/7697185068816736393",
+    "original_interval_s": [
+      9.5,
+      11.633333
+    ],
+    "clip_sha256": "ae3078ed8a541b8e670511db0b64e891047ed4a7691f4e0c924f85a01710975d"
+  },
+  "manifest_sha256": "144d0ebc769221b6622391f990688844740a655943867fe90ff5318120b38b94",
+  "camera": {
+    "device": "phone",
+    "orientation": "portrait",
+    "viewport": [
+      390,
+      844
+    ],
+    "preview": {
+      "box_css_px": [
+        390,
+        844
+      ],
+      "object_fit": "cover",
+      "visible_source_xywh_px": [
+        64.3,
+        0,
+        591.5,
+        1280
+      ]
+    },
+    "fps": 15,
+    "fixture_size": [
+      720,
+      1280
+    ],
+    "size": [
+      720,
+      1280
+    ],
+    "timestamp_granularity_s": 0.06666666666666667,
+    "advance": "none"
+  },
+  "runtime": {
+    "version": "0.6.21",
+    "browser_version": "158.0.8127.108",
+    "os": "darwin",
+    "arch": "arm64",
+    "node": "v22.13.1",
+    "checkout_files_sha256": {
+      "components/scanner/camera-frame.mjs": "f7d20d8568963dab5ce1081ef3788c2a127ff70d5fb17cfe3c3342e019af94b6",
+      "components/scanner/camera.mjs": "3d70fc628aa7de4691c30c74b504d38b2a761e775a4632e329597abac3060b7b",
+      "components/scanner/capture-burst.mjs": "83c72229c10b6f43515cc1f72369f5e8c0efd7aaf49999fcdf6eece681797c1a",
+      "components/scanner/card-presence.mjs": "06747186671f25db96dccd459a6faf5ced49332c274c3950e64cbd0476a3127c",
+      "components/scanner/framing.mjs": "0fd22d5e4919dcb6a2f68e14454a5f7809f50d4c01057470254f9c1730239a16",
+      "components/scanner/scan-session.mjs": "cb7cfeefce2302a7c2b4b57bc1dd0c5ef2df96ef16a60ce2e2275f04a58dd4d1",
+      "lib/recognition/index.mjs": "7e98fdaca48d9138d1dad9e84b93717368e3a20e5d95f3c54dedb1709267de86",
+      "lib/server/api.mjs": "9f63a0a805726e734f028a591b2251c613ecc06b8462c298fd45540515632c17",
+      "lib/server/scanner-worker.mjs": "22842f65d0305872fb7a8fa71426f01bf88cd031aa635f23ab3614c25bf3c96a",
+      "lib/server/scanner.mjs": "12288cde11d64dab9d3025e2e93b796f4ae3533219257bfa951050251e40f021",
+      "scripts/benchmark-camera-browser.mjs": "0f6c64afb23f7a75b19a64f727e66bfab116b523a1391e7eff9e7e1c953ffb78",
+      "scripts/benchmark-camera-report.mjs": "e86361b0fe2f3cc5a2ebf43082f402d49bcc7ffc6518fc65a9f70fadf4e9097b",
+      "scripts/benchmark-camera.mjs": "806b9daf12a2b73fdb37a689450ae70373d2f166bc83b411ba9e584c7f18544e",
+      "scripts/serve.mjs": "4f6a468bd95aaee2c09b99f72fe78ac25e8c0d31f0282f244e615394b012f242"
+    },
+    "next_build_id_sha256": "febd0c53bf0d2de1f6e139d49addd4d42390dcf0e5c9ca7134be080495c2b859",
+    "next_browser_artifacts_sha256": "0328ff8a86f39d0c98f20f7926a7c1d2dd6466a97efa8ec46404885420fefa7b",
+    "asset_sha256": {
+      "catalog.sqlite3": "dca3e5a23994d912775e98988e5cd3295f8c7ab94372dc3390c33ad8a59f2234",
+      "models/SHA256SUMS": "1027e930313a470ed4c5e5de9872af243f70adaaa3897f29c670083a52170d7c",
+      "ocr/ch_PP-OCRv5_det_mobile.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+      "ocr/ch_PP-OCRv5_rec_mobile.onnx": "5825fc7ebf84ae7a412be049820b4d86d77620f204a041697b0494669b1742c5",
+      "onnx/corner-reader-585ebe3b2cc3e70e-v1.onnx": "84ed548ae7f336f41e046fba566bb28b675e70dbdeb16582d8a90898d00365d3",
+      "onnx/detector-a6d67bdfd6ce774f-v1.onnx": "571b416260f3738b2268401fa95362964c1416e621be4fb516299e9c1dc66f5d",
+      "onnx/matcher-16835719c1e117ec-v1.onnx": "81eede5ef1afc4c05325ac8016fb3e10225d065f8031a234d93c9f27151444fa",
+      "onnx/number-reader-3a8315e82295ef61-v1.onnx": "5d32f6ba33bc4134a040fec98f7e70fe0c09b226d80ba6761a3bb200a25031e8",
+      "onnx/picker-d62b1be736666a5a-v1.onnx": "499a7931ec91b34c5b51cc0f73831388613b9cbb5bfd1879e1c54e11eab29438",
+      "printed-text.sqlite3": "e96c5a6d6cd229ffbb6093bfed18ff09838bfc1b8620b9706909f836913c942f"
+    }
+  },
+  "decisions": [],
+  "capture_journal": [
+    {
+      "attempts": 1,
+      "manual": 0,
+      "discarded": 0,
+      "submitted": 1
+    }
+  ],
+  "known_outcomes": {
+    "correct_exact": 1
+  },
+  "duplicate_writes": 0,
+  "requests": {
+    "scan_statuses": {
+      "exact": 1
+    },
+    "scan_http_statuses": {
+      "200": 1
+    },
+    "write_http_statuses": {
+      "200": 1
+    },
+    "write_statuses": {
+      "ok": 1
+    }
+  },
+  "episodes": [
+    {
+      "index": 1,
+      "name": "仙子伊布ex / Sylveon ex",
+      "printing_id": "zh-hans/terastal-gathering/233",
+      "painting_id": "sylveon-ex-6nb9",
+      "original_interval_s": [
+        9.5,
+        11.633333
+      ],
+      "outcome": "correct_exact",
+      "requests": 1,
+      "writes": 1,
+      "status_counts": {
+        "exact": 1
+      },
+      "phase_samples": {
+        "preview": 13,
+        "recognizing": 12,
+        "review": 7
+      }
+    }
+  ],
+  "scans": [
+    {
+      "status": "exact",
+      "reason": null,
+      "http_status": 200,
+      "http_ms": 801,
+      "original_s": 10.23,
+      "alternate_s": null,
+      "frames_used": 1,
+      "window": 1,
+      "candidate_printing_id": "zh-hans/terastal-gathering/233",
+      "candidate_painting_id": "sylveon-ex-6nb9"
+    }
+  ],
+  "writes": [
+    {
+      "printing_id": "zh-hans/terastal-gathering/233",
+      "painting_id": "sylveon-ex-6nb9",
+      "window": 1,
+      "original_s": 10.23,
+      "verdict": "correct_exact",
+      "duplicate_in_window": false,
+      "before_first_click": true,
+      "capture_to_save_response_ms": 991
+    }
+  ]
+}

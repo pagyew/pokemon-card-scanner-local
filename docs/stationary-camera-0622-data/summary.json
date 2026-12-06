@@ -1,0 +1,1195 @@
+{
+  "version": "0.6.22",
+  "protocol": {
+    "viewports": {
+      "desktop": "1360×900",
+      "phone": "390×844"
+    },
+    "fps": 15,
+    "advance": "none"
+  },
+  "counts": {
+    "new": {
+      "stable": {
+        "desktop": {
+          "available": 3,
+          "planned": 3,
+          "exact": 0,
+          "known_printings": 3,
+          "art": 2,
+          "known_artworks": 3,
+          "art_only": 2,
+          "no_submission": 1,
+          "no_record_after_request": 0,
+          "wrong_writes": 0,
+          "outside_writes": 0,
+          "duplicates": 0,
+          "reasons": {
+            "printing_unconfirmed": 2,
+            "no_submission": 1
+          }
+        },
+        "phone": {
+          "available": 3,
+          "planned": 3,
+          "exact": 1,
+          "known_printings": 3,
+          "art": 2,
+          "known_artworks": 3,
+          "art_only": 1,
+          "no_submission": 1,
+          "no_record_after_request": 0,
+          "wrong_writes": 0,
+          "outside_writes": 0,
+          "duplicates": 0,
+          "reasons": {
+            "printing_unconfirmed": 1,
+            "no_submission": 1
+          }
+        }
+      },
+      "release": {
+        "desktop": {
+          "available": 3,
+          "planned": 3,
+          "exact": 0,
+          "known_printings": 3,
+          "art": 2,
+          "known_artworks": 3,
+          "art_only": 2,
+          "no_submission": 1,
+          "no_record_after_request": 0,
+          "wrong_writes": 0,
+          "outside_writes": 0,
+          "duplicates": 0,
+          "reasons": {
+            "printing_unconfirmed": 2,
+            "no_submission": 1
+          }
+        },
+        "phone": {
+          "available": 3,
+          "planned": 3,
+          "exact": 1,
+          "known_printings": 3,
+          "art": 2,
+          "known_artworks": 3,
+          "art_only": 1,
+          "no_submission": 1,
+          "no_record_after_request": 0,
+          "wrong_writes": 0,
+          "outside_writes": 0,
+          "duplicates": 0,
+          "reasons": {
+            "printing_unconfirmed": 1,
+            "no_submission": 1
+          }
+        }
+      },
+      "paired": {
+        "desktop": {
+          "available": 3,
+          "planned": 3,
+          "exact": 0,
+          "known_printings": 3,
+          "art": 2,
+          "known_artworks": 3,
+          "art_only": 2,
+          "no_submission": 1,
+          "no_record_after_request": 0,
+          "wrong_writes": 0,
+          "outside_writes": 0,
+          "duplicates": 0,
+          "reasons": {
+            "printing_unconfirmed": 2,
+            "no_submission": 1
+          }
+        },
+        "phone": {
+          "available": 3,
+          "planned": 3,
+          "exact": 1,
+          "known_printings": 3,
+          "art": 2,
+          "known_artworks": 3,
+          "art_only": 1,
+          "no_submission": 1,
+          "no_record_after_request": 0,
+          "wrong_writes": 0,
+          "outside_writes": 0,
+          "duplicates": 0,
+          "reasons": {
+            "printing_unconfirmed": 1,
+            "no_submission": 1
+          }
+        }
+      },
+      "combined": {
+        "desktop": {
+          "available": 3,
+          "planned": 3,
+          "exact": 1,
+          "known_printings": 3,
+          "art": 2,
+          "known_artworks": 3,
+          "art_only": 1,
+          "no_submission": 1,
+          "no_record_after_request": 0,
+          "wrong_writes": 0,
+          "outside_writes": 0,
+          "duplicates": 0,
+          "reasons": {
+            "printing_unconfirmed": 1,
+            "no_submission": 1
+          }
+        },
+        "phone": {
+          "available": 3,
+          "planned": 3,
+          "exact": 1,
+          "known_printings": 3,
+          "art": 2,
+          "known_artworks": 3,
+          "art_only": 1,
+          "no_submission": 1,
+          "no_record_after_request": 0,
+          "wrong_writes": 0,
+          "outside_writes": 0,
+          "duplicates": 0,
+          "reasons": {
+            "printing_unconfirmed": 1,
+            "no_submission": 1
+          }
+        }
+      }
+    },
+    "repeated": {
+      "stable": {
+        "desktop": {
+          "available": 8,
+          "planned": 8,
+          "exact": 1,
+          "known_printings": 7,
+          "art": 4,
+          "known_artworks": 8,
+          "art_only": 3,
+          "no_submission": 0,
+          "no_record_after_request": 4,
+          "wrong_writes": 0,
+          "outside_writes": 0,
+          "duplicates": 0,
+          "reasons": {
+            "printing_unconfirmed": 3,
+            "multiple_cards": 3,
+            "no_confident_match": 1
+          }
+        },
+        "phone": {
+          "available": 8,
+          "planned": 8,
+          "exact": 1,
+          "known_printings": 7,
+          "art": 4,
+          "known_artworks": 8,
+          "art_only": 3,
+          "no_submission": 0,
+          "no_record_after_request": 4,
+          "wrong_writes": 0,
+          "outside_writes": 0,
+          "duplicates": 0,
+          "reasons": {
+            "printing_unconfirmed": 3,
+            "multiple_cards": 2,
+            "choose_printing": 1,
+            "no_confident_match": 1
+          }
+        }
+      }
+    }
+  },
+  "cases": {
+    "new": [
+      {
+        "key": "ja-pokecolor",
+        "label": "JA · Charizard 092/092",
+        "notes": "Одна японская карта в PSA-холдере лежит на коврике, поворот около 20°. Номер 092/092 читается на карте.",
+        "author": "PokeColor卡乐",
+        "source": {
+          "language": "ja",
+          "url": "https://www.bilibili.com/video/BV1mk4y1N7RX/",
+          "original_interval_s": [
+            134.5,
+            143.5
+          ],
+          "clip_sha256": "ed7c826f44de653c1095fba7029f811c33110dcae11cea55ddb195a67d6f11ce"
+        },
+        "manifest_sha256": "b8c5b527341dbf1f63d4b8145fc2ae4302eb6044a709431c2147bd8d874df94e",
+        "episode": {
+          "index": 1,
+          "printing_id": "japanese/intense-fight-in-the-destroyed-sky/092",
+          "painting_id": "charizard-j3kl",
+          "original_interval_s": [
+            134.5,
+            143.5
+          ]
+        },
+        "results": {
+          "stable": {
+            "desktop": {
+              "outcome": "correct_art",
+              "build_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+              "requests": 1,
+              "writes": 1,
+              "correct_exact": false,
+              "correct_art": true,
+              "art_only": true,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "printing_unconfirmed"
+              ],
+              "frames_used": []
+            },
+            "phone": {
+              "outcome": "correct_art",
+              "build_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+              "requests": 1,
+              "writes": 1,
+              "correct_exact": false,
+              "correct_art": true,
+              "art_only": true,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "printing_unconfirmed"
+              ],
+              "frames_used": []
+            }
+          },
+          "release": {
+            "desktop": {
+              "outcome": "correct_art",
+              "build_sha256": "03bc99e628d804c436cdb12ea5e0ef2843493f9fee55db429c111b3fa6934126",
+              "requests": 1,
+              "writes": 1,
+              "correct_exact": false,
+              "correct_art": true,
+              "art_only": true,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "printing_unconfirmed"
+              ],
+              "frames_used": []
+            },
+            "phone": {
+              "outcome": "correct_art",
+              "build_sha256": "03bc99e628d804c436cdb12ea5e0ef2843493f9fee55db429c111b3fa6934126",
+              "requests": 1,
+              "writes": 1,
+              "correct_exact": false,
+              "correct_art": true,
+              "art_only": true,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "printing_unconfirmed"
+              ],
+              "frames_used": []
+            }
+          },
+          "paired": {
+            "desktop": {
+              "outcome": "correct_art",
+              "build_sha256": "e259b63896a267ddf43498141f34d40dbfd13e32795041a505f39a49b48215f3",
+              "requests": 1,
+              "writes": 1,
+              "correct_exact": false,
+              "correct_art": true,
+              "art_only": true,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "printing_unconfirmed"
+              ],
+              "frames_used": [
+                1
+              ]
+            },
+            "phone": {
+              "outcome": "correct_art",
+              "build_sha256": "e259b63896a267ddf43498141f34d40dbfd13e32795041a505f39a49b48215f3",
+              "requests": 1,
+              "writes": 1,
+              "correct_exact": false,
+              "correct_art": true,
+              "art_only": true,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "printing_unconfirmed"
+              ],
+              "frames_used": [
+                1
+              ]
+            }
+          },
+          "combined": {
+            "desktop": {
+              "outcome": "correct_art",
+              "build_sha256": "febd0c53bf0d2de1f6e139d49addd4d42390dcf0e5c9ca7134be080495c2b859",
+              "requests": 1,
+              "writes": 1,
+              "correct_exact": false,
+              "correct_art": true,
+              "art_only": true,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "printing_unconfirmed"
+              ],
+              "frames_used": [
+                2
+              ]
+            },
+            "phone": {
+              "outcome": "correct_art",
+              "build_sha256": "febd0c53bf0d2de1f6e139d49addd4d42390dcf0e5c9ca7134be080495c2b859",
+              "requests": 1,
+              "writes": 1,
+              "correct_exact": false,
+              "correct_art": true,
+              "art_only": true,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "printing_unconfirmed"
+              ],
+              "frames_used": [
+                2
+              ]
+            }
+          }
+        }
+      },
+      {
+        "key": "zh-sylveon-xupac",
+        "label": "zh-Hans · Sylveon ex 233/208",
+        "notes": "Карта в цветном холдере перед камерой, позади частично видны другие холдеры. Номер 233/208 и SAR читаются на карте.",
+        "author": "XUPAC",
+        "source": {
+          "language": "zh-Hans",
+          "url": "https://jingxuan.douyin.com/m/video/7697185068816736393",
+          "original_interval_s": [
+            9.5,
+            11.633333
+          ],
+          "clip_sha256": "ae3078ed8a541b8e670511db0b64e891047ed4a7691f4e0c924f85a01710975d"
+        },
+        "manifest_sha256": "144d0ebc769221b6622391f990688844740a655943867fe90ff5318120b38b94",
+        "episode": {
+          "index": 1,
+          "printing_id": "zh-hans/terastal-gathering/233",
+          "painting_id": "sylveon-ex-6nb9",
+          "original_interval_s": [
+            9.5,
+            11.633333
+          ]
+        },
+        "results": {
+          "stable": {
+            "desktop": {
+              "outcome": "correct_art",
+              "build_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+              "requests": 1,
+              "writes": 1,
+              "correct_exact": false,
+              "correct_art": true,
+              "art_only": true,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "printing_unconfirmed"
+              ],
+              "frames_used": []
+            },
+            "phone": {
+              "outcome": "correct_exact",
+              "build_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+              "requests": 1,
+              "writes": 1,
+              "correct_exact": true,
+              "correct_art": true,
+              "art_only": false,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [],
+              "frames_used": []
+            }
+          },
+          "release": {
+            "desktop": {
+              "outcome": "correct_art",
+              "build_sha256": "03bc99e628d804c436cdb12ea5e0ef2843493f9fee55db429c111b3fa6934126",
+              "requests": 1,
+              "writes": 1,
+              "correct_exact": false,
+              "correct_art": true,
+              "art_only": true,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "printing_unconfirmed"
+              ],
+              "frames_used": []
+            },
+            "phone": {
+              "outcome": "correct_exact",
+              "build_sha256": "03bc99e628d804c436cdb12ea5e0ef2843493f9fee55db429c111b3fa6934126",
+              "requests": 1,
+              "writes": 1,
+              "correct_exact": true,
+              "correct_art": true,
+              "art_only": false,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [],
+              "frames_used": []
+            }
+          },
+          "paired": {
+            "desktop": {
+              "outcome": "correct_art",
+              "build_sha256": "e259b63896a267ddf43498141f34d40dbfd13e32795041a505f39a49b48215f3",
+              "requests": 1,
+              "writes": 1,
+              "correct_exact": false,
+              "correct_art": true,
+              "art_only": true,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "printing_unconfirmed"
+              ],
+              "frames_used": [
+                1
+              ]
+            },
+            "phone": {
+              "outcome": "correct_exact",
+              "build_sha256": "e259b63896a267ddf43498141f34d40dbfd13e32795041a505f39a49b48215f3",
+              "requests": 1,
+              "writes": 1,
+              "correct_exact": true,
+              "correct_art": true,
+              "art_only": false,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [],
+              "frames_used": [
+                1
+              ]
+            }
+          },
+          "combined": {
+            "desktop": {
+              "outcome": "correct_exact",
+              "build_sha256": "febd0c53bf0d2de1f6e139d49addd4d42390dcf0e5c9ca7134be080495c2b859",
+              "requests": 1,
+              "writes": 1,
+              "correct_exact": true,
+              "correct_art": true,
+              "art_only": false,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [],
+              "frames_used": [
+                1
+              ]
+            },
+            "phone": {
+              "outcome": "correct_exact",
+              "build_sha256": "febd0c53bf0d2de1f6e139d49addd4d42390dcf0e5c9ca7134be080495c2b859",
+              "requests": 1,
+              "writes": 1,
+              "correct_exact": true,
+              "correct_art": true,
+              "art_only": false,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [],
+              "frames_used": [
+                1
+              ]
+            }
+          }
+        }
+      },
+      {
+        "key": "en-omer",
+        "label": "EN · Charizard 4/130 (Base Set 2)",
+        "notes": "Обзор возврата из PSA. Сильно заломленная карта в руке, часть рисунка под пальцем. Выпуск подтверждают видимые признаки и сопровождающая этикетка.",
+        "author": "Omer歐米開卡",
+        "source": {
+          "language": "en",
+          "url": "https://www.bilibili.com/video/BV1RJWNz7EZW/",
+          "original_interval_s": [
+            718.1666666667,
+            720.3333333333
+          ],
+          "clip_sha256": "9b86b27e516f12a8afde1146223de892accc697a36d41d2935bac0e4f1283657"
+        },
+        "manifest_sha256": "18d9d04bc1a965a2d84384d888ce1c3bfe731bd0f6a95b3312d57dbfd8e17c07",
+        "episode": {
+          "index": 1,
+          "printing_id": "english/base-set-2/4",
+          "painting_id": "charizard-2dke",
+          "original_interval_s": [
+            718.1666666667,
+            720.3333333333
+          ]
+        },
+        "results": {
+          "stable": {
+            "desktop": {
+              "outcome": "no_submission",
+              "build_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+              "requests": 0,
+              "writes": 0,
+              "correct_exact": false,
+              "correct_art": false,
+              "art_only": false,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "no_submission"
+              ],
+              "frames_used": []
+            },
+            "phone": {
+              "outcome": "no_submission",
+              "build_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+              "requests": 0,
+              "writes": 0,
+              "correct_exact": false,
+              "correct_art": false,
+              "art_only": false,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "no_submission"
+              ],
+              "frames_used": []
+            }
+          },
+          "release": {
+            "desktop": {
+              "outcome": "no_submission",
+              "build_sha256": "03bc99e628d804c436cdb12ea5e0ef2843493f9fee55db429c111b3fa6934126",
+              "requests": 0,
+              "writes": 0,
+              "correct_exact": false,
+              "correct_art": false,
+              "art_only": false,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "no_submission"
+              ],
+              "frames_used": []
+            },
+            "phone": {
+              "outcome": "no_submission",
+              "build_sha256": "03bc99e628d804c436cdb12ea5e0ef2843493f9fee55db429c111b3fa6934126",
+              "requests": 0,
+              "writes": 0,
+              "correct_exact": false,
+              "correct_art": false,
+              "art_only": false,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "no_submission"
+              ],
+              "frames_used": []
+            }
+          },
+          "paired": {
+            "desktop": {
+              "outcome": "no_submission",
+              "build_sha256": "e259b63896a267ddf43498141f34d40dbfd13e32795041a505f39a49b48215f3",
+              "requests": 0,
+              "writes": 0,
+              "correct_exact": false,
+              "correct_art": false,
+              "art_only": false,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "no_submission"
+              ],
+              "frames_used": []
+            },
+            "phone": {
+              "outcome": "no_submission",
+              "build_sha256": "e259b63896a267ddf43498141f34d40dbfd13e32795041a505f39a49b48215f3",
+              "requests": 0,
+              "writes": 0,
+              "correct_exact": false,
+              "correct_art": false,
+              "art_only": false,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "no_submission"
+              ],
+              "frames_used": []
+            }
+          },
+          "combined": {
+            "desktop": {
+              "outcome": "no_submission",
+              "build_sha256": "febd0c53bf0d2de1f6e139d49addd4d42390dcf0e5c9ca7134be080495c2b859",
+              "requests": 0,
+              "writes": 0,
+              "correct_exact": false,
+              "correct_art": false,
+              "art_only": false,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "no_submission"
+              ],
+              "frames_used": []
+            },
+            "phone": {
+              "outcome": "no_submission",
+              "build_sha256": "febd0c53bf0d2de1f6e139d49addd4d42390dcf0e5c9ca7134be080495c2b859",
+              "requests": 0,
+              "writes": 0,
+              "correct_exact": false,
+              "correct_art": false,
+              "art_only": false,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "no_submission"
+              ],
+              "frames_used": []
+            }
+          }
+        }
+      }
+    ],
+    "repeated": [
+      {
+        "key": "english-promo",
+        "label": "EN · Charizard SM158",
+        "notes": "Карта в протекторе лежит на коврике",
+        "author": "Clever Cuban Cards",
+        "source": {
+          "language": "en",
+          "url": "https://rutube.ru/video/45a32e64761141ec419ac178f4d05c27/",
+          "original_interval_s": [
+            535.125,
+            538.125
+          ],
+          "clip_sha256": "1a81ead1881cdfa848602461b4c3f712edd79ae78c70705173ea8ad0e2afe584"
+        },
+        "manifest_sha256": "e44d1b976165cb7f860f9bfd00de61a079e75d4a1367539f3ae41180675bb86b",
+        "episode": {
+          "index": 1,
+          "printing_id": "english/sm-black-star-promos/sm158",
+          "painting_id": "charizard-bjp8",
+          "original_interval_s": [
+            535.125,
+            538.125
+          ]
+        },
+        "results": {
+          "stable": {
+            "desktop": {
+              "outcome": "correct_art",
+              "build_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+              "requests": 1,
+              "writes": 1,
+              "correct_exact": false,
+              "correct_art": true,
+              "art_only": true,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "printing_unconfirmed"
+              ],
+              "frames_used": []
+            },
+            "phone": {
+              "outcome": "correct_art",
+              "build_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+              "requests": 1,
+              "writes": 1,
+              "correct_exact": false,
+              "correct_art": true,
+              "art_only": true,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "printing_unconfirmed"
+              ],
+              "frames_used": []
+            }
+          }
+        }
+      },
+      {
+        "key": "sandslash",
+        "label": "EN · Alolan Sandslash SM18",
+        "notes": "Карта лежит на коврике, в углу кадра край другой карты",
+        "author": "Clever Cuban Cards",
+        "source": {
+          "language": "en",
+          "url": "https://rutube.ru/video/45a32e64761141ec419ac178f4d05c27/",
+          "original_interval_s": [
+            581.875,
+            584.375
+          ],
+          "clip_sha256": "170d1ea0f80b51aac08ec71674fac4af5decef7d3263bf401daef4d3e015c700"
+        },
+        "manifest_sha256": "1f7f6af9262fcaddae7d6cb04bb71fd7b56311817dbdcd845b2ea3b448626179",
+        "episode": {
+          "index": 1,
+          "printing_id": "english/sm-black-star-promos/sm18",
+          "painting_id": "alolan-sandslash-y44t",
+          "original_interval_s": [
+            581.875,
+            584.375
+          ]
+        },
+        "results": {
+          "stable": {
+            "desktop": {
+              "outcome": "no_record",
+              "build_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+              "requests": 1,
+              "writes": 0,
+              "correct_exact": false,
+              "correct_art": false,
+              "art_only": false,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "multiple_cards"
+              ],
+              "frames_used": []
+            },
+            "phone": {
+              "outcome": "no_record",
+              "build_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+              "requests": 1,
+              "writes": 0,
+              "correct_exact": false,
+              "correct_art": false,
+              "art_only": false,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "multiple_cards"
+              ],
+              "frames_used": []
+            }
+          }
+        }
+      },
+      {
+        "key": "gengar",
+        "label": "zh-Hans · Gengar ex",
+        "notes": "Карта в альбомном кармане, отражение и палец у номера",
+        "author": "火球鼠小助理",
+        "source": {
+          "language": "zh-Hans",
+          "url": "https://www.douyin.com/video/7688052467300833123",
+          "original_interval_s": [
+            24.333333,
+            26.533333
+          ],
+          "clip_sha256": "6c27bcf982c047cb9a55dfaedd9e841940e6337422809504641310928e08d268"
+        },
+        "manifest_sha256": "6ce3ea136e9a0d208da6e263c4aba81f94fce024557f5fbd8121963b76284c7e",
+        "episode": {
+          "index": 1,
+          "printing_id": null,
+          "painting_id": "gengar-ex-njmd",
+          "original_interval_s": [
+            24.333333,
+            26.533333
+          ]
+        },
+        "results": {
+          "stable": {
+            "desktop": {
+              "outcome": "correct_art",
+              "build_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+              "requests": 1,
+              "writes": 1,
+              "correct_exact": false,
+              "correct_art": true,
+              "art_only": true,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "printing_unconfirmed"
+              ],
+              "frames_used": []
+            },
+            "phone": {
+              "outcome": "correct_art",
+              "build_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+              "requests": 1,
+              "writes": 1,
+              "correct_exact": false,
+              "correct_art": true,
+              "art_only": true,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "printing_unconfirmed"
+              ],
+              "frames_used": []
+            }
+          }
+        }
+      },
+      {
+        "key": "jirachi",
+        "label": "zh-Hans · Jirachi ex 132/103",
+        "notes": "Карта в прозрачном холдере перед камерой",
+        "author": "吱一声张大拆卡",
+        "source": {
+          "language": "zh-Hans",
+          "url": "https://jingxuan.douyin.com/m/video/7689728435103202214",
+          "original_interval_s": [
+            59.133333,
+            61.133333
+          ],
+          "clip_sha256": "88e88aad85492d7f5b872f2c6a9b4091d8fb122432a2dab3fefa5e7bd913f59b"
+        },
+        "manifest_sha256": "7ffe40879c580e6bbba132e613bb286dc2c8442a8d96552a223cef4c38fa41ac",
+        "episode": {
+          "index": 1,
+          "printing_id": "zh-hans/30th-celebration/132",
+          "painting_id": "jirachi-ex-j64x",
+          "original_interval_s": [
+            59.133333,
+            61.133333
+          ]
+        },
+        "results": {
+          "stable": {
+            "desktop": {
+              "outcome": "correct_exact",
+              "build_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+              "requests": 1,
+              "writes": 1,
+              "correct_exact": true,
+              "correct_art": true,
+              "art_only": false,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [],
+              "frames_used": []
+            },
+            "phone": {
+              "outcome": "correct_exact",
+              "build_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+              "requests": 1,
+              "writes": 1,
+              "correct_exact": true,
+              "correct_art": true,
+              "art_only": false,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [],
+              "frames_used": []
+            }
+          }
+        }
+      },
+      {
+        "key": "pikachu",
+        "label": "zh-Hans · Pikachu 028/103",
+        "notes": "Карта в прозрачном холдере, стопка позади",
+        "author": "吱一声张大拆卡",
+        "source": {
+          "language": "zh-Hans",
+          "url": "https://jingxuan.douyin.com/m/video/7688591671676960330",
+          "original_interval_s": [
+            81.433333,
+            83.433333
+          ],
+          "clip_sha256": "4b4d7e195023a21844fd51a4dfe35c03f1b9af3d75c1cf58cb33a20fd8d6c0b7"
+        },
+        "manifest_sha256": "12c90aab9d7fa491e7abe9d0ef22040cd8f0089ff5ae5226474e40dfe6ad089c",
+        "episode": {
+          "index": 1,
+          "printing_id": "zh-hans/30th-celebration/028",
+          "painting_id": "pikachu-vj5g",
+          "original_interval_s": [
+            81.433333,
+            83.433333
+          ]
+        },
+        "results": {
+          "stable": {
+            "desktop": {
+              "outcome": "correct_art",
+              "build_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+              "requests": 1,
+              "writes": 1,
+              "correct_exact": false,
+              "correct_art": true,
+              "art_only": true,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "printing_unconfirmed"
+              ],
+              "frames_used": []
+            },
+            "phone": {
+              "outcome": "correct_art",
+              "build_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+              "requests": 1,
+              "writes": 1,
+              "correct_exact": false,
+              "correct_art": true,
+              "art_only": true,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "printing_unconfirmed"
+              ],
+              "frames_used": []
+            }
+          }
+        }
+      },
+      {
+        "key": "dialga",
+        "label": "JA · Dialga 074/L-P",
+        "notes": "Карта в жёстком холдере PSA, внизу субтитры",
+        "author": "毛茸茸的马",
+        "source": {
+          "language": "ja",
+          "url": "https://www.bilibili.com/video/BV1KS4y1b73J/",
+          "original_interval_s": [
+            1019.5,
+            1029.0
+          ],
+          "clip_sha256": "150a18f232e36d0122fdac53479d4587869e3f963fdba0bea8fcd287030810eb"
+        },
+        "manifest_sha256": "54b6f11b6d7b45dc7b364f7483818377b10d82a2dfccb0c6caf4a2c06a65966b",
+        "episode": {
+          "index": 1,
+          "printing_id": "japanese/legend-promos/074",
+          "painting_id": "dialga-kee5",
+          "original_interval_s": [
+            1019.5,
+            1029.0
+          ]
+        },
+        "results": {
+          "stable": {
+            "desktop": {
+              "outcome": "no_record",
+              "build_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+              "requests": 1,
+              "writes": 0,
+              "correct_exact": false,
+              "correct_art": false,
+              "art_only": false,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "multiple_cards"
+              ],
+              "frames_used": []
+            },
+            "phone": {
+              "outcome": "no_record",
+              "build_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+              "requests": 1,
+              "writes": 0,
+              "correct_exact": false,
+              "correct_art": false,
+              "art_only": false,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "multiple_cards"
+              ],
+              "frames_used": []
+            }
+          }
+        }
+      },
+      {
+        "key": "gardevoir",
+        "label": "JA · Gardevoir & Sylveon-GX 061/055",
+        "notes": "Карта в холдере, блик на фольге",
+        "author": "毛茸茸的马",
+        "source": {
+          "language": "ja",
+          "url": "https://www.bilibili.com/video/BV1KS4y1b73J/",
+          "original_interval_s": [
+            908.3,
+            910.6
+          ],
+          "clip_sha256": "96b0ad19a41f46e76b8afb2fbb50fd7827a8e37b4de6966075ac769b65a1beac"
+        },
+        "manifest_sha256": "2f1a36978b32cc4db14fc1809db4ebf477f17af2d255516c0f08c0936d3d7f4d",
+        "episode": {
+          "index": 1,
+          "printing_id": "japanese/night-unison/061",
+          "painting_id": "gardevoir-sylveon-gx-1h6c",
+          "original_interval_s": [
+            908.3,
+            910.6
+          ]
+        },
+        "results": {
+          "stable": {
+            "desktop": {
+              "outcome": "no_record",
+              "build_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+              "requests": 1,
+              "writes": 0,
+              "correct_exact": false,
+              "correct_art": false,
+              "art_only": false,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "multiple_cards"
+              ],
+              "frames_used": []
+            },
+            "phone": {
+              "outcome": "no_record",
+              "build_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+              "requests": 1,
+              "writes": 0,
+              "correct_exact": false,
+              "correct_art": false,
+              "art_only": false,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "choose_printing"
+              ],
+              "frames_used": []
+            }
+          }
+        }
+      },
+      {
+        "key": "scizor",
+        "label": "JA · Dark Scizor No. 212",
+        "notes": "В фокусе передняя карта, позади ещё два холдера",
+        "author": "毛茸茸的马",
+        "source": {
+          "language": "ja",
+          "url": "https://www.bilibili.com/video/BV1KS4y1b73J/",
+          "original_interval_s": [
+            1358.4,
+            1360.8
+          ],
+          "clip_sha256": "dcf5d6f6af88c5d9f836c8ec943dc25b84821eca3c5a3058bd51da92575b5bcd"
+        },
+        "manifest_sha256": "f45b2959f70858c9a70bb2b51e3649cabb4e11fb93e8a09d558d4fa1cdbd47d0",
+        "episode": {
+          "index": 1,
+          "printing_id": "japanese/darkness-and-to-light-neo-destiny/no-212",
+          "painting_id": "dark-scizor-emee",
+          "original_interval_s": [
+            1358.4,
+            1360.8
+          ]
+        },
+        "results": {
+          "stable": {
+            "desktop": {
+              "outcome": "no_record",
+              "build_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+              "requests": 1,
+              "writes": 0,
+              "correct_exact": false,
+              "correct_art": false,
+              "art_only": false,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "no_confident_match"
+              ],
+              "frames_used": []
+            },
+            "phone": {
+              "outcome": "no_record",
+              "build_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+              "requests": 1,
+              "writes": 0,
+              "correct_exact": false,
+              "correct_art": false,
+              "art_only": false,
+              "wrong_writes": 0,
+              "outside_writes": 0,
+              "duplicates": 0,
+              "reasons": [
+                "no_confident_match"
+              ],
+              "frames_used": []
+            }
+          }
+        }
+      }
+    ]
+  }
+}

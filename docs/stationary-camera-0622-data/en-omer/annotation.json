@@ -1,0 +1,45 @@
+{
+  "language": "en",
+  "source_url": "https://www.bilibili.com/video/BV1RJWNz7EZW/",
+  "author": "Omer歐米開卡",
+  "source_title": "我決定把珍藏12年的寶可夢老卡送鑑定！PSA開箱｜總價值破$4000美金｜Pokemon TCG",
+  "source_genre": "Show and discuss already-owned cards after return from grading. Creator description says the cards were collected 12 years earlier and sent to PSA; sampled video shows examination of that returned submission, including a card refused a holder. The selected scene examines a known card and reads the returned PSA description.",
+  "frozen_at_utc": "2026-12-06T08:58:27+00:00",
+  "original_interval_s": [
+    718.1666666667,
+    720.3333333333
+  ],
+  "stationary_interval_s": [
+    718.1666666667,
+    720.3333333333
+  ],
+  "stationary_duration_s": 2.1666666666666665,
+  "clip_sha256": "9b86b27e516f12a8afde1146223de892accc697a36d41d2935bac0e4f1283657",
+  "frame_width": 1280,
+  "frame_height": 718,
+  "frame_rate": "30/1",
+  "frame_count": 65,
+  "clip_processing": "Full original frame and original timestamps at 1x. No rotation, scaling, frame repeats, stabilization or masking. Video only, H.264 CRF 16.",
+  "presentation": {
+    "name": "Charizard",
+    "printing_id": "english/base-set-2/4",
+    "painting_id": "charizard-2dke",
+    "collector_number": "4/130",
+    "set_name": "Base Set 2",
+    "clip_interval_s": [
+      0,
+      2.1666666666666665
+    ],
+    "witness_s": 719.2
+  },
+  "printing_evidence": "The physical card front reads Charizard, 120 HP, Energy Burn and Fire Spin, with Mitsuhiro Arita art and the old English foil layout. The corner number is partly degraded by the wrinkled card and compression, so it is identified by the visible matching paper article and its explicitly paired PSA return slip, which reads 2000 POKEMON GAME CHARIZARD-HOLO BASE II. The official PSA set registry independently identifies that printing as #4. No grade or authenticity inference beyond identification of the represented printing is needed.",
+  "catalog_card_url": "https://www.psacard.com/psasetregistry/tcg/kanto-generation-1-master-sets/pokemon-charizard-international-master-set/composition/16494",
+  "scene": "Continuous view of one physical card held over a patterned tabletop. The front already occupies about 68% of frame height at the start. The paper has prominent wrinkles, crushed corners and edge wear. The right thumb touches and partly obscures the right middle portion of the front. A loose PSA label is held beside it, with other cards back-facing and out of focus on the table. The original picture-in-picture face camera, pricing graphic, Chinese subtitles below the card and watermark are retained. The front is presented in camera and moves continuously with the hands and reflections. No cut, deliberate zoom or flip during the interval and no other competing card front.",
+  "motion_evidence": {
+    "method": "Dense manual review plus ECC homography on x=645–945, y=115–570 in all decoded frames. Extrapolated approximate physical-card corner displacements relative to the first frame. Card-region crops have 65 unique luminance rasters.",
+    "max_reference_corner_deviation_px": 9.805,
+    "min_ecc": 0.97079,
+    "interpretation": "Near-stationary handheld interval with small natural drift; about 2.5% of the card width. Marks motion explicitly rather than treating it as a locked-off tabletop shot."
+  },
+  "no_scanner_results_used": true
+}

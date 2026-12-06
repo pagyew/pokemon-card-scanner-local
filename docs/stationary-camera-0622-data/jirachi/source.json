@@ -1,0 +1,23 @@
+{
+  "source": {
+    "language": "zh-Hans",
+    "url": "https://jingxuan.douyin.com/m/video/7689728435103202214",
+    "clip_sha256": "88e88aad85492d7f5b872f2c6a9b4091d8fb122432a2dab3fefa5e7bd913f59b",
+    "original_interval_s": [
+      59.133333,
+      61.133333
+    ]
+  },
+  "presentations": [
+    {
+      "index": 1,
+      "name": "基拉祈ex / Jirachi ex",
+      "printing_id": "zh-hans/30th-celebration/132",
+      "painting_id": "jirachi-ex-j64x",
+      "original_interval_s": [
+        59.133333,
+        61.133333
+      ]
+    }
+  ]
+}

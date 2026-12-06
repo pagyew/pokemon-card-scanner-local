@@ -1,0 +1,61 @@
+{
+  "source": {
+    "language": "ja",
+    "url": "https://www.bilibili.com/video/BV1KS4y1b73J/",
+    "clip_sha256": "96b0ad19a41f46e76b8afb2fbb50fd7827a8e37b4de6966075ac769b65a1beac",
+    "original_interval_s": [
+      908.3,
+      910.6
+    ]
+  },
+  "presentations": [
+    {
+      "index": 1,
+      "name": "サーナイト＆ニンフィアGX (Gardevoir & Sylveon-GX 061/055)",
+      "printing_id": "japanese/night-unison/061",
+      "painting_id": "gardevoir-sylveon-gx-1h6c",
+      "original_interval_s": [
+        908.3,
+        910.6
+      ],
+      "witness_s": 909.2
+    }
+  ],
+  "provenance": {
+    "creator": "毛茸茸的马",
+    "title": "【PTCG】久违的日淘开箱！横跨旧卡背到新卡背的评级卡展示！！！",
+    "published_at_utc": "2022-05-10T12:00:00+00:00",
+    "identification": "PSA label reads Japanese Sun & Moon #061, FA/GRDVR. & SYLVN. GX, Night Unison. The visible Japanese name and 260 HP match the catalog 061/055 record.",
+    "constraints": "Foreground PSA slab held by hands. Other cards are visible in the background. Foil reflections pass across the front. Chinese subtitles overlap the slab at the bottom. The card number on the face is tiny. Original 480p collector footage. Audio omitted. Frame order, timing and framing preserved.",
+    "catalog_record": "japanese/night-unison/061",
+    "same_video_as": "japanese/legend-promos/074"
+  },
+  "motion": {
+    "native_size_px": [
+      852,
+      480
+    ],
+    "native_fps": 30,
+    "frame_count": 69,
+    "start_source_s": 908.3,
+    "end_source_s": 910.6,
+    "distinct_frame_md5": 69,
+    "method": "Forward-backward Lucas–Kanade features in the printed artwork only, RANSAC partial affine to clip frame 27. Range denotes max-min across the entire interval.",
+    "reference_art_roi_px": [
+      352,
+      227,
+      476,
+      300
+    ],
+    "min_inliers": 66,
+    "horizontal_span_px": 9.2925,
+    "vertical_span_px": 6.0029,
+    "span_diagonal_px": 11.0628,
+    "frame_step_median_px": 0.4837,
+    "frame_step_p95_px": 1.5873,
+    "frame_step_max_px": 2.4213,
+    "rotation_range_deg": 2.6628,
+    "scale_range_pct": 3.962
+  },
+  "annotation_frozen_at_utc": "2026-12-06T08:18:53.771927+00:00"
+}

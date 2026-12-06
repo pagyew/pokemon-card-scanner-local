@@ -1,0 +1,23 @@
+{
+  "source": {
+    "language": "zh-Hans",
+    "url": "https://jingxuan.douyin.com/m/video/7697185068816736393",
+    "clip_sha256": "ae3078ed8a541b8e670511db0b64e891047ed4a7691f4e0c924f85a01710975d",
+    "original_interval_s": [
+      9.5,
+      11.633333
+    ]
+  },
+  "presentations": [
+    {
+      "index": 1,
+      "name": "仙子伊布ex / Sylveon ex",
+      "printing_id": "zh-hans/terastal-gathering/233",
+      "painting_id": "sylveon-ex-6nb9",
+      "original_interval_s": [
+        9.5,
+        11.633333
+      ]
+    }
+  ]
+}

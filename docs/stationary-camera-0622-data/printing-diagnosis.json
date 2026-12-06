@@ -1,0 +1,1199 @@
+{
+  "hashes": {
+    "catalog.sqlite3": "dca3e5a23994d912775e98988e5cd3295f8c7ab94372dc3390c33ad8a59f2234",
+    "printed-text.sqlite3": "e96c5a6d6cd229ffbb6093bfed18ff09838bfc1b8620b9706909f836913c942f",
+    "lib/recognition/index.mjs": "a74dc34ed00962161cc2985b35f3868398e9cb86903a982d145ae45e8587be28"
+  },
+  "fixtures": [
+    {
+      "source": "ja-pokecolor",
+      "first": 134.5,
+      "target": {
+        "printing_id": "japanese/intense-fight-in-the-destroyed-sky/092",
+        "painting_id": "charizard-j3kl",
+        "language": "ja",
+        "number": "092/092",
+        "set_code": "DPs"
+      },
+      "size": [
+        1280,
+        720
+      ],
+      "trials": [
+        [
+          2,
+          "full"
+        ],
+        [
+          3,
+          "full"
+        ],
+        [
+          68,
+          "full"
+        ]
+      ],
+      "clip_sha256": "ed7c826f44de653c1095fba7029f811c33110dcae11cea55ddb195a67d6f11ce",
+      "siblings": [
+        {
+          "printing_id": "japanese/intense-fight-in-the-destroyed-sky/092",
+          "painting_id": "charizard-j3kl",
+          "language": "ja",
+          "number": "092/092",
+          "set_code": "DPs"
+        },
+        {
+          "printing_id": "english/stormfront/103",
+          "painting_id": "charizard-j3kl",
+          "language": "en",
+          "number": "103/100",
+          "set_code": "SF"
+        }
+      ],
+      "text_group": [
+        {
+          "printing_id": "english/stormfront/103",
+          "language": "en",
+          "has_title": true,
+          "has_moves": true
+        },
+        {
+          "printing_id": "french/stormfront/103",
+          "language": "fr",
+          "has_title": true,
+          "has_moves": true
+        },
+        {
+          "printing_id": "german/stormfront/103",
+          "language": "de",
+          "has_title": true,
+          "has_moves": true
+        },
+        {
+          "printing_id": "italian/stormfront/103",
+          "language": "it",
+          "has_title": true,
+          "has_moves": true
+        },
+        {
+          "printing_id": "japanese/intense-fight-in-the-destroyed-sky/092",
+          "language": "ja",
+          "has_title": true,
+          "has_moves": true
+        },
+        {
+          "printing_id": "spanish/stormfront/103",
+          "language": "es",
+          "has_title": true,
+          "has_moves": true
+        }
+      ],
+      "frames": [
+        {
+          "source_s": 134.633,
+          "frame_index_15fps": 2,
+          "geometry": "full",
+          "number_checks": [
+            {
+              "corner": null,
+              "corner_votes": null,
+              "padded": null,
+              "general": "10/106",
+              "general_votes": 6,
+              "language": "ja",
+              "validated": null
+            }
+          ],
+          "detector_confidence": 0.7572873155751494,
+          "quad": [
+            [
+              487.06973350048065,
+              117.25191414356232
+            ],
+            [
+              771.268537402153,
+              225.54936555027962
+            ],
+            [
+              618.303867995739,
+              618.5980450510979
+            ],
+            [
+              336.4993669986725,
+              509.16918152570724
+            ]
+          ],
+          "text_number": null,
+          "text_route": null,
+          "language": {
+            "language": "ja",
+            "confidence": 0.9651850502555136
+          },
+          "standalone_number": {
+            "corner": null,
+            "corner_votes": null,
+            "padded": null,
+            "general": "10/106",
+            "general_votes": 6
+          },
+          "oracle_corner": {
+            "inserted": "92/92",
+            "language": "ja",
+            "validated": "japanese/intense-fight-in-the-destroyed-sky/092"
+          },
+          "visual_candidates": [
+            {
+              "printing_id": "japanese/intense-fight-in-the-destroyed-sky/092",
+              "painting_id": "charizard-j3kl",
+              "language": "ja",
+              "number": "092/092",
+              "set_code": "DPs",
+              "similarity": 0.92610209741007
+            },
+            {
+              "printing_id": "japanese/darkness-and-to-light-neo-destiny/no-157",
+              "painting_id": "dark-typhlosion-cnca",
+              "language": "ja",
+              "number": "No. 157",
+              "set_code": null,
+              "similarity": 0.7892771549180426
+            },
+            {
+              "printing_id": "japanese/play-promos/009",
+              "painting_id": null,
+              "language": "ja",
+              "number": "009/PLAY",
+              "set_code": "PLAY",
+              "similarity": 0.7877201827458784
+            },
+            {
+              "printing_id": "japanese/rage-of-the-broken-heavens/012",
+              "painting_id": "heatmor-0vxu",
+              "language": "ja",
+              "number": "012/080",
+              "set_code": "XY9",
+              "similarity": 0.7813540773003169
+            },
+            {
+              "printing_id": "japanese/matchless-fighters/004",
+              "painting_id": "heracross-sypz",
+              "language": "ja",
+              "number": "004/070",
+              "set_code": "S5a",
+              "similarity": 0.7380493434015202
+            },
+            {
+              "printing_id": "japanese/start-deck-100/007",
+              "painting_id": "heracross-sypz",
+              "language": "ja",
+              "number": "007/414",
+              "set_code": "SI",
+              "similarity": 0.7339879875199056
+            }
+          ],
+          "verdict": {
+            "status": "art",
+            "reason": "printing_unconfirmed",
+            "candidates": [
+              {
+                "printing_id": "japanese/intense-fight-in-the-destroyed-sky/092",
+                "painting_id": "charizard-j3kl",
+                "language": "ja",
+                "number": "092/092",
+                "set_code": "DPs",
+                "similarity": 0.92610209741007
+              },
+              {
+                "printing_id": "japanese/darkness-and-to-light-neo-destiny/no-157",
+                "painting_id": "dark-typhlosion-cnca",
+                "language": "ja",
+                "number": "No. 157",
+                "set_code": null,
+                "similarity": 0.7892771549180426
+              },
+              {
+                "printing_id": "japanese/play-promos/009",
+                "painting_id": null,
+                "language": "ja",
+                "number": "009/PLAY",
+                "set_code": "PLAY",
+                "similarity": 0.7877201827458784
+              }
+            ],
+            "diagnostic": {
+              "observed_language": "ja",
+              "language_confidence": 0.9652,
+              "visual_similarity": 0.9261,
+              "general_number": "10/106",
+              "general_votes": 6
+            },
+            "print_evidence": null
+          }
+        },
+        {
+          "source_s": 134.7,
+          "frame_index_15fps": 3,
+          "geometry": "full",
+          "number_checks": [
+            {
+              "corner": null,
+              "corner_votes": null,
+              "padded": null,
+              "general": "2/123",
+              "general_votes": 7,
+              "language": "ja",
+              "validated": null
+            }
+          ],
+          "detector_confidence": 0.7565517069681335,
+          "quad": [
+            [
+              487.0660424232483,
+              117.27852576971054
+            ],
+            [
+              771.3012983798981,
+              225.50160375237465
+            ],
+            [
+              618.3084583282471,
+              618.5979672670364
+            ],
+            [
+              336.47175312042236,
+              509.14559096097946
+            ]
+          ],
+          "text_number": null,
+          "text_route": null,
+          "language": {
+            "language": "ja",
+            "confidence": 0.9651760032847312
+          },
+          "standalone_number": {
+            "corner": null,
+            "corner_votes": null,
+            "padded": null,
+            "general": "2/123",
+            "general_votes": 7
+          },
+          "oracle_corner": {
+            "inserted": "92/92",
+            "language": "ja",
+            "validated": "japanese/intense-fight-in-the-destroyed-sky/092"
+          },
+          "visual_candidates": [
+            {
+              "printing_id": "japanese/intense-fight-in-the-destroyed-sky/092",
+              "painting_id": "charizard-j3kl",
+              "language": "ja",
+              "number": "092/092",
+              "set_code": "DPs",
+              "similarity": 0.9277915847150944
+            },
+            {
+              "printing_id": "japanese/darkness-and-to-light-neo-destiny/no-157",
+              "painting_id": "dark-typhlosion-cnca",
+              "language": "ja",
+              "number": "No. 157",
+              "set_code": null,
+              "similarity": 0.7900294410142441
+            },
+            {
+              "printing_id": "japanese/play-promos/009",
+              "painting_id": null,
+              "language": "ja",
+              "number": "009/PLAY",
+              "set_code": "PLAY",
+              "similarity": 0.7896272541987275
+            },
+            {
+              "printing_id": "japanese/rage-of-the-broken-heavens/012",
+              "painting_id": "heatmor-0vxu",
+              "language": "ja",
+              "number": "012/080",
+              "set_code": "XY9",
+              "similarity": 0.7817928432840024
+            },
+            {
+              "printing_id": "japanese/matchless-fighters/004",
+              "painting_id": "heracross-sypz",
+              "language": "ja",
+              "number": "004/070",
+              "set_code": "S5a",
+              "similarity": 0.7378574606307626
+            },
+            {
+              "printing_id": "japanese/start-deck-100/007",
+              "painting_id": "heracross-sypz",
+              "language": "ja",
+              "number": "007/414",
+              "set_code": "SI",
+              "similarity": 0.733808948073321
+            }
+          ],
+          "verdict": {
+            "status": "art",
+            "reason": "printing_unconfirmed",
+            "candidates": [
+              {
+                "printing_id": "japanese/intense-fight-in-the-destroyed-sky/092",
+                "painting_id": "charizard-j3kl",
+                "language": "ja",
+                "number": "092/092",
+                "set_code": "DPs",
+                "similarity": 0.9277915847150944
+              },
+              {
+                "printing_id": "japanese/darkness-and-to-light-neo-destiny/no-157",
+                "painting_id": "dark-typhlosion-cnca",
+                "language": "ja",
+                "number": "No. 157",
+                "set_code": null,
+                "similarity": 0.7900294410142441
+              },
+              {
+                "printing_id": "japanese/play-promos/009",
+                "painting_id": null,
+                "language": "ja",
+                "number": "009/PLAY",
+                "set_code": "PLAY",
+                "similarity": 0.7896272541987275
+              }
+            ],
+            "diagnostic": {
+              "observed_language": "ja",
+              "language_confidence": 0.9652,
+              "visual_similarity": 0.9278,
+              "general_number": "2/123",
+              "general_votes": 7
+            },
+            "print_evidence": null
+          }
+        },
+        {
+          "source_s": 139.033,
+          "frame_index_15fps": 68,
+          "geometry": "full",
+          "number_checks": [
+            {
+              "corner": null,
+              "corner_votes": null,
+              "padded": null,
+              "general": "10/106",
+              "general_votes": 9,
+              "language": "ja",
+              "validated": null
+            }
+          ],
+          "detector_confidence": 0.7563124813341402,
+          "quad": [
+            [
+              486.9147570133209,
+              117.27061903476715
+            ],
+            [
+              770.9716508388519,
+              225.43821823596954
+            ],
+            [
+              618.3335252404213,
+              618.2816722691059
+            ],
+            [
+              336.87033224105835,
+              509.14366418123245
+            ]
+          ],
+          "text_number": null,
+          "text_route": null,
+          "language": {
+            "language": "ja",
+            "confidence": 0.9652077251319571
+          },
+          "standalone_number": {
+            "corner": null,
+            "corner_votes": null,
+            "padded": null,
+            "general": "10/106",
+            "general_votes": 9
+          },
+          "oracle_corner": {
+            "inserted": "92/92",
+            "language": "ja",
+            "validated": "japanese/intense-fight-in-the-destroyed-sky/092"
+          },
+          "visual_candidates": [
+            {
+              "printing_id": "japanese/intense-fight-in-the-destroyed-sky/092",
+              "painting_id": "charizard-j3kl",
+              "language": "ja",
+              "number": "092/092",
+              "set_code": "DPs",
+              "similarity": 0.9260296797201361
+            },
+            {
+              "printing_id": "japanese/play-promos/009",
+              "painting_id": null,
+              "language": "ja",
+              "number": "009/PLAY",
+              "set_code": "PLAY",
+              "similarity": 0.7936519331610559
+            },
+            {
+              "printing_id": "japanese/darkness-and-to-light-neo-destiny/no-157",
+              "painting_id": "dark-typhlosion-cnca",
+              "language": "ja",
+              "number": "No. 157",
+              "set_code": null,
+              "similarity": 0.7876319926497078
+            },
+            {
+              "printing_id": "japanese/rage-of-the-broken-heavens/012",
+              "painting_id": "heatmor-0vxu",
+              "language": "ja",
+              "number": "012/080",
+              "set_code": "XY9",
+              "similarity": 0.7721360030084458
+            },
+            {
+              "printing_id": "japanese/clash-of-the-blue-sky/016",
+              "painting_id": "magcargo-yjrk",
+              "language": "ja",
+              "number": "016/082",
+              "set_code": null,
+              "similarity": 0.7463538728129511
+            },
+            {
+              "printing_id": "japanese/golden-sky-silvery-ocean/016",
+              "painting_id": "magcargo-rg13",
+              "language": "ja",
+              "number": "016/106",
+              "set_code": null,
+              "similarity": 0.7374278625690023
+            }
+          ],
+          "verdict": {
+            "status": "art",
+            "reason": "printing_unconfirmed",
+            "candidates": [
+              {
+                "printing_id": "japanese/intense-fight-in-the-destroyed-sky/092",
+                "painting_id": "charizard-j3kl",
+                "language": "ja",
+                "number": "092/092",
+                "set_code": "DPs",
+                "similarity": 0.9260296797201361
+              },
+              {
+                "printing_id": "japanese/play-promos/009",
+                "painting_id": null,
+                "language": "ja",
+                "number": "009/PLAY",
+                "set_code": "PLAY",
+                "similarity": 0.7936519331610559
+              },
+              {
+                "printing_id": "japanese/darkness-and-to-light-neo-destiny/no-157",
+                "painting_id": "dark-typhlosion-cnca",
+                "language": "ja",
+                "number": "No. 157",
+                "set_code": null,
+                "similarity": 0.7876319926497078
+              }
+            ],
+            "diagnostic": {
+              "observed_language": "ja",
+              "language_confidence": 0.9652,
+              "visual_similarity": 0.926,
+              "general_number": "10/106",
+              "general_votes": 9
+            },
+            "print_evidence": null
+          }
+        }
+      ]
+    },
+    {
+      "source": "zh-sylveon-xupac",
+      "first": 9.5,
+      "target": {
+        "printing_id": "zh-hans/terastal-gathering/233",
+        "painting_id": "sylveon-ex-6nb9",
+        "language": "zh-Hans",
+        "number": "233/208",
+        "set_code": "CSV9.5C"
+      },
+      "size": [
+        720,
+        1280
+      ],
+      "trials": [
+        [
+          10,
+          "full"
+        ],
+        [
+          10,
+          "crop"
+        ],
+        [
+          19,
+          "full"
+        ],
+        [
+          19,
+          "crop"
+        ]
+      ],
+      "clip_sha256": "ae3078ed8a541b8e670511db0b64e891047ed4a7691f4e0c924f85a01710975d",
+      "siblings": [
+        {
+          "printing_id": "japanese/terastal-festival-ex/212",
+          "painting_id": "sylveon-ex-6nb9",
+          "language": "ja",
+          "number": "212/187",
+          "set_code": "SV8a"
+        },
+        {
+          "printing_id": "zh-hans/terastal-gathering/233",
+          "painting_id": "sylveon-ex-6nb9",
+          "language": "zh-Hans",
+          "number": "233/208",
+          "set_code": "CSV9.5C"
+        },
+        {
+          "printing_id": "english/prismatic-evolutions/156",
+          "painting_id": "sylveon-ex-6nb9",
+          "language": "en",
+          "number": "156/131",
+          "set_code": "PRE EN"
+        }
+      ],
+      "text_group": [
+        {
+          "printing_id": "english/prismatic-evolutions/156",
+          "language": "en",
+          "has_title": true,
+          "has_moves": true
+        },
+        {
+          "printing_id": "french/prismatic-evolutions/156",
+          "language": "fr",
+          "has_title": true,
+          "has_moves": true
+        },
+        {
+          "printing_id": "german/prismatic-evolutions/156",
+          "language": "de",
+          "has_title": true,
+          "has_moves": true
+        },
+        {
+          "printing_id": "indonesian/terastal-festival-ex/212",
+          "language": "id",
+          "has_title": true,
+          "has_moves": true
+        },
+        {
+          "printing_id": "italian/prismatic-evolutions/156",
+          "language": "it",
+          "has_title": true,
+          "has_moves": true
+        },
+        {
+          "printing_id": "japanese/terastal-festival-ex/212",
+          "language": "ja",
+          "has_title": true,
+          "has_moves": true
+        },
+        {
+          "printing_id": "korean/terastal-festival-ex/212",
+          "language": "ko",
+          "has_title": true,
+          "has_moves": true
+        },
+        {
+          "printing_id": "portuguese/prismatic-evolutions/156",
+          "language": "pt",
+          "has_title": true,
+          "has_moves": true
+        },
+        {
+          "printing_id": "spanish/prismatic-evolutions/156",
+          "language": "es",
+          "has_title": true,
+          "has_moves": true
+        },
+        {
+          "printing_id": "thai/terastal-festival-ex/212",
+          "language": "th",
+          "has_title": true,
+          "has_moves": true
+        },
+        {
+          "printing_id": "zh-hans/terastal-gathering/233",
+          "language": "zh-Hans",
+          "has_title": true,
+          "has_moves": true
+        },
+        {
+          "printing_id": "zh-hant/terastal-festival-ex/212",
+          "language": "zh-Hant",
+          "has_title": true,
+          "has_moves": true
+        }
+      ],
+      "frames": [
+        {
+          "source_s": 10.167,
+          "frame_index_15fps": 10,
+          "geometry": "full",
+          "number_checks": [
+            {
+              "corner": null,
+              "corner_votes": null,
+              "padded": null,
+              "general": "233/208",
+              "general_votes": 24,
+              "language": "zh-Hans",
+              "validated": "zh-hans/terastal-gathering/233"
+            }
+          ],
+          "detector_confidence": 0.37793485941275506,
+          "quad": [
+            [
+              201.33166366815567,
+              604.4921988248825
+            ],
+            [
+              505.2738951444626,
+              610.4723747372627
+            ],
+            [
+              508.1691269808723,
+              1057.9775665988577
+            ],
+            [
+              164.17072343826294,
+              1042.4672550559044
+            ]
+          ],
+          "language": {
+            "language": "zh-Hans",
+            "confidence": 0.9456518331788715
+          },
+          "standalone_number": {
+            "corner": null,
+            "corner_votes": null,
+            "padded": null,
+            "general": "233/208",
+            "general_votes": 24
+          },
+          "oracle_corner": {
+            "inserted": "233/208",
+            "language": "zh-Hans",
+            "validated": "zh-hans/terastal-gathering/233"
+          },
+          "visual_candidates": [
+            {
+              "printing_id": "zh-hans/terastal-gathering/233",
+              "painting_id": "sylveon-ex-6nb9",
+              "language": "zh-Hans",
+              "number": "233/208",
+              "set_code": "CSV9.5C",
+              "similarity": 0.9523117849962979
+            },
+            {
+              "printing_id": "zh-hans/terastal-gathering/044",
+              "painting_id": "froslass-sp1m",
+              "language": "zh-Hans",
+              "number": "044/208",
+              "set_code": "CSV9.5C",
+              "similarity": 0.834044649054114
+            },
+            {
+              "printing_id": "zh-hans/gem-pack-volume-4/2707",
+              "painting_id": "enamorus-2nhi",
+              "language": "zh-Hans",
+              "number": "2707/07",
+              "set_code": "CBB4C",
+              "similarity": 0.7912537202947268
+            },
+            {
+              "printing_id": "zh-hans/sv-chinese-promos/297",
+              "painting_id": "espeon-ex-pv3d",
+              "language": "zh-Hans",
+              "number": "297/SV-P",
+              "set_code": "SV-P",
+              "similarity": 0.7860219166915854
+            },
+            {
+              "printing_id": "zh-hans/shadow-of-glory/073",
+              "painting_id": "hisuian-zoroark-v-lv0j",
+              "language": "zh-Hans",
+              "number": "073/066",
+              "set_code": "CS5.5C",
+              "similarity": 0.7847433593895238
+            },
+            {
+              "printing_id": "zh-hans/vivid-portrayals-indigo/068",
+              "painting_id": "alcremie-z0ek",
+              "language": "zh-Hans",
+              "number": "068/115",
+              "set_code": "CS2bC",
+              "similarity": 0.7785085912564984
+            }
+          ],
+          "verdict": {
+            "status": "exact",
+            "reason": null,
+            "candidates": [
+              {
+                "printing_id": "zh-hans/terastal-gathering/233",
+                "painting_id": "sylveon-ex-6nb9",
+                "language": "zh-Hans",
+                "number": "233/208",
+                "set_code": "CSV9.5C",
+                "similarity": 0.9523117849962979
+              },
+              {
+                "printing_id": "zh-hans/terastal-gathering/044",
+                "painting_id": "froslass-sp1m",
+                "language": "zh-Hans",
+                "number": "044/208",
+                "set_code": "CSV9.5C",
+                "similarity": 0.834044649054114
+              },
+              {
+                "printing_id": "zh-hans/gem-pack-volume-4/2707",
+                "painting_id": "enamorus-2nhi",
+                "language": "zh-Hans",
+                "number": "2707/07",
+                "set_code": "CBB4C",
+                "similarity": 0.7912537202947268
+              }
+            ],
+            "diagnostic": null,
+            "print_evidence": null
+          }
+        },
+        {
+          "source_s": 10.167,
+          "frame_index_15fps": 10,
+          "geometry": "crop",
+          "number_checks": [
+            {
+              "corner": null,
+              "corner_votes": null,
+              "padded": null,
+              "general": "233/208",
+              "general_votes": 23,
+              "language": "zh-Hans",
+              "validated": "zh-hans/terastal-gathering/233"
+            }
+          ],
+          "detector_confidence": 0.3658340526869898,
+          "quad": [
+            [
+              137.7506976276636,
+              604.3139355182648
+            ],
+            [
+              441.48478150367737,
+              610.5064273476601
+            ],
+            [
+              446.9249852668012,
+              1057.1270326122215
+            ],
+            [
+              100.11564862728119,
+              1042.4655939042568
+            ]
+          ],
+          "language": {
+            "language": "zh-Hans",
+            "confidence": 0.948128985864751
+          },
+          "standalone_number": {
+            "corner": null,
+            "corner_votes": null,
+            "padded": null,
+            "general": "233/208",
+            "general_votes": 23
+          },
+          "oracle_corner": {
+            "inserted": "233/208",
+            "language": "zh-Hans",
+            "validated": "zh-hans/terastal-gathering/233"
+          },
+          "visual_candidates": [
+            {
+              "printing_id": "zh-hans/terastal-gathering/233",
+              "painting_id": "sylveon-ex-6nb9",
+              "language": "zh-Hans",
+              "number": "233/208",
+              "set_code": "CSV9.5C",
+              "similarity": 0.9576827642051438
+            },
+            {
+              "printing_id": "zh-hans/terastal-gathering/044",
+              "painting_id": "froslass-sp1m",
+              "language": "zh-Hans",
+              "number": "044/208",
+              "set_code": "CSV9.5C",
+              "similarity": 0.8307953944219292
+            },
+            {
+              "printing_id": "zh-hans/gem-pack-volume-4/2707",
+              "painting_id": "enamorus-2nhi",
+              "language": "zh-Hans",
+              "number": "2707/07",
+              "set_code": "CBB4C",
+              "similarity": 0.804832533856215
+            },
+            {
+              "printing_id": "zh-hans/shadow-of-glory/073",
+              "painting_id": "hisuian-zoroark-v-lv0j",
+              "language": "zh-Hans",
+              "number": "073/066",
+              "set_code": "CS5.5C",
+              "similarity": 0.7835535710199892
+            },
+            {
+              "printing_id": "zh-hans/sv-chinese-promos/297",
+              "painting_id": "espeon-ex-pv3d",
+              "language": "zh-Hans",
+              "number": "297/SV-P",
+              "set_code": "SV-P",
+              "similarity": 0.7813581804954359
+            },
+            {
+              "printing_id": "zh-hans/battle-elite/028",
+              "painting_id": "hoopa-87pb",
+              "language": "zh-Hans",
+              "number": "028/060",
+              "set_code": "CSM1.5C",
+              "similarity": 0.7793423216733864
+            }
+          ],
+          "verdict": {
+            "status": "exact",
+            "reason": null,
+            "candidates": [
+              {
+                "printing_id": "zh-hans/terastal-gathering/233",
+                "painting_id": "sylveon-ex-6nb9",
+                "language": "zh-Hans",
+                "number": "233/208",
+                "set_code": "CSV9.5C",
+                "similarity": 0.9576827642051438
+              },
+              {
+                "printing_id": "zh-hans/terastal-gathering/044",
+                "painting_id": "froslass-sp1m",
+                "language": "zh-Hans",
+                "number": "044/208",
+                "set_code": "CSV9.5C",
+                "similarity": 0.8307953944219292
+              },
+              {
+                "printing_id": "zh-hans/gem-pack-volume-4/2707",
+                "painting_id": "enamorus-2nhi",
+                "language": "zh-Hans",
+                "number": "2707/07",
+                "set_code": "CBB4C",
+                "similarity": 0.804832533856215
+              }
+            ],
+            "diagnostic": null,
+            "print_evidence": null
+          }
+        },
+        {
+          "source_s": 10.767,
+          "frame_index_15fps": 19,
+          "geometry": "full",
+          "number_checks": [
+            {
+              "corner": null,
+              "corner_votes": null,
+              "padded": null,
+              "general": "213/208",
+              "general_votes": 16,
+              "language": "zh-Hans",
+              "validated": null
+            }
+          ],
+          "detector_confidence": 0.3865631247623346,
+          "quad": [
+            [
+              202.73721915483475,
+              601.0169539451599
+            ],
+            [
+              506.10350143909454,
+              608.7192280292511
+            ],
+            [
+              510.26850831238266,
+              1062.3372556521692
+            ],
+            [
+              166.2775261104107,
+              1041.9755548536777
+            ]
+          ],
+          "text_number": null,
+          "text_route": null,
+          "language": {
+            "language": "zh-Hans",
+            "confidence": 0.9585136875856498
+          },
+          "standalone_number": {
+            "corner": null,
+            "corner_votes": null,
+            "padded": null,
+            "general": "213/208",
+            "general_votes": 16
+          },
+          "oracle_corner": {
+            "inserted": "233/208",
+            "language": "zh-Hans",
+            "validated": "zh-hans/terastal-gathering/233"
+          },
+          "visual_candidates": [
+            {
+              "printing_id": "zh-hans/terastal-gathering/233",
+              "painting_id": "sylveon-ex-6nb9",
+              "language": "zh-Hans",
+              "number": "233/208",
+              "set_code": "CSV9.5C",
+              "similarity": 0.9538013790311426
+            },
+            {
+              "printing_id": "zh-hans/terastal-gathering/044",
+              "painting_id": "froslass-sp1m",
+              "language": "zh-Hans",
+              "number": "044/208",
+              "set_code": "CSV9.5C",
+              "similarity": 0.8153287539063689
+            },
+            {
+              "printing_id": "zh-hans/sv-chinese-promos/297",
+              "painting_id": "espeon-ex-pv3d",
+              "language": "zh-Hans",
+              "number": "297/SV-P",
+              "set_code": "SV-P",
+              "similarity": 0.7842593663307034
+            },
+            {
+              "printing_id": "zh-hans/gem-pack-volume-4/2707",
+              "painting_id": "enamorus-2nhi",
+              "language": "zh-Hans",
+              "number": "2707/07",
+              "set_code": "CBB4C",
+              "similarity": 0.7818169955869185
+            },
+            {
+              "printing_id": "zh-hans/shadow-of-glory/073",
+              "painting_id": "hisuian-zoroark-v-lv0j",
+              "language": "zh-Hans",
+              "number": "073/066",
+              "set_code": "CS5.5C",
+              "similarity": 0.7718824810918682
+            },
+            {
+              "printing_id": "zh-hans/vivid-portrayals-indigo/068",
+              "painting_id": "alcremie-z0ek",
+              "language": "zh-Hans",
+              "number": "068/115",
+              "set_code": "CS2bC",
+              "similarity": 0.7660389816655518
+            }
+          ],
+          "verdict": {
+            "status": "art",
+            "reason": "printing_unconfirmed",
+            "candidates": [
+              {
+                "printing_id": "zh-hans/terastal-gathering/233",
+                "painting_id": "sylveon-ex-6nb9",
+                "language": "zh-Hans",
+                "number": "233/208",
+                "set_code": "CSV9.5C",
+                "similarity": 0.9538013790311426
+              },
+              {
+                "printing_id": "zh-hans/terastal-gathering/044",
+                "painting_id": "froslass-sp1m",
+                "language": "zh-Hans",
+                "number": "044/208",
+                "set_code": "CSV9.5C",
+                "similarity": 0.8153287539063689
+              },
+              {
+                "printing_id": "zh-hans/sv-chinese-promos/297",
+                "painting_id": "espeon-ex-pv3d",
+                "language": "zh-Hans",
+                "number": "297/SV-P",
+                "set_code": "SV-P",
+                "similarity": 0.7842593663307034
+              }
+            ],
+            "diagnostic": {
+              "observed_language": "zh-Hans",
+              "language_confidence": 0.9585,
+              "visual_similarity": 0.9538,
+              "general_number": "213/208",
+              "general_votes": 16
+            },
+            "print_evidence": null
+          }
+        },
+        {
+          "source_s": 10.767,
+          "frame_index_15fps": 19,
+          "geometry": "crop",
+          "number_checks": [
+            {
+              "corner": null,
+              "corner_votes": null,
+              "padded": null,
+              "general": "213/208",
+              "general_votes": 18,
+              "language": "zh-Hans",
+              "validated": null
+            }
+          ],
+          "detector_confidence": 0.3809609764235832,
+          "quad": [
+            [
+              139.37109768390656,
+              600.8360599279404
+            ],
+            [
+              442.0645988062024,
+              608.5153065919876
+            ],
+            [
+              448.4697365605472,
+              1061.6552612765443
+            ],
+            [
+              102.14643999934196,
+              1041.9822903871536
+            ]
+          ],
+          "text_number": null,
+          "text_route": null,
+          "language": {
+            "language": "zh-Hans",
+            "confidence": 0.9593528569618678
+          },
+          "standalone_number": {
+            "corner": null,
+            "corner_votes": null,
+            "padded": null,
+            "general": "213/208",
+            "general_votes": 18
+          },
+          "oracle_corner": {
+            "inserted": "233/208",
+            "language": "zh-Hans",
+            "validated": "zh-hans/terastal-gathering/233"
+          },
+          "visual_candidates": [
+            {
+              "printing_id": "zh-hans/terastal-gathering/233",
+              "painting_id": "sylveon-ex-6nb9",
+              "language": "zh-Hans",
+              "number": "233/208",
+              "set_code": "CSV9.5C",
+              "similarity": 0.9550926184527282
+            },
+            {
+              "printing_id": "zh-hans/terastal-gathering/044",
+              "painting_id": "froslass-sp1m",
+              "language": "zh-Hans",
+              "number": "044/208",
+              "set_code": "CSV9.5C",
+              "similarity": 0.8313303539934923
+            },
+            {
+              "printing_id": "zh-hans/gem-pack-volume-4/2707",
+              "painting_id": "enamorus-2nhi",
+              "language": "zh-Hans",
+              "number": "2707/07",
+              "set_code": "CBB4C",
+              "similarity": 0.7841622047214647
+            },
+            {
+              "printing_id": "zh-hans/sv-chinese-promos/297",
+              "painting_id": "espeon-ex-pv3d",
+              "language": "zh-Hans",
+              "number": "297/SV-P",
+              "set_code": "SV-P",
+              "similarity": 0.7816235147391071
+            },
+            {
+              "printing_id": "zh-hans/vivid-portrayals-indigo/068",
+              "painting_id": "alcremie-z0ek",
+              "language": "zh-Hans",
+              "number": "068/115",
+              "set_code": "CS2bC",
+              "similarity": 0.7754812127501469
+            },
+            {
+              "printing_id": "zh-hans/shadow-of-glory/073",
+              "painting_id": "hisuian-zoroark-v-lv0j",
+              "language": "zh-Hans",
+              "number": "073/066",
+              "set_code": "CS5.5C",
+              "similarity": 0.7703877339491506
+            }
+          ],
+          "verdict": {
+            "status": "art",
+            "reason": "printing_unconfirmed",
+            "candidates": [
+              {
+                "printing_id": "zh-hans/terastal-gathering/233",
+                "painting_id": "sylveon-ex-6nb9",
+                "language": "zh-Hans",
+                "number": "233/208",
+                "set_code": "CSV9.5C",
+                "similarity": 0.9550926184527282
+              },
+              {
+                "printing_id": "zh-hans/terastal-gathering/044",
+                "painting_id": "froslass-sp1m",
+                "language": "zh-Hans",
+                "number": "044/208",
+                "set_code": "CSV9.5C",
+                "similarity": 0.8313303539934923
+              },
+              {
+                "printing_id": "zh-hans/gem-pack-volume-4/2707",
+                "painting_id": "enamorus-2nhi",
+                "language": "zh-Hans",
+                "number": "2707/07",
+                "set_code": "CBB4C",
+                "similarity": 0.7841622047214647
+              }
+            ],
+            "diagnostic": {
+              "observed_language": "zh-Hans",
+              "language_confidence": 0.9594,
+              "visual_similarity": 0.9551,
+              "general_number": "213/208",
+              "general_votes": 18
+            },
+            "print_evidence": null
+          }
+        }
+      ]
+    }
+  ]
+}

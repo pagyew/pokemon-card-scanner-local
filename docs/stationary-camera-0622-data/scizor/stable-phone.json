@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "source": {
+    "language": "ja",
+    "url": "https://www.bilibili.com/video/BV1KS4y1b73J/",
+    "original_interval_s": [
+      1358.4,
+      1360.8
+    ],
+    "clip_sha256": "dcf5d6f6af88c5d9f836c8ec943dc25b84821eca3c5a3058bd51da92575b5bcd"
+  },
+  "manifest_sha256": "f45b2959f70858c9a70bb2b51e3649cabb4e11fb93e8a09d558d4fa1cdbd47d0",
+  "camera": {
+    "device": "phone",
+    "orientation": "portrait",
+    "viewport": [
+      390,
+      844
+    ],
+    "preview": {
+      "box_css_px": [
+        390,
+        844
+      ],
+      "object_fit": "contain",
+      "visible_source_xywh_px": [
+        0,
+        0,
+        852,
+        480
+      ]
+    },
+    "fps": 15,
+    "fixture_size": [
+      852,
+      480
+    ],
+    "size": [
+      852,
+      480
+    ],
+    "timestamp_granularity_s": 0.06666666666666667,
+    "advance": "none"
+  },
+  "runtime": {
+    "version": "0.6.22",
+    "browser_version": "158.0.8127.108",
+    "os": "darwin",
+    "arch": "arm64",
+    "node": "v22.13.1",
+    "checkout_files_sha256": {
+      "components/scanner/camera-frame.mjs": "f7d20d8568963dab5ce1081ef3788c2a127ff70d5fb17cfe3c3342e019af94b6",
+      "components/scanner/camera.mjs": "3d70fc628aa7de4691c30c74b504d38b2a761e775a4632e329597abac3060b7b",
+      "components/scanner/capture-burst.mjs": "20e21bc049e670197773dac8a48c1c33e948fa352400166e596b2d46dcaac3a4",
+      "components/scanner/framing.mjs": "0fd22d5e4919dcb6a2f68e14454a5f7809f50d4c01057470254f9c1730239a16",
+      "components/scanner/scan-session.mjs": "87a02363434f2482a70494240b49b74018be4e6ab9751165874ec52cab29852a",
+      "lib/recognition/index.mjs": "a74dc34ed00962161cc2985b35f3868398e9cb86903a982d145ae45e8587be28",
+      "lib/server/scanner-worker.mjs": "979d12593c343a6887a6273beef54db74829b71928f1868e1aa26bd4937bebb1",
+      "scripts/benchmark-camera-browser.mjs": "bf819a4509e659bec6b1d857a0658ca2f8aeeab1b419fcc0e4166b6f6b6df4ee",
+      "scripts/benchmark-camera-report.mjs": "5276eabf2031d6a13fedcad3a05bd095216437c8373ab1fb497715ecffc7561d",
+      "scripts/benchmark-camera.mjs": "f0bf9602d6080fc46de8c2d253d884ff10f66bb57023fc99d6f8ef43cd2e732e",
+      "scripts/serve.mjs": "4f6a468bd95aaee2c09b99f72fe78ac25e8c0d31f0282f244e615394b012f242"
+    },
+    "next_build_id_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+    "next_browser_artifacts_sha256": "bd09d29a692298944b77d26786607f225280d0a81e3573ce23878ef14cb92a0e",
+    "asset_sha256": {
+      "catalog.sqlite3": "dca3e5a23994d912775e98988e5cd3295f8c7ab94372dc3390c33ad8a59f2234",
+      "models/SHA256SUMS": "1027e930313a470ed4c5e5de9872af243f70adaaa3897f29c670083a52170d7c",
+      "ocr/ch_PP-OCRv5_det_mobile.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+      "ocr/ch_PP-OCRv5_rec_mobile.onnx": "5825fc7ebf84ae7a412be049820b4d86d77620f204a041697b0494669b1742c5",
+      "onnx/corner-reader-585ebe3b2cc3e70e-v1.onnx": "84ed548ae7f336f41e046fba566bb28b675e70dbdeb16582d8a90898d00365d3",
+      "onnx/detector-a6d67bdfd6ce774f-v1.onnx": "571b416260f3738b2268401fa95362964c1416e621be4fb516299e9c1dc66f5d",
+      "onnx/matcher-16835719c1e117ec-v1.onnx": "81eede5ef1afc4c05325ac8016fb3e10225d065f8031a234d93c9f27151444fa",
+      "onnx/number-reader-3a8315e82295ef61-v1.onnx": "5d32f6ba33bc4134a040fec98f7e70fe0c09b226d80ba6761a3bb200a25031e8",
+      "onnx/picker-d62b1be736666a5a-v1.onnx": "499a7931ec91b34c5b51cc0f73831388613b9cbb5bfd1879e1c54e11eab29438",
+      "printed-text.sqlite3": "e96c5a6d6cd229ffbb6093bfed18ff09838bfc1b8620b9706909f836913c942f"
+    }
+  },
+  "decisions": [],
+  "capture_journal": [
+    {
+      "attempts": 2,
+      "manual": 0,
+      "discarded": 1,
+      "submitted": 1
+    }
+  ],
+  "known_outcomes": {
+    "no_record": 1
+  },
+  "duplicate_writes": 0,
+  "requests": {
+    "scan_statuses": {
+      "unknown": 1
+    },
+    "scan_http_statuses": {
+      "200": 1
+    },
+    "write_http_statuses": {},
+    "write_statuses": {}
+  },
+  "episodes": [
+    {
+      "index": 1,
+      "name": "わるいハッサム (Dark Scizor No. 212)",
+      "printing_id": "japanese/darkness-and-to-light-neo-destiny/no-212",
+      "painting_id": "dark-scizor-emee",
+      "original_interval_s": [
+        1358.4,
+        1360.8
+      ],
+      "outcome": "no_record",
+      "requests": 1,
+      "writes": 0,
+      "status_counts": {
+        "unknown": 1
+      },
+      "phase_samples": {
+        "preview": 23,
+        "recognizing": 13
+      }
+    }
+  ],
+  "scans": [
+    {
+      "status": "unknown",
+      "reason": "no_confident_match",
+      "http_status": 200,
+      "http_ms": 1032,
+      "original_s": 1359.6,
+      "window": 1,
+      "candidate_printing_id": null,
+      "candidate_painting_id": null
+    }
+  ],
+  "writes": []
+}

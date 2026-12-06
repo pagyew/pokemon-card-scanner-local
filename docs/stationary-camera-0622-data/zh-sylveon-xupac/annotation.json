@@ -1,0 +1,41 @@
+{
+  "public_page": "https://jingxuan.douyin.com/m/video/7697185068816736393",
+  "platform": "Douyin Jingxuan",
+  "author": "XUPAC",
+  "author_evidence": "The source page VideoObject names XUPAC as the author. The physical holder is also marked XUPAC.",
+  "source_title": "PCG评级首送！毕业生归来",
+  "context": "A review of already-graded cards. The opening shot slowly presents a single selected grade holder in front of tabletop collectibles. There is no opening of booster packs or rapid reveal in the selected shot.",
+  "original_interval_s": [
+    9.5,
+    11.633333
+  ],
+  "duration_s": 2.133333,
+  "frames": 64,
+  "resolution": [
+    1440,
+    2560
+  ],
+  "source_style": "Continuous portrait camera shot retained in full with native cadence and its original caption. The physical printed card is inside a translucent pink-blue decorative grading holder.",
+  "target": "The presenter steadies the holder in the center while the two other specimens remain partly hidden behind it. The entire face of one Sylveon ex is shown in the foreground. Finger covers only the lower right of the exterior holder.",
+  "interval_basis": {
+    "start": "After the previous slight roll and visible moving lamp reflection end, the chosen holder is largely steady from about 9.5 seconds.",
+    "end": "The shot dissolves into a different scene around 11.65 seconds. The selected interval ends before the dissolve.",
+    "motion_during_selection": "Small hand drift, no reframing, no card switch. In 12 Hz review frames, artwork tracking found approximately 22 pixels total horizontal spread on the 1440-pixel source and roughly 2 percentage points of scale variation."
+  },
+  "glare": "A nearby lamp streak retreats to above the printed card before the interval. The semitransparent pink-blue slab and foil retain mild diffuse colored reflections. The added subtitle crosses the card body but leaves the number beneath it readable.",
+  "exact_id_evidence": {
+    "where": "On the original lower-left physical card footer, next to the set logo and below the source caption.",
+    "read_at_original_s": [
+      9.5,
+      10.333333,
+      10.75,
+      11.5
+    ],
+    "read_literally": "233/208 SAR",
+    "language_evidence": "Physical title 仙子伊布ex and print uses simplified glyphs in 对手 and 这个招式. Catalog corroborates zh-Hans CSV9.5C printing 233/208.",
+    "printing_id": "zh-hans/terastal-gathering/233",
+    "painting_id": "sylveon-ex-6nb9"
+  },
+  "audio": "Local excerpt is video only.",
+  "clip_sha256": "ae3078ed8a541b8e670511db0b64e891047ed4a7691f4e0c924f85a01710975d"
+}

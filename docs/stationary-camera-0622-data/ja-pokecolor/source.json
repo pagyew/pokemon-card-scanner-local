@@ -1,0 +1,24 @@
+{
+  "source": {
+    "language": "ja",
+    "url": "https://www.bilibili.com/video/BV1mk4y1N7RX/",
+    "clip_sha256": "ed7c826f44de653c1095fba7029f811c33110dcae11cea55ddb195a67d6f11ce",
+    "original_interval_s": [
+      134.5,
+      143.5
+    ]
+  },
+  "presentations": [
+    {
+      "name": "リザードン",
+      "printing_id": "japanese/intense-fight-in-the-destroyed-sky/092",
+      "painting_id": "charizard-j3kl",
+      "index": 1,
+      "original_interval_s": [
+        134.5,
+        143.5
+      ],
+      "witness_s": 139.0
+    }
+  ]
+}

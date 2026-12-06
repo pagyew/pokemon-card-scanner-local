@@ -1,0 +1,23 @@
+{
+  "source": {
+    "language": "zh-Hans",
+    "url": "https://jingxuan.douyin.com/m/video/7688591671676960330",
+    "clip_sha256": "4b4d7e195023a21844fd51a4dfe35c03f1b9af3d75c1cf58cb33a20fd8d6c0b7",
+    "original_interval_s": [
+      81.433333,
+      83.433333
+    ]
+  },
+  "presentations": [
+    {
+      "index": 1,
+      "name": "皮卡丘 / Pikachu",
+      "printing_id": "zh-hans/30th-celebration/028",
+      "painting_id": "pikachu-vj5g",
+      "original_interval_s": [
+        81.433333,
+        83.433333
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "language": "ja",
+  "source_url": "https://www.bilibili.com/video/BV1mk4y1N7RX/",
+  "author": "PokeColor卡乐",
+  "source_title": "【萌新必看！】简单几招，教你如何鉴别PSA评级卡",
+  "frozen_at_utc": "2026-12-06T08:35:34+00:00",
+  "original_interval_s": [
+    134.5,
+    143.5
+  ],
+  "stationary_interval_s": [
+    134.5,
+    143.5
+  ],
+  "stationary_duration_s": 9.0,
+  "clip_sha256": "ed7c826f44de653c1095fba7029f811c33110dcae11cea55ddb195a67d6f11ce",
+  "frame_width": 1280,
+  "frame_height": 720,
+  "frame_rate": "30/1",
+  "frame_count": 270,
+  "clip_processing": "Full original frame and original timestamps at 1x. No rotation, scaling, frame repeats, stabilization or masking. Video only, H.264 CRF 16.",
+  "presentation": {
+    "name": "リザードン",
+    "printing_id": "japanese/intense-fight-in-the-destroyed-sky/092",
+    "painting_id": "charizard-j3kl",
+    "printed_number": "092/092",
+    "set_code": "DP6",
+    "set_name": "破空の激闘",
+    "variant_observation": "1st Edition mark visible; no variant scoring implied",
+    "clip_interval_s": [
+      0.0,
+      9.0
+    ],
+    "witness_s": 139.0
+  },
+  "printing_evidence": "Manual reading of 092/092 at bottom right of the physical card, also Japanese printed name and Japanese attack text. Catalog art, printed footer and set marker agree. The visible grade label identifies the same example as 2008 Pokemon Japanese Charizard holo #092, but did not serve as the source for the on-card denominator.",
+  "catalog_card_url": "https://www.torecolo.jp/shop/g/gPC-DP6-092-092/",
+  "scene": "One real Japanese card in a PSA slab on a printed dark tabletop mat, already fully visible and stationary at start, rotated clockwise about 20 degrees in the native picture. Card corners approximately (493,123), (771,220), (622,611), and (343,513) pixels. The card face has about 12% of the full frame area and spans 68% of its height. Upper edge of the PSA shell is partly outside the source frame, whole card face visible. Source subtitle and watermark preserved. No other card in the clip and no pasted-in card image. Just before the tabletop shot the author holds the same PSA slab, and later a second item is physically brought into the same tabletop scene beyond the frozen interval.",
+  "motion_evidence": {
+    "method": "Manual review of dense source stills plus unsupervised ECC homography across all 270 decoded native-rate frames, targeting the card area [352,132,748,599]. The decoded card-region crop has 269 unique luminance rasters across 270 frames.",
+    "max_reference_corner_deviation_px": 0.313,
+    "min_ecc": 0.9983
+  },
+  "no_scanner_results_used": true
+}

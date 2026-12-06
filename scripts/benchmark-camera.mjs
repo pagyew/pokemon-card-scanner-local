@@ -321,13 +321,17 @@ async function main() {
       "scan-sessions.sqlite3",
       "SELECT copy_id, scan_event_id FROM events WHERE kind = 'add' AND copy_id IS NOT NULL AND scan_event_id IS NOT NULL ORDER BY id",
     );
-    const hasCaptureTable =
+    const journalTables = new Set(
       query(
         data,
         "scan-sessions.sqlite3",
-        "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'session_capture'",
-      ).length > 0;
-    const journal = hasCaptureTable
+        "SELECT name FROM sqlite_master WHERE type = 'table' AND name IN ('session_capture', 'scan_diagnostic')",
+      ).map((row) => row.name),
+    );
+    const diagnostics = journalTables.has("scan_diagnostic")
+      ? query(data, "scan-sessions.sqlite3", "SELECT id, diagnostic FROM scan_diagnostic")
+      : [];
+    const journal = journalTables.has("session_capture")
       ? query(
           data,
           "scan-sessions.sqlite3",
@@ -339,6 +343,7 @@ async function main() {
       copies,
       presentations: manifest.presentations,
       journalLinks: new Map(links.map((link) => [link.copy_id, link.scan_event_id])),
+      journalDiagnostics: new Map(diagnostics.map((row) => [row.id, row.diagnostic])),
     });
     console.log(
       JSON.stringify(

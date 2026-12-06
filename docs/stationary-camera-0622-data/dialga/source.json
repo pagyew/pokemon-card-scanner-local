@@ -1,0 +1,61 @@
+{
+  "source": {
+    "language": "ja",
+    "url": "https://www.bilibili.com/video/BV1KS4y1b73J/",
+    "clip_sha256": "150a18f232e36d0122fdac53479d4587869e3f963fdba0bea8fcd287030810eb",
+    "original_interval_s": [
+      1019.5,
+      1029.0
+    ]
+  },
+  "presentations": [
+    {
+      "index": 1,
+      "name": "ディアルガ (Dialga 074/L-P)",
+      "printing_id": "japanese/legend-promos/074",
+      "painting_id": "dialga-kee5",
+      "original_interval_s": [
+        1019.5,
+        1029.0
+      ],
+      "witness_s": 1020.2
+    }
+  ],
+  "provenance": {
+    "creator": "毛茸茸的马",
+    "title": "【PTCG】久违的日淘开箱！横跨旧卡背到新卡背的评级卡展示！！！",
+    "published_at_utc": "2022-05-10T12:00:00+00:00",
+    "official_catalog": "https://www.pokemon-card.com/card-search/details.php/card/26194",
+    "identification": "PSA slab label Japanese Promo #074, LEGENDARY P.M. PRESENT CAMP; visible Japanese name, 100 HP, move タイムリワインド 70 and matching art against official catalogue; microprint itself is too small to read freely.",
+    "constraints": "Foreground PSA slab held by hands. Other slabs at left and on the desk in the background. Chinese subtitles overlap the text in the lower third of the card. Original 480p collector source. No stabilization, zoom, cropping, loop, interpolated frames or change in speed; audio omitted.",
+    "edition_footnote": "Foreground slab label is legible; the card’s own collector-number microprint is too small to transcribe unaided. No other card enters the foreground."
+  },
+  "motion": {
+    "native_size_px": [
+      852,
+      480
+    ],
+    "native_fps": 30,
+    "frame_count": 285,
+    "start_source_s": 1019.5,
+    "end_source_s": 1029.0,
+    "distinct_frame_md5": 285,
+    "method": "Forward-backward Lucas–Kanade features in the printed artwork only, RANSAC partial affine to clip frame 21. Range denotes max-min across the entire interval.",
+    "reference_art_roi_px": [
+      350,
+      253,
+      490,
+      350
+    ],
+    "min_inliers": 128,
+    "horizontal_span_px": 9.8638,
+    "vertical_span_px": 6.3015,
+    "span_diagonal_px": 11.7049,
+    "frame_step_median_px": 0.2679,
+    "frame_step_p95_px": 0.7474,
+    "frame_step_max_px": 1.1118,
+    "rotation_range_deg": 1.4508,
+    "scale_range_pct": 1.6118
+  },
+  "annotation_frozen_at_utc": "2026-12-06T08:14:28.168326+00:00"
+}

@@ -1,0 +1,24 @@
+{
+  "source": {
+    "language": "en",
+    "url": "https://www.bilibili.com/video/BV1RJWNz7EZW/",
+    "clip_sha256": "9b86b27e516f12a8afde1146223de892accc697a36d41d2935bac0e4f1283657",
+    "original_interval_s": [
+      718.1666666667,
+      720.3333333333
+    ]
+  },
+  "presentations": [
+    {
+      "name": "Charizard",
+      "printing_id": "english/base-set-2/4",
+      "painting_id": "charizard-2dke",
+      "index": 1,
+      "original_interval_s": [
+        718.1666666667,
+        720.3333333333
+      ],
+      "witness_s": 719.2
+    }
+  ]
+}

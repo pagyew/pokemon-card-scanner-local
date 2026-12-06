@@ -1,0 +1,24 @@
+{
+  "source": {
+    "language": "en",
+    "url": "https://rutube.ru/video/45a32e64761141ec419ac178f4d05c27/",
+    "clip_sha256": "1a81ead1881cdfa848602461b4c3f712edd79ae78c70705173ea8ad0e2afe584",
+    "original_interval_s": [
+      535.125,
+      538.125
+    ]
+  },
+  "presentations": [
+    {
+      "name": "Charizard",
+      "printing_id": "english/sm-black-star-promos/sm158",
+      "painting_id": "charizard-bjp8",
+      "index": 1,
+      "original_interval_s": [
+        535.125,
+        538.125
+      ],
+      "witness_s": 536.625
+    }
+  ]
+}

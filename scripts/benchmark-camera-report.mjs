@@ -1,4 +1,4 @@
-import { sanitizeDiagnostic } from "../lib/recognition/diagnostic.mjs";
+import { parseDiagnostic } from "../lib/recognition/diagnostic.mjs";
 
 const sha256 = /^[\da-f]{64}$/u;
 const slug = "[\\p{L}\\p{N}._+~-]+";
@@ -103,6 +103,7 @@ export function scoreCamera({
   copies,
   firstClick,
   journalLinks,
+  journalDiagnostics = new Map(),
   phaseSamples = [],
 }) {
   const scansById = new Map(scans.filter((scan) => scan.id != null).map((scan) => [scan.id, scan]));
@@ -169,7 +170,7 @@ export function scoreCamera({
     },
     episodes,
     scans: scans.map(
-      ({ status, reason, httpStatus, httpMs, original_s, printingId, paintingId, diagnostic }) => ({
+      ({ id, status, reason, httpStatus, httpMs, original_s, printingId, paintingId }) => ({
         status,
         reason,
         http_status: httpStatus,
@@ -178,7 +179,7 @@ export function scoreCamera({
         window: windowAt(presentations, original_s)?.index ?? null,
         candidate_printing_id: printingId,
         candidate_painting_id: paintingId,
-        diagnostic: sanitizeDiagnostic(diagnostic),
+        diagnostic: parseDiagnostic(journalDiagnostics.get(id)),
       }),
     ),
     writes: results,

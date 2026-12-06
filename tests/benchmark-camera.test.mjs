@@ -24,12 +24,7 @@ test("scores persisted copies only and keeps first wrong save, repeats, unknown 
   ];
   const scans = [
     { id: 1, original_s: 5.2, status: "exact", frameEpoch: 100 },
-    {
-      id: 2,
-      original_s: 5.6,
-      status: "art",
-      diagnostic: { corner_number: "092/092", corner_votes: 2, raw_text: "unpublished text" },
-    },
+    { id: 2, original_s: 5.6, status: "art" },
     { id: 3, original_s: 6, status: "exact" },
     { id: 4, original_s: 7.3, status: "exact" },
     { id: 5, original_s: 8.6, status: "art" },
@@ -56,6 +51,9 @@ test("scores persisted copies only and keeps first wrong save, repeats, unknown 
     copies,
     firstClick: 400,
     journalLinks,
+    journalDiagnostics: new Map([
+      [2, '{"corner_number":"092/092","corner_votes":2,"raw_text":"unpublished text"}'],
+    ]),
     phaseSamples: [
       [5.1, "preview"],
       [5.4, "recognizing"],

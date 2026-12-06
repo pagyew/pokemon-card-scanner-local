@@ -65,11 +65,11 @@
 .collection-filters .search-field {
   width: min(270px, 32vw);
 }
-.checkbox {
+.collection-language-split {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 40px;
+  gap: var(--k-space-2);
+  min-height: 44px;
   font-size: var(--k-small);
 }
 .art-grid {
@@ -125,6 +125,7 @@
   display: grid;
   gap: 3px;
   padding-top: 10px;
+  overflow-wrap: anywhere;
 }
 .card-number {
   font: 500 var(--k-small, 0.875rem)/1.5 var(--k-mono);
@@ -136,10 +137,6 @@
 .artist {
   font-size: var(--k-small, 0.875rem);
   color: var(--k-muted);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 .art-list .collection-card {
   flex-direction: row;
@@ -167,35 +164,39 @@
 .dialog-actions {
   margin-top: 18px;
 }
-.stack-summary {
+.illustration-summary {
   display: flex;
   align-items: center;
   gap: 16px;
 }
-.stack-summary img {
+.illustration-summary img {
   width: 75px;
   border-radius: 5px;
 }
-.stack-summary p,
+.illustration-summary p,
 .copy-row p {
   color: var(--k-muted);
   font-size: var(--k-small);
 }
+.collection-copy-list {
+  list-style: none;
+  padding: 0;
+}
 .copy-row {
-  margin-top: 14px;
-  padding-top: 14px;
+  margin-top: var(--k-space-3);
+  padding-top: var(--k-space-3);
   border-top: 1px solid var(--k-line);
 }
-.copy-row .button-row,
-.copy-row form,
-.copy-row .search-field {
-  margin-top: 10px;
+.copy-row .button-row {
+  margin-top: var(--k-space-2);
 }
-.group-form {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  min-width: 0;
-  gap: 8px;
+.copy-row .button-row > .button,
+.dialog-actions > .button {
+  min-height: 44px;
+  max-width: 100%;
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 @media (min-width: 1200px) {
   .art-grid {
@@ -246,7 +247,7 @@
   }
 }
 
-.collection-page .collection-copy-preview {
+.collection-copy-preview {
   display: flex;
   align-items: center;
   gap: 0.65rem;
@@ -277,38 +278,6 @@
   min-width: 0;
   max-width: 100%;
 }
-.group-form > * {
-  min-width: 0;
-}
-.group-form > .buttons .button {
-  max-width: 100%;
-  height: auto;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-.stack-choices {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-  gap: 8px;
-}
-.stack-choices .card-picker-option.button {
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-rows: auto;
-  align-items: center;
-}
-.stack-choices .card-picker-option .card-picker-thumb {
-  width: 3.25rem;
-  height: 4.5rem;
-  padding: 0;
-}
-.group-form details summary {
-  overflow-wrap: anywhere;
-  min-height: 44px;
-  cursor: pointer;
-  align-content: center;
-  color: var(--k-muted);
-}
-
 @media (max-width: 680px) {
   .k-dialog:has(.refinement-scope) .modal-card-head,
   .k-dialog:has(.refinement-scope) .modal-card-body {

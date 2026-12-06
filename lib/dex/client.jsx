@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import formIcons from "./sprite-forms.json";
+import "./sprites.css";
 import { Dialog } from "@/components/ui";
 import { api, langName } from "../client.mjs";
 
@@ -17,19 +19,30 @@ export const printingLabel = (card) =>
   [card.name, card.set_name, card.number, langName(card.language), card.finish || card.variant]
     .filter((value) => typeof value === "string" && value)
     .join(" · ");
-export const targetPrinting = (target) =>
-  target?.preferred_print_id ||
-  target?.owned_prints?.[0]?.printing_id ||
-  target?.owned_art?.[0]?.printing_id ||
-  target?.printing_id ||
-  target?.card_ids?.[0];
+export const targetPrinting = (target) => target?.preferred_print_id || null;
+
+function SpeciesSprite({ target, className }) {
+  const species = Number(target?.species_id ?? target?.dex_number);
+  if (!Number.isInteger(species) || species < 1 || species > 1025) return null;
+  const index = formIcons[species + ":" + target.form_id] ?? species;
+  return (
+    <span
+      aria-hidden="true"
+      className={["species-sprite", className].filter(Boolean).join(" ")}
+      style={{
+        backgroundPosition:
+          ((index % 12) * 100) / 11 + "% " + (Math.floor(index / 12) * 100) / 136 + "%",
+      }}
+    />
+  );
+}
 
 export const dexApi = (path, body, signal) => api(path, body, { signal });
 
 export function CardArt({ target, className }) {
   const id = targetPrinting(target);
   const [unavailable, setUnavailable] = useState(null);
-  if (!id || id === unavailable) return null;
+  if (!id || id === unavailable) return <SpeciesSprite target={target} className={className} />;
   return (
     <img
       className={className}

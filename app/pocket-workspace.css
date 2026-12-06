@@ -171,6 +171,10 @@
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.6rem), 1fr));
   gap: 0.6rem;
 }
+.card-desk-grid > .card-desk-tile {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 12rem;
+}
 .card-desk-tile {
   scroll-margin-block-start: var(--k-space-4);
   grid-template-columns: minmax(0, 1fr);

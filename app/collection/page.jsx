@@ -3,89 +3,105 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowDownToLine, ArrowUpFromLine, Plus, ScanLine, FolderOpen } from "lucide-react";
 import { api, plural } from "@/lib/client.mjs";
-import { StackPicker } from "@/components/collection/StackPicker";
+import { isSinglePokemonCard } from "@/lib/dex/card-eligibility.mjs";
 import { Button, Dialog, ArtImage } from "@/components/ui";
-import { CardPicker, CardThumb, CardDescription } from "@/components/CardPicker.jsx";
-import { CollectionFilters, CollectionTile } from "@/components/collection/CollectionVisuals.jsx";
+import { CardPicker } from "@/components/CardPicker.jsx";
+import {
+  CollectionCopy,
+  CollectionFilters,
+  CollectionTile,
+  CopyRemoval,
+} from "@/components/collection/CollectionVisuals.jsx";
 const copyWord = (n) => plural(n, ["экземпляр", "экземпляра", "экземпляров"]),
   artWord = (n) => plural(n, ["иллюстрация", "иллюстрации", "иллюстраций"]);
-const stackKey = (copy, split) => copy.painting_id + (split ? "|" + (copy.language || "?") : "");
+const artKey = (copy) => copy.card.painting_id || copy.painting_id;
+const groupKey = (copy, split) => artKey(copy) + (split ? "|" + (copy.language || "?") : "");
 export default function Collection() {
   const [copies, setCopies] = useState(null),
     [split, setSplit] = useState(false),
     [view, setView] = useState("grid"),
     [q, setQ] = useState(""),
     [modal, setModal] = useState(null),
+    [addedCounts, setAddedCounts] = useState(() => new Map()),
     [current, setCurrent] = useState(null),
     [editing, setEditing] = useState(null),
+    [deleting, setDeleting] = useState(null),
+    [focusCopyId, setFocusCopyId] = useState(null),
     [refinedId, setRefinedId] = useState(null),
     [restore, setRestore] = useState(null),
     [error, setError] = useState(""),
     [notice, setNotice] = useState(""),
     [busy, setBusy] = useState(false);
   const picker = useRef(null),
-    collection = useRef(null);
+    collection = useRef(null),
+    pending = useRef(false),
+    addRequests = useRef(new Map()),
+    openGroup = useRef(null);
   async function reload() {
-    const [rows, prefs] = await Promise.all([api("/api/copies"), api("/api/preferences")]);
+    const [rows, preferences] = await Promise.all([api("/api/copies"), api("/api/preferences")]);
     setCopies(rows);
-    setSplit(!!prefs.split_languages);
+    setSplit(Boolean(preferences.split_languages));
   }
   useEffect(() => {
     reload().catch((e) => setError(e.message));
   }, []);
   async function act(fn) {
-    if (busy) return;
+    if (pending.current) return;
+    pending.current = true;
     setBusy(true);
     setError("");
     setNotice("");
     try {
       await fn();
-      await reload();
     } catch (e) {
       setError(e.message);
     } finally {
+      pending.current = false;
       setBusy(false);
     }
   }
-  const stacks = useMemo(() => {
+  const illustrations = useMemo(() => {
     const groups = new Map();
     for (const c of copies || []) {
-      const key = stackKey(c, split);
+      const key = groupKey(c, split);
       if (!groups.has(key)) groups.set(key, { key, rows: [], card: c.card });
       groups.get(key).rows.push(c);
     }
     return [...groups.values()];
   }, [copies, split]);
-  const filtered = stacks.filter((s) =>
-    s.rows.some(({ card }) =>
-      [card.name, card.english_name, card.number, card.set_name, card.illustrator, card.printing_id]
+  const filtered = illustrations.filter((illustration) =>
+    illustration.rows.some(({ card }) =>
+      [card.name, card.english_name, card.number, card.set_name, card.illustrator]
         .join(" ")
         .toLocaleLowerCase()
         .includes(q.trim().toLocaleLowerCase()),
     ),
   );
-  const selected = stacks.find((s) => s.key === current);
-  const refining =
-    editing?.type === "card" ? selected?.rows.find((copy) => copy.id === editing.id) : null;
+  const selected = illustrations.find((illustration) => illustration.key === current);
+  const refining = selected?.rows.find((copy) => copy.id === editing?.id);
   const originalArt =
     typeof refining?.card?.painting_id === "string" ? refining.card.painting_id.trim() : "";
   const canRefineArt = Boolean(originalArt && !originalArt.startsWith("print:"));
   const wholeCatalog = !canRefineArt || Boolean(editing?.wholeCatalog);
-  const arts = new Set((copies || []).map((c) => c.painting_id)).size;
+  const arts = new Set((copies || []).map(artKey)).size;
   useEffect(() => {
-    if (!refinedId || editing || modal !== "stack") return;
+    if (!focusCopyId || editing || deleting || modal !== "illustration") return;
     const frame = requestAnimationFrame(() => {
-      collection.current?.querySelector(`[data-refine-copy="${CSS.escape(refinedId)}"]`)?.focus();
+      collection.current?.querySelector(`[data-refine-copy="${CSS.escape(focusCopyId)}"]`)?.focus();
     });
     return () => cancelAnimationFrame(frame);
-  }, [refinedId, editing, modal]);
+  }, [focusCopyId, editing, deleting, modal]);
   function close() {
+    openGroup.current = null;
     setModal(null);
     setCurrent(null);
     setEditing(null);
+    setDeleting(null);
+    setFocusCopyId(null);
     setRefinedId(null);
     setRestore(null);
-    if (modal === "stack") {
+    setError("");
+    if (modal === "illustration") {
       requestAnimationFrame(() => {
         const page = collection.current;
         if (page && !page.contains(document.activeElement)) {
@@ -94,11 +110,56 @@ export default function Collection() {
       });
     }
   }
-  function openStack(s) {
+  function openIllustration(illustration) {
     setRefinedId(null);
-    setCurrent(s.key);
+    setFocusCopyId(null);
+    setCurrent(illustration.key);
+    openGroup.current = illustration.key;
     setEditing(null);
-    setModal("stack");
+    setModal("illustration");
+    setError("");
+  }
+  function openCatalog() {
+    addRequests.current.clear();
+    setAddedCounts(new Map());
+    setNotice("");
+    setError("");
+    setModal("add");
+  }
+  function addCopy(card) {
+    return act(async () => {
+      const key = card.printing_id;
+      const requestId = addRequests.current.get(key) || crypto.randomUUID();
+      addRequests.current.set(key, requestId);
+      const copy = await api("/api/copies", { printing_id: key, request_id: requestId });
+      if (!copy) throw Error("Экземпляр уже был удалён. Открой каталог заново.");
+      addRequests.current.delete(key);
+      setCopies((rows) =>
+        rows?.some(({ id }) => id === copy.id) ? rows : [copy, ...(rows || [])],
+      );
+      setAddedCounts((counts) => new Map(counts).set(key, (counts.get(key) || 0) + 1));
+      setNotice(`Добавлена карта «${card.name}».`);
+    });
+  }
+  function deleteCopy(copy) {
+    return act(async () => {
+      const { removed } = await api("/api/copies/remove", { id: copy.id });
+      setDeleting((candidate) => (candidate?.id === copy.id ? null : candidate));
+      setCopies((rows) => rows.filter(({ id }) => id !== copy.id));
+      if (openGroup.current === selected.key) {
+        const remaining =
+          selected.rows.find(({ id }) => id !== copy.id) ||
+          copies.find((item) => item.id !== copy.id && artKey(item) === artKey(copy));
+        if (remaining) {
+          openGroup.current = groupKey(remaining, split);
+          setCurrent(openGroup.current);
+          setFocusCopyId(remaining.id);
+        } else {
+          close();
+        }
+      }
+      setNotice(removed ? "Экземпляр удалён." : "Экземпляр уже был удалён.");
+    });
   }
   async function file(e) {
     const f = e.target.files?.[0];
@@ -130,7 +191,7 @@ export default function Collection() {
           <Link className="button is-primary" href="/scan">
             <ScanLine size={17} aria-hidden /> Сканировать
           </Link>
-          <Button onClick={() => setModal("add")}>
+          <Button disabled={busy || copies === null} onClick={openCatalog}>
             <Plus size={16} aria-hidden />
             Из каталога
           </Button>
@@ -140,8 +201,8 @@ export default function Collection() {
       <p role="alert" className={error && !modal ? "issue" : "is-sr-only"}>
         {!modal && error}
       </p>
-      <p role="status" className={notice ? "muted" : "is-sr-only"}>
-        {notice}
+      <p role="status" className={notice && !modal ? "muted" : "is-sr-only"}>
+        {!modal && notice}
       </p>
       <CollectionFilters
         view={view}
@@ -149,14 +210,25 @@ export default function Collection() {
         query={q}
         setQuery={setQ}
         split={split}
-        setSplit={(value) => act(() => api("/api/preferences", { split_languages: value }))}
-        disabled={busy}
+        disabled={busy || copies === null}
+        setSplit={(value) =>
+          act(async () => {
+            setSplit(value);
+            try {
+              const preferences = await api("/api/preferences", { split_languages: value });
+              setSplit(Boolean(preferences.split_languages));
+            } catch (error) {
+              setSplit(split);
+              throw error;
+            }
+          })
+        }
       />
       {copies === null ? (
         <div className="k-skeleton" role="status">
           {error ? "Коллекция недоступна" : "Открываем коллекцию…"}
         </div>
-      ) : !stacks.length ? (
+      ) : !illustrations.length ? (
         <div className="empty-state">
           <FolderOpen size={30} />
           <h2>Пока нет карт</h2>
@@ -166,13 +238,16 @@ export default function Collection() {
         <p className="empty-state">По этому запросу карт нет.</p>
       ) : (
         <div className={view === "grid" ? "art-grid" : "art-list"}>
-          {filtered.map((s) => (
+          {filtered.map((illustration) => (
             <CollectionTile
-              key={s.key}
-              card={s.card}
-              count={s.rows.length}
-              printing={Boolean(s.rows[0].printing_id)}
-              onOpen={() => openStack(s)}
+              key={illustration.key}
+              card={illustration.card}
+              count={illustration.rows.length}
+              printing={Boolean(illustration.rows[0].printing_id)}
+              multiplePrintings={
+                new Set(illustration.rows.map(({ printing_id }) => printing_id)).size > 1
+              }
+              onOpen={() => openIllustration(illustration)}
             />
           ))}
         </div>
@@ -185,11 +260,11 @@ export default function Collection() {
       </div>
       {modal && (
         <Dialog
-          wide={modal === "add" || modal === "stack"}
+          wide={modal === "add" || modal === "illustration"}
           title={
             {
               add: "Добавить из каталога",
-              stack: selected?.card.name || "Стопка",
+              illustration: selected?.card.name || "Экземпляры",
               backup: "Резервная копия",
               restore: "Восстановить коллекцию?",
             }[modal]
@@ -200,17 +275,9 @@ export default function Collection() {
             <CardPicker
               disabled={busy}
               autoFocus
-              onPick={(c) =>
-                act(async () => {
-                  await api("/api/copies", {
-                    printing_id: c.printing_id,
-                    request_id: crypto.randomUUID(),
-                    art_only: false,
-                  });
-                  close();
-                  setNotice("Экземпляр добавлен.");
-                })
-              }
+              onPick={addCopy}
+              actionLabel="Добавить"
+              addedCounts={addedCounts}
             />
           )}
           {modal === "backup" && (
@@ -245,6 +312,7 @@ export default function Collection() {
                   onClick={() =>
                     act(async () => {
                       await api("/api/restore", restore);
+                      await reload();
                       close();
                       setNotice("Коллекция восстановлена.");
                     })
@@ -256,9 +324,9 @@ export default function Collection() {
               </div>
             </>
           )}
-          {modal === "stack" && selected && (
+          {modal === "illustration" && selected && (
             <>
-              <div className="stack-summary">
+              <div className="illustration-summary">
                 <ArtImage card={selected.card} />
                 <div>
                   <b>
@@ -267,68 +335,53 @@ export default function Collection() {
                   <p>{selected.card.illustrator}</p>
                 </div>
               </div>
-              {selected.rows.map((c) => (
-                <section className="copy-row" key={c.id}>
-                  <div className="collection-copy-preview">
-                    <CardThumb card={c.card} />
-                    <CardDescription
-                      card={
-                        c.printing_id
-                          ? c.card
-                          : {
-                              ...c.card,
-                              number: null,
-                              language: null,
-                              set_name: null,
-                              set_code: null,
-                            }
-                      }
-                    />
-                  </div>
-                  {c.address && <p>{c.address}</p>}
-                  {c.id === refinedId && <p role="status">Издание исправлено.</p>}
-                  <div className="button-row">
-                    <Button
-                      compact
-                      data-refine-copy={c.id}
-                      onClick={() => setEditing({ id: c.id, type: "card" })}
-                    >
-                      Уточнить выпуск
-                    </Button>
-                    <Button
-                      compact
-                      onClick={() => {
-                        setEditing({ id: c.id, type: "group" });
-                      }}
-                    >
-                      Изменить стопку
-                    </Button>
-                  </div>
-                  {editing?.id === c.id && editing.type === "group" && (
-                    <StackPicker
-                      key={c.id}
-                      copies={copies}
-                      current={c.painting_id}
-                      disabled={busy}
-                      onSave={(painting_id) =>
-                        act(async () => {
-                          await api("/api/copies/edit", { id: c.id, painting_id });
-                          close();
-                          setNotice("Экземпляр переложен в выбранную стопку.");
-                        })
-                      }
-                    />
-                  )}
-                </section>
-              ))}
+              <ul className="collection-copy-list" aria-label="Экземпляры">
+                {selected.rows.map((copy) => (
+                  <CollectionCopy
+                    key={copy.id}
+                    copy={copy}
+                    refined={copy.id === refinedId}
+                    disabled={busy}
+                    dexHref={
+                      copy.printing_id && isSinglePokemonCard(copy.card)
+                        ? `/pokedex?copy=${encodeURIComponent(copy.id)}`
+                        : undefined
+                    }
+                    onRefine={() => {
+                      setFocusCopyId(null);
+                      setEditing({ id: copy.id });
+                    }}
+                    onDelete={() => {
+                      setError("");
+                      setFocusCopyId(null);
+                      setDeleting(copy);
+                    }}
+                  />
+                ))}
+              </ul>
             </>
           )}
-          <p role="alert" className={error && !refining ? "issue" : "is-sr-only"}>
-            {!refining && error}
+          <p role="alert" className={error && !refining && !deleting ? "issue" : "is-sr-only"}>
+            {!refining && !deleting && error}
+          </p>
+          <p role="status" className={notice ? "muted" : "is-sr-only"}>
+            {notice}
           </p>
         </Dialog>
       )}
-      {modal === "stack" && refining && (
+      {modal === "illustration" && deleting && (
+        <CopyRemoval
+          copy={deleting}
+          busy={busy}
+          error={error}
+          onClose={() => {
+            setDeleting(null);
+            setError("");
+          }}
+          onDelete={() => deleteCopy(deleting)}
+        />
+      )}
+      {modal === "illustration" && refining && (
         <Dialog
           title="Уточнить выпуск"
           description={refining.card.name}
@@ -379,9 +432,13 @@ export default function Collection() {
                   printing_id: chosen.printing_id,
                 });
                 setCopies((rows) => rows.map((copy) => (copy.id === updated.id ? updated : copy)));
-                setCurrent(stackKey(updated, split));
-                setEditing(null);
-                setRefinedId(updated.id);
+                if (openGroup.current === groupKey(refining, split)) {
+                  openGroup.current = groupKey(updated, split);
+                  setCurrent(openGroup.current);
+                  setEditing(null);
+                  setRefinedId(updated.id);
+                  setFocusCopyId(updated.id);
+                }
               })
             }
           />

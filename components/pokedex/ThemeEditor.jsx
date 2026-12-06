@@ -7,20 +7,29 @@ import { matchesQuery } from "@/lib/dex/search.mjs";
 import "./theme-editor.css";
 
 const emptyGroup = { name: "", species_ids: [] };
-export function ThemeEditor({ group = emptyGroup, byId, disabled, save }) {
+export function ThemeEditor({ group = emptyGroup, byId, disabled, save, onSaved }) {
   const [name, setName] = useState(group.name);
   const [members, setMembers] = useState(group.species_ids);
   const [query, setQuery] = useState("");
   const [error, setError] = useState("");
-  const search = useRef(null),
-    help = useId();
+  const [confirmRemoval, setConfirmRemoval] = useState(false);
+  const nameInput = useRef(null);
+  const search = useRef(null);
+  const removeTrigger = useRef(null);
+  const cancelRemoval = useRef(null);
+  const help = useId();
   const term = query.trim().toLocaleLowerCase();
+  const dirty =
+    name.trim() !== group.name ||
+    members.length !== group.species_ids.length ||
+    members.some((id) => !group.species_ids.includes(id)) ||
+    Boolean(term);
   const choices = term
     ? Array.from(byId.values())
         .filter((s) => !members.includes(s.species_id) && matchesQuery(s, term))
         .slice(0, 8)
     : [];
-  function requestedIds() {
+  function findRequestedIds() {
     if (!term) return [];
     if (/^\d+(?:[\s,;]+\d+)*$/u.test(term)) {
       const ids = term.split(/[\s,;]+/u).map(Number);
@@ -31,27 +40,29 @@ export function ThemeEditor({ group = emptyGroup, byId, disabled, save }) {
     );
     return exact.length === 1 ? [exact[0].species_id] : null;
   }
+  const requested = findRequestedIds();
   function select(ids) {
     if (!ids?.length) {
       setError("Выбери покемона из результатов или введи его номер.");
       return;
     }
-    setMembers([...new Set([...members, ...ids])]);
+    setMembers((current) => [...new Set([...current, ...ids])]);
     setQuery("");
     setError("");
     search.current?.focus();
   }
   async function submit(event) {
     event.preventDefault();
-    const pending = requestedIds();
-    if (!pending) {
+    if (!dirty || disabled || confirmRemoval) return;
+    if (!requested) {
       setError("Выбери покемона из результатов поиска.");
       search.current?.focus();
       return;
     }
-    const ids = [...new Set([...members, ...pending])];
-    if (!name.trim() || !ids.length || ids.some((id) => !byId.has(id))) {
+    const ids = [...new Set([...members, ...requested])];
+    if (!name.trim() || !ids.length) {
       setError("Укажи название и добавь хотя бы одного покемона.");
+      (!name.trim() ? nameInput : search).current?.focus();
       return;
     }
     const next = {
@@ -59,28 +70,46 @@ export function ThemeEditor({ group = emptyGroup, byId, disabled, save }) {
       name: name.trim(),
       species_ids: ids,
     };
-    const saved = await save((settings) => {
-      settings.thematic_groups = group.id
-        ? settings.thematic_groups.map((item) => (item.id === group.id ? next : item))
-        : [...settings.thematic_groups, next];
-    });
-    if (saved) {
-      setError("");
-      setQuery("");
-      setMembers(group.id ? ids : []);
-      if (!group.id) setName("");
-    }
+    const saved = await save(
+      (settings) => {
+        settings.thematic_groups = group.id
+          ? settings.thematic_groups.map((item) => (item.id === group.id ? next : item))
+          : [...settings.thematic_groups, next];
+      },
+      ["thematic_groups"],
+    );
+    if (saved) onSaved(false);
+    else setError("Не удалось сохранить группу. Попробуй ещё раз.");
+  }
+  async function remove() {
+    const saved = await save(
+      (settings) => {
+        settings.thematic_groups = settings.thematic_groups.filter((item) => item.id !== group.id);
+      },
+      ["thematic_groups"],
+    );
+    if (saved) onSaved(true);
+    else setError("Не удалось удалить группу. Попробуй ещё раз.");
+  }
+  function changeRemovalConfirmation(value) {
+    setError("");
+    setConfirmRemoval(value);
+    requestAnimationFrame(() => (value ? cancelRemoval : removeTrigger).current?.focus());
   }
   return (
-    <form className="card-desk-theme" onSubmit={submit}>
+    <form className="card-desk-theme" onSubmit={submit} aria-busy={disabled || undefined}>
       <label className="card-desk-field">
         <span>Название группы</span>
         <input
           className="input"
+          ref={nameInput}
           required
           maxLength={120}
           value={name}
-          onChange={(e) => setName(e.target.value)}
+          onChange={(e) => {
+            setName(e.target.value);
+            setError("");
+          }}
           disabled={disabled}
         />
       </label>
@@ -95,13 +124,13 @@ export function ThemeEditor({ group = emptyGroup, byId, disabled, save }) {
                   compact
                   variant="soft"
                   disabled={disabled}
-                  aria-label={`Убрать ${text} из группы`}
                   onClick={() => {
                     setMembers(members.filter((m) => m !== id));
                     search.current?.focus();
                   }}
                 >
-                  {text}
+                  <span className="is-sr-only">Убрать </span>
+                  {text}{" "}
                   <span className="theme-number">№ {dexNumber(species || { species_id: id })}</span>
                   <X size={14} aria-hidden="true" />
                 </Button>
@@ -128,7 +157,7 @@ export function ThemeEditor({ group = emptyGroup, byId, disabled, save }) {
             onKeyDown={(e) => {
               if (e.key === "Enter" && !e.nativeEvent.isComposing && term) {
                 e.preventDefault();
-                select(requestedIds() ?? (choices.length === 1 ? [choices[0].species_id] : null));
+                select(requested ?? (choices.length === 1 ? [choices[0].species_id] : null));
               }
             }}
           />
@@ -150,32 +179,57 @@ export function ThemeEditor({ group = emptyGroup, byId, disabled, save }) {
           ))}
         </ul>
       )}
-      {term && choices.length === 0 && (
+      {term && requested?.length > 0 && choices.length === 0 && (
+        <Button
+          variant="secondary"
+          className="theme-add-matches"
+          onClick={() => select(requested)}
+          disabled={disabled}
+        >
+          <Plus size={16} aria-hidden /> Добавить по запросу
+        </Button>
+      )}
+      {term && choices.length === 0 && !requested?.length && (
         <p className="help" role="status">
-          {requestedIds()?.length ? "Нажми Enter, чтобы добавить номера." : "Новых совпадений нет."}
+          Новых совпадений нет.
         </p>
       )}
-      <div className="buttons">
-        <Button type="submit" variant="primary" disabled={disabled}>
-          {group.id ? "Сохранить группу" : "Добавить группу"}
-        </Button>
-        {group.id && (
-          <Button
-            variant="danger"
-            disabled={disabled}
-            aria-label={`Убрать группу ${group.name}`}
-            onClick={() =>
-              save((settings) => {
-                settings.thematic_groups = settings.thematic_groups.filter(
-                  (item) => item.id !== group.id,
-                );
-              })
-            }
-          >
-            Убрать группу
+      {confirmRemoval ? (
+        <div className="theme-removal">
+          <p>Удалить группу «{group.name}» из правил коллекции?</p>
+          <div className="buttons">
+            <Button variant="danger" disabled={disabled} onClick={remove}>
+              Удалить группу
+            </Button>
+            <Button
+              ref={cancelRemoval}
+              disabled={disabled}
+              onClick={() => changeRemovalConfirmation(false)}
+            >
+              Отмена
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <div className="buttons">
+          <Button type="submit" variant="primary" disabled={disabled || !dirty}>
+            Сохранить группу
           </Button>
-        )}
-      </div>
+          {group.id && (
+            <Button
+              ref={removeTrigger}
+              variant="danger"
+              disabled={disabled}
+              onClick={() => changeRemovalConfirmation(true)}
+            >
+              Удалить группу…
+            </Button>
+          )}
+        </div>
+      )}
+      <p className="theme-draft" role="status">
+        {dirty ? "Есть несохранённые изменения." : ""}
+      </p>
       {error && <Notice tone="error">{error}</Notice>}
     </form>
   );

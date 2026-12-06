@@ -13,6 +13,7 @@
 
 .binder-settings {
   min-width: 0;
+  inline-size: min(100%, 54rem);
   border: 1px solid var(--k-line);
   border-radius: 12px;
   background: var(--k-paper);
@@ -48,13 +49,38 @@
   padding: 0 var(--k-space-4) var(--k-space-4);
 }
 
-.binder-order {
-  width: min(100%, 30rem);
-}
 .binder-order-help {
-  margin-block-start: var(--k-space-2);
   color: var(--k-muted);
   font-size: var(--k-small);
+}
+
+.binder-rules {
+  display: grid;
+  gap: var(--k-space-3);
+  min-inline-size: 0;
+  scroll-margin-block-start: var(--k-space-4);
+}
+
+.binder-rules-link {
+  display: inline-flex;
+  min-block-size: var(--k-action-height);
+  align-items: center;
+  margin-block-start: var(--k-space-1);
+}
+
+:is(.binder-rules-link, .binder-order-help a) {
+  color: var(--k-focus);
+  text-decoration: underline;
+}
+
+.binder-layout-help {
+  color: var(--k-muted);
+  font-size: var(--k-small);
+  max-inline-size: 72ch;
+}
+
+.binder-layout-example {
+  padding: 0 var(--k-space-4) var(--k-space-4);
 }
 .binder-configs {
   display: grid;
@@ -325,11 +351,6 @@
   white-space: nowrap;
 }
 
-.binder-pocket-placeholder {
-  position: absolute;
-  color: var(--k-muted);
-}
-
 .binder-workspace .album-pocket-art img {
   position: absolute;
   inset: 0;
@@ -406,11 +427,6 @@
 }
 
 @container binder (max-width: 22rem) {
-  .binder-editor-actions .button,
-  .binder-workspace .album-toolbar-heading > .button {
-    width: 100%;
-  }
-
   .binder-paired-fields {
     gap: var(--k-space-3);
   }
@@ -572,22 +588,13 @@
 }
 
 .binder-editor-actions {
-  align-items: stretch;
+  align-items: center;
+  justify-content: flex-start;
   padding-block-start: var(--k-space-4);
   border-top: 1px solid var(--k-line);
 }
 .binder-format .binder-paired-fields {
   gap: var(--k-space-3);
-}
-@container binder (max-width: 27rem) {
-  .binder-editor-actions {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
-  }
-  .binder-editor-actions .button {
-    width: 100%;
-    min-block-size: var(--k-action-height);
-  }
 }
 /* Match the physical pocket rows across the spine even if one caption wraps. */
 @supports (grid-template-rows: subgrid) {

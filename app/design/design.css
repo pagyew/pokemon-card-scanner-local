@@ -300,7 +300,3 @@
 .button-specimen-states .is-primary.is-loading::after {
   border-color: transparent transparent white white;
 }
-.guide-print-comparison {
-  max-width: 41rem;
-  container: gallery / inline-size;
-}

@@ -1,0 +1,15 @@
+.species-sprite {
+  display: block;
+  width: min(86%, 7.5rem);
+  aspect-ratio: 4 / 3;
+  place-self: center;
+  background: url("/api/pokedex/sprites") no-repeat;
+  background-size: 1200% 13700%;
+  image-rendering: pixelated;
+}
+.album-pocket-art .species-sprite {
+  width: 96%;
+}
+.card-desk-target > .species-sprite {
+  width: 100%;
+}

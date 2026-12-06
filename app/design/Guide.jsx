@@ -14,8 +14,8 @@ import {
 } from "lucide-react";
 import { Button, IconButton, Dialog, Notice } from "@/components/ui";
 import { NavItem } from "@/components/workspace";
-import { StackPicker } from "@/components/collection/StackPicker";
 import { AlbumExample, RulesExample } from "./WorkspaceExamples";
+import { CollectionCopy, CopyRemoval } from "@/components/collection/CollectionVisuals";
 import { comparisonPrintings } from "./examples.mjs";
 import { ScanGuide } from "@/components/scanner/ScanGuide";
 import { ScanSettings } from "@/components/scanner/ScanSettings";
@@ -23,7 +23,7 @@ import { MeasureResults } from "@/components/scanner/MeasureResults";
 import { ScanDiagnostic, ScanJournalSummary } from "../scan-journal/ScanJournal.jsx";
 import "../scan-journal/scan-journal.css";
 import { ConnectedPhone } from "../connect/ConnectedPhone.jsx";
-import { CardPicker, ComparePrintings } from "@/components/CardPicker";
+import { CardPicker } from "@/components/CardPicker";
 import { CollectionTile, CollectionFilters } from "@/components/collection/CollectionVisuals";
 import { DexFilters, DexTile } from "@/components/pokedex/DexVisuals";
 import { BinderAlbumPage, BinderNumberField } from "@/components/binder/Binder";
@@ -220,33 +220,20 @@ function GuideCards({ cards, loadError, onInspect }) {
   const [selected, setSelected] = useState("");
   const sameArt = comparisonPrintings.map(([id]) => cards.find((card) => card.printing_id === id));
   const first = cards[0];
+  const [removing, setRemoving] = useState(false);
+  const sampleCopy = first && { id: "sample", printing_id: first.printing_id, card: first };
   const target = first
     ? {
         ...first,
         name: first.speciesName,
         species_id: first.dex_number,
+        preferred_print_id: first.printing_id,
         known_card: true,
         collected: true,
       }
     : null;
   return (
     <>
-      {sameArt.every(Boolean) && (
-        <Part title="Одна иллюстрация, два выпуска">
-          <div className="guide-print-comparison">
-            <ComparePrintings
-              original={sameArt[0]}
-              other={sameArt[1]}
-              alternatives={[sameArt[1]]}
-              onPick={(card) => setSelected(card.printing_id)}
-            />
-            <p className="guide-feedback" role="status">
-              {sameArt.some((c) => c.printing_id === selected) &&
-                "Выбран выпуск " + sameArt.find((c) => c.printing_id === selected).number}
-            </p>
-          </div>
-        </Part>
-      )}
       {sameArt.every(Boolean) && (
         <Part title="Подбор выпуска для иллюстрации">
           <CardPicker
@@ -281,21 +268,25 @@ function GuideCards({ cards, loadError, onInspect }) {
           </div>
         </Part>
       )}
-      {cards.length > 0 && (
-        <Part title="Стопки иллюстраций">
-          <details className="card-desk-panel">
-            <summary>Выбор стопки</summary>
-            <div className="card-desk-panel-body">
-              <StackPicker
-                copies={cards.map((c) => ({
-                  card: c,
-                  painting_id: c.painting_id || c.printing_id,
-                }))}
-                current={selected}
-                onSave={setSelected}
-              />
-            </div>
-          </details>
+      {sampleCopy && (
+        <Part title="Экземпляр в коллекции">
+          <ul className="collection-copy-list">
+            <CollectionCopy
+              copy={sampleCopy}
+              onRefine={() => onInspect(first.name)}
+              onDelete={() => setRemoving(true)}
+            />
+          </ul>
+          {removing && (
+            <CopyRemoval
+              copy={sampleCopy}
+              onClose={() => setRemoving(false)}
+              onDelete={() => {
+                setRemoving(false);
+                onInspect("Экземпляр удалён из примера.");
+              }}
+            />
+          )}
         </Part>
       )}
       <Part title="Карманы альбома">

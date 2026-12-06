@@ -1,22 +1,39 @@
-.theme-group {
-  min-inline-size: 0;
-  border-top: 1px solid var(--k-line);
+.card-desk-theme .field {
+  margin: 0;
 }
-.theme-group > summary {
-  cursor: pointer;
-  min-block-size: 44px;
-  padding: 10px 0;
-  font-weight: 600;
+
+.card-desk-theme .button {
+  min-block-size: var(--k-action-height);
+  block-size: auto;
+  max-inline-size: 100%;
+  white-space: normal;
   overflow-wrap: anywhere;
 }
-.theme-group > summary span {
-  color: var(--k-muted);
-  margin-inline-start: 0.65em;
-  font-variant-numeric: tabular-nums;
+
+.card-desk-theme .button svg {
+  flex: none;
 }
-.theme-group .card-desk-theme {
-  max-inline-size: 38rem;
-  padding-block: 0.5rem 1rem;
+
+.theme-add-matches {
+  justify-self: start;
+}
+
+.theme-removal {
+  display: grid;
+  gap: var(--k-space-2);
+}
+
+.theme-draft {
+  color: var(--k-muted);
+  font-size: var(--k-small);
+}
+
+.theme-draft:empty {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 .theme-members,
 .theme-choices {
@@ -36,12 +53,11 @@
 .theme-choices .button {
   max-inline-size: 100%;
   height: auto;
-  min-block-size: 36px;
   white-space: normal;
   gap: 0.45rem;
 }
 .theme-number {
-  font-size: 0.85em;
+  font-size: var(--k-caption);
   font-variant-numeric: tabular-nums;
   color: var(--k-muted);
   white-space: nowrap;

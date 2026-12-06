@@ -1,6 +1,6 @@
 {
   "name": "pokemon-card-scanner-local",
-  "version": "0.6.23",
+  "version": "0.7.0",
   "private": true,
   "description": "Локальный сканер Pokémon TCG, коллекция по иллюстрациям и планировщик физических альбомов.",
   "type": "module",
@@ -19,7 +19,6 @@
     "format": "prettier --write app components lib scripts tests/*.mjs .github/workflows/ci.yml AGENTS.md docs/{architecture,brand,code-style,design-system,dependencies}.md jsconfig.json next.config.mjs package.json",
     "format:check": "prettier --check app components lib scripts tests/*.mjs .github/workflows/ci.yml AGENTS.md docs/{architecture,brand,code-style,design-system,dependencies}.md jsconfig.json next.config.mjs package.json",
     "check:ui": "node scripts/check-interface.mjs",
-    "check:comparison": "node scripts/check-print-comparison.mjs",
     "benchmark:camera": "node scripts/benchmark-camera.mjs"
   },
   "dependencies": {

@@ -83,6 +83,10 @@ try {
     join(staging, "printed-names.json"),
     JSON.stringify(source.supplementalNames, null, 2) + "\n",
   );
+  await writeFile(
+    join(staging, "set-release-dates.json"),
+    JSON.stringify(source.setReleaseDates, null, 2) + "\n",
+  );
   const mappings = linkDex(species, source.corpusSpecies, source.dexCards);
   await writeFile(
     join(staging, "dex.json"),

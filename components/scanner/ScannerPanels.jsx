@@ -399,7 +399,6 @@ export function ScannerControls({
         <Link href="/collection">Коллекция</Link>
         <Link href="/pokedex">Покедекс</Link>
         <Link href="/binder">Альбомы</Link>
-        <Link href="/measure">Замер распознавания</Link>
         <Link href="/scan-journal">Журнал сканирований</Link>
       </nav>
       {view.cameraError && (
@@ -539,8 +538,6 @@ export function ScannerHistory({ owned, completedSession }) {
       <p>
         {owned.length} экз. · {count} иллюстр.
       </p>
-      <Link href="/collection">Открыть коллекцию</Link>
-      <Link href="/measure">Замерить точность</Link>
       <Link
         href={
           completedSession

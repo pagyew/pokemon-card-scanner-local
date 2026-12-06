@@ -6,15 +6,11 @@ import "@/app/pocket-workspace.css";
 const statuses = Object.entries(statusLabels).filter(([id]) => id !== "catalog_unavailable");
 
 export function DexTile({ species, targets = [], onOpen, ref }) {
-  const representative =
-    targets.find((target) => target.preferred_print_id) ||
-    targets.find((target) => target.collected) ||
-    targets.find((target) => target.known_card);
+  const representative = targets.find((target) => target.preferred_print_id) || species;
   const number = dexNumber(species);
   return (
     <button ref={ref} type="button" className="card-desk-tile" onClick={onOpen}>
       <span className="card-desk-tile-art">
-        <span aria-hidden="true">{number}</span>
         <CardArt target={representative} />
       </span>
       <strong>{species.name}</strong>

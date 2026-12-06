@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import { ChevronDown, ChevronLeft, ChevronRight, ImageOff, ZoomIn } from "lucide-react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { ChevronDown, ChevronLeft, ChevronRight, ImageOff } from "lucide-react";
 import { api, langName } from "@/lib/client.mjs";
 import { Button, Dialog, IconButton } from "@/components/ui";
 import "./card-picker.css";
@@ -39,11 +39,7 @@ export function CardThumb({ card, large = false, reference = false }) {
   const src = cardImageUrl(card, reference);
   const [unavailable, setUnavailable] = useState(null);
   const hasImage = src && (reference || card.image_status !== "unavailable") && src !== unavailable;
-  const missingLabel = reference
-    ? "Эталон рисунка недоступен"
-    : card?.image_status === "unavailable"
-      ? "Нет локального изображения"
-      : "Эталон издания недоступен";
+  const missingLabel = reference ? "Нет изображения иллюстрации" : "Нет изображения карты";
   return (
     <span
       className={large ? "card-enlargement" : "card-picker-thumb scanner-card-thumb"}
@@ -104,89 +100,23 @@ export function CardDescription({ card, detail, showArtist = false, artworkOnly 
   );
 }
 
-export function ChoiceCard({
-  card,
-  onPick,
-  detail,
-  selected,
-  disabled,
-  compact = false,
-  reference = false,
-  artworkOnly = false,
-}) {
+function ChoiceCard({ card, onPreview, detail, selected, compact, reference, artworkOnly }) {
   return (
     <Button
       className="card-picker-option"
       data-card-choice
-      aria-pressed={typeof selected === "boolean" ? selected : undefined}
-      disabled={disabled}
-      onClick={() => onPick(card)}
+      aria-current={selected || undefined}
+      onClick={(event) => onPreview(event.currentTarget, card)}
     >
-      <CardThumb card={card} reference={reference} />
+      <span className="is-sr-only">Рассмотреть </span>
       <CardDescription
         card={card}
         artworkOnly={artworkOnly}
         showArtist={!compact}
         detail={selected ? ["Выбрана", detail].filter(Boolean).join(" · ") : detail}
       />
+      <CardThumb card={card} reference={reference} />
     </Button>
-  );
-}
-
-export function ComparePrintings({ original, other, alternatives, onChange, onPick, disabled }) {
-  const sharedCredit =
-    original.illustrator && original.illustrator === other.illustrator
-      ? original.illustrator
-      : null;
-  return (
-    <div className="print-comparison">
-      {alternatives.length > 1 && (
-        <label className="field">
-          <span className="label">С чем сравнить</span>
-          <span className="select is-fullwidth">
-            <select value={other.printing_id} onChange={(event) => onChange(event.target.value)}>
-              {alternatives.map((card) => (
-                <option key={card.printing_id} value={card.printing_id}>
-                  {[card.name, card.number, langName(card.language), card.set_name || card.set_code]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </option>
-              ))}
-            </select>
-          </span>
-        </label>
-      )}
-      <div className="print-comparison-pair">
-        {[original, other].map((card) => (
-          <section
-            className="print-specimen"
-            key={card.printing_id}
-            aria-label={[card.name, card.number, langName(card.language)]
-              .filter(Boolean)
-              .join(" · ")}
-          >
-            <CardThumb card={card} large />
-            <CardDescription card={card} showArtist={!sharedCredit} />
-            <Button
-              disabled={disabled}
-              onClick={() => onPick(card)}
-              aria-label={[
-                "Выбрать",
-                card.name,
-                card.number,
-                langName(card.language),
-                card.set_name || card.set_code,
-              ]
-                .filter(Boolean)
-                .join(" ")}
-            >
-              Выбрать
-            </Button>
-          </section>
-        ))}
-      </div>
-      {sharedCredit && <p className="print-comparison-credit">Худ. {sharedCredit}</p>}
-    </div>
   );
 }
 
@@ -202,9 +132,11 @@ function focusChoice(event) {
     !["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight", "Home", "End"].includes(key)
   )
     return;
-  const control = target.closest("[data-card-choice], .card-zoom");
+  const control = target.closest("[data-card-choice], .card-picker-action");
   if (!control || control.closest(".card-picker-results") !== list) return;
-  const selector = control.matches(".card-zoom") ? ".card-zoom" : "[data-card-choice]";
+  const selector = control.matches(".card-picker-action")
+    ? ".card-picker-action"
+    : "[data-card-choice]";
   const tiles = Array.from(list.children).flatMap((tile) => {
     const button = tile.querySelector(selector);
     if (!button || button.disabled || !button.getClientRects().length) return [];
@@ -236,11 +168,111 @@ function focusChoice(event) {
   next?.button.focus();
 }
 
+const pageSize = 30;
+
+function useCatalogResults({ search, painting, target, term, language, viewing, input }) {
+  const enabled = Boolean(search && (painting || target || term));
+  const scope = JSON.stringify([painting, target, term, language]);
+  const [request, setRequest] = useState(null);
+  const offset = request?.scope === scope ? request.offset : 0;
+  const attempt = request?.scope === scope ? request.attempt : 0;
+  const [result, setResult] = useState(null);
+  const current = result?.scope === scope ? result : null;
+  const loading = enabled && (current?.offset !== offset || current?.attempt !== attempt);
+  const list = useRef(null);
+  const more = useRef(null);
+  const nextFocus = useRef(null);
+
+  useEffect(() => {
+    if (!enabled) return;
+    const controller = new AbortController();
+    const timer = setTimeout(
+      async () => {
+        const params = new URLSearchParams({
+          q: term,
+          limit: String(pageSize + 1),
+          offset: String(offset),
+        });
+        if (language) params.set("language", language);
+        if (painting) params.set("painting", painting);
+        if (target) params.set("target", target);
+        const path = target
+          ? "/api/pokedex/printings"
+          : painting
+            ? "/api/art/printings"
+            : "/api/catalog";
+        try {
+          const batch = await api(path + "?" + params, undefined, { signal: controller.signal });
+          if (controller.signal.aborted) return;
+          if (document.activeElement === more.current) nextFocus.current = offset;
+          setResult((previous) => ({
+            scope,
+            offset,
+            attempt,
+            cards: [
+              ...(offset && previous?.scope === scope ? previous.cards : empty),
+              ...batch.slice(0, pageSize),
+            ],
+            hasMore: batch.length > pageSize,
+          }));
+        } catch (error) {
+          if (!controller.signal.aborted)
+            setResult((previous) => ({
+              scope,
+              offset,
+              attempt,
+              cards: offset && previous?.scope === scope ? previous.cards : empty,
+              error: error.message,
+            }));
+        }
+      },
+      term && !offset && !attempt ? 160 : 0,
+    );
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [enabled, scope, painting, target, term, language, offset, attempt]);
+
+  const hasMore = Boolean(current?.hasMore);
+  const error = loading ? "" : current?.error;
+  const loadMore = useCallback(() => {
+    if (loading) return;
+    if (error) setRequest({ scope, offset, attempt: attempt + 1 });
+    else if (hasMore) setRequest({ scope, offset: offset + pageSize, attempt: 0 });
+  }, [loading, error, scope, offset, attempt, hasMore]);
+  useEffect(() => {
+    const button = more.current;
+    if (viewing || !hasMore || loading || error || !button || !window.IntersectionObserver) return;
+    const scroller = button.closest(".modal-card-body");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) loadMore();
+      },
+      { root: scroller, rootMargin: "0px 0px 160px" },
+    );
+    observer.observe(button);
+    return () => observer.disconnect();
+  }, [viewing, hasMore, loading, error, loadMore]);
+  useLayoutEffect(() => {
+    if (nextFocus.current === null) return;
+    const index = nextFocus.current;
+    nextFocus.current = null;
+    const results = list.current?.querySelectorAll("[data-card-choice]");
+    (results?.[index] || results?.[results.length - 1] || input.current)?.focus();
+  }, [current, input]);
+
+  function reset() {
+    setRequest(null);
+    setResult(null);
+  }
+  return { enabled, current, loading, hasMore, error, list, more, loadMore, reset };
+}
+
 export function CardPicker({
   painting,
   target,
   language = "",
-  skip,
   leads = empty,
   choices,
   detailFor,
@@ -253,39 +285,37 @@ export function CardPicker({
   compactArt = false,
   reference = false,
   artworkOnly = false,
+  actionLabel = artworkOnly ? "Сохранить" : "Выбрать",
+  addedCounts,
 }) {
   const [query, setQuery] = useState(initial);
-  const [page, setPage] = useState(0);
   const [filter, setFilter] = useState("");
-  const [localOnly, setLocalOnly] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const filtersId = useId();
   const [preview, setPreview] = useState(null);
-  const [comparisonId, setComparisonId] = useState(null);
-  const comparisonToggle = useRef(null);
   const returnToGallery = useRef(null);
   const previewRef = useRef(null);
   const previewHeading = useRef(null);
   const previewTitleId = useId();
   const viewing = Boolean(preview);
   const effectiveLanguage = language || filter;
-  const [result, setResult] = useState(null);
   const input = useRef(null);
-  const resultsHeading = useRef(null);
-  const pageSize = target ? 40 : 12;
   const term = query.trim();
   const search = !choices;
-  const canSearch = search;
-  const activeFilters = [
-    term && "«" + term + "»",
-    filter && langName(filter),
-    localOnly && "Локальные изображения",
-  ].filter(Boolean);
-  const scope = JSON.stringify([painting, target, term, effectiveLanguage, localOnly, page]);
-  const current = result?.scope === scope ? result : null;
+  const activeFilters = [term && `«${term}»`, filter && langName(filter)].filter(Boolean);
+  const { enabled, current, loading, hasMore, error, list, more, loadMore, reset } =
+    useCatalogResults({
+      search,
+      painting,
+      target,
+      term,
+      language: effectiveLanguage,
+      viewing,
+      input,
+    });
 
   useEffect(() => {
-    if (!autoFocus) return;
+    if (!autoFocus || !search) return;
     const frame = requestAnimationFrame(() => {
       const field = input.current;
       const focus = window.matchMedia("(pointer: coarse)").matches
@@ -294,41 +324,7 @@ export function CardPicker({
       focus?.focus({ preventScroll: true });
     });
     return () => cancelAnimationFrame(frame);
-  }, [autoFocus]);
-  useEffect(() => {
-    if (!canSearch) return;
-    const controller = new AbortController();
-    const timer = setTimeout(
-      async () => {
-        const params = new URLSearchParams({
-          q: term,
-          limit: String(pageSize + 1),
-          offset: String(page * pageSize),
-        });
-        if (effectiveLanguage) params.set("language", effectiveLanguage);
-        if (localOnly) params.set("images", "local");
-        if (!term && !target && !painting) params.set("browse", "1");
-        if (painting) params.set("painting", painting);
-        if (target) params.set("target", target);
-        const path = target
-          ? "/api/pokedex/printings"
-          : painting
-            ? "/api/art/printings"
-            : "/api/catalog";
-        try {
-          const cards = await api(path + "?" + params, undefined, { signal: controller.signal });
-          if (!controller.signal.aborted) setResult({ scope, cards });
-        } catch (error) {
-          if (!controller.signal.aborted) setResult({ scope, error: error.message });
-        }
-      },
-      term ? 160 : 0,
-    );
-    return () => {
-      clearTimeout(timer);
-      controller.abort();
-    };
-  }, [canSearch, painting, target, term, effectiveLanguage, localOnly, page, pageSize, scope]);
+  }, [autoFocus, search]);
 
   useLayoutEffect(() => {
     const former = returnToGallery.current;
@@ -357,63 +353,72 @@ export function CardPicker({
         return;
       event.preventDefault();
       event.stopPropagation();
-      if (comparisonId) {
-        setComparisonId(null);
-        comparisonToggle.current?.focus({ preventScroll: true });
-      } else {
-        setPreview(null);
-      }
+      setPreview(null);
     }
-    // The parent dialog also captures Escape, so handle this inner view before React's document listener.
+    // Handle the preview before the enclosing dialog's Escape handler.
     window.addEventListener("keydown", closeByKeyboard, true);
     return () => window.removeEventListener("keydown", closeByKeyboard, true);
-  }, [viewing, comparisonId]);
-
-  function selectPreview(card) {
-    setPreview(null);
-    setComparisonId(null);
-    onPick(card);
-  }
+  }, [viewing]);
 
   function openPreview(trigger, card) {
     const scroller = trigger.closest(".modal-card-body") || document.scrollingElement;
     returnToGallery.current = { trigger, scroller, position: scroller.scrollTop };
-    setComparisonId(null);
     setPreview(card);
   }
 
-  const eligible = (card) =>
-    Boolean(card?.printing_id) &&
-    card.printing_id !== skip &&
-    (!painting || card.painting_id === painting) &&
-    (!effectiveLanguage || card.language === effectiveLanguage);
-  const fallback = !page && !term && !localOnly ? leads : empty;
-  const hasNext = (current?.cards?.length ?? 0) > pageSize;
-  const cards = (choices || current?.cards?.slice(0, pageSize) || fallback).filter(eligible);
+  function pickButton(card, enlarged = false) {
+    const added = addedCounts?.get(card.printing_id) || 0;
+    const title = [card.name, !artworkOnly && card.number, !artworkOnly && langName(card.language)]
+      .filter(Boolean)
+      .join(" · ");
+    const text = added ? "+1 экземпляр" : actionLabel;
+    return (
+      <Button
+        className="card-picker-action"
+        variant={enlarged ? "primary" : "secondary"}
+        aria-label={`${text} ${title}`}
+        aria-description={added ? `Добавлено экземпляров: ${added}` : undefined}
+        aria-disabled={disabled || undefined}
+        onKeyDown={(event) => {
+          if (addedCounts && event.repeat && ["Enter", " "].includes(event.key))
+            event.preventDefault();
+        }}
+        onClick={(event) => {
+          if (disabled || (addedCounts && event.detail > 1)) return;
+          if (enlarged) setPreview(null);
+          onPick(card);
+        }}
+      >
+        {text}
+      </Button>
+    );
+  }
+
+  const fallback = enabled && !term && !current ? leads : empty;
+  const cards = (choices || (enabled ? current?.cards || fallback : empty)).filter(
+    (card) =>
+      card?.printing_id &&
+      (!painting || card.painting_id === painting) &&
+      (!effectiveLanguage || card.language === effectiveLanguage),
+  );
   const results = [...new Map(cards.map((card) => [card.printing_id, card])).values()];
   const previewIndex = preview
     ? results.findIndex((card) => card.printing_id === preview.printing_id)
     : -1;
-  const alternatives = preview ? results.filter((c) => c.printing_id !== preview.printing_id) : [];
-  const comparison = comparisonId && alternatives.find((c) => c.printing_id === comparisonId);
-  const status = !canSearch
+  const status = !search
     ? ""
-    : current?.error ||
-      (!current
-        ? "Ищем карты…"
-        : results.length
-          ? compactArt && !page && !hasNext
-            ? `Выпусков: ${results.length}`
-            : `Найдено на странице: ${results.length}`
-          : localOnly
-            ? "Локальных изображений по этому запросу нет. Сними фильтр, чтобы увидеть все выпуски."
-            : "Подходящих карт нет. Попробуй другое название, номер или язык.");
-  function changePage(next) {
-    setResult(null);
-    setPage(next);
-    resultsHeading.current?.focus();
-    resultsHeading.current?.scrollIntoView({ block: "start" });
-  }
+    : !enabled
+      ? "Введи название, номер карты или выпуск."
+      : loading
+        ? results.length && current?.cards.length
+          ? "Загружаем ещё карты…"
+          : "Ищем карты…"
+        : error
+          ? ""
+          : results.length
+            ? `Показано карт: ${results.length}`
+            : "Подходящих карт нет. Попробуй другое название, номер или язык.";
+
   return (
     <div className={compactArt ? "card-picker card-picker-refinement" : "card-picker"}>
       <div className="card-picker-gallery" hidden={viewing}>
@@ -446,7 +451,7 @@ export function CardPicker({
                 onChange={(event) => {
                   const value = event.target.value;
                   setQuery(value);
-                  if (value.trim() !== term) setPage(0);
+                  if (value.trim() !== term) reset();
                 }}
               />
             </label>
@@ -456,9 +461,12 @@ export function CardPicker({
                 <span className="select is-fullwidth">
                   <select
                     value={filter}
-                    onChange={(e) => {
-                      setFilter(e.target.value);
-                      setPage(0);
+                    onChange={(event) => {
+                      const value = event.target.value;
+                      if (value !== filter) {
+                        setFilter(value);
+                        reset();
+                      }
                     }}
                   >
                     <option value="">Все языки</option>
@@ -471,59 +479,47 @@ export function CardPicker({
                 </span>
               </label>
             )}
-            <label className="checkbox card-picker-local">
-              <input
-                type="checkbox"
-                checked={localOnly}
-                onChange={(event) => {
-                  setLocalOnly(event.target.checked);
-                  setPage(0);
-                }}
-              />
-              Только с локальными изображениями
-            </label>
           </div>
         )}
-        <p className="card-picker-status" ref={resultsHeading} role="status" tabIndex={-1}>
-          {status}
-        </p>
-        <ul className="card-picker-results" aria-label="Карточки" onKeyDown={focusChoice}>
+        {search && (
+          <p className="card-picker-status" role="status">
+            {status}
+          </p>
+        )}
+        {error && (
+          <p className="issue" role="alert">
+            {error}
+          </p>
+        )}
+        <ul className="card-picker-results" ref={list} aria-label="Карты" onKeyDown={focusChoice}>
           {results.map((card) => (
             <li key={card.printing_id}>
               <ChoiceCard
                 card={card}
-                onPick={onPick}
+                onPreview={openPreview}
                 selected={card.printing_id === selected}
-                detail={detailFor?.(card)}
-                disabled={disabled}
+                detail={
+                  addedCounts?.has(card.printing_id)
+                    ? `Добавлено: ${addedCounts.get(card.printing_id)}`
+                    : detailFor?.(card)
+                }
                 compact={compactArt}
                 reference={reference}
                 artworkOnly={artworkOnly}
               />
-              <IconButton
-                className="card-zoom"
-                label={
-                  artworkOnly
-                    ? "Рассмотреть рисунок " + card.name
-                    : "Рассмотреть " + card.name + " · " + card.number
-                }
-                onClick={(event) => openPreview(event.currentTarget, card)}
-              >
-                <ZoomIn aria-hidden size={17} />
-              </IconButton>
+              {pickButton(card)}
             </li>
           ))}
         </ul>
-        {!!(page || hasNext) && (
-          <nav className="buttons card-picker-pages" aria-label="Страницы карточек">
-            <Button disabled={!page || disabled} onClick={() => changePage(page - 1)}>
-              Назад
-            </Button>
-            <span>Страница {page + 1}</span>
-            <Button disabled={!hasNext || disabled} onClick={() => changePage(page + 1)}>
-              Дальше
-            </Button>
-          </nav>
+        {enabled && (hasMore || error || (loading && current?.error)) && (
+          <Button
+            ref={more}
+            className="card-picker-more"
+            aria-disabled={loading || undefined}
+            onClick={loadMore}
+          >
+            {error ? "Повторить загрузку" : loading ? "Загружаем…" : "Показать ещё карты"}
+          </Button>
         )}
       </div>
       {preview && (
@@ -532,20 +528,7 @@ export function CardPicker({
             <Button onClick={() => setPreview(null)}>
               <ChevronLeft size={18} aria-hidden />К результатам
             </Button>
-            {!artworkOnly && !!alternatives.length && (
-              <Button
-                ref={comparisonToggle}
-                aria-pressed={Boolean(comparison)}
-                onClick={() =>
-                  setComparisonId(
-                    comparison ? null : (results[previewIndex + 1] || alternatives[0]).printing_id,
-                  )
-                }
-              >
-                Сравнить выпуски
-              </Button>
-            )}
-            {!comparison && previewIndex !== -1 && results.length > 1 && (
+            {previewIndex !== -1 && results.length > 1 && (
               <div
                 className="card-preview-navigation"
                 role="group"
@@ -571,52 +554,31 @@ export function CardPicker({
               </div>
             )}
           </div>
-          {comparison ? (
-            <>
+          <div className="card-preview-details">
+            <div className="card-preview-meta" aria-live="polite">
               <h3 id={previewTitleId} ref={previewHeading} tabIndex={-1}>
-                Сравнение выпусков
+                {preview.name}
               </h3>
-              <ComparePrintings
-                original={preview}
-                other={comparison}
-                alternatives={alternatives}
-                onChange={setComparisonId}
-                onPick={selectPreview}
-                disabled={disabled}
-              />
-            </>
-          ) : (
-            <>
-              <div className="card-preview-details">
-                <div className="card-preview-meta" aria-live="polite">
-                  <h3 id={previewTitleId} ref={previewHeading} tabIndex={-1}>
-                    {preview.name}
-                  </h3>
-                  {!artworkOnly && (
-                    <p>
-                      {[
-                        preview.number,
-                        langName(preview.language),
-                        preview.set_name || preview.set_code,
-                      ]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    </p>
-                  )}
-                  {preview.illustrator && <p>Худ. {preview.illustrator}</p>}
-                </div>
-                <Button
-                  variant="primary"
-                  disabled={disabled}
-                  onClick={() => selectPreview(preview)}
-                >
-                  {artworkOnly ? "Сохранить иллюстрацию" : "Выбрать карту"}
-                </Button>
-              </div>
-              <CardThumb card={preview} large reference={reference} />
-              {reference && <p className="is-size-7">Эталон рисунка. Возможно другое издание.</p>}
-            </>
-          )}
+              {!artworkOnly && (
+                <p>
+                  {[
+                    preview.number,
+                    langName(preview.language),
+                    preview.set_name || preview.set_code,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </p>
+              )}
+              {preview.illustrator && <p>Худ. {preview.illustrator}</p>}
+              {addedCounts?.has(preview.printing_id) && (
+                <p>Добавлено: {addedCounts.get(preview.printing_id)}</p>
+              )}
+            </div>
+            {pickButton(preview, true)}
+          </div>
+          <CardThumb card={preview} large reference={reference} />
+          {reference && <p className="is-size-7">Эталон рисунка. Возможно другое издание.</p>}
         </section>
       )}
     </div>

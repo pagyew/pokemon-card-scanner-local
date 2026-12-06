@@ -1,0 +1,273 @@
+.dex-rules {
+  display: grid;
+  min-inline-size: 0;
+  gap: var(--k-space-6);
+  padding: clamp(var(--k-space-4), 3vw, var(--k-space-6));
+  border: 1px solid var(--k-line);
+  border-radius: calc(var(--k-radius) + 4px);
+  background: var(--k-paper);
+}
+
+.dex-rules-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--k-space-2) var(--k-space-4);
+}
+
+.dex-rules-heading :is(h2, h3),
+.dex-rules-block-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--k-space-2);
+  font-weight: var(--k-weight-heading);
+  line-height: 1.24;
+}
+
+.dex-rules-heading :is(h2, h3) svg,
+.dex-rules-block-title svg {
+  color: var(--k-primary);
+  flex: none;
+  align-self: center;
+}
+
+.dex-rules-heading h2 {
+  font-size: var(--k-h2);
+}
+
+.dex-rules-heading h3,
+.dex-rules-block-title h3 {
+  font-size: var(--k-h3);
+}
+
+.dex-rules-heading p,
+.dex-rule-description,
+.dex-rule-profile small,
+.dex-rules-actions p,
+.dex-theme-status {
+  color: var(--k-muted);
+  font-size: var(--k-small);
+  line-height: 1.5;
+}
+
+.dex-rules-heading p {
+  max-inline-size: 60ch;
+}
+
+.dex-rules-heading > p {
+  flex-basis: 100%;
+}
+
+.dex-rules-heading > div {
+  min-inline-size: 0;
+}
+
+.dex-rules-heading > div > p {
+  margin-block-start: var(--k-space-1);
+}
+
+.dex-rules-columns {
+  display: grid;
+  align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--k-space-6);
+}
+
+.dex-rules-block,
+.dex-rules-themes {
+  display: grid;
+  min-inline-size: 0;
+  align-content: start;
+  gap: var(--k-space-4);
+}
+
+.dex-rules-placement {
+  padding: var(--k-space-4);
+  border-radius: var(--k-radius);
+  background: var(--k-soft);
+}
+
+.dex-rules fieldset {
+  min-inline-size: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.dex-rules legend {
+  margin-block-end: var(--k-space-2);
+  padding: 0;
+  font-size: var(--k-small);
+  font-weight: var(--k-weight-strong);
+}
+
+.dex-rule-profiles {
+  display: grid;
+  gap: var(--k-space-2);
+}
+
+.dex-rule-profile {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--k-space-2);
+  padding: var(--k-space-2) var(--k-space-3);
+  border: 1px solid var(--k-control-line);
+  border-radius: var(--k-radius);
+  cursor: pointer;
+}
+
+.dex-rule-profile:has(:checked) {
+  background: var(--k-selection);
+  border-color: var(--k-primary);
+}
+
+.dex-rule-profile:has(:disabled) {
+  cursor: default;
+}
+
+.dex-rules input:is([type="radio"], [type="checkbox"]) {
+  flex: none;
+  accent-color: var(--k-primary);
+}
+
+.dex-rule-profile input {
+  margin-block-start: 0.3em;
+}
+
+.dex-rule-profile :is(strong, small) {
+  display: block;
+}
+
+.dex-rule-categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--k-space-1) var(--k-space-3);
+}
+
+.dex-rule-category {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-inline-size: 0;
+  gap: var(--k-space-1);
+  border-block-end: 1px solid var(--k-line);
+}
+
+.dex-rule-category .checkbox {
+  overflow-wrap: anywhere;
+}
+
+.dex-rule-category .dex-rule-help {
+  flex: none;
+}
+
+.dex-rule-description {
+  padding-inline-start: var(--k-space-6);
+}
+
+.dex-rule-order {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--k-space-2);
+  margin-block-end: var(--k-space-2);
+}
+
+.dex-rule-order .dex-rule-profile {
+  min-block-size: var(--k-action-height);
+  min-inline-size: 0;
+  align-items: center;
+}
+
+.dex-rule-order .dex-rule-profile input {
+  margin-block-start: 0;
+}
+
+.dex-rule-order + .dex-rule-description {
+  padding-inline-start: 0;
+}
+
+.dex-rules-actions,
+.dex-rules-themes {
+  border-block-start: 1px solid var(--k-line);
+  margin-block-start: var(--k-space-4);
+  padding-block-start: var(--k-space-4);
+}
+
+.dex-rules-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--k-space-2) var(--k-space-4);
+}
+
+.dex-rules-themes {
+  margin: 0;
+}
+
+.dex-rules .dex-paradox-help {
+  padding-inline-start: 0;
+  justify-self: start;
+}
+
+.dex-rules .button {
+  max-inline-size: 100%;
+  block-size: auto;
+  min-block-size: var(--k-action-height);
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.dex-rules .button svg {
+  flex: none;
+}
+
+.dex-theme-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--k-space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dex-theme-list li {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.dex-theme-count {
+  padding-inline: var(--k-space-1);
+  color: var(--k-muted);
+  font-size: var(--k-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.dex-rule-example {
+  display: grid;
+  gap: var(--k-space-4);
+}
+
+.dex-rule-example a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--k-action-height);
+  color: var(--k-focus);
+  text-decoration: underline;
+}
+
+.dex-theme-status:empty,
+.dex-rules-actions p:empty {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (hover: hover) {
+  .dex-rule-profile:not(:has(:checked, :disabled)):hover {
+    background: var(--k-hover);
+  }
+}

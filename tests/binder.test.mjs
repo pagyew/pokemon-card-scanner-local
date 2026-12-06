@@ -138,32 +138,34 @@ test("a short chain stays in a column at the gutter instead of sharing somebody 
   assert.equal(layout.reserved, 0);
 });
 
-test("Vulpix and Ninetales keep ordinary and Alolan forms adjacent on one reserved spread row", () => {
+function coordinates(layout, speciesIds) {
+  return [...slots(layout)]
+    .filter(({ slot }) => speciesIds.includes(slot.target?.species_id))
+    .map(({ page, slot }) => [slot.target.id, page.number, slot.row, slot.col]);
+}
+
+test("Vulpix and Ninetales stay in two parallel rows on the same page", () => {
   const sources = [...regionalFoxes(), ...[39, 40, 41, 42].map((number) => target(number))];
   const layout = generateLayout(sources.reverse(), [album()]);
-  const row = rowAcross(layout);
-  assert.deepEqual(
-    row.map((slot) => slot.target?.id ?? null),
-    ["37:base", "37:alola", "38:base", "38:alola", null, null],
-  );
-  assert.deepEqual(
-    row.map((slot) => Boolean(slot.reserved)),
-    [false, false, false, false, true, true],
-  );
-  assert.equal(layout.reserved, 2);
-  assert.equal(layout.counts.capacity, 36);
+  assert.deepEqual(coordinates(layout, [37, 38]), [
+    ["37:base", 1, 1, 1],
+    ["38:base", 1, 1, 2],
+    ["37:alola", 1, 2, 1],
+    ["38:alola", 1, 2, 2],
+  ]);
+  assert.equal(layout.reserved, 0);
   assert.equal(layout.counts.placed, 8);
   assert.deepEqual(layout.overflow, []);
 });
 
-test("a chain stays whole when physically impossible or when its only line is occupied", () => {
+test("regional lines overflow together when the block cannot fit or its only square is occupied", () => {
   const narrow = [album("narrow", { sides: 1, rows: 1, cols: 2 })];
   const sources = [...regionalFoxes(), target(39)];
   const tooShort = generateLayout(sources, narrow);
   assert.deepEqual(placedIds(tooShort), ["39:base"]);
   assert.deepEqual(
     tooShort.overflow.map((item) => item.id),
-    ["37:base", "37:alola", "38:base", "38:alola"],
+    ["37:base", "38:base", "37:alola", "38:alola"],
   );
   assert.ok(
     tooShort.overflow.every(
@@ -173,29 +175,39 @@ test("a chain stays whole when physically impossible or when its only line is oc
 
   const occupied = generateLayout(
     [target(1), ...sources],
-    [album("one-row", { sides: 1, sheet_count: 1, rows: 1, cols: 4 })],
+    [album("square", { sides: 1, sheet_count: 1, rows: 2, cols: 2 })],
   );
   assert.deepEqual(placedIds(occupied), ["1:base", "39:base"]);
   assert.ok(occupied.overflow.every((item) => item.overflow_reason === "line_space"));
 });
 
-test("a tall album leaves the facing page free when the same four cards fit one column", () => {
-  const sources = [...sequence(1, 8).map((number) => target(number)), ...regionalFoxes()];
-  const layout = generateLayout(sources, [album("tall", { rows: 4, cols: 2 })]);
-  const line = [...slots(layout)].filter(({ slot }) => [37, 38].includes(slot.target?.species_id));
-  assert.deepEqual(
-    line.map(({ page, slot }) => [slot.target.id, page.number, slot.row, slot.col]),
-    [
-      ["37:base", 2, 1, 1],
-      ["37:alola", 2, 2, 1],
-      ["38:base", 2, 3, 1],
-      ["38:alola", 2, 4, 1],
-    ],
-  );
-  assert.equal(layout.reserved, 0);
+test("two regional paths use adjacent columns when the grid is narrow", () => {
+  const family = [
+    target(263, { form_id: "base", form_category: "base" }),
+    target(263, { form_id: "galar", form_category: "regional" }),
+    target(264, { family: 263, stage: 1, parent: 263, form_id: "base", form_category: "base" }),
+    target(264, {
+      family: 263,
+      stage: 1,
+      parent: 263,
+      form_id: "galar",
+      form_category: "regional",
+    }),
+    target(862, { family: 263, stage: 2, parent: 264, evolutions: [{ parent_form_id: "galar" }] }),
+  ];
+  const layout = generateLayout(family, [album("tall", { rows: 3, cols: 1 })]);
+  assert.deepEqual(coordinates(layout, [263, 264, 862]), [
+    ["263:base", 2, 1, 1],
+    ["264:base", 2, 2, 1],
+    ["263:galar", 3, 1, 1],
+    ["264:galar", 3, 2, 1],
+    ["862:base", 3, 3, 1],
+  ]);
+  assert.equal(layout.albums[0].pages[1].slots[2].reserved, true);
+  assert.deepEqual(layout.overflow, []);
 });
 
-test("ordinary and regional forms stay in one stage block even in a real branch", () => {
+test("Perrserker follows Galarian Meowth and Gigantamax stays after the three lines", () => {
   const sources = [
     target(52, { form_id: "base", form_category: "base" }),
     target(52, { form_id: "alola", form_category: "regional", order: 2 }),
@@ -210,22 +222,34 @@ test("ordinary and regional forms stay in one stage block even in a real branch"
       form_category: "regional",
       order: 2,
     }),
-    target(863, { family: 52, stage: 1, parent: 52 }),
+    target(863, {
+      family: 52,
+      stage: 1,
+      parent: 52,
+      evolutions: [{ parent_form_id: "galar", form_id: null }],
+    }),
   ];
   const layout = generateLayout(sources, [album()]);
-  assert.deepEqual(
-    rowAcross(layout).map((slot) => slot.target?.id),
-    ["52:base", "52:alola", "52:galar", "52:gmax", "53:base", "53:alola"],
-  );
-  assert.equal(rowAcross(layout, [2, 3], 2)[0].target.id, "863:base");
+  assert.deepEqual(coordinates(layout, [52, 53, 863]), [
+    ["52:base", 1, 1, 1],
+    ["53:base", 1, 1, 2],
+    ["52:alola", 1, 2, 1],
+    ["53:alola", 1, 2, 2],
+    ["52:galar", 1, 3, 1],
+    ["863:base", 1, 3, 2],
+    ["52:gmax", 1, 3, 3],
+  ]);
   assert.deepEqual(layout.overflow, []);
 });
 
 test("a filtered evolution species does not fill earlier holes as a singleton", () => {
-  const sources = [...regionalFoxes(), target(41, { family_species_count: 2 }), target(42)];
+  const chain = sequence(37, 40).map((n) =>
+    target(n, { family: 37, stage: n - 37, parent: n === 37 ? null : n - 1 }),
+  );
+  const sources = [...chain, target(41, { family_species_count: 2 }), target(42)];
   const layout = generateLayout(sources, [album()]);
   assert.equal(layout.albums[0].pages[0].slots[0].target.id, "42:base");
-  const filtered = [...slots(layout)].find(({ slot }) => slot.target?.id === "41:base");
+  const filtered = [...slots(layout)].find(({ slot }) => slot.target?.species_id === 41);
   assert.equal(filtered.page.number, 2);
 });
 
@@ -283,6 +307,39 @@ test("thematic families remain distinct and deterministic", () => {
   ]);
   assert.equal(layout.reserved, 2);
   assert.deepEqual(generateLayout(sources.reverse(), books, "thematic"), layout);
+});
+
+test("a thematic neighbor can share a page with a complete parallel family", () => {
+  const sources = [
+    ...regionalFoxes().map((row) => ({ ...row, group_id: row.species_id === 37 ? "theme" : null })),
+    target(39),
+    target(960, { group_id: "theme" }),
+    target(961, { family: 960, stage: 1, parent: 960 }),
+  ];
+  for (const mode of ["dex", "family"]) {
+    const layout = generateLayout(sources, [album()], mode, true);
+    assert.deepEqual(
+      coordinates(layout, [37, 38, 960, 961]),
+      mode === "family"
+        ? [
+            ["37:base", 1, 1, 1],
+            ["38:base", 1, 1, 2],
+            ["37:alola", 1, 2, 1],
+            ["38:alola", 1, 2, 2],
+            ["960:base", 1, 3, 1],
+            ["961:base", 1, 3, 2],
+          ]
+        : [
+            ["37:base", 1, 1, 1],
+            ["37:alola", 1, 1, 2],
+            ["960:base", 1, 1, 3],
+            ["38:base", 1, 2, 1],
+            ["38:alola", 1, 2, 2],
+            ["961:base", 1, 2, 3],
+          ],
+    );
+    assert.deepEqual(layout.theme_warnings, []);
+  }
 });
 
 test("overlapping user themes keep all linked families together", () => {
@@ -489,7 +546,92 @@ test("a saved address stays fixed after settings change and fills only for the p
   assert.equal(copies.find((copy) => copy.id === other.id).address, undefined);
 });
 
-test("links, reserve and geometry reasons persist when the Pokédex profile is edited", async (t) => {
+test("Pokédex and binder share default themes and keep the full family anchor after filtering", async (t) => {
+  const dataDir = mkdtempSync(join(tmpdir(), "kartoteka-dex-order-"));
+  t.after(() => rmSync(dataDir, { recursive: true, force: true }));
+  const species = [
+    target(24),
+    target(25, { family: 172, stage: 1, parent: 172 }),
+    target(26, { family: 172, stage: 2, parent: 25 }),
+    target(27),
+    target(50),
+    target(51, { family: 50, stage: 1, parent: 50 }),
+    target(52),
+    target(172),
+    target(960),
+    target(961, { family: 960, stage: 1, parent: 960 }),
+  ].map((row) => ({ ...row, forms: [], form_cards: {}, card_ids: [] }));
+  writeFileSync(join(dataDir, "dex.json"), JSON.stringify({ catalog_mapped: true, species }));
+  const saved = new Map();
+  const ctx = {
+    dataDir,
+    copies: () => [],
+    store: {
+      put: (key, value) => saved.set(key, value),
+      option: (key, fallback) => saved.get(key) ?? fallback,
+    },
+  };
+  const rules = {
+    known_cards_only: false,
+    display_order: "family",
+    thematic_enabled: false,
+    favorite_ids: ["species:25"],
+  };
+  const setRules = (settings) => handleDex("/api/pokedex", { settings }, ctx);
+  const config = { albums: [album("book", { sides: 1, rows: 4, cols: 6 })] };
+  const preview = () => handleDex("/api/album/preview", config, ctx);
+  const order = (state) => numbers(state.species);
+  const initial = await setRules(rules);
+  assert.deepEqual(order(initial), [24, 172, 25, 26, 27, 50, 51, 52, 960, 961]);
+  assert.equal((await preview()).layout.mode, "family");
+
+  await setRules({ ...rules, excluded_species: [25, 26] });
+  assert.deepEqual(placedIds((await preview()).layout).slice(0, 3), [
+    "species:24",
+    "species:172",
+    "species:27",
+  ]);
+  const thematicDex = await handleDex(
+    "/api/pokedex",
+    { settings_patch: { display_order: "dex", thematic_enabled: true, excluded_species: [] } },
+    ctx,
+  );
+  assert.deepEqual(thematicDex.settings.favorite_ids, ["species:25"]);
+  assert.equal(thematicDex.settings.known_cards_only, false);
+  assert.deepEqual(order(thematicDex), [24, 25, 26, 27, 50, 51, 960, 961, 52, 172]);
+  const strict = await preview();
+  assert.equal(strict.layout.mode, "dex");
+  assert.deepEqual(placedIds(strict.layout), [
+    "species:24",
+    "species:27",
+    "species:50",
+    "species:51",
+    "species:960",
+    "species:961",
+    "species:52",
+  ]);
+
+  const legacyRules = await setRules({ ...rules, display_order: "thematic" });
+  assert.equal(legacyRules.settings.display_order, "family");
+  assert.equal(legacyRules.settings.thematic_enabled, true);
+  const before = await preview();
+  await handleDex("/api/album/save", { ...config, preview_key: before.preview_key }, ctx);
+
+  const old = saved.get("binder");
+  old.mode = old.layout.mode = old.dex.display_order = "thematic";
+  delete old.thematic_enabled;
+  delete old.layout.thematic_enabled;
+  delete old.dex.thematic_enabled;
+  await setRules(rules);
+  const committed = await handleDex("/api/album", null, ctx);
+  assert.equal(committed.mode, "family");
+  assert.equal(committed.thematic_enabled, true);
+  assert.deepEqual(placedIds(committed.layout), placedIds(before.layout));
+  assert.equal(saved.get("binder").mode, "thematic");
+  assert.notDeepEqual(placedIds((await preview()).layout), placedIds(committed.layout));
+});
+
+test("regional addresses and geometry reasons persist when the Pokédex profile is edited", async (t) => {
   const dataDir = mkdtempSync(join(tmpdir(), "kartoteka-binder-geometry-"));
   const store = new Store(dataDir);
   t.after(() => {
@@ -539,17 +681,12 @@ test("links, reserve and geometry reasons persist when the Pokédex profile is e
   await handleDex("/api/binder/save", { ...wide, preview_key: second.preview_key }, ctx);
   await handleDex("/api/pokedex", { settings: { ...settings, excluded_species: [2, 37] } }, ctx);
   const saved = await handleDex("/api/binder", null, ctx);
+  assert.deepEqual(placedIds(saved.layout), placedIds(second.layout));
   assert.deepEqual(
-    rowAcross(saved.layout).map((slot) => slot.target?.id ?? null),
-    ["form:37:base", "form:37:alola", "form:38:base", "form:38:alola", null, null],
+    saved.layout.albums[0].pages.map(({ slots }) => slots.map(({ target }) => target?.id)),
+    second.layout.albums[0].pages.map(({ slots }) => slots.map(({ target }) => target?.id)),
   );
-  assert.equal(saved.layout.reserved, 2);
-  assert.deepEqual(
-    rowAcross(saved.layout)
-      .slice(-2)
-      .map((slot) => slot.reserved),
-    [true, true],
-  );
+  assert.equal(saved.layout.reserved, second.layout.reserved);
 });
 
 test("National order moves the entire line to the next row and keeps numbers increasing", () => {
@@ -668,29 +805,40 @@ test("a virtual line connects the main path of a branch without bending its side
   );
 });
 
-test("strict National order keeps regional variants directly after their base before special forms", () => {
+test("Rattata and Raticate form parallel rows with Alolan Totem after both lines", () => {
+  const starters = sequence(1, 9).map((n) =>
+    target(n, {
+      family: 1 + 3 * Math.floor((n - 1) / 3),
+      stage: (n - 1) % 3,
+      parent: (n - 1) % 3 ? n - 1 : null,
+    }),
+  );
   const sources = [
-    target(19, { form_id: "totem", form_category: "battle", order: 0 }),
+    ...starters,
     target(19, { form_id: "alola", form_category: "regional", order: 2 }),
     target(19, { form_id: "base", form_category: "base", order: 1 }),
     target(20, { family: 19, parent: 19, stage: 1, form_id: "base", form_category: "base" }),
     target(20, { family: 19, parent: 19, stage: 1, form_id: "alola", form_category: "regional" }),
+    target(20, {
+      family: 19,
+      parent: 19,
+      stage: 1,
+      form_id: "alola-totem",
+      form_category: "regional",
+    }),
     target(21),
   ];
-  const layout = generateLayout(sources, [album()], "dex");
-  assert.deepEqual(placedIds(layout), [
-    "19:base",
-    "19:alola",
-    "19:totem",
-    "20:base",
-    "20:alola",
-    "21:base",
-  ]);
-  assert.deepEqual(
-    rowAcross(layout).map((slot) => slot.target?.id),
-    ["19:base", "19:alola", "19:totem", "20:base", "20:alola", undefined],
-  );
-  assert.equal(rowAcross(layout)[5].reserved, true);
+  for (const mode of ["dex", "family"]) {
+    const layout = generateLayout(sources, [album()], mode);
+    assert.deepEqual(coordinates(layout, [19, 20]), [
+      ["19:base", 2, 1, 1],
+      ["20:base", 2, 1, 2],
+      ["19:alola", 2, 2, 1],
+      ["20:alola", 2, 2, 2],
+      ["20:alola-totem", 2, 2, 3],
+    ]);
+    assert.deepEqual(layout.overflow, []);
+  }
 });
 
 test("centered Eevee block remains one physical 3×3 page area in a larger mixed album", () => {
@@ -708,28 +856,67 @@ test("centered Eevee block remains one physical 3×3 page area in a larger mixed
   assert.deepEqual(layout.overflow, []);
 });
 
-test("Eevee uses the only square when an earlier line fits another album", () => {
+test("the complete Eevee family stays in overflow without a 3×3 area on one page", () => {
+  const layout = generateLayout(eeveeFamily, [album("narrow", { rows: 4, cols: 2 })]);
+  assert.deepEqual(numbers(layout.overflow), [133, ...eeveelutions]);
+  assert.ok(layout.overflow.every((target) => target.overflow_reason === "line_geometry"));
+});
+
+test("Bulbasaur opens the album even when Eevee could use the only square", () => {
   const evolutions = [
     target(1, { name: "Bulbasaur" }),
     target(2, { name: "Ivysaur", family: 1, stage: 1, parent: 1 }),
-    target(3, { name: "Venusaur", family: 1, stage: 2, parent: 2 }),
+    target(3, {
+      name: "Venusaur",
+      family: 1,
+      stage: 2,
+      parent: 2,
+      form_id: "base",
+      form_category: "base",
+    }),
+    target(3, {
+      name: "Mega Venusaur",
+      family: 1,
+      stage: 2,
+      parent: 2,
+      form_id: "mega",
+      form_category: "mega",
+    }),
   ];
   const square = album("square", { sides: 1, sheet_count: 1 });
   const strip = album("strip", { rows: 1, sides: 1, sheet_count: 1 });
-  for (const mode of ["family", "thematic"]) {
-    const layout = generateLayout([...evolutions, ...eeveeFamily], [square, strip], mode);
-    const [[first], [second]] = layout.albums.map(({ pages }) => pages);
-    assert.equal(first.slots[4].target.species_id, 133);
-    assert.deepEqual(
-      numbers(first.slots.map(({ target }) => target)),
-      [134, 135, 136, 196, 133, 197, 470, 471, 700],
+  for (const thematicEnabled of [false, true]) {
+    const layout = generateLayout(
+      [...evolutions, ...eeveeFamily],
+      [square, strip],
+      "family",
+      thematicEnabled,
     );
-    assert.deepEqual(numbers(second.slots.map(({ target }) => target)), [1, 2, 3]);
-    assert.deepEqual(layout.overflow, []);
+    assert.deepEqual(placedIds(layout).slice(0, 4), ["1:base", "2:base", "3:base", "3:mega"]);
+    assert.deepEqual(numbers(layout.overflow), [133, ...eeveelutions]);
   }
-  const full = generateLayout([...evolutions, ...eeveeFamily], [square], "family");
-  assert.deepEqual(numbers(targets(full).slice(0, 3)), [1, 2, 3]);
-  assert.deepEqual(numbers(full.overflow), [133, ...eeveelutions]);
+
+  const withRoom = generateLayout(
+    [...evolutions, ...eeveeFamily],
+    [square, strip, { ...square, id: "another-square" }],
+  );
+  assert.deepEqual(numbers(targets(withRoom).slice(0, 3)), [1, 2, 3]);
+  assert.equal(withRoom.albums[2].pages[0].slots[4].target.species_id, 133);
+  assert.deepEqual(withRoom.overflow, []);
+});
+
+test("a thematic link cannot move the opening evolution off the first page", () => {
+  const sources = [
+    target(1, { group_id: "custom" }),
+    target(2, { family: 1, stage: 1, parent: 1 }),
+    target(3, { family: 1, stage: 2, parent: 2 }),
+    target(50, { group_id: "custom" }),
+    target(51, { family: 50, stage: 1, parent: 50 }),
+  ];
+  const layout = generateLayout(sources, [album()], "family", true);
+  assert.deepEqual(placedIds(layout), ["1:base", "2:base", "3:base", "50:base", "51:base"]);
+  assert.deepEqual(numbers(targets(layout).slice(0, 3)), [1, 2, 3]);
+  assert.deepEqual(layout.theme_warnings[0].group_ids, ["custom"]);
 });
 
 test("a virtual link anchored to Gallade uses that branch instead of a different path", () => {

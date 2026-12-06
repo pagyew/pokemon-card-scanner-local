@@ -27,6 +27,7 @@ export function RulesExample() {
     form_categories: profiles[0].form_categories,
     known_cards_only: true,
     display_order: "family",
+    thematic_enabled: true,
     thematic_groups: [
       { id: "diglett", name: "Diglett и Wiglett", species_ids: [50, 51, 960, 961] },
     ],
@@ -75,6 +76,7 @@ const regionalLine = [
     stage: parent_id ? 1 : 0,
     group_ids: ["garden-eels"],
     printing_id,
+    preferred_print_id: printing_id,
     collected: true,
   };
 });
@@ -102,6 +104,7 @@ export function AlbumExample() {
             dex_number,
             species_id: dex_number,
             printing_id,
+            preferred_print_id: printing_id,
             collected: true,
           }));
     const albums =
@@ -112,16 +115,17 @@ export function AlbumExample() {
           : [album, { ...album, id: "another", name: "Промо и особые издания", sides: 1 }];
     const load = async () => ({
       albums,
-      mode: example === "line" ? "thematic" : "family",
+      mode: "family",
+      thematic_enabled: example === "line",
       layout:
         example === "line"
-          ? generateLayout(targets, albums, "thematic")
+          ? generateLayout(targets, albums, "family", true)
           : example === "book"
             ? generateLayout(targets, albums, "family")
             : null,
     });
-    const preview = async ({ albums, mode }) => ({
-      layout: generateLayout(targets, albums, mode),
+    const preview = async ({ albums, mode, thematic_enabled }) => ({
+      layout: generateLayout(targets, albums, mode, thematic_enabled),
       preview_key: "example",
     });
     return { load, preview, save: preview };

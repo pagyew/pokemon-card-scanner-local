@@ -34,7 +34,7 @@
 
 .card-picker-status:empty,
 .card-picker-results:empty {
-  margin-block-end: -0.6rem;
+  display: none;
 }
 
 .card-picker-results {
@@ -58,6 +58,14 @@
   padding: 0.35rem 0.55rem;
   text-align: start;
   white-space: normal;
+}
+.card-picker-option > .card-picker-description {
+  grid-column: 2;
+  grid-row: 1;
+}
+.card-picker-option > .card-picker-thumb {
+  grid-column: 1;
+  grid-row: 1;
 }
 
 .card-picker-option.button:focus-visible,
@@ -164,62 +172,51 @@
   font-weight: var(--k-weight-strong);
 }
 
-.card-picker-pages {
-  justify-content: space-between;
-  align-items: center;
-  margin: 0;
-  gap: 0.4rem;
-}
-
-.card-picker-pages > .button {
-  min-height: 44px;
-}
 .card-picker-tools {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(12rem, 0.48fr);
   align-items: end;
-  gap: 12px;
+  gap: var(--k-space-3);
 }
-.card-picker-tools > .field:first-child:nth-last-child(2) {
-  grid-column: 1/-1;
+.card-picker-tools > .field:only-child {
+  grid-column: 1 / -1;
 }
-.card-picker-local {
-  display: flex;
-  grid-column: 1/-1;
-  gap: var(--k-space-2);
-  align-items: center;
-  width: fit-content;
-  min-height: 44px;
-  color: var(--k-ink);
-  font-size: var(--k-small, 0.875rem);
-}
-
-.card-picker-local input {
-  flex: none;
-  width: 1rem;
-  height: 1rem;
-  accent-color: var(--k-primary);
-}
-
 .card-picker-results > li {
-  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--k-space-2);
   min-width: 0;
 }
 .card-picker-results .card-picker-option {
-  padding-inline-end: 3rem;
+  flex: 1 1 8rem;
 }
-.card-picker .card-zoom {
-  position: absolute;
-  inset: auto 3px 4px auto;
-  min-width: 44px;
-  height: 44px;
+.card-picker-action.button,
+.card-picker-more.button {
   min-height: 44px;
-  background: var(--k-paper);
-  border: 1px solid var(--k-line);
+  max-width: 100%;
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.card-picker-action[aria-disabled="true"] {
+  color: var(--k-muted);
+  cursor: default;
+}
+.card-picker-more {
+  justify-self: center;
+}
+.card-picker-option[aria-current="true"] {
+  border-color: var(--k-control-line);
+  background: var(--k-soft);
 }
 .k-dialog .card-picker-results {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 11.2rem), 1fr));
   gap: var(--k-space-3);
+}
+.k-dialog .card-picker-results > li {
+  display: grid;
+  grid-template-rows: 1fr auto;
 }
 .k-dialog .card-picker-option.button {
   display: grid;
@@ -238,6 +235,10 @@
   background: var(--k-soft);
   padding: 4px;
 }
+.k-dialog .card-picker-option > .card-picker-description {
+  grid-column: 1;
+  grid-row: 2;
+}
 .k-dialog .card-picker-option .card-picker-thumb img {
   width: 100%;
   height: 100%;
@@ -248,10 +249,6 @@
 }
 .k-dialog .card-picker-option:hover {
   border-color: var(--k-muted);
-}
-.k-dialog .card-picker .card-zoom {
-  inset: 10px 10px auto auto;
-  border-radius: 20px;
 }
 .card-enlargement {
   display: grid;
@@ -276,9 +273,6 @@
 @media (max-width: 520px) {
   .card-picker-tools {
     grid-template-columns: 1fr;
-  }
-  .k-dialog .card-picker .card-zoom {
-    inset: 7px 7px auto auto;
   }
 }
 
@@ -348,52 +342,6 @@
   }
 }
 
-.print-comparison,
-.print-specimen {
-  display: grid;
-  min-width: 0;
-  gap: var(--k-space-3);
-}
-.print-comparison .field {
-  min-width: 0;
-  margin: 0;
-}
-.print-comparison select {
-  max-width: 100%;
-  text-overflow: ellipsis;
-}
-.print-comparison-pair {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
-  gap: var(--k-space-3);
-}
-.print-specimen {
-  grid-template-rows: auto 1fr auto;
-  align-content: start;
-  padding: var(--k-space-2);
-  border: 1px solid var(--k-line);
-  border-radius: var(--k-radius);
-}
-.print-specimen .card-enlargement {
-  width: 100%;
-  aspect-ratio: 63 / 88;
-  max-height: min(28rem, 50dvh);
-  min-height: 0;
-  padding: var(--k-space-1);
-}
-.print-specimen .card-enlargement img {
-  min-width: 0;
-  min-height: 0;
-  height: 100%;
-  width: 100%;
-  object-fit: contain;
-}
-.print-comparison-credit {
-  font-size: var(--k-small);
-  color: var(--k-muted);
-  overflow-wrap: anywhere;
-}
-
 .card-picker-tools[hidden] {
   display: none;
 }
@@ -433,17 +381,17 @@
   gap: var(--k-space-2);
 }
 
-.card-picker-refinement .card-picker-results > li {
-  --preview-button-space: 54px;
+.card-picker-refinement .card-picker-results > li,
+.k-dialog .card-picker-refinement .card-picker-results > li {
+  display: flex;
 }
-
 .card-picker-refinement .card-picker-option.button,
 .k-dialog .card-picker-refinement .card-picker-option.button {
   grid-template-columns: 56px minmax(0, 1fr);
   grid-template-rows: auto;
   align-items: center;
   gap: var(--k-space-2);
-  padding: var(--k-space-1) var(--preview-button-space) var(--k-space-1) var(--k-space-1);
+  padding: var(--k-space-1);
 }
 
 .card-picker-refinement .card-picker-option .card-picker-thumb,
@@ -453,6 +401,10 @@
   padding: 0;
   aspect-ratio: auto;
 }
+.k-dialog .card-picker-refinement .card-picker-option > .card-picker-description {
+  grid-column: 2;
+  grid-row: 1;
+}
 
 .k-dialog .card-picker-refinement .card-picker-option .card-picker-missing > span {
   position: absolute;
@@ -461,21 +413,9 @@
   height: 1px;
 }
 
-.card-picker-refinement .card-zoom,
-.k-dialog .card-picker-refinement .card-zoom {
-  inset: 50% 5px auto auto;
-  translate: 0 -50%;
-}
-
 @container gallery (max-width: 13.75rem) {
-  .k-dialog .card-picker-refinement .card-picker-option.button {
-    align-items: start;
-    min-height: 134px;
-    padding-inline-end: var(--k-space-1);
-  }
-
-  .k-dialog .card-picker-refinement .card-zoom {
-    inset: 88px auto auto 10px;
-    translate: none;
+  .card-picker-refinement .card-picker-option.button,
+  .card-picker-refinement .card-picker-action.button {
+    flex: 1 0 100%;
   }
 }

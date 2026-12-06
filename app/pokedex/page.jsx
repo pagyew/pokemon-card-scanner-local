@@ -1,7 +1,8 @@
 "use client";
+import { AssignOwnedCard } from "@/components/pokedex/AssignOwnedCard";
 import { Button } from "@/components/ui";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { CardPicker, CardThumb, CardDescription } from "@/components/CardPicker.jsx";
 import "./printing.css";
 import {
@@ -40,7 +41,6 @@ const types = {
   fairy: "Фея",
 };
 const times = { day: "днём", night: "ночью", dusk: "в сумерках" };
-const pageSize = 24;
 const placementLabels = {
   included: "Включена",
   species: "Общая цель вида",
@@ -49,11 +49,12 @@ const placementLabels = {
   excluded: "Вне раскладки",
 };
 function PrintingSearch({ target, onPick, onBack, busy }) {
-  const [inventory, setInventory] = useState(false);
+  const [inventory, setInventory] = useState(() => !!target.owned_prints?.length);
   const owned = target.owned_prints || [];
   const ownedIds = new Set(owned.map((card) => card.printing_id));
   const options = {
     selected: target.preferred_print_id,
+    actionLabel: "Показывать в покедексе",
     disabled: busy,
     onPick: (card) => onPick(card.printing_id),
   };
@@ -106,9 +107,9 @@ function PreferredPrinting({ printingId, owned }) {
     <div className="dex-preferred-print">
       <CardThumb card={card || { printing_id: printingId }} />
       {card ? (
-        <CardDescription card={card} detail="Выбрана для альбома" />
+        <CardDescription card={card} detail="Выбрана для покедекса и альбома" />
       ) : (
-        <small>Выбрана для альбома</small>
+        <small>Выбрана для покедекса и альбома</small>
       )}
     </div>
   );
@@ -146,10 +147,10 @@ function TargetChoices({ target, save, busy, showPrintings }) {
           <div className="buttons dex-printing-actions">
             <Button
               disabled={busy}
-              aria-label={`Выбрать карту для альбома: ${targetName}`}
+              aria-label={`Выбрать иллюстрацию: ${targetName}`}
               onClick={() => showPrintings(target.id)}
             >
-              Выбрать карту для альбома
+              Выбрать иллюстрацию
             </Button>
             {picked && (
               <Button
@@ -160,7 +161,7 @@ function TargetChoices({ target, save, busy, showPrintings }) {
                   })
                 }
               >
-                Выбирать автоматически
+                Вернуть игровой образ
               </Button>
             )}
           </div>
@@ -327,10 +328,8 @@ export default function PokedexPage() {
   const [busy, setBusy] = useState(false);
   const [reload, retry] = useState(0);
   const [query, setQuery] = useState("");
+  const [notice, setNotice] = useState("");
   const [status, setStatus] = useState("");
-  const [page, setPage] = useState(0);
-  const firstTile = useRef(null);
-  const focusNewPage = useRef(false);
   const [speciesId, setSpeciesId] = useState(null);
   const [printingTarget, setPrintingTarget] = useState(null);
   useEffect(() => {
@@ -342,15 +341,17 @@ export default function PokedexPage() {
       });
     return () => controller.abort();
   }, [reload]);
-  async function save(change) {
+  async function save(change, keys) {
     if (busy) return false;
     const draft = structuredClone(dex.settings);
     change(draft);
     setBusy(true);
     setError("");
     try {
-      setDex(await dexApi("/api/pokedex", { settings: draft }));
-      if (draft.display_order !== dex.settings.display_order) setPage(0);
+      const request = keys
+        ? { settings_patch: Object.fromEntries(keys.map((key) => [key, draft[key]])) }
+        : { settings: draft };
+      setDex(await dexApi("/api/pokedex", request));
       return true;
     } catch (error) {
       setError(error.message);
@@ -376,28 +377,22 @@ export default function PokedexPage() {
         matchesQuery(species, query.trim().toLocaleLowerCase()) &&
         (!status || targets.get(species.species_id)?.some((target) => target.status === status)),
     ) ?? [];
-  const last = Math.max(0, Math.ceil(eligible.length / pageSize) - 1);
-  const position = Math.min(page, last);
-  const shown = eligible.slice(pageSize * position, pageSize * (position + 1));
   const species = byId.get(speciesId);
   const active = targets.get(speciesId) || [];
   const searchTarget = active.find((target) => target.id === printingTarget);
-  function turnPage(nextPage) {
-    focusNewPage.current = true;
-    setPage(nextPage);
-  }
-  useLayoutEffect(() => {
-    if (!focusNewPage.current) return;
-    focusNewPage.current = false;
-    firstTile.current?.focus({ preventScroll: true });
-    firstTile.current?.scrollIntoView({ block: "start" });
-  }, [position]);
   return (
     <section className="card-desk">
+      <AssignOwnedCard
+        onSaved={(name) => {
+          setNotice("В покедексе выбрана карта «" + name + "».");
+          retry((value) => value + 1);
+        }}
+      />
       <header className="card-desk-heading">
         <h1 className="page-title">Покедекс</h1>
         <p>Отмечай собранные виды и формы по картам из коллекции.</p>
       </header>
+      {notice && <p role="status">{notice}</p>}
       {!species && error && (
         <p role="alert" className="has-text-danger">
           {error}
@@ -455,24 +450,12 @@ export default function PokedexPage() {
             </dl>
           </section>
           <DexRules dex={dex} byId={byId} save={save} busy={busy} />
-          <DexFilters
-            query={query}
-            setQuery={(value) => {
-              setQuery(value);
-              setPage(0);
-            }}
-            status={status}
-            setStatus={(value) => {
-              setStatus(value);
-              setPage(0);
-            }}
-          />
-          {shown.length ? (
+          <DexFilters query={query} setQuery={setQuery} status={status} setStatus={setStatus} />
+          {eligible.length ? (
             <div className="card-desk-grid">
-              {shown.map((species, index) => (
+              {eligible.map((species) => (
                 <DexTile
                   key={species.species_id}
-                  ref={index === 0 ? firstTile : null}
                   species={species}
                   targets={targets.get(species.species_id)}
                   onOpen={() => setSpeciesId(species.species_id)}
@@ -482,24 +465,11 @@ export default function PokedexPage() {
           ) : (
             <p role="status">Виды не найдены.</p>
           )}
-          {last > 0 && (
-            <nav className="card-desk-pagination" aria-label="Страницы списка">
-              <Button compact disabled={!position} onClick={() => turnPage(position - 1)}>
-                Назад
-              </Button>
-              <span aria-live="polite">
-                {position + 1} из {last + 1}
-              </span>
-              <Button compact disabled={position === last} onClick={() => turnPage(position + 1)}>
-                Дальше
-              </Button>
-            </nav>
-          )}
         </>
       )}
       {species && (
         <DeskDialog
-          title={searchTarget ? "Карта для альбома" : species.name}
+          title={searchTarget ? "Иллюстрация для покедекса" : species.name}
           onClose={() => {
             setSpeciesId(null);
             setPrintingTarget(null);
@@ -517,12 +487,20 @@ export default function PokedexPage() {
               onBack={() => setPrintingTarget(null)}
               busy={busy}
               onPick={async (id) => {
-                if (
-                  await save((draft) => {
-                    draft.preferred_prints[searchTarget.id] = id;
-                  })
-                )
+                setBusy(true);
+                setError("");
+                try {
+                  await dexApi("/api/pokedex/illustration", {
+                    target: searchTarget.id,
+                    printing_id: id,
+                  });
+                  setDex(await dexApi("/api/pokedex"));
                   setPrintingTarget(null);
+                } catch (error) {
+                  setError(error.message);
+                } finally {
+                  setBusy(false);
+                }
               }}
             />
           ) : (

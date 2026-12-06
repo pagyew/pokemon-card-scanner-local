@@ -6,10 +6,15 @@ import { DatabaseSync } from "node:sqlite";
 import test from "node:test";
 import { Catalog } from "../lib/server/catalog.mjs";
 
+const setIds = {
+  en: "english/base-set",
+  ja: "japanese/wild-force",
+  "zh-Hans": "zh-hans/gem-pack-volume-2",
+};
 const printing = (language, number, key, painting_id = "shared", variants = []) => ({
-  printing_id: `${language}/example/${number}`,
+  printing_id: `${setIds[language]}/${number}`,
   name: "Sample",
-  set_id: `${language}/example`,
+  set_id: setIds[language],
   language,
   number,
   painting_id,
@@ -52,33 +57,34 @@ async function fixture(t) {
 
 const matches = (rows) => rows.map(({ printing_id, image_status }) => [printing_id, image_status]);
 
-test("catalog browse prefers cached exact printings but text search still includes every language", async (t) => {
+test("catalog search orders all languages by newest release, independent of the image cache", async (t) => {
   const { catalog, cache } = await fixture(t);
-  assert.deepEqual(
-    matches(catalog.search("", { preferCached: true, offline: true }, [english.printing_id])),
-    [
-      [japanese.printing_id, "local"],
-      [english.printing_id, "unavailable"],
-      [chinese.printing_id, "unavailable"],
-    ],
-  );
+  assert.deepEqual(matches(catalog.search("sample", { offline: true })), [
+    [chinese.printing_id, "unavailable"],
+    [japanese.printing_id, "local"],
+    [english.printing_id, "unavailable"],
+  ]);
   assert.deepEqual(matches(catalog.search("001", { offline: true })), [
     [english.printing_id, "unavailable"],
   ]);
   assert.deepEqual(matches(catalog.search("001")), [[english.printing_id, "remote"]]);
-  assert.deepEqual(matches(catalog.search("sample", { images: "local" })), [
+  assert.deepEqual(matches(catalog.search("", { offline: true, painting_id: "shared" })), [
     [japanese.printing_id, "local"],
+    [english.printing_id, "unavailable"],
   ]);
-  assert.deepEqual(catalog.search("", { images: "local", language: "en" }), []);
-  assert.deepEqual(catalog.search("", { images: "local", painting_id: "different" }), []);
-  assert.deepEqual(
-    catalog.search("", { images: "local", printing_ids: [english.printing_id] }),
-    [],
-  );
+  assert.deepEqual(matches(catalog.search("sample", { limit: 1 })), [
+    [chinese.printing_id, "remote"],
+  ]);
   await cache("d");
-  assert.deepEqual(matches(catalog.search("", { images: "local", limit: 1, offset: 1 })), [
-    [chinese.printing_id, "local"],
-  ]);
+  await cache("a");
+  assert.deepEqual(
+    [0, 1, 2, 3].flatMap((offset) => matches(catalog.search("sample", { limit: 1, offset }))),
+    [
+      [chinese.printing_id, "local"],
+      [japanese.printing_id, "local"],
+      [english.printing_id, "local"],
+    ],
+  );
 });
 
 test("an exact image request never borrows another printing's cache or a default for a finish", async (t) => {

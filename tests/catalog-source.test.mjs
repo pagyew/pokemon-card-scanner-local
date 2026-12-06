@@ -16,11 +16,11 @@ test("the printed Japanese title is searchable on an existing metadata snapshot"
   const record = { printing_id: id, name: "Luxurious Cape", language: "ja" };
   const database = new DatabaseSync(join(directory, "catalog.sqlite3"));
   database.exec(
-    "CREATE TABLE cards(printing_id TEXT, language TEXT, search_text TEXT, record TEXT)",
+    "CREATE TABLE cards(printing_id TEXT, language TEXT, set_id TEXT, search_text TEXT, record TEXT)",
   );
   database
-    .prepare("INSERT INTO cards VALUES(?,?,?,?)")
-    .run(id, "ja", "luxurious cape 094", JSON.stringify(record));
+    .prepare("INSERT INTO cards VALUES(?,?,?,?,?)")
+    .run(id, "ja", "japanese/ancient-roar", "luxurious cape 094", JSON.stringify(record));
   database.close();
   const catalog = new Catalog(directory);
   try {
@@ -121,6 +121,7 @@ test("print evidence keeps foreign siblings outside the three-language search ca
           JSON.stringify({
             id: `${folder}/sample`,
             language,
+            released: { date: "2000-01-02" },
             cards: [card],
           }),
         ),
@@ -144,6 +145,7 @@ test("print evidence keeps foreign siblings outside the three-language search ca
   assert.equal(result.dexCards.length, 1);
   assert.equal(result.artCount, 2);
   assert.equal(result.textCount, 1);
+  assert.deepEqual(result.setReleaseDates, { "english/sample": "2000-01-02" });
   const db = new DatabaseSync(join(directory, "printed-text.sqlite3"), { readOnly: true });
   try {
     assert.equal(db.prepare("PRAGMA user_version").get().user_version, 2);

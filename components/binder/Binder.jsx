@@ -7,13 +7,13 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  Layers,
   LockKeyhole,
   MapPin,
   Plus,
   Trash2,
 } from "lucide-react";
 import { Button, IconButton } from "../ui.jsx";
+import { DexRules } from "../pokedex/DexRules.jsx";
 import {
   CardArt,
   DeskDialog,
@@ -34,12 +34,7 @@ import { pocketWord, targetGenitive, targetWord } from "../../lib/dex/binder-cop
 import "../../app/pocket-workspace.css";
 import "./binder.css";
 
-const modes = {
-  family: "По эволюциям",
-  dex: "По номеру Покедекса",
-  thematic: "По тематическим группам",
-};
-const states = { ...statusLabels, uncollected: "Зарезервировано" };
+const states = { ...statusLabels, uncollected: "Карта ещё не собрана" };
 const overflowReasons = {
   line_geometry: "Группа не помещается ни в один ряд или столбец.",
   line_space: "Не осталось достаточно соседних карманов на одной линии.",
@@ -152,7 +147,17 @@ export function FormatPresets({ rows, cols, choose, disabled }) {
   );
 }
 
-function AlbumEditor({ albums, mode, onChange, onMode, onAdd, onRemove, apply, busy, form }) {
+function AlbumEditor({
+  albums,
+  onChange,
+  onAdd,
+  onRemove,
+  apply,
+  busy,
+  form,
+  rulesId,
+  rulesDirty,
+}) {
   const [submitted, setSubmitted] = useState(false);
   const [interacted, setInteracted] = useState(false);
   const capacityMessage = useRef(null);
@@ -163,7 +168,7 @@ function AlbumEditor({ albums, mode, onChange, onMode, onAdd, onRemove, apply, b
 
   function submit(event) {
     event.preventDefault();
-    if (busy) return;
+    if (busy || rulesDirty) return;
     if (hasInvalid || capacityTooLarge) {
       setSubmitted(true);
       requestAnimationFrame(() => {
@@ -289,21 +294,12 @@ function AlbumEditor({ albums, mode, onChange, onMode, onAdd, onRemove, apply, b
           );
         })}
       </div>
-      <div className="binder-order">
-        <SelectField title="Порядок карточек" value={mode} disabled={busy} onChange={onMode}>
-          {Object.entries(modes).map(([id, label]) => (
-            <option value={id} key={id}>
-              {label}
-            </option>
-          ))}
-        </SelectField>
-        {mode === "dex" && (
-          <p className="help binder-order-help">
-            Карты идут по номеру Покедекса. Эволюции с соседними номерами занимают одну линию. Если
-            между их номерами есть другие виды, такая цепочка остаётся в списке без кармана.
-          </p>
-        )}
-      </div>
+      {rulesId && (
+        <p className="binder-order-help">
+          {rulesDirty ? "Перед предпросмотром сохрани изменения в " : "Порядок и формы задаются в "}
+          <a href={`#${rulesId}`}>правилах коллекции</a>.
+        </p>
+      )}
       <p ref={capacityMessage} className="help binder-capacity-message" role="status" tabIndex={-1}>
         {(interacted || submitted) && capacityTooLarge
           ? `В одной раскладке может быть до ${format(maxCapacity)} карманов. Уменьши число листов, рядов или колонок.`
@@ -322,7 +318,7 @@ function AlbumEditor({ albums, mode, onChange, onMode, onAdd, onRemove, apply, b
           <Plus size={18} aria-hidden="true" />
           Добавить альбом
         </Button>
-        <Button type="submit" variant="primary" disabled={busy || !albums.length}>
+        <Button type="submit" variant="primary" disabled={busy || rulesDirty || !albums.length}>
           Открыть предпросмотр
         </Button>
       </div>
@@ -408,7 +404,6 @@ export function BinderPocket({ slot, open }) {
         onClick={open}
       >
         <span className="album-pocket-art">
-          <Layers className="binder-pocket-placeholder" size={17} aria-hidden="true" />
           <CardArt target={target} />
         </span>
         <span className="album-pocket-index" aria-hidden="true">
@@ -417,7 +412,7 @@ export function BinderPocket({ slot, open }) {
         <span className="album-pocket-label">
           <small>№ {dexNumber(target)} </small>
           <strong>{name} </strong>
-          <small>{state === "uncollected" ? "Резерв" : states[state]}</small>
+          <small>{states[state]}</small>
         </span>
       </button>
     </li>
@@ -473,7 +468,9 @@ function PocketDetails({ pocket, onClose }) {
         {pocket.album.name} · страница {pocket.page.number} · ряд {pocket.slot.row}, карман{" "}
         {pocket.slot.col}
       </p>
-      {pocket.slot.reserved && <p>Карман оставлен свободным для ряда с эволюциями.</p>}
+      {pocket.slot.reserved && (
+        <p>Этот карман оставлен пустым, чтобы карты одной линии стояли рядом и по порядку.</p>
+      )}
       {target && (
         <>
           <CardArt target={target} className="album-dialog-art" />
@@ -685,6 +682,12 @@ function Book({ layout, preview, heading, save, canSave }) {
           go(firstFilledSpread(layout.albums[index]));
         }}
       />
+      {layout.reserved > 0 && (
+        <p className="binder-layout-help">
+          Резерв — пустые места, которые сохраняют порядок и соседство эволюций на странице или
+          развороте. Свободные карманы можно заполнить при новой раскладке.
+        </p>
+      )}
       {canScroll && (
         <p id={scrollHint} className="binder-spread-hint">
           {displayed.length === 2
@@ -754,6 +757,8 @@ function Book({ layout, preview, heading, save, canSave }) {
 
 const localAlbums = {
   load: (signal) => dexApi("/api/album", undefined, signal),
+  loadRules: (signal) => dexApi("/api/pokedex", undefined, signal),
+  saveRules: (settingsPatch) => dexApi("/api/pokedex", { settings_patch: settingsPatch }),
   preview: (options) => dexApi("/api/album/preview", options),
   save: (options) => dexApi("/api/album/save", options),
 };
@@ -762,7 +767,12 @@ export default function BinderPage({ source = localAlbums, embedded = false }) {
   const [loaded, setLoaded] = useState(false);
   const [attempt, retry] = useState(0);
   const [albums, setAlbums] = useState([]);
-  const [mode, setMode] = useState("family");
+  const [loadedOrder, setLoadedOrder] = useState(null);
+  const [dex, setDex] = useState(null);
+  const [rulesError, setRulesError] = useState("");
+  const [rulesAttempt, retryRules] = useState(0);
+  const [rulesDirty, setRulesDirty] = useState(false);
+  const [savingRules, setSavingRules] = useState(false);
   const [result, setResult] = useState(null);
   const [previewKey, setPreviewKey] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -774,6 +784,7 @@ export default function BinderPage({ source = localAlbums, embedded = false }) {
   const configureAction = useRef(null);
   const nextId = useRef(1);
   const layoutId = useRef(0);
+  const rulesId = useId();
   useEffect(() => {
     const controller = new AbortController();
     source
@@ -781,7 +792,7 @@ export default function BinderPage({ source = localAlbums, embedded = false }) {
       .then((saved) => {
         if (controller.signal.aborted) return;
         setAlbums(saved.albums);
-        setMode(saved.mode);
+        setLoadedOrder({ mode: saved.mode, thematic_enabled: saved.thematic_enabled });
         if (saved.layout)
           setResult({ layout: saved.layout, id: ++layoutId.current, preview: false });
         setLoaded(true);
@@ -791,6 +802,38 @@ export default function BinderPage({ source = localAlbums, embedded = false }) {
       });
     return () => controller.abort();
   }, [attempt, source]);
+  useEffect(() => {
+    if (!source.loadRules) return;
+    const controller = new AbortController();
+    source
+      .loadRules(controller.signal)
+      .then((result) => {
+        if (!controller.signal.aborted) setDex(result);
+      })
+      .catch((error) => {
+        if (!controller.signal.aborted) setRulesError(error.message);
+      });
+    return () => controller.abort();
+  }, [rulesAttempt, source]);
+
+  async function saveRules(change, keys) {
+    if (busy || savingRules) return false;
+    const settings = structuredClone(dex.settings);
+    change(settings);
+    const patch = Object.fromEntries(keys.map((key) => [key, settings[key]]));
+    setSavingRules(true);
+    setRulesError("");
+    try {
+      setDex(await source.saveRules(patch));
+      dirty();
+      return true;
+    } catch (error) {
+      setRulesError(error.message);
+      return false;
+    } finally {
+      setSavingRules(false);
+    }
+  }
   function dirty() {
     setPreviewKey(null);
     setError("");
@@ -811,7 +854,7 @@ export default function BinderPage({ source = localAlbums, embedded = false }) {
     );
   }
   async function apply(keep) {
-    if (busy || (keep && !previewKey)) return;
+    if (busy || savingRules || rulesDirty || (keep && !previewKey)) return;
     const configs = albums.map((item) => ({
       ...item,
       sheet_count: Number(item.sheet_count),
@@ -826,7 +869,12 @@ export default function BinderPage({ source = localAlbums, embedded = false }) {
     try {
       const generated = await source[keep ? "save" : "preview"]({
         albums: configs,
-        mode,
+        ...(embedded
+          ? {
+              mode: dex?.settings.display_order ?? loadedOrder?.mode,
+              thematic_enabled: dex?.settings.thematic_enabled ?? loadedOrder?.thematic_enabled,
+            }
+          : {}),
         ...(keep ? { preview_key: previewKey } : {}),
       });
       // Saving the current preview keeps the same album, pages and viewing mode.
@@ -852,6 +900,11 @@ export default function BinderPage({ source = localAlbums, embedded = false }) {
       {!embedded && (
         <header className="card-desk-heading">
           <h1 className="page-title">Альбомы</h1>
+          {dex?.ready && (
+            <a className="binder-rules-link" href={`#${rulesId}`}>
+              Правила коллекции
+            </a>
+          )}
         </header>
       )}
       {error && (
@@ -883,16 +936,17 @@ export default function BinderPage({ source = localAlbums, embedded = false }) {
                 <span>Настройки раскладки</span>
                 <ChevronDown size={18} aria-hidden="true" />
               </summary>
+              <p className="binder-layout-example binder-layout-help">
+                Обычные и региональные эволюции идут параллельно. Например, Раттата → Ратикейт в
+                одном ряду, а Раттата Алолы → Ратикейт Алолы в соседнем.
+              </p>
               <AlbumEditor
                 albums={albums}
-                mode={mode}
-                busy={busy}
+                busy={busy || savingRules}
                 apply={apply}
                 form={form}
-                onMode={(value) => {
-                  dirty();
-                  setMode(value);
-                }}
+                rulesId={dex?.ready ? rulesId : null}
+                rulesDirty={rulesDirty}
                 onAdd={addAlbum}
                 onChange={(id, patch) => {
                   dirty();
@@ -926,12 +980,45 @@ export default function BinderPage({ source = localAlbums, embedded = false }) {
               preview={result.preview}
               heading={bookHeading}
               save={() => apply(true)}
-              canSave={Boolean(previewKey) && !busy}
+              canSave={Boolean(previewKey) && !busy && !savingRules && !rulesDirty}
             />
           ) : (
             !albums.length && <FirstAlbum configure={addAlbum} action={configureAction} />
           )}
         </>
+      )}
+      {source.loadRules && (
+        <div className="binder-rules" id={rulesId} tabIndex={-1}>
+          {rulesError && (
+            <p role="alert" className="has-text-danger">
+              {rulesError}
+            </p>
+          )}
+          {dex?.ready ? (
+            <DexRules
+              dex={dex}
+              byId={new Map(dex.species.map((species) => [species.species_id, species]))}
+              save={saveRules}
+              busy={busy || savingRules}
+              onDirtyChange={setRulesDirty}
+            />
+          ) : !dex && rulesError ? (
+            <Button
+              onClick={() => {
+                setRulesError("");
+                retryRules(rulesAttempt + 1);
+              }}
+            >
+              Повторить загрузку правил
+            </Button>
+          ) : !dex ? (
+            <p role="status">Загружаем правила коллекции…</p>
+          ) : (
+            <p className="card-desk-muted">
+              Чтобы изменить правила коллекции, подготовь данные Покедекса на компьютере.
+            </p>
+          )}
+        </div>
       )}
     </section>
   );

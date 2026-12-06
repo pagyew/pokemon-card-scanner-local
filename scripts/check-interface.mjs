@@ -88,34 +88,29 @@ async function checkFirstAlbum(page) {
 async function checkBinderSpread(page, zoomed) {
   await page.getByRole("tab", { name: "Альбом", exact: true }).click();
   assert.equal(new URL(page.url()).hash, "#binder");
+  await checkThematicLines(page);
+  await page.getByRole("button", { name: "Готовая раскладка", exact: true }).click();
+  await page.getByRole("button", { name: "Следующие страницы", exact: true }).click();
   const spread = page.locator(".album-spread.album-facing");
-  const pocket = spread.getByRole("button", { name: /Wugtrio/ });
+  const pocket = spread
+    .getByRole("region", { name: "Страница 3", exact: true })
+    .getByRole("button", { name: "Ряд 1, карман 1, свободно", exact: true });
   await pocket.waitFor();
   assert.equal(await spread.locator(".album-page").count(), 2);
 
   if (!zoomed) {
-    const pockets = await spread
-      .locator(".album-pocket:not(.album-pocket-empty)")
-      .evaluateAll((cells) =>
-        cells.map((cell) => {
-          const label = cell.querySelector(".album-pocket-label");
-          const [number, name, status] = label.children;
-          const art = cell.querySelector(".album-pocket-art");
-          return {
-            caption: name.textContent.trim(),
-            nameHeight: name.getBoundingClientRect().height,
-            edges: [art, number, name, status].map((node) => node.getBoundingClientRect().top),
-          };
-        }),
+    const rowEdges = await spread
+      .locator(".album-pockets")
+      .evaluateAll((pages) =>
+        pages.map((page) =>
+          [...page.children]
+            .filter((_, i) => i % 3 === 0)
+            .map((cell) => cell.getBoundingClientRect().top),
+        ),
       );
-    assert.equal(pockets.length, 6);
-    for (const cell of pockets.slice(1)) {
-      cell.edges.forEach((value, i) =>
-        assert.ok(Math.abs(value - pockets[0].edges[i]) < 0.25, "Pocket field across the spine"),
-      );
-    }
-    const longName = pockets.find((cell) => cell.caption === "Dugtrio · Алола");
-    assert.ok(longName?.nameHeight > pockets[0].nameHeight * 1.5, "The longer name wraps");
+    rowEdges[0].forEach((edge, i) =>
+      assert.ok(Math.abs(edge - rowEdges[1][i]) < 1, "Pocket rows must align across the spine"),
+    );
     return;
   }
 
@@ -129,15 +124,37 @@ async function checkBinderSpread(page, zoomed) {
     await chooser.click();
     await pocket.focus();
     await pocket.press("Enter");
-    const details = page.getByRole("dialog");
+    const details = page.getByRole("dialog", { name: "Свободный карман", exact: true });
     await details.waitFor();
-    await details.getByText("Wugtrio", { exact: true }).first().waitFor();
+    assert.match(
+      await details.locator(".binder-pocket-address").innerText(),
+      /страница 3 · ряд 1, карман 1/,
+    );
     await page.keyboard.press("Escape");
     await details.waitFor({ state: "hidden" });
     assert.equal(await pocket.evaluate((node) => document.activeElement === node), true);
   } finally {
     await largeText.evaluate((node) => node.remove());
   }
+}
+
+async function checkThematicLines(page) {
+  const spread = page.locator(".album-spread");
+  const expected = [
+    "Ряд 1, карман 1. № 0050. Diglett. В коллекции",
+    "Ряд 1, карман 2. № 0051. Dugtrio. В коллекции",
+    "Ряд 2, карман 1. № 0050. Diglett · Алола. В коллекции",
+    "Ряд 2, карман 2. № 0051. Dugtrio · Алола. В коллекции",
+    "Ряд 3, карман 1. № 0960. Wiglett. В коллекции",
+    "Ряд 3, карман 2. № 0961. Wugtrio. В коллекции",
+  ];
+  await spread.getByRole("button", { name: expected.at(-1), exact: true }).waitFor();
+  assert.equal(await spread.locator(".album-page").count(), 1);
+  const pockets = spread.locator(".album-pocket:not(.album-pocket-empty) button");
+  assert.deepEqual(
+    await pockets.evaluateAll((items) => items.map((item) => item.ariaLabel)),
+    expected,
+  );
 }
 
 async function checkAlbumValidation(page) {
@@ -197,18 +214,24 @@ async function checkWorkspaceExamples(page) {
   page.on("request", observe);
   try {
     await page.getByRole("tab", { name: "Поля и фильтры" }).click();
-    await page.getByText("Тематические группы", { exact: true }).click();
-    await page.getByText("Новая группа", { exact: true }).click();
-    const form = page.locator(".theme-group[open] form");
+    const rules = page.getByRole("region", { name: "Правила коллекции" }).first();
+    const saveRules = rules.getByRole("button", { name: "Сохранить правила" });
+    await rules.getByRole("radio", { name: "По номеру Покедекса" }).check();
+    await rules.getByText("Есть несохранённые изменения.", { exact: true }).waitFor();
+    await saveRules.click();
+    await rules.getByText("Правила сохранены.", { exact: true }).waitFor();
+    await rules.getByRole("button", { name: "Добавить группу" }).click();
+    const form = page.getByRole("dialog", { name: "Новая тематическая группа" });
     await form.getByLabel("Название группы").fill("Легендарная пара");
     const search = form.getByRole("searchbox");
     await search.fill("Suicune");
     await form.getByRole("button", { name: /Suicune/ }).click();
     await search.fill("1009, 144");
     await search.press("Enter");
-    await form.getByRole("button", { name: "Убрать Articuno из группы" }).click();
-    await form.getByRole("button", { name: "Добавить группу" }).click();
-    await page.locator(".theme-group > summary").filter({ hasText: "Легендарная пара" }).waitFor();
+    await form.getByRole("button", { name: /Убрать Articuno/ }).click();
+    await form.getByRole("button", { name: "Сохранить группу" }).click();
+    await form.waitFor({ state: "hidden" });
+    await rules.getByRole("button", { name: /Изменить группу Легендарная пара/ }).waitFor();
     await page.getByRole("tab", { name: "Альбом", exact: true }).click();
     await page.getByRole("button", { name: "Настройка размеров" }).click();
     const formatBounds = () =>
@@ -257,37 +280,16 @@ async function checkWorkspaceExamples(page) {
     assert.equal(await viewSelect.inputValue(), viewedSide);
     assert.equal(await getAddress(), address);
     await page.getByRole("button", { name: "Линия Diglett и Wiglett" }).click();
-    const spread = page.locator(".album-spread");
-    await spread.getByRole("button", { name: /Wugtrio/ }).waitFor();
-    assert.equal(await spread.locator(".album-page").count(), 2);
-    const rowEdges = await spread
-      .locator(".album-pockets")
-      .evaluateAll((pages) =>
-        pages.map((page) =>
-          [...page.children]
-            .filter((_, i) => i % 3 === 0)
-            .map((cell) => cell.getBoundingClientRect().top),
-        ),
-      );
-    rowEdges[0].forEach((edge, i) =>
-      assert.ok(Math.abs(edge - rowEdges[1][i]) < 1, "Pocket rows must align across the spine"),
-    );
-    for (const side of await spread.locator(".album-page").all()) {
-      const row = side
-        .locator(".album-pocket button")
-        .filter({ has: page.locator(".album-pocket-label") });
-      assert.equal(await row.count(), 3);
-      for (const pocket of await row.all())
-        assert.match(await pocket.ariaSnapshot(), /button "Ряд 1,/);
-    }
+    await checkThematicLines(page);
     await page.getByRole("tab", { name: "Сканер", exact: true }).click();
     await page.getByRole("button", { name: "Несколько карт в кадре", exact: true }).click();
     const multi = page.locator("[data-scan-review]");
     await multi.getByRole("heading", { name: "Какую карту из кадра сохранить?" }).waitFor();
     assert.equal(await multi.locator("[data-card-choice]").count(), 2);
     assert.equal(await multi.locator(".card-picker-meta").count(), 0);
-    await multi.getByRole("button", { name: /Рассмотреть рисунок ディグダ/ }).click();
-    await multi.getByRole("button", { name: "Сохранить иллюстрацию", exact: true }).click();
+    await multi.getByRole("button", { name: /^Рассмотреть ディグダ/ }).click();
+    const scanPreview = multi.getByRole("region", { name: "ディグダ", exact: true });
+    await scanPreview.getByRole("button", { name: "Сохранить ディグダ", exact: true }).click();
     await page.getByRole("button", { name: "Повтор", exact: true }).click();
     await page.getByRole("button", { name: "Пропустить", exact: true }).click();
     await page.getByRole("button", { name: "Только иллюстрация", exact: true }).click();
@@ -314,7 +316,6 @@ async function checkPicker(page, dialog) {
   assert.equal(await search.evaluate((e) => e === document.activeElement), true);
   const field = dialog.getByRole("combobox");
   const choices = dialog.locator("[data-card-choice]");
-  const zooms = dialog.getByRole("button", { name: /^Рассмотреть/ });
   await choices.last().waitFor();
   assert.equal(await choices.count(), pickerCards.length);
   await search.press("End");
@@ -353,41 +354,11 @@ async function checkPicker(page, dialog) {
   assert.equal(await focusedChoice(), pickerCards.length - 1);
   await page.keyboard.press("Home");
   assert.equal(await focusedChoice(), 0);
-  await page.keyboard.press("Tab");
-  assert.equal(await zooms.first().evaluate((e) => e === document.activeElement), true);
   await page.keyboard.press("Enter");
   const enlargement = dialog.getByRole("region", { name: "Pikachu 1", exact: true });
   await enlargement.waitFor();
   assert.equal(await page.locator("dialog[open]").count(), 1);
-  const compare = enlargement.getByRole("button", { name: "Сравнить выпуски" });
-  await compare.click();
-  const pair = dialog.getByRole("region", { name: "Сравнение выпусков", exact: true });
-  await pair.waitFor();
-  assert.equal(await pair.locator(".print-specimen img").count(), 2);
-  assert.equal(
-    await pair
-      .locator(".print-specimen")
-      .first()
-      .getByRole("button", { name: /Выбрать Pikachu 1 / })
-      .count(),
-    1,
-  );
-  await pair.getByRole("combobox").selectOption(pickerCards[4].printing_id);
-  await pair
-    .locator(".print-specimen")
-    .nth(1)
-    .getByRole("button", { name: /Выбрать Pikachu 5 / })
-    .waitFor();
-  const dimensions = await pair.locator(".print-specimen").evaluateAll((nodes) =>
-    nodes.map((n) => {
-      const { x, y, right } = n.getBoundingClientRect();
-      return { x, y, right, view: document.documentElement.clientWidth };
-    }),
-  );
-  assert.ok(dimensions.every((b) => b.x >= 0 && b.right <= b.view));
-  if (dimensions[0].view >= 390) assert.equal(dimensions[0].y, dimensions[1].y);
-  await page.keyboard.press("Escape");
-  assert.equal(await compare.evaluate((node) => node === document.activeElement), true);
+  assert.ok(await enlargement.getByRole("button", { name: /^Выбрать Pikachu 1/ }).isVisible());
   await enlargement.getByRole("button", { name: "Следующий выпуск" }).click();
   const next = dialog.getByRole("region", { name: "Pikachu 2", exact: true });
   await next.getByText("2 из 9").waitFor();
@@ -395,41 +366,204 @@ async function checkPicker(page, dialog) {
   await dialog.getByRole("region", { name: "Pikachu 3", exact: true }).waitFor();
   await page.keyboard.press("Escape");
   await dialog.getByRole("region", { name: "Pikachu 3", exact: true }).waitFor({ state: "hidden" });
-  assert.equal(await zooms.first().evaluate((e) => e === document.activeElement), true);
+  assert.equal(await choices.first().evaluate((e) => e === document.activeElement), true);
   assert.equal(await search.inputValue(), "Pikachu");
 }
 
-async function checkPickerPages(page, dialog) {
-  const fullPages = Array.from({ length: 24 }, (_, i) => ({
+async function checkPickerScrolling(page, dialog) {
+  const queryResults = Array.from({ length: 70 }, (_, i) => ({
     ...pickerCards[0],
-    printing_id: "fixture/pages/" + i,
+    printing_id: "fixture/scroll/" + i,
     name: "Eevee " + (i + 1),
   }));
   const search = dialog.getByRole("searchbox");
+  const offsets = [];
   const handler = (route) => {
     const params = new URL(route.request().url()).searchParams;
     if (params.get("q") !== "Eevee") return route.fallback();
     const offset = Number(params.get("offset"));
-    return route.fulfill({ json: fullPages.slice(offset, offset + Number(params.get("limit"))) });
+    if (offset === 30 && !offsets.includes(offset)) {
+      offsets.push(offset);
+      return route.fulfill({ json: { error: "Каталог недоступен." }, status: 503 });
+    }
+    offsets.push(offset);
+    return route.fulfill({
+      json: queryResults.slice(offset, offset + Number(params.get("limit"))),
+    });
   };
   const path = /\/api\/catalog\?/;
   await page.route(path, handler);
   try {
     await search.fill("Eevee");
-    const next = dialog.getByRole("button", { name: "Дальше", exact: true });
-    const first = dialog.locator("[data-card-choice]").first();
-    await next.click();
-    await first.getByText("Eevee 13", { exact: true }).waitFor();
-    assert.equal(await next.isDisabled(), true);
-    assert.equal(await dialog.locator("[data-card-choice]").count(), 12);
-    const status = dialog.locator(".card-picker-status");
-    assert.ok(await status.evaluate((node) => node === document.activeElement));
-    await page.keyboard.press("Tab");
-    assert.ok(await first.evaluate((node) => node === document.activeElement));
-    await dialog.getByRole("button", { name: "Назад", exact: true }).click();
-    await first.getByText("Eevee 1", { exact: true }).waitFor();
+    const choices = dialog.locator("[data-card-choice]");
+    await choices.filter({ has: page.getByText("Eevee 30", { exact: true }) }).waitFor();
+    const scrollToMore = () =>
+      dialog.locator(".modal-card-body").evaluate((body) => (body.scrollTop = body.scrollHeight));
+    await scrollToMore();
+    await dialog.getByRole("alert").filter({ hasText: "Каталог недоступен." }).waitFor();
+    assert.equal(await choices.count(), 30);
+    const retry = dialog.getByRole("button", { name: "Повторить загрузку" });
+    await retry.press("Enter");
+    await choices
+      .filter({ has: page.getByText("Eevee 31", { exact: true }) })
+      .and(page.locator(":focus"))
+      .waitFor();
+    await choices.filter({ has: page.getByText("Eevee 60", { exact: true }) }).waitFor();
+    assert.equal(await choices.count(), 60);
+    await scrollToMore();
+    await choices.filter({ has: page.getByText("Eevee 70", { exact: true }) }).waitFor();
+    assert.equal(await choices.count(), 70);
+    assert.deepEqual(offsets, [0, 30, 30, 60]);
+    assert.equal(await dialog.getByRole("button", { name: "Показать ещё карты" }).count(), 0);
   } finally {
     await page.unroute(path, handler);
+  }
+}
+
+async function checkCollectionCatalog(page) {
+  const [baseCard, other] = pickerCards;
+  const english = { ...baseCard, species_ids: [25], card_type: "pokemon" };
+  const japanese = {
+    ...other,
+    painting_id: english.painting_id,
+    language: "ja",
+    species_ids: [25],
+  };
+  const cards = [english, japanese];
+  let copies = [];
+  let splitLanguages = false;
+  const adds = [];
+  const deletes = [];
+  const queries = [];
+  const writes = new Map();
+  const routes = new Map([
+    [
+      "**/api/preferences",
+      (route) => {
+        if (route.request().method() === "POST")
+          splitLanguages = route.request().postDataJSON().split_languages;
+        return route.fulfill({ json: { split_languages: splitLanguages } });
+      },
+    ],
+    [
+      "**/api/copies",
+      (route) => {
+        if (route.request().method() === "GET") return route.fulfill({ json: copies });
+        const body = route.request().postDataJSON();
+        adds.push(body);
+        if (writes.has(body.request_id))
+          return route.fulfill({ json: writes.get(body.request_id) });
+        const card = cards.find(({ printing_id }) => printing_id === body.printing_id);
+        const copy = { card, ...card, id: `test-${card.language}-${copies.length + 1}` };
+        writes.set(body.request_id, copy);
+        copies = [copy, ...copies];
+        if (adds.length === 1)
+          return route.fulfill({ json: { error: "Ответ потерян." }, status: 503 });
+        return route.fulfill({ json: copy });
+      },
+    ],
+    [
+      "**/api/copies/remove",
+      (route) => {
+        const { id } = route.request().postDataJSON();
+        deletes.push(id);
+        const removed = copies.some((copy) => copy.id === id);
+        copies = copies.filter((copy) => copy.id !== id);
+        return route.fulfill({ json: { removed } });
+      },
+    ],
+    [
+      "**/api/catalog?*",
+      (route) => {
+        const { searchParams } = new URL(route.request().url());
+        queries.push(searchParams.get("q"));
+        return route.fulfill({ json: cards });
+      },
+    ],
+    [
+      "**/api/catalog/image?*fixture*",
+      (route) =>
+        route.fulfill({
+          contentType: "image/svg+xml",
+          body: '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>',
+        }),
+    ],
+  ]);
+  for (const [pattern, handler] of routes) await page.route(pattern, handler);
+  try {
+    await page.reload();
+    await page.getByRole("button", { name: "Из каталога" }).click();
+    const dialog = page.getByRole("dialog", { name: "Добавить из каталога" });
+    const field = dialog.getByRole("searchbox");
+    await dialog.getByText("Введи название, номер карты или выпуск.").waitFor();
+    await dialog.getByRole("combobox").selectOption("ja");
+    assert.equal(await dialog.locator("[data-card-choice]").count(), 0);
+    assert.deepEqual(queries, []);
+    await dialog.getByRole("combobox").selectOption("");
+    await field.fill("Pikachu");
+    const first = dialog.getByRole("button", { name: /^Рассмотреть Pikachu 1/ });
+    await first.locator("img").click();
+    const preview = dialog.getByRole("region", { name: english.name, exact: true });
+    await preview.waitFor();
+    await preview.locator("img").click();
+    assert.deepEqual(adds, []);
+    await preview.getByRole("button", { name: /^Добавить Pikachu 1/ }).click();
+    await dialog.getByRole("alert").filter({ hasText: "Ответ потерян." }).waitFor();
+    const retry = dialog.getByRole("button", { name: /^Добавить Pikachu 1/ });
+    await retry.click();
+    const addAnother = dialog.getByRole("button", { name: /^\+1 экземпляр Pikachu 1/ });
+    await addAnother.waitFor();
+    assert.deepEqual(
+      adds.map(({ request_id }) => request_id),
+      [adds[0].request_id, adds[0].request_id],
+    );
+    await addAnother.click();
+    await dialog.getByText("Добавлено: 2", { exact: true }).waitFor();
+    assert.notEqual(adds[2].request_id, adds[0].request_id);
+    const addJapanese = dialog.getByRole("button", { name: /^Добавить Pikachu 2/ });
+    await addJapanese.evaluate((button) => {
+      button.click();
+      button.click();
+    });
+    await dialog.getByRole("button", { name: /^\+1 экземпляр Pikachu 2/ }).waitFor();
+    assert.equal(await dialog.isVisible(), true);
+    assert.equal(adds.length, 4);
+    assert.equal(copies.length, 3);
+    await page.keyboard.press("Escape");
+    await dialog.waitFor({ state: "hidden" });
+
+    const tiles = page.locator(".collection-card");
+    await tiles.first().waitFor();
+    assert.equal(await tiles.count(), 1);
+    const split = page.getByRole("checkbox", { name: "По языкам" });
+    await split.check();
+    await tiles.nth(1).waitFor();
+    await page.getByText("3 экземпляра · 1 иллюстрация").waitFor();
+    await split.uncheck();
+    await tiles.nth(1).waitFor({ state: "hidden" });
+    await tiles.first().click();
+    const details = page.getByRole("dialog", { name: japanese.name });
+    assert.equal(await details.getByText("3 экземпляра").count(), 1);
+    const row = details.getByRole("listitem").filter({ hasText: english.name }).last();
+    const link = row.getByRole("link", { name: "Выбрать для покедекса" });
+    assert.equal(await link.getAttribute("href"), "/pokedex?copy=test-en-1");
+    const remove = row.getByRole("button", { name: "Удалить из коллекции" });
+    const confirm = page.getByRole("dialog", { name: "Удалить экземпляр?" });
+    await remove.click();
+    await confirm.getByRole("button", { name: "Отмена" }).and(page.locator(":focus")).waitFor();
+    await page.keyboard.press("Escape");
+    await remove.and(page.locator(":focus")).waitFor();
+    assert.deepEqual(deletes, []);
+    await remove.click();
+    await confirm.getByRole("button", { name: "Удалить экземпляр", exact: true }).click();
+    await confirm.waitFor({ state: "hidden" });
+    await details.getByText("2 экземпляра", { exact: true }).waitFor();
+    assert.deepEqual(deletes, ["test-en-1"]);
+    assert.equal(await details.getByRole("listitem").count(), 2);
+    assert.deepEqual(queries, ["Pikachu"]);
+    await page.keyboard.press("Escape");
+  } finally {
+    for (const [pattern, handler] of routes) await page.unroute(pattern, handler);
   }
 }
 
@@ -508,7 +642,7 @@ async function checkCollectionRefinement(page) {
     const sameArt = edition.getByRole("button", { name: "Эта иллюстрация", exact: true });
     const fullCatalog = edition.getByRole("button", { name: "Весь каталог", exact: true });
     assert.equal(await sameArt.getAttribute("aria-pressed"), "true");
-    const selected = edition.locator("[data-card-choice][aria-pressed=true]");
+    const selected = edition.locator("[data-card-choice][aria-current=true]");
     await selected.waitFor();
     assert.match(await selected.innerText(), /Pikachu 1/);
     const choices = edition.locator("[data-card-choice]");
@@ -590,7 +724,9 @@ async function checkCollectionRefinement(page) {
     await refine.press("Enter");
     assert.equal(await filters.getAttribute("aria-expanded"), "false");
     assert.equal(await search.count(), 0);
-    const newEdition = edition.locator("[data-card-choice]").filter({ hasText: alternate.name });
+    const newEdition = edition.getByRole("button", {
+      name: `Выбрать ${alternate.name} · 2/9 · Японский`,
+    });
     await newEdition.press("Enter");
     await edition.getByRole("alert").filter({ hasText: "Не удалось уточнить выпуск." }).waitFor();
     assert.equal(await search.count(), 0);
@@ -598,7 +734,7 @@ async function checkCollectionRefinement(page) {
     await newEdition.press("Enter");
     await edition.waitFor({ state: "hidden" });
     const updatedStack = page.getByRole("dialog", { name: alternate.name, exact: true });
-    await updatedStack.getByRole("status").filter({ hasText: "Издание исправлено." }).waitFor();
+    await updatedStack.getByRole("status").filter({ hasText: "Выпуск исправлен." }).waitFor();
     await updatedStack.getByText("2/9").waitFor();
     const updatedRefine = updatedStack.getByRole("button", {
       name: "Уточнить выпуск",
@@ -620,7 +756,9 @@ async function checkCollectionRefinement(page) {
     await search.waitFor();
     await fullCatalog.and(page.locator(":focus")).waitFor();
     assert.equal(await search.inputValue(), alternate.name);
-    await edition.locator("[data-card-choice]").filter({ hasText: moved.name }).press("Enter");
+    await edition
+      .getByRole("button", { name: `Выбрать ${moved.name} · 3/9 · Английский` })
+      .press("Enter");
     await edition.waitFor({ state: "hidden" });
     const destination = page.getByRole("dialog", { name: moved.name, exact: true });
     await destination.getByText("3/9").waitFor();
@@ -703,17 +841,12 @@ try {
         );
       if (name === "pokedex") {
         await page.locator("main button").first().waitFor({ state: "attached" });
-        const nextPage = page
-          .getByRole("navigation", { name: "Страницы списка" })
-          .getByRole("button", { name: "Дальше" });
-        if (width <= 390 && (await nextPage.isVisible())) {
-          await nextPage.press("Enter");
-          await page.locator(".card-desk-grid button:first-child:focus").waitFor();
-          const first = await page.locator(".card-desk-grid button").first().boundingBox();
-          assert.ok(
-            first.y >= 0 && first.y < height / 2,
-            "New page starts with its first species in view",
-          );
+        assert.equal(await page.getByRole("navigation", { name: "Страницы списка" }).count(), 0);
+        const tiles = page.locator(".card-desk-grid button");
+        if (width <= 390 && (await tiles.count()) > 24) {
+          await tiles.nth(24).scrollIntoViewIfNeeded();
+          await tiles.nth(24).focus();
+          assert.equal(await tiles.nth(24).evaluate((b) => b === document.activeElement), true);
         }
       }
       if (name === "collection" && width === 320) {
@@ -771,7 +904,7 @@ try {
         const dialog = page.getByRole("dialog", { name: "Выбор из каталога" });
         await dialog.waitFor();
         await checkPicker(page, dialog);
-        await checkPickerPages(page, dialog);
+        await checkPickerScrolling(page, dialog);
         await page.keyboard.press("Escape");
         await dialog.waitFor({ state: "hidden", timeout: 2000 });
         assert.equal(await opener.evaluate((e) => e === document.activeElement), true);
@@ -792,7 +925,10 @@ try {
         await checkFirstAlbum(page);
         await page.unroute("**/api/album");
       }
-      if (name === "collection" && width <= 390) await checkCollectionRefinement(page);
+      if (name === "collection" && width <= 390) {
+        await checkCollectionRefinement(page);
+        await checkCollectionCatalog(page);
+      }
       if (name === "scan") {
         await page.evaluate(() => {
           navigator.mediaDevices.getUserMedia = async () => {

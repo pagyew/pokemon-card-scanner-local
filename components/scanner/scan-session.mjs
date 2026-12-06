@@ -1,4 +1,4 @@
-import { api as requestApi } from "../../lib/client.mjs";
+import { api as requestApi, copyWriteOptions } from "../../lib/client.mjs";
 import { createCamera } from "./camera.mjs";
 import { captureWindow, getFraming, saveFraming, scannerViewport } from "./framing.mjs";
 import { frameNumber } from "./camera-frame.mjs";
@@ -43,6 +43,8 @@ export const initialScan = {
   settings: false,
   sections: false,
   manual: false,
+  manualNotice: null,
+  manualDuplicate: null,
   editId: null,
   saving: false,
   policySaving: false,
@@ -175,13 +177,10 @@ export function createScanSession(
   let interruptedWrite = false;
   let decisionEpoch = 0;
   const copyWriter = createCopyWriter(
-    (path, body) => api(path, body),
+    (path, body) => api(path, body, copyWriteOptions()),
     (retryCount) => {
       if (retryCount) invalidateDecision();
-      update({
-        retryCount,
-        ...(retryCount && view.manual ? { manual: false } : {}),
-      });
+      update({ retryCount });
     },
     { active: () => alive, wait: retryWait },
   );
@@ -281,14 +280,14 @@ export function createScanSession(
     },
   );
 
-  function recordCopy(copy, ref) {
+  function recordCopy(copy, ref, reviewed = false) {
     if (ref) receipts.set(copy.id, ref);
     update({
       owned: [copy, ...view.owned.filter((item) => item.id !== copy.id)],
       lastCopy: copy,
-      receiptOpen: true,
-      confirmedId: null,
-      prompt: reviewPrompt,
+      receiptOpen: !reviewed,
+      confirmedId: reviewed ? copy.id : null,
+      prompt: reviewed ? readyPrompt : reviewPrompt,
     });
   }
 
@@ -310,15 +309,7 @@ export function createScanSession(
     return `Уже есть ${result.duplicate_count} экз. ${result.match === "art" ? "этой иллюстрации" : "этого издания"}.`;
   }
 
-  async function add(
-    card,
-    artOnly,
-    { id = crypto.randomUUID(), duplicateOf, force = false, onAdded, onSettled, ref = null } = {},
-  ) {
-    if (view.duplicate && view.duplicate.id !== id) {
-      update({ message: "Сначала реши, добавлять ли повтор." });
-      return;
-    }
+  async function writeCopy(card, artOnly, { id, duplicateOf, force, ref }, receive) {
     return copyWriter.write(
       await writePath("/api/copies", ref),
       id,
@@ -330,36 +321,49 @@ export function createScanSession(
         ...(duplicateOf ? { duplicate_of: duplicateOf } : {}),
         ...(force ? { allow_duplicate: true } : {}),
       },
-      (result) => {
-        if (result?.disposition === "confirm_duplicate") {
-          invalidateDecision();
-          update({
-            duplicate: { id, card, artOnly, result, onAdded, ref },
-            prompt: "Реши, добавлять ли повтор",
-          });
-        } else if (result?.disposition === "skipped") {
-          update({ prompt: "Повтор пропущен", message: duplicateText(result) });
-        } else if (result) {
-          onAdded?.(result);
-          recordCopy(result, ref);
-          update({
-            message: artOnly ? "Иллюстрация добавлена" : "Карта добавлена",
-            messageIsReceipt: true,
-          });
-        }
-        onSettled?.(result && (result.disposition || "added"));
-      },
+      receive,
     );
   }
 
-  async function withSave(task, allowPending = false) {
+  async function add(
+    card,
+    artOnly,
+    { id = crypto.randomUUID(), duplicateOf, force = false, onAdded, onSettled, ref = null } = {},
+  ) {
+    if (view.duplicate && view.duplicate.id !== id) {
+      update({ message: "Сначала реши, добавлять ли повтор." });
+      return;
+    }
+    return writeCopy(card, artOnly, { id, duplicateOf, force, ref }, (result) => {
+      if (result?.disposition === "confirm_duplicate") {
+        invalidateDecision();
+        update({
+          duplicate: { id, card, artOnly, result, onAdded, ref },
+          prompt: "Реши, добавлять ли повтор",
+        });
+      } else if (result?.disposition === "skipped") {
+        update({ prompt: "Повтор пропущен", message: duplicateText(result) });
+      } else if (result) {
+        onAdded?.(result);
+        recordCopy(result, ref);
+        update({
+          message: artOnly ? "Иллюстрация добавлена" : "Карта добавлена",
+          messageIsReceipt: true,
+        });
+      }
+      onSettled?.(result && (result.disposition || "added"));
+    });
+  }
+
+  async function withSave(task, allowPending = false, onError) {
     if (view.saving || (!allowPending && copyWriter.waiting)) return;
     invalidateDecision();
     update({ saving: true, message: "" });
     try {
       return await task();
     } catch (error) {
-      update({ message: error.message });
+      if (onError) onError(error);
+      else update({ message: error.message });
     } finally {
       update({ saving: false });
     }
@@ -617,6 +621,7 @@ export function createScanSession(
   }
 
   function openManual(value) {
+    if (value === view.manual || view.saving) return;
     if (value && (view.duplicate || copyWriter.waiting)) {
       update({
         message: view.duplicate
@@ -625,38 +630,96 @@ export function createScanSession(
       });
       return;
     }
+    if (value && (view.recognizing || copyWriter.busy || view.receiptOpen)) return;
     invalidateDecision();
+    if (value) {
+      request?.abort();
+      shutter = false;
+    }
     update({
       manual: value,
+      manualNotice: null,
+      manualDuplicate: null,
       ...(value ? { settings: false, sections: false } : {}),
     });
   }
 
-  function removeCopy(copy, kind) {
-    return withSave(async () => {
-      await api(await writePath("/api/copies/remove", receipts.get(copy.id)), {
-        id: copy.id,
-      });
-      feedback(kind, receipts.get(copy.id), copy);
-      receipts.delete(copy.id);
-      const owned = view.owned.filter((item) => item.id !== copy.id);
-      const sibling =
-        kind === "minus" &&
-        owned.find((item) =>
-          copy.printing_id
-            ? item.printing_id === copy.printing_id
-            : !item.printing_id && item.painting_id === copy.painting_id,
+  function manualError(error) {
+    const text = error.message || "Не удалось сохранить изменение.";
+    update({ manualNotice: { kind: "error", text } });
+  }
+
+  function addManual(operation, force = false) {
+    const { id, card, ref } = operation;
+    const onAdded = () => {
+      if (ref?.event != null) feedback("choose_printing", ref, card);
+    };
+    return writeCopy(card, false, { ...operation, force }, (result) => {
+      if (result?.disposition === "confirm_duplicate") {
+        if (view.manual) update({ manualDuplicate: { ...operation, text: duplicateText(result) } });
+        else
+          update({
+            duplicate: { id, card, artOnly: false, result, onAdded, ref },
+            prompt: "Реши, добавлять ли повтор",
+          });
+      } else if (result?.disposition === "skipped") {
+        update({
+          ...(view.manual
+            ? { manualNotice: { kind: "skipped", card, text: duplicateText(result) } }
+            : { message: duplicateText(result) }),
+          prompt: "Повтор пропущен",
+        });
+      } else if (result?.id && result.printing_id === card.printing_id) {
+        onAdded();
+        holding = { ...captureState(card, false), copyId: result.id, repeatAsked: true };
+        discardCandidates();
+        recordCopy(result, ref, view.manual);
+        if (view.manual)
+          update({
+            manualDuplicate: null,
+            manualNotice: { kind: "added", card: result.card, copy: result },
+          });
+      } else {
+        update({ manualDuplicate: null });
+        throw Error("Экземпляр уже был удалён.");
+      }
+    });
+  }
+
+  function removeCopy(copy, kind, { onRemoved, onError } = {}) {
+    return withSave(
+      async () => {
+        const result = await api(
+          await writePath("/api/copies/remove", receipts.get(copy.id)),
+          { id: copy.id },
+          copyWriteOptions(),
         );
-      update({
-        owned,
-        lastCopy: sibling || null,
-        editId: null,
-        receiptOpen: Boolean(sibling),
-        confirmedId: null,
-        message: "",
-        prompt: readyPrompt,
-      });
-    }, true);
+        if (onRemoved && typeof result?.removed !== "boolean")
+          throw Error("Ответ об удалении не получен.");
+        feedback(kind, receipts.get(copy.id), copy);
+        receipts.delete(copy.id);
+        const owned = view.owned.filter((item) => item.id !== copy.id);
+        const sibling =
+          kind === "minus" &&
+          owned.find((item) =>
+            copy.printing_id
+              ? item.printing_id === copy.printing_id
+              : !item.printing_id && item.painting_id === copy.painting_id,
+          );
+        update({
+          owned,
+          lastCopy: sibling || null,
+          editId: null,
+          receiptOpen: Boolean(sibling),
+          confirmedId: null,
+          message: "",
+          prompt: readyPrompt,
+        });
+        onRemoved?.();
+      },
+      true,
+      onError,
+    );
   }
 
   const pageExit = () => {
@@ -698,7 +761,7 @@ export function createScanSession(
       update({ flipX: value });
     },
     captureFrame() {
-      if (camera.phase !== "live" || request || reviewing() || view.saving) return;
+      if (camera.phase !== "live" || request || reviewing() || view.saving || view.manual) return;
       shutter = true;
       if (videoFrameCallback != null) schedule();
     },
@@ -741,22 +804,47 @@ export function createScanSession(
       }
     },
     openManual,
-    manualPick: (card) =>
-      withSave(async () => {
-        if (!view.manual) return;
-        await add(card, false, {
-          ref: view.candidates ? observation : journal ? { journal } : null,
-          onAdded: () => {
-            if (view.candidates) feedback("choose_printing", observation, card);
+    manualPick(card) {
+      if (!view.manual || view.manualDuplicate) return;
+      return withSave(
+        () => {
+          update({ manualNotice: null });
+          return addManual({
+            id: crypto.randomUUID(),
+            card,
+            ref: view.candidates ? observation : journal ? { journal } : null,
+          });
+        },
+        false,
+        manualError,
+      );
+    },
+    resolveManualDuplicate(accept) {
+      const current = view.manualDuplicate;
+      if (!view.manual || !current || view.saving || copyWriter.waiting) return;
+      if (accept)
+        return withSave(
+          () => {
+            update({ manualNotice: null });
+            return addManual(current, true);
           },
-          onSettled: (outcome) => {
-            holding = captureState(card, false);
-            if (outcome === "added") acceptCopy(view.lastCopy);
-            else discardCandidates();
-            openManual(false);
-          },
-        });
-      }),
+          false,
+          manualError,
+        );
+      update({ manualDuplicate: null, manualNotice: null });
+    },
+    undoManual() {
+      const { manualNotice } = view;
+      if (!view.manual || view.retryCount || manualNotice?.kind !== "added") return;
+      const { copy, card } = manualNotice;
+      return removeCopy(copy, "undo", {
+        onRemoved: () => {
+          if (holding?.copyId === copy.id) holding.copyId = null;
+          update({ manualNotice: { kind: "undone", card } });
+        },
+        onError: (error) => update({ manualNotice: { ...manualNotice, error: error.message } }),
+      });
+    },
     skipResult() {
       feedback("skip", observation);
       discardCandidates();
@@ -828,7 +916,8 @@ export function createScanSession(
           onAdded: () => feedback("plus", ref, copy),
         });
       }),
-    retryCopy: () => withSave(() => copyWriter.retry(), true),
+    retryCopy: () =>
+      withSave(() => copyWriter.retry(), true, view.manual ? manualError : undefined),
     resolveDuplicate: (accept) =>
       withSave(async () => {
         const current = view.duplicate;

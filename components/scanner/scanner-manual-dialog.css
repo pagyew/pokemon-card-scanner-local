@@ -1,0 +1,58 @@
+.scanner-manual-copy,
+.scanner-manual-feedback {
+  display: grid;
+  justify-items: start;
+  gap: var(--k-space-2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.scanner-manual-copy {
+  font-size: var(--k-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.scanner-manual-feedback {
+  width: 100%;
+}
+
+.scanner-manual-announcement {
+  width: 100%;
+}
+
+.k-dialog .modal-card-foot:has(> .scanner-manual-feedback) {
+  max-block-size: 45dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.k-dialog .modal-card-foot:has(> .scanner-manual-feedback > :only-child:empty) {
+  padding-block: 0;
+  border-top: 0;
+}
+
+.scanner-manual-feedback .k-notice {
+  width: 100%;
+}
+
+.scanner-manual-feedback .k-notice svg {
+  flex: none;
+}
+
+.scanner-manual-feedback .k-notice > span {
+  min-width: 0;
+}
+
+.scanner-manual-copy .button,
+.scanner-manual-feedback .button {
+  min-height: 44px;
+  max-width: 100%;
+  height: auto;
+  white-space: normal;
+}
+
+.scanner-manual-copy .button[aria-disabled="true"],
+.card-preview-actions .button[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: default;
+}

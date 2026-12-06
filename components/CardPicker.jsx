@@ -288,6 +288,9 @@ export function CardPicker({
   artworkOnly = false,
   actionLabel = artworkOnly ? "Сохранить" : "Выбрать",
   addedCounts,
+  keepPreviewOnPick = false,
+  previewControls,
+  previewLocked = false,
 }) {
   const [query, setQuery] = useState(initial);
   const [filter, setFilter] = useState("");
@@ -349,6 +352,7 @@ export function CardPicker({
       if (
         event.key !== "Escape" ||
         event.isComposing ||
+        previewLocked ||
         !previewRef.current?.contains(event.target)
       )
         return;
@@ -359,7 +363,7 @@ export function CardPicker({
     // Handle the preview before the enclosing dialog's Escape handler.
     window.addEventListener("keydown", closeByKeyboard, true);
     return () => window.removeEventListener("keydown", closeByKeyboard, true);
-  }, [viewing]);
+  }, [viewing, previewLocked]);
 
   function openPreview(trigger, card) {
     if (onPreview) {
@@ -390,7 +394,7 @@ export function CardPicker({
         }}
         onClick={(event) => {
           if (disabled || (addedCounts && event.detail > 1)) return;
-          if (enlarged) setPreview(null);
+          if (enlarged && !keepPreviewOnPick) setPreview(null);
           onPick(card);
         }}
       >
@@ -530,7 +534,10 @@ export function CardPicker({
       {preview && (
         <section className="card-picker-preview" ref={previewRef} aria-labelledby={previewTitleId}>
           <div className="card-preview-actions">
-            <Button onClick={() => setPreview(null)}>
+            <Button
+              aria-disabled={previewLocked || undefined}
+              onClick={() => !previewLocked && setPreview(null)}
+            >
               <ChevronLeft size={18} aria-hidden />К результатам
             </Button>
             {previewIndex !== -1 && results.length > 1 && (
@@ -541,7 +548,7 @@ export function CardPicker({
               >
                 <IconButton
                   label={artworkOnly ? "Предыдущая иллюстрация" : "Предыдущий выпуск"}
-                  disabled={previewIndex === 0}
+                  disabled={previewIndex === 0 || previewLocked}
                   onClick={() => setPreview(results[previewIndex - 1])}
                 >
                   <ChevronLeft size={20} aria-hidden />
@@ -551,7 +558,7 @@ export function CardPicker({
                 </span>
                 <IconButton
                   label={artworkOnly ? "Следующая иллюстрация" : "Следующий выпуск"}
-                  disabled={previewIndex === results.length - 1}
+                  disabled={previewIndex === results.length - 1 || previewLocked}
                   onClick={() => setPreview(results[previewIndex + 1])}
                 >
                   <ChevronRight size={20} aria-hidden />
@@ -581,6 +588,7 @@ export function CardPicker({
               )}
             </div>
             {onPick && pickButton(preview, true)}
+            {previewControls?.(preview)}
           </div>
           <CardThumb card={preview} large reference={reference} />
           {reference && <p className="is-size-7">Эталон рисунка. Возможно другое издание.</p>}

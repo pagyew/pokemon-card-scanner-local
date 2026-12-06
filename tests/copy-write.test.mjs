@@ -248,17 +248,21 @@ test("each explicit +1 keeps its own UUID even after a lost response and then un
   assert.equal(h.store.all().length, 2);
 });
 
-test("ask repeats its pending receipt and confirms with the same operation ID", async (t) => {
+test("manual duplicate confirmation stays in the catalog and reuses the same operation ID", async (t) => {
   const ask = await harness(t, { policy: "ask", seed: [first] });
   ask.drop(1);
   ask.session.openManual(true);
   await ask.session.manualPick(first);
-  assert.ok(ask.view.duplicate);
+  assert.ok(ask.view.manualDuplicate);
+  assert.equal(ask.view.manualNotice, null);
+  assert.equal(ask.view.manual, true);
   assert.equal(ask.store.all().length, 1);
   assert.deepEqual(ask.writes[0].body, ask.writes[1].body);
   ask.drop(1);
-  await ask.session.resolveDuplicate(true);
-  assert.equal(ask.view.duplicate, null);
+  await ask.session.resolveManualDuplicate(true);
+  assert.equal(ask.view.manualDuplicate, null);
+  assert.equal(ask.view.manualNotice.kind, "added");
+  assert.equal(ask.view.manual, true);
   assert.equal(ask.store.all().length, 2);
   assert.equal(ask.writes[2].body.request_id, ask.writes[0].body.request_id);
   assert.deepEqual(ask.writes[2].body, ask.writes[3].body);
@@ -270,10 +274,57 @@ test("skip disposition remains stable across a lost response", async (t) => {
   h.session.openManual(true);
   await h.session.manualPick(first);
   assert.equal(h.store.all().length, 1);
-  assert.equal(h.view.duplicate, null);
+  assert.equal(h.view.manualDuplicate, null);
+  assert.equal(h.view.manualNotice.kind, "skipped");
+  assert.equal(h.view.manual, true);
   assert.equal(h.view.prompt, "Повтор пропущен");
   assert.deepEqual(h.writes[0].body, h.writes[1].body);
   assert.equal(h.writes[1].result.disposition, "skipped");
+});
+
+test("the open catalog pauses the camera and reports a manual write only after its reply", async (t) => {
+  const h = await harness(t, { seed: [first, reprint] });
+  h.session.toggleCamera();
+  await until(() => h.probes > 0, "live samples");
+  h.session.openManual(true);
+  h.frames.push(scan(next));
+  const probes = h.probes;
+  assert.equal(h.store.printingCount(first.printing_id), 1);
+  const release = h.pauseResponse((path) => path === "/api/copies");
+  const add = h.session.manualPick(first);
+  await until(() => h.writes.length === 1, "manual write awaiting response");
+  await h.session.manualPick(first);
+  h.session.openManual(false);
+  assert.equal(h.view.manual, true);
+  assert.equal(h.view.manualNotice, null);
+  assert.equal(h.writes.length, 1);
+  release();
+  await add;
+  assert.equal(h.view.manualNotice.kind, "added");
+  assert.equal(h.view.manual, true);
+  assert.equal(h.store.printingCount(first.printing_id), 2);
+  await h.session.undoManual();
+  assert.equal(h.view.manualNotice.kind, "undone");
+  assert.equal(h.store.printingCount(first.printing_id), 1);
+  assert.equal(h.store.printingCount(reprint.printing_id), 1);
+  await sleep(180);
+  assert.equal(h.probes, probes);
+  h.session.openManual(false);
+  await until(() => h.view.lastCopy?.printing_id === next.printing_id, "camera resumed");
+});
+
+test("closing the catalog after an unknown response leaves the original operation recoverable", async (t) => {
+  const h = await harness(t, { policy: "ask", seed: [first] });
+  h.session.openManual(true);
+  h.drop(2);
+  await h.session.manualPick(first);
+  assert.equal(h.view.manual, true);
+  assert.equal(h.view.retryCount, 1);
+  h.session.openManual(false);
+  await h.session.retryCopy();
+  assert.equal(h.view.duplicate.id, h.writes[0].body.request_id);
+  await h.session.resolveDuplicate(true);
+  assert.equal(h.store.printingCount(first.printing_id), 2);
 });
 
 test("receipt with a single printed hint stays artwork until an explicit choice", async (t) => {
@@ -431,11 +482,13 @@ test("an already removed copy is neither replayed into the UI nor resurrected by
   h.session.openManual(true);
   await h.session.manualPick(first);
   assert.equal(h.view.retryCount, 1);
-  assert.equal(h.view.manual, false);
+  assert.equal(h.view.manual, true);
+  assert.equal(h.view.manualNotice, null);
   const id = h.store.all()[0].id;
   assert.equal(h.store.remove(id), true);
   await h.session.retryCopy();
   assert.equal(h.view.retryCount, 0);
+  assert.equal(h.view.manualNotice.kind, "error");
   assert.equal(h.view.owned.length, 0);
   assert.equal(h.store.all().length, 0);
 });
@@ -457,6 +510,28 @@ test("only ambiguous transport failures are retried; an explicit HTTP rejection 
   );
   assert.equal(calls.length, 1);
   assert.equal(writer.waiting, false);
+});
+
+test("a request timeout keeps the original operation for safe retry", async () => {
+  const calls = [];
+  const pending = [];
+  const received = [];
+  const writer = createCopyWriter(
+    async (path, body) => {
+      calls.push({ path, body });
+      if (calls.length < 3) throw new DOMException("Request timed out", "TimeoutError");
+      return { id: "stored" };
+    },
+    (count) => pending.push(count),
+    { wait: async () => {} },
+  );
+  const body = { request_id: "same-operation", printing_id: first.printing_id };
+  await writer.write("/api/copies", body.request_id, body, (result) => received.push(result));
+  assert.deepEqual(received, []);
+  await writer.retry();
+  assert.deepEqual(calls, Array(3).fill({ path: "/api/copies", body }));
+  assert.deepEqual(pending, [1, 0]);
+  assert.deepEqual(received, [{ id: "stored" }]);
 });
 
 test("restarting the camera while the committed response is pending cannot count the card twice", async (t) => {

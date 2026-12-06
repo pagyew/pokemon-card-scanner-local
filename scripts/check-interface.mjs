@@ -3,6 +3,7 @@ import { chromium } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
+import { checkScanCatalog } from "./check-scan-catalog.mjs";
 const base = new URL(process.env.POKELOCAL_TEST_URL || "http://127.0.0.1:8786");
 if (!["localhost", "127.0.0.1"].includes(base.hostname)) throw Error("Use a local test server.");
 const dir = process.env.POKELOCAL_SCREENSHOTS;
@@ -459,6 +460,7 @@ async function checkCollectionCatalog(page) {
         copies = [copy, ...copies];
         if (adds.length === 1)
           return route.fulfill({ json: { error: "Ответ потерян." }, status: 503 });
+        if (adds.length === 3) return route.abort("failed");
         return route.fulfill({ json: copy });
       },
     ],
@@ -490,8 +492,11 @@ async function checkCollectionCatalog(page) {
     ],
   ]);
   for (const [pattern, handler] of routes) await page.route(pattern, handler);
+  let textZoom;
   try {
     await page.reload();
+    if (page.viewportSize()?.width === 320)
+      textZoom = await page.addStyleTag({ content: "html{font-size:200%!important}" });
     await page.getByRole("button", { name: "Из каталога" }).click();
     const dialog = page.getByRole("dialog", { name: "Добавить из каталога" });
     const field = dialog.getByRole("searchbox");
@@ -508,18 +513,42 @@ async function checkCollectionCatalog(page) {
     await preview.locator("img").click();
     assert.deepEqual(adds, []);
     await preview.getByRole("button", { name: /^Добавить Pikachu 1/ }).click();
-    await dialog.getByRole("alert").filter({ hasText: "Ответ потерян." }).waitFor();
-    const retry = dialog.getByRole("button", { name: /^Добавить Pikachu 1/ });
+    const lostResponse = dialog.getByRole("alert").filter({ hasText: "Ответ потерян." });
+    const success = dialog.getByRole("status").filter({ hasText: "Добавлена карта «Pikachu 1»." });
+    await lostResponse.waitFor();
+    assert.ok(
+      await dialog
+        .locator(".modal-card-body")
+        .evaluate((body) => body.scrollWidth <= body.clientWidth + 1),
+      "The printing preview fits the dialog while a save error is visible",
+    );
+    assert.equal(await success.count(), 0);
+    assert.equal(await preview.getByText(/^Добавлено:/).count(), 0);
+    await dialog.getByRole("button", { name: "Закрыть", exact: true }).click();
+    await page.getByRole("button", { name: "Из каталога" }).click();
+    await field.fill("Pikachu");
+    await first.click();
+    const retry = preview.getByRole("button", { name: /^Добавить Pikachu 1/ });
     await retry.click();
-    const addAnother = dialog.getByRole("button", { name: /^\+1 экземпляр Pikachu 1/ });
+    const addAnother = preview.getByRole("button", { name: /^\+1 экземпляр Pikachu 1/ });
     await addAnother.waitFor();
+    await success.waitFor();
+    await preview.getByText("Добавлено: 1", { exact: true }).waitFor();
     assert.deepEqual(
       adds.map(({ request_id }) => request_id),
       [adds[0].request_id, adds[0].request_id],
     );
     await addAnother.click();
-    await dialog.getByText("Добавлено: 2", { exact: true }).waitFor();
+    await dialog.getByRole("alert").filter({ hasText: "Нет ответа на добавление." }).waitFor();
+    assert.equal(await success.count(), 0);
+    await preview.getByText("Добавлено: 1", { exact: true }).waitFor();
+    await addAnother.press("Enter");
+    await preview.getByText("Добавлено: 2", { exact: true }).waitFor();
     assert.notEqual(adds[2].request_id, adds[0].request_id);
+    assert.equal(adds[3].request_id, adds[2].request_id);
+    await preview.getByRole("img", { name: english.name }).waitFor();
+    await preview.getByText("1/9 · Английский · Fixture", { exact: true }).waitFor();
+    await preview.getByRole("button", { name: "К результатам" }).click();
     const addJapanese = dialog.getByRole("button", { name: /^Добавить Pikachu 2/ });
     await addJapanese.evaluate((button) => {
       button.click();
@@ -527,9 +556,14 @@ async function checkCollectionCatalog(page) {
     });
     await dialog.getByRole("button", { name: /^\+1 экземпляр Pikachu 2/ }).waitFor();
     assert.equal(await dialog.isVisible(), true);
-    assert.equal(adds.length, 4);
+    assert.equal(adds.length, 5);
     assert.equal(copies.length, 3);
-    await page.keyboard.press("Escape");
+    await dialog.getByRole("button", { name: /^Рассмотреть Pikachu 2/ }).click();
+    await dialog
+      .getByRole("region", { name: japanese.name, exact: true })
+      .getByText("Добавлено: 1", { exact: true })
+      .waitFor();
+    await dialog.getByRole("button", { name: "Закрыть", exact: true }).click();
     await dialog.waitFor({ state: "hidden" });
 
     const tiles = page.locator(".collection-card");
@@ -560,9 +594,10 @@ async function checkCollectionCatalog(page) {
     await details.getByText("2 экземпляра", { exact: true }).waitFor();
     assert.deepEqual(deletes, ["test-en-1"]);
     assert.equal(await details.getByRole("listitem").count(), 2);
-    assert.deepEqual(queries, ["Pikachu"]);
+    assert.deepEqual(queries, ["Pikachu", "Pikachu"]);
     await page.keyboard.press("Escape");
   } finally {
+    await textZoom?.evaluate((node) => node.remove());
     for (const [pattern, handler] of routes) await page.unroute(pattern, handler);
   }
 }
@@ -908,6 +943,10 @@ async function checkDexProfile(page) {
   }
 }
 
+const sections = process.argv.includes("--manual-catalog")
+  ? ["collection", "scan"]
+  : ["collection", "scan", "pokedex", "binder", "design", "connect", "measure"];
+
 try {
   for (const [screen, width, height] of [
     ["desktop", 1360, 900],
@@ -927,15 +966,7 @@ try {
       if (new URL(request.url()).pathname === "/api/scanner-history")
         historyReads.push(request.url());
     });
-    for (const name of [
-      "collection",
-      "scan",
-      "pokedex",
-      "binder",
-      "design",
-      "connect",
-      "measure",
-    ]) {
+    for (const name of sections) {
       if (name === "binder")
         await page.route("**/api/album", (route) =>
           route.request().method() === "GET"
@@ -1072,6 +1103,7 @@ try {
         await notice.waitFor();
         assert.ok(await start.isVisible(), "Camera permission errors leave retry available");
         assert.ok(await page.getByRole("button", { name: "Найти вручную" }).isVisible());
+        if (screen !== "narrow") await checkScanCatalog(page);
       }
     }
     await context.close();

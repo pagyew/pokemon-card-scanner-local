@@ -15,6 +15,10 @@
   display: none;
 }
 
+.card-picker-preview {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .card-picker .card-picker-field {
   margin: 0;
 }
@@ -325,6 +329,13 @@
 .card-preview-navigation .icon-button,
 .card-preview-details > .button {
   min-height: 44px;
+}
+
+.card-preview-actions > .button {
+  max-width: 100%;
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .card-preview-navigation .icon-button {

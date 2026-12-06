@@ -1,6 +1,7 @@
 const retryable = (error) =>
   error instanceof TypeError ||
   error instanceof SyntaxError ||
+  error?.name === "TimeoutError" ||
   [408, 500, 502, 503, 504].includes(error?.status);
 const delay = () => new Promise((resolve) => setTimeout(resolve, 300));
 

@@ -27,3 +27,13 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run test:transport
+      - name: Check manual catalog flows in Chromium
+        env:
+          POKELOCAL_TEST_URL: http://127.0.0.1:19476
+        run: |
+          npm exec -- playwright install --with-deps chromium --only-shell
+          node scripts/serve.mjs --ip 127.0.0.1 --desktop-port 19476 --port 19477 --data-dir "$RUNNER_TEMP/manual-catalog" --offline &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          curl --silent --show-error --fail --retry 30 --retry-connrefused --retry-delay 1 "$POKELOCAL_TEST_URL/scan" --output /dev/null
+          npm run check:ui -- --manual-catalog

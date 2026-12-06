@@ -2,9 +2,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowDownToLine, ArrowUpFromLine, Plus, ScanLine, FolderOpen } from "lucide-react";
-import { api, plural } from "@/lib/client.mjs";
+import { api, copyWriteOptions, plural } from "@/lib/client.mjs";
 import { isSinglePokemonCard } from "@/lib/dex/card-eligibility.mjs";
-import { Button, Dialog, ArtImage } from "@/components/ui";
+import { Button, Dialog, ArtImage, Notice } from "@/components/ui";
 import { CardPicker } from "@/components/CardPicker.jsx";
 import {
   CollectionCopy,
@@ -120,7 +120,6 @@ export default function Collection() {
     setError("");
   }
   function openCatalog() {
-    addRequests.current.clear();
     setAddedCounts(new Map());
     setNotice("");
     setError("");
@@ -131,9 +130,17 @@ export default function Collection() {
       const key = card.printing_id;
       const requestId = addRequests.current.get(key) || crypto.randomUUID();
       addRequests.current.set(key, requestId);
-      const copy = await api("/api/copies", { printing_id: key, request_id: requestId });
-      if (!copy) throw Error("Экземпляр уже был удалён. Открой каталог заново.");
+      const copy = await api(
+        "/api/copies",
+        { printing_id: key, request_id: requestId },
+        copyWriteOptions(),
+      ).catch((error) => {
+        if (error instanceof TypeError || ["AbortError", "TimeoutError"].includes(error.name))
+          throw Error("Нет ответа на добавление. Нажми кнопку ещё раз.");
+        throw error;
+      });
       addRequests.current.delete(key);
+      if (!copy) throw Error("Экземпляр уже был удалён. Повтори добавление.");
       setCopies((rows) =>
         rows?.some(({ id }) => id === copy.id) ? rows : [copy, ...(rows || [])],
       );
@@ -270,6 +277,14 @@ export default function Collection() {
             }[modal]
           }
           onClose={close}
+          footer={
+            modal === "add" &&
+            (error ? (
+              <Notice tone="error">{error}</Notice>
+            ) : (
+              notice && <Notice tone="success">{notice}</Notice>
+            ))
+          }
         >
           {modal === "add" && (
             <CardPicker
@@ -278,6 +293,7 @@ export default function Collection() {
               onPick={addCopy}
               actionLabel="Добавить"
               addedCounts={addedCounts}
+              keepPreviewOnPick
             />
           )}
           {modal === "backup" && (
@@ -361,12 +377,16 @@ export default function Collection() {
               </ul>
             </>
           )}
-          <p role="alert" className={error && !refining && !deleting ? "issue" : "is-sr-only"}>
-            {!refining && !deleting && error}
-          </p>
-          <p role="status" className={notice ? "muted" : "is-sr-only"}>
-            {notice}
-          </p>
+          {modal !== "add" && (
+            <>
+              <p role="alert" className={error && !refining && !deleting ? "issue" : "is-sr-only"}>
+                {!refining && !deleting && error}
+              </p>
+              <p role="status" className={notice ? "muted" : "is-sr-only"}>
+                {notice}
+              </p>
+            </>
+          )}
         </Dialog>
       )}
       {modal === "illustration" && deleting && (

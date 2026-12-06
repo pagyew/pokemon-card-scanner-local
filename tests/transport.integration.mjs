@@ -166,6 +166,8 @@ test(
     assert.equal(connect.status, 200);
     assert.equal(connect.headers["cache-control"], "no-store");
     const { url, qr, ca: caPath } = connect.json();
+    const printingCount =
+      "/api/copies/count?" + new URLSearchParams({ printing_id: card.printing_id });
     const link = new URL(url);
     assert.equal(link.origin, phone);
     const token = new URLSearchParams(link.hash.slice(1)).get("pair");
@@ -181,6 +183,7 @@ test(
 
     await assert.rejects(call(phone, "/api/status"), { code: "UNABLE_TO_VERIFY_LEAF_SIGNATURE" });
     assert.equal((await call(phone, "/api/status", { ca })).status, 401);
+    assert.equal((await call(phone, printingCount, { ca })).status, 401);
     assert.equal(
       (await call(phone, "/api/copies", { ca, body: { printing_id: card.printing_id } })).status,
       401,
@@ -222,6 +225,7 @@ test(
       assert.equal(rejected.status, 403);
     }
     assert.deepEqual((await call(desktop, "/api/copies")).json(), []);
+    assert.deepEqual((await call(phone, printingCount, authenticated)).json(), { count: 0 });
 
     const added = await call(phone, "/api/copies", {
       ...authenticated,
@@ -232,6 +236,7 @@ test(
     const copy = added.json();
     assert.equal(copy.printing_id, card.printing_id);
     assert.ok(copy.id);
+    assert.deepEqual((await call(phone, printingCount, authenticated)).json(), { count: 1 });
     const exported = await call(phone, "/api/export", authenticated);
     assert.equal(exported.status, 200);
     assert.match(exported.headers["content-disposition"], /attachment/);
@@ -243,6 +248,7 @@ test(
       200,
     );
     assert.deepEqual((await call(desktop, "/api/copies")).json(), []);
+    assert.deepEqual((await call(desktop, printingCount)).json(), { count: 0 });
     assert.equal((await call(phone, "/api/restore", { ca, body: backup })).status, 401);
     assert.equal(
       (await call(phone, "/api/restore", { ...authenticated, originHeader: phone, body: backup }))

@@ -49,12 +49,12 @@ export function IconButton({ label, children, ...props }) {
     </Button>
   );
 }
-export function Notice({ tone = "info", children }) {
+export function Notice({ tone = "info", children, announce = true }) {
   const Icon = tone === "error" ? CircleAlert : tone === "success" ? CheckCircle2 : Info;
   return (
     <div
       className={"notification k-notice notice-" + tone}
-      role={tone === "error" ? "alert" : "status"}
+      role={announce ? (tone === "error" ? "alert" : "status") : undefined}
     >
       <Icon size={18} aria-hidden />
       <span>{children}</span>
@@ -64,6 +64,7 @@ export function Notice({ tone = "info", children }) {
 export function Dialog({
   title,
   onClose,
+  closeDisabled = false,
   children,
   footer,
   wide = false,
@@ -109,16 +110,16 @@ export function Dialog({
         ) {
           e.preventDefault();
           e.stopPropagation();
-          onClose();
+          if (!closeDisabled) onClose();
         }
       }}
       onCancel={(e) => {
         if (e.target !== ref.current) return;
         e.preventDefault();
-        onClose();
+        if (!closeDisabled) onClose();
       }}
       onClick={(e) => {
-        if (e.target !== ref.current) return;
+        if (closeDisabled || e.target !== ref.current) return;
         const bounds = ref.current.getBoundingClientRect();
         if (
           e.clientX < bounds.left ||
@@ -137,7 +138,7 @@ export function Dialog({
             </h2>
             {description && <p id={descriptionId}>{description}</p>}
           </div>
-          <IconButton label="Закрыть" onClick={onClose}>
+          <IconButton label="Закрыть" onClick={onClose} disabled={closeDisabled}>
             <X size={20} aria-hidden />
           </IconButton>
         </header>

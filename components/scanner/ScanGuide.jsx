@@ -1,8 +1,8 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useCallback, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui";
-import { SearchDialog } from "../CardPicker.jsx";
+import { ScannerManualDialog } from "./ScannerManualDialog.jsx";
 import { ScannerAside, ScannerControls, ScannerFrame } from "./ScannerPanels.jsx";
 import { cameraDenied } from "./camera.mjs";
 import "./scan-guide.css";
@@ -50,6 +50,7 @@ const leafeonPrintings = [
     set_name: "利刃猛醒",
   },
 ];
+const manualChoices = [leafeon, diglett, articuno];
 const scenarios = [
   ["saved", "Добавление"],
   ["art", "Только иллюстрация"],
@@ -98,6 +99,11 @@ export function ScanGuide() {
   const [overlay, setOverlay] = useState(false);
   const [scenario, setScenario] = useState("saved");
   const [owned, setOwned] = useState([exampleCopy]);
+  const [manualNotice, setManualNotice] = useState(null);
+  const countPrinting = useCallback(
+    async (card) => owned.filter((copy) => copy.printing_id === card.printing_id).length,
+    [owned],
+  );
   const [lastCopy, setLastCopy] = useState(exampleCopy);
   const [options, setOptions] = useState({
     settings: false,
@@ -165,7 +171,10 @@ export function ScanGuide() {
         if (scenario === "permission") show("saved");
         setOverlay((current) => !current);
       },
-      openManual: (open) => option("manual", open),
+      openManual: (open) => {
+        setManualNotice(null);
+        option("manual", open);
+      },
       settings: () => option("settings", !options.settings),
       sections: () => option("sections", !options.sections),
       skipResult: () => {
@@ -288,15 +297,19 @@ export function ScanGuide() {
         </section>
         <ScannerAside view={view} session={session} />
       </div>
-      <SearchDialog
-        title="Добавить из каталога"
-        open={options.manual}
-        language={options.language}
-        disabled={view.saving}
+      <ScannerManualDialog
+        view={{ ...options, owned, manualNotice }}
+        choices={manualChoices}
+        loadCount={countPrinting}
         onClose={() => option("manual", false)}
-        onPick={(card) => {
-          option("manual", false);
-          record(card);
+        onAdd={(card) => {
+          const copy = sampleCopy(`guide-${serial.current++}`, card, false);
+          setOwned((current) => [...current, copy]);
+          setManualNotice({ kind: "added", card, copyId: copy.id });
+        }}
+        onUndo={() => {
+          setOwned((current) => current.filter((copy) => copy.id !== manualNotice.copyId));
+          setManualNotice({ kind: "undone", card: manualNotice.card });
         }}
       />
     </div>

@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { SearchDialog } from "../CardPicker.jsx";
 import { ScannerAside, ScannerControls, ScannerFrame } from "./ScannerPanels.jsx";
+import { ScannerManualDialog } from "./ScannerManualDialog.jsx";
 import { createScanSession, initialScan } from "./scan-session.mjs";
 import "./scanner.css";
 
@@ -11,6 +11,7 @@ export default function Scanner() {
   const session = useRef(null);
   const video = useRef(null);
   const mainAction = useRef(null);
+  const manualAction = useRef(null);
   const settingsAction = useRef(null);
   const sectionsAction = useRef(null);
 
@@ -40,6 +41,14 @@ export default function Scanner() {
   }, []);
 
   const running = view.phase !== "idle";
+  function closeManual() {
+    session.current?.openManual(false);
+    requestAnimationFrame(() => {
+      if (document.activeElement === document.body && !document.querySelector("dialog[open]"))
+        manualAction.current?.focus({ preventScroll: true });
+    });
+  }
+
   return (
     <section className={`scanner-page${running ? " camera-active" : ""}`}>
       <header className="scanner-heading">
@@ -55,6 +64,7 @@ export default function Scanner() {
             view={view}
             session={session}
             mainAction={mainAction}
+            manualAction={manualAction}
             settingsAction={settingsAction}
             sectionsAction={sectionsAction}
           />
@@ -69,13 +79,13 @@ export default function Scanner() {
 
         <ScannerAside view={view} session={session} />
       </div>
-      <SearchDialog
-        title="Добавить из каталога"
-        open={view.manual}
-        language={view.language}
-        disabled={view.saving || view.retryCount > 0}
-        onClose={() => session.current?.openManual(false)}
-        onPick={(card) => session.current?.manualPick(card)}
+      <ScannerManualDialog
+        view={view}
+        onClose={closeManual}
+        onAdd={(card) => session.current?.manualPick(card)}
+        onUndo={() => session.current?.undoManual()}
+        onRetry={() => session.current?.retryCopy()}
+        onResolveDuplicate={(accept) => session.current?.resolveManualDuplicate(accept)}
       />
     </section>
   );

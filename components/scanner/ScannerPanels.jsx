@@ -313,6 +313,7 @@ export function ScannerControls({
   view,
   session,
   mainAction,
+  manualAction,
   settingsAction,
   sectionsAction,
   idPrefix = "scanner",
@@ -349,8 +350,13 @@ export function ScannerControls({
           </Button>
         )}
         <Button
+          ref={manualAction}
           className="scanner-search-toggle"
-          disabled={view.recognizing || Boolean(view.receiptOpen || view.duplicate)}
+          disabled={
+            view.recognizing ||
+            view.saving ||
+            Boolean(view.receiptOpen || view.duplicate || view.retryCount)
+          }
           title="Найти вручную"
           aria-label="Найти вручную"
           onClick={() => session.current?.openManual(true)}

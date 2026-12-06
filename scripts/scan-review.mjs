@@ -49,6 +49,15 @@ try {
       }
       for (const [entry, count] of Object.entries(report.capture_entries || {}))
         console.log(`${captureEntryLabels[entry]} · ${count}`);
+      for (const [device, groups] of Object.entries(report.printing_feedback)) {
+        const client = device === "phone" ? "Телефон" : "Компьютер";
+        for (const [group, totals] of Object.entries(groups)) {
+          const label = group === "exact" ? "точный ответ сканера" : "первый предложенный выпуск";
+          console.log(
+            `${client} · ${label}. Совпал с выбором ${totals.first}, выбран другой ${totals.other}, карта не поддерживается ${totals.unsupported}, без оценки выпуска ${totals.unverified}.`,
+          );
+        }
+      }
       for (const item of report.reviewed) {
         const previous = item.printing_id ?? item.painting_id ?? "без результата";
         const selected =
@@ -61,7 +70,11 @@ try {
         console.log(
           `${labels[group.category]}${group.reason ? " · " + group.reason : ""} · ${group.count}`,
         );
-      if (!report.reviewed.length && !report.groups.length)
+      if (
+        !report.reviewed.length &&
+        !report.groups.length &&
+        !Object.keys(report.printing_feedback).length
+      )
         console.log("Записей для разбора пока нет.");
     }
   }

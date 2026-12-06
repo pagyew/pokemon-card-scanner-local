@@ -225,25 +225,29 @@ async function main() {
       device: { type: "string", default: "desktop" },
       orientation: { type: "string" },
       "max-edge": { type: "string", default: "1280" },
-      advance: { type: "string", default: "visible" },
+      advance: { type: "string" },
+      stationary: { type: "boolean", default: false },
       help: { type: "boolean" },
     },
   });
   if (values.help) {
     console.log(
-      "Usage: node scripts/benchmark-camera.mjs --manifest FILE --clip VIDEO --data-dir DIR [--device desktop|phone] [--orientation portrait|landscape] [--advance visible|none] [--max-edge 1280|1920]",
+      "Usage: node scripts/benchmark-camera.mjs --manifest FILE --clip VIDEO --data-dir DIR [--stationary] [--device desktop|phone] [--orientation portrait|landscape] [--advance visible|none] [--max-edge 1280|1920]",
     );
     return;
   }
   if (!["1280", "1920"].includes(values["max-edge"]))
     throw Error("Use --max-edge 1280 or 1920 pixels.");
   const maxEdge = Number(values["max-edge"]);
+  const advance = values.advance ?? (values.stationary ? "none" : "visible");
+  if (values.stationary && advance !== "none")
+    throw Error("Use --advance none for a stationary benchmark without manual decisions.");
   if (
     !values.manifest ||
     !values.clip ||
     !values["data-dir"] ||
     !["desktop", "phone"].includes(values.device) ||
-    !["visible", "none"].includes(values.advance)
+    !["visible", "none"].includes(advance)
   )
     throw Error(
       "Provide --manifest, --clip, --data-dir and optionally --device desktop|phone and --advance visible|none.",
@@ -255,7 +259,7 @@ async function main() {
     throw Error("--orientation accepts portrait or landscape and requires --device phone.");
   const orientation = values.device === "phone" ? (values.orientation ?? "portrait") : null;
   const manifestBytes = await readFile(values.manifest);
-  const manifest = parseManifest(JSON.parse(manifestBytes));
+  const manifest = parseManifest(JSON.parse(manifestBytes), { stationary: values.stationary });
   const clip = await realpath(values.clip);
   const assets = await realpath(values["data-dir"]);
   const clipHash = await sha256(clip);
@@ -310,7 +314,7 @@ async function main() {
       fixture: camera,
       device: values.device,
       orientation,
-      advance: values.advance,
+      advance,
       duration: fixture.duration,
       sourceStart: start,
       signal,
@@ -353,6 +357,7 @@ async function main() {
       JSON.stringify(
         {
           schema: 1,
+          protocol: values.stationary ? "stationary" : "stream",
           source: manifest.source,
           manifest_sha256: createHash("sha256").update(manifestBytes).digest("hex"),
           camera: {
@@ -366,7 +371,7 @@ async function main() {
             fixture_size: fixture.size,
             size: result.camera_size,
             timestamp_granularity_s: 1 / fps,
-            advance: values.advance,
+            advance,
           },
           runtime: {
             version: server.version,

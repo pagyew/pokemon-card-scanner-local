@@ -1,0 +1,28 @@
+{
+  "source": {
+    "language": "ja",
+    "url": "https://www.youtube.com/watch?v=FI7EpGGlIBc",
+    "author_url": "https://www.youtube.com/channel/UCrXgbaDLGqD0M-vXY7ur2tw",
+    "clip_sha256": "00c1391f0aece96b5c1d113191e4098777572ec6ad0d259f9fd7632ab9b1acbc",
+    "original_interval_s": [
+      9.15,
+      11.65
+    ],
+    "fast_pack_opening": false,
+    "original_speed": true
+  },
+  "presentations": [
+    {
+      "name": "ヒロシマのピカチュウ",
+      "printing_id": "japanese/scarlet-violet-promos/261",
+      "painting_id": "print:japanese/scarlet-violet-promos/261",
+      "index": 1,
+      "original_interval_s": [
+        9.15,
+        11.65
+      ],
+      "witness_s": 10.1,
+      "view": "stationary_physical_front"
+    }
+  ]
+}

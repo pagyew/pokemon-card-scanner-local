@@ -3,6 +3,54 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { parseManifest, scoreCamera } from "../scripts/benchmark-camera-report.mjs";
 
+test("stationary measurements require the complete reviewed natural hold and exclude fast openings", () => {
+  const input = {
+    source: {
+      language: "ja",
+      url: "https://example.org/review",
+      clip_sha256: "a".repeat(64),
+      original_interval_s: [12, 14],
+      fast_pack_opening: false,
+      original_speed: true,
+    },
+    presentations: [
+      {
+        index: 1,
+        name: "Pikachu",
+        printing_id: null,
+        painting_id: null,
+        original_interval_s: [12, 14],
+        view: "stationary_physical_front",
+      },
+    ],
+  };
+  const parse = (data) => parseManifest(data, { stationary: true });
+  assert.equal(parse(input).presentations.length, 1);
+  for (const source of [
+    { fast_pack_opening: true },
+    { fast_pack_opening: undefined },
+    { original_speed: false },
+    { original_interval_s: [11, 14] },
+  ]) {
+    assert.throws(() => parse({ ...input, source: { ...input.source, ...source } }), /Stationary/);
+  }
+  for (const card of [{ view: "still_image" }, { original_interval_s: [12.5, 14] }]) {
+    assert.throws(
+      () => parse({ ...input, presentations: [{ ...input.presentations[0], ...card }] }),
+      /Stationary/,
+    );
+  }
+  const short = [12, 13.99];
+  assert.throws(
+    () =>
+      parse({
+        source: { ...input.source, original_interval_s: short },
+        presentations: [{ ...input.presentations[0], original_interval_s: short }],
+      }),
+    /Stationary/,
+  );
+});
+
 test("the published EN, JA and zh-Hans manifests use valid nonoverlapping windows", () => {
   for (const language of ["en", "ja", "zh-Hans"]) {
     const file = new URL(`../docs/video-0618-data/${language}.json`, import.meta.url);

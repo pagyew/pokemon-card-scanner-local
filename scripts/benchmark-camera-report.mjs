@@ -19,7 +19,7 @@ function validId(value, pattern) {
   return value === null || (typeof value === "string" && pattern.test(value));
 }
 
-export function parseManifest(input) {
+export function parseManifest(input, { stationary = false } = {}) {
   const { source, presentations } = input ?? {};
   if (
     !source ||
@@ -53,6 +53,21 @@ export function parseManifest(input) {
       throw Error("Invalid, duplicated, or overlapping presentation in camera manifest.");
     indexes.add(entry.index);
     previousEnd = entry.original_interval_s[1];
+  }
+  if (stationary) {
+    const [card] = presentations;
+    if (
+      source.fast_pack_opening !== false ||
+      source.original_speed !== true ||
+      presentations.length !== 1 ||
+      card.view !== "stationary_physical_front" ||
+      card.original_interval_s[0] !== start ||
+      card.original_interval_s[1] !== end ||
+      end - start + 1e-9 < 2
+    )
+      throw Error(
+        "Stationary benchmark requires a reviewed original-speed source, no fast pack opening, and one uninterrupted full-card hold of at least two seconds covering the clip.",
+      );
   }
   return {
     source: {

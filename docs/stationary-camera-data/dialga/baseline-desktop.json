@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "source": {
+    "language": "ja",
+    "url": "https://www.bilibili.com/video/BV1KS4y1b73J/",
+    "original_interval_s": [
+      1019.5,
+      1029
+    ],
+    "clip_sha256": "150a18f232e36d0122fdac53479d4587869e3f963fdba0bea8fcd287030810eb"
+  },
+  "manifest_sha256": "54b6f11b6d7b45dc7b364f7483818377b10d82a2dfccb0c6caf4a2c06a65966b",
+  "camera": {
+    "device": "desktop",
+    "orientation": null,
+    "viewport": [
+      1360,
+      900
+    ],
+    "preview": {
+      "box_css_px": [
+        633,
+        538
+      ],
+      "object_fit": "contain",
+      "visible_source_xywh_px": [
+        0,
+        0,
+        852,
+        480
+      ]
+    },
+    "fps": 15,
+    "fixture_size": [
+      852,
+      480
+    ],
+    "size": [
+      852,
+      480
+    ],
+    "timestamp_granularity_s": 0.06666666666666667,
+    "advance": "none"
+  },
+  "runtime": {
+    "version": "0.6.21",
+    "browser_version": "158.0.8127.108",
+    "os": "darwin",
+    "arch": "arm64",
+    "node": "v22.13.1",
+    "checkout_files_sha256": {
+      "components/scanner/camera-frame.mjs": "ee393038908f3a00bacd9fbd7644da85f85651b30bfaaa7b0d2b682fa6d56552",
+      "components/scanner/camera.mjs": "3d70fc628aa7de4691c30c74b504d38b2a761e775a4632e329597abac3060b7b",
+      "components/scanner/capture-burst.mjs": "20e21bc049e670197773dac8a48c1c33e948fa352400166e596b2d46dcaac3a4",
+      "components/scanner/framing.mjs": "0fd22d5e4919dcb6a2f68e14454a5f7809f50d4c01057470254f9c1730239a16",
+      "components/scanner/scan-session.mjs": "ed37191831b6cc247e2575a95d0ecd05f68ba08fd849f23bf50c8b4663577af3",
+      "lib/recognition/index.mjs": "a74dc34ed00962161cc2985b35f3868398e9cb86903a982d145ae45e8587be28",
+      "lib/server/scanner-worker.mjs": "979d12593c343a6887a6273beef54db74829b71928f1868e1aa26bd4937bebb1",
+      "scripts/benchmark-camera-browser.mjs": "bf819a4509e659bec6b1d857a0658ca2f8aeeab1b419fcc0e4166b6f6b6df4ee",
+      "scripts/benchmark-camera-report.mjs": "5276eabf2031d6a13fedcad3a05bd095216437c8373ab1fb497715ecffc7561d",
+      "scripts/benchmark-camera.mjs": "f0bf9602d6080fc46de8c2d253d884ff10f66bb57023fc99d6f8ef43cd2e732e",
+      "scripts/serve.mjs": "4f6a468bd95aaee2c09b99f72fe78ac25e8c0d31f0282f244e615394b012f242"
+    },
+    "next_build_id_sha256": "03bc99e628d804c436cdb12ea5e0ef2843493f9fee55db429c111b3fa6934126",
+    "next_browser_artifacts_sha256": "c0e4b0f6a51dcca03215734f2abe2720e0c2ae50c927edece5dbb0bdbbf21465",
+    "asset_sha256": {
+      "catalog.sqlite3": "af46fb5a1d3ce8ae94bdc9fbb9269accc108bf071ae15b361b5d1d8b6dfd4136",
+      "models/SHA256SUMS": "1027e930313a470ed4c5e5de9872af243f70adaaa3897f29c670083a52170d7c",
+      "ocr/ch_PP-OCRv5_det_mobile.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+      "ocr/ch_PP-OCRv5_rec_mobile.onnx": "5825fc7ebf84ae7a412be049820b4d86d77620f204a041697b0494669b1742c5",
+      "onnx/corner-reader-585ebe3b2cc3e70e-v1.onnx": "84ed548ae7f336f41e046fba566bb28b675e70dbdeb16582d8a90898d00365d3",
+      "onnx/detector-a6d67bdfd6ce774f-v1.onnx": "571b416260f3738b2268401fa95362964c1416e621be4fb516299e9c1dc66f5d",
+      "onnx/matcher-16835719c1e117ec-v1.onnx": "81eede5ef1afc4c05325ac8016fb3e10225d065f8031a234d93c9f27151444fa",
+      "onnx/number-reader-3a8315e82295ef61-v1.onnx": "5d32f6ba33bc4134a040fec98f7e70fe0c09b226d80ba6761a3bb200a25031e8",
+      "onnx/picker-d62b1be736666a5a-v1.onnx": "499a7931ec91b34c5b51cc0f73831388613b9cbb5bfd1879e1c54e11eab29438",
+      "printed-text.sqlite3": "e96c5a6d6cd229ffbb6093bfed18ff09838bfc1b8620b9706909f836913c942f"
+    }
+  },
+  "decisions": [],
+  "capture_journal": [
+    {
+      "attempts": 2,
+      "manual": 0,
+      "discarded": 1,
+      "submitted": 1
+    }
+  ],
+  "known_outcomes": {
+    "no_record": 1
+  },
+  "duplicate_writes": 0,
+  "requests": {
+    "scan_statuses": {
+      "ambiguous": 1
+    },
+    "scan_http_statuses": {
+      "200": 1
+    },
+    "write_http_statuses": {},
+    "write_statuses": {}
+  },
+  "episodes": [
+    {
+      "index": 1,
+      "name": "ディアルガ (Dialga 074/L-P)",
+      "printing_id": "japanese/legend-promos/074",
+      "painting_id": "dialga-kee5",
+      "original_interval_s": [
+        1019.5,
+        1029
+      ],
+      "outcome": "no_record",
+      "requests": 1,
+      "writes": 0,
+      "status_counts": {
+        "ambiguous": 1
+      },
+      "phase_samples": {
+        "preview": 69,
+        "recognizing": 8,
+        "review": 65
+      }
+    }
+  ],
+  "scans": [
+    {
+      "status": "ambiguous",
+      "reason": "multiple_cards",
+      "http_status": 200,
+      "http_ms": 496,
+      "original_s": 1023.834,
+      "window": 1,
+      "candidate_printing_id": "japanese/legend-promos/074",
+      "candidate_painting_id": "dialga-kee5"
+    }
+  ],
+  "writes": []
+}

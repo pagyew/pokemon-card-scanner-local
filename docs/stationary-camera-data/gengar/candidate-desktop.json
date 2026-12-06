@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "source": {
+    "language": "zh-Hans",
+    "url": "https://www.douyin.com/video/7688052467300833123",
+    "original_interval_s": [
+      24.333333,
+      26.533333
+    ],
+    "clip_sha256": "6c27bcf982c047cb9a55dfaedd9e841940e6337422809504641310928e08d268"
+  },
+  "manifest_sha256": "6ce3ea136e9a0d208da6e263c4aba81f94fce024557f5fbd8121963b76284c7e",
+  "camera": {
+    "device": "desktop",
+    "orientation": null,
+    "viewport": [
+      1360,
+      900
+    ],
+    "preview": {
+      "box_css_px": [
+        633,
+        538
+      ],
+      "object_fit": "contain",
+      "visible_source_xywh_px": [
+        0,
+        0,
+        720,
+        1280
+      ]
+    },
+    "fps": 15,
+    "fixture_size": [
+      720,
+      1280
+    ],
+    "size": [
+      720,
+      1280
+    ],
+    "timestamp_granularity_s": 0.06666666666666667,
+    "advance": "none"
+  },
+  "runtime": {
+    "version": "0.6.21",
+    "browser_version": "158.0.8127.108",
+    "os": "darwin",
+    "arch": "arm64",
+    "node": "v22.13.1",
+    "checkout_files_sha256": {
+      "components/scanner/camera-frame.mjs": "ee393038908f3a00bacd9fbd7644da85f85651b30bfaaa7b0d2b682fa6d56552",
+      "components/scanner/camera.mjs": "3d70fc628aa7de4691c30c74b504d38b2a761e775a4632e329597abac3060b7b",
+      "components/scanner/capture-burst.mjs": "20e21bc049e670197773dac8a48c1c33e948fa352400166e596b2d46dcaac3a4",
+      "components/scanner/framing.mjs": "0fd22d5e4919dcb6a2f68e14454a5f7809f50d4c01057470254f9c1730239a16",
+      "components/scanner/scan-session.mjs": "293dbb0350f603df065502201f4f2a1e0347ddb3be37c55c2600844c4f39fca5",
+      "lib/recognition/index.mjs": "a74dc34ed00962161cc2985b35f3868398e9cb86903a982d145ae45e8587be28",
+      "lib/server/scanner-worker.mjs": "979d12593c343a6887a6273beef54db74829b71928f1868e1aa26bd4937bebb1",
+      "scripts/benchmark-camera-browser.mjs": "bb14ac9c1aec379608e1471db6f0800c311d736be6529fa73c61ebf010b034eb",
+      "scripts/benchmark-camera-report.mjs": "5276eabf2031d6a13fedcad3a05bd095216437c8373ab1fb497715ecffc7561d",
+      "scripts/benchmark-camera.mjs": "f0bf9602d6080fc46de8c2d253d884ff10f66bb57023fc99d6f8ef43cd2e732e",
+      "scripts/serve.mjs": "a45e3ffd9d94b9c0db14c8c610a6629309b4846051f651cbc9629b37fba8a7ef"
+    },
+    "next_build_id_sha256": "c0db71c23dbc860ff7ff4251eaeca4847f1063d508f4550f72db2bcfe932d8ad",
+    "next_browser_artifacts_sha256": "84c1ed96b6569925683a324db3bbd0604a8a31dc30e3721fee863745f64c6336",
+    "asset_sha256": {
+      "catalog.sqlite3": "af46fb5a1d3ce8ae94bdc9fbb9269accc108bf071ae15b361b5d1d8b6dfd4136",
+      "models/SHA256SUMS": "1027e930313a470ed4c5e5de9872af243f70adaaa3897f29c670083a52170d7c",
+      "ocr/ch_PP-OCRv5_det_mobile.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+      "ocr/ch_PP-OCRv5_rec_mobile.onnx": "5825fc7ebf84ae7a412be049820b4d86d77620f204a041697b0494669b1742c5",
+      "onnx/corner-reader-585ebe3b2cc3e70e-v1.onnx": "84ed548ae7f336f41e046fba566bb28b675e70dbdeb16582d8a90898d00365d3",
+      "onnx/detector-a6d67bdfd6ce774f-v1.onnx": "571b416260f3738b2268401fa95362964c1416e621be4fb516299e9c1dc66f5d",
+      "onnx/matcher-16835719c1e117ec-v1.onnx": "81eede5ef1afc4c05325ac8016fb3e10225d065f8031a234d93c9f27151444fa",
+      "onnx/number-reader-3a8315e82295ef61-v1.onnx": "5d32f6ba33bc4134a040fec98f7e70fe0c09b226d80ba6761a3bb200a25031e8",
+      "onnx/picker-d62b1be736666a5a-v1.onnx": "499a7931ec91b34c5b51cc0f73831388613b9cbb5bfd1879e1c54e11eab29438",
+      "printed-text.sqlite3": "e96c5a6d6cd229ffbb6093bfed18ff09838bfc1b8620b9706909f836913c942f"
+    }
+  },
+  "decisions": [],
+  "capture_journal": [
+    {
+      "attempts": 1,
+      "manual": 0,
+      "discarded": 0,
+      "submitted": 1
+    }
+  ],
+  "known_outcomes": {
+    "correct_art": 1
+  },
+  "duplicate_writes": 0,
+  "requests": {
+    "scan_statuses": {
+      "art": 1
+    },
+    "scan_http_statuses": {
+      "200": 1
+    },
+    "write_http_statuses": {
+      "200": 1
+    },
+    "write_statuses": {
+      "ok": 1
+    }
+  },
+  "episodes": [
+    {
+      "index": 1,
+      "name": "耿鬼ex / Gengar ex",
+      "printing_id": null,
+      "painting_id": "gengar-ex-njmd",
+      "original_interval_s": [
+        24.333333,
+        26.533333
+      ],
+      "outcome": "correct_art",
+      "requests": 1,
+      "writes": 1,
+      "status_counts": {
+        "art": 1
+      },
+      "phase_samples": {
+        "preview": 6,
+        "recognizing": 23,
+        "review": 4
+      }
+    }
+  ],
+  "scans": [
+    {
+      "status": "art",
+      "reason": "printing_unconfirmed",
+      "http_status": 200,
+      "http_ms": 1545,
+      "original_s": 24.663,
+      "window": 1,
+      "candidate_printing_id": "zh-hans/30th-celebration/131",
+      "candidate_painting_id": "gengar-ex-njmd"
+    }
+  ],
+  "writes": [
+    {
+      "printing_id": null,
+      "painting_id": "gengar-ex-njmd",
+      "window": 1,
+      "original_s": 24.663,
+      "verdict": "correct_art",
+      "duplicate_in_window": false,
+      "before_first_click": true,
+      "capture_to_save_response_ms": 1663
+    }
+  ]
+}

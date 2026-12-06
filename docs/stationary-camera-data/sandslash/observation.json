@@ -1,0 +1,46 @@
+{
+  "language": "en",
+  "url": "https://rutube.ru/video/45a32e64761141ec419ac178f4d05c27/",
+  "author": "Clever Cuban Cards",
+  "source_offset": 581.875,
+  "source_end": 584.375,
+  "duration_s": 2.5,
+  "sha256": "170d1ea0f80b51aac08ec71674fac4af5decef7d3263bf401daef4d3e015c700",
+  "video": {
+    "width": 1280,
+    "height": 720,
+    "rate": "24/1",
+    "frames": 60,
+    "audio_removed": true,
+    "full_frame": true,
+    "speed": 1,
+    "repeated_frames_added": false
+  },
+  "protocol": "Blind to scanner outputs. Natural uninterrupted 2.500 s single stationary physical card on the mat, front already visible when clip begins.",
+  "entries": [
+    {
+      "name": "Alolan Sandslash",
+      "printing_id": "english/sm-black-star-promos/sm18",
+      "painting_id": "alolan-sandslash-y44t",
+      "start": 0.0,
+      "end": 2.5,
+      "witness": 1.25,
+      "stationary_source_start_s": 581.875,
+      "stationary_source_end_s": 584.375,
+      "stationary_duration_s": 2.5
+    }
+  ],
+  "scene": "Tabletop footage. A single fully visible stationary physical card in a clear holder on a blue mat. The source includes a small face-camera inset top right. A hand and the clipped corner of a different card appear at the outermost lower left. There is only one full card front. No digital card overlay. Same author, camera and recording as the other Clever Cuban Cards window.",
+  "stability": {
+    "manual_review_sample_fps": 8,
+    "source_clip_frames": 60,
+    "corner_motion_supporting_check_px_max": 0.837,
+    "method": "OpenCV ECC homography across 60 full-rate frames, targeting the card area [502,187,754,512]. Measured relative to center frame, independent of scanner. Full frame retained in benchmark."
+  },
+  "catalog": {
+    "printed_number": "SM18",
+    "number_verification_method": "Manually read SM18 on the physical card adjacent to the Black Star Promo logo, corroborated by the publisher catalog. Guardians Rising image stamp, name, 110 HP and Slush Rush also visible.",
+    "variant_note": "Variant-level scoring is excluded. The Guardians Rising prerelease stamp is visible. An additional Staff mark is not established by this footage.",
+    "reference_url": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/smp/SM18/"
+  }
+}

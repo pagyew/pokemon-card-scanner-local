@@ -1,0 +1,46 @@
+{
+  "language": "en",
+  "url": "https://rutube.ru/video/45a32e64761141ec419ac178f4d05c27/",
+  "author": "Clever Cuban Cards",
+  "source_offset": 535.125,
+  "source_end": 538.125,
+  "duration_s": 3.0,
+  "sha256": "1a81ead1881cdfa848602461b4c3f712edd79ae78c70705173ea8ad0e2afe584",
+  "video": {
+    "width": 1280,
+    "height": 720,
+    "rate": "24/1",
+    "frames": 72,
+    "audio_removed": true,
+    "full_frame": true,
+    "speed": 1,
+    "repeated_frames_added": false
+  },
+  "protocol": "Blind to scanner outputs. Natural 3.000 s single stationary physical card on the mat, front already visible when clip begins.",
+  "entries": [
+    {
+      "name": "Charizard",
+      "printing_id": "english/sm-black-star-promos/sm158",
+      "painting_id": "charizard-bjp8",
+      "start": 0.0,
+      "end": 3.0,
+      "witness": 1.5,
+      "stationary_source_start_s": 535.125,
+      "stationary_source_end_s": 538.125,
+      "stationary_duration_s": 3.0
+    }
+  ],
+  "scene": "Tabletop footage with hand gestures near the card. Stationary sleeved physical card in a rigid holder on a blue mat, with a small face-camera inset from the source, top right. No second visible front within the interval. Source camera angle and framing preserved.",
+  "stability": {
+    "manual_review_sample_fps": 8,
+    "source_clip_frames": 72,
+    "corner_motion_supporting_check_px_max": 0.965,
+    "method": "OpenCV ECC homography across 72 full-rate frames, targeting the card area [532,248,715,514]. Measured against center frame, independent of scanner. Full frame retained in benchmark."
+  },
+  "catalog": {
+    "printed_number": "SM158",
+    "number_verification_method": "The physical card shows the black star promo icon, Team Up prerelease set stamp, name Charizard, 150 HP, and Roaring Resolve. The publisher uniquely assigns SM158 to this stamped card. The tiny footer characters are too soft to claim an independent direct transcription of all digits from this public 720p source.",
+    "variant_note": "Variant-level scoring is excluded. The Team Up stamp confirms the promo issue. An additional Staff mark is not established by this footage.",
+    "reference_url": "https://www.pokemon.com/us/features/try-new-cards-with-friends-at-a-sun-moon-team-up-prerelease"
+  }
+}

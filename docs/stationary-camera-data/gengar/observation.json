@@ -1,0 +1,36 @@
+{
+  "source_creator": "火球鼠小助理",
+  "source_title": "一集关于三十周年的分享！卧室的灯把我照的乌漆麻黑！",
+  "source_page": "https://www.douyin.com/video/7688052467300833123",
+  "source_video_id": "7688052467300833123",
+  "source_type": "collector binder review; no packs are opened",
+  "native_resolution": [
+    1080,
+    1920
+  ],
+  "fps": "30/1",
+  "frames": 66,
+  "clip_seconds": 2.2,
+  "clip_sha256": "6c27bcf982c047cb9a55dfaedd9e841940e6337422809504641310928e08d268",
+  "original_interval_s": [
+    24.333333,
+    26.533333
+  ],
+  "composition": "Center-right is the only complete face. Presenter points to it continuously, while the left card remains partly outside the source frame. Whole original view retained.",
+  "target": "Couple seconds flat in binder; small handheld drift, no zoom, no cuts or page turn. The page starts turning after the selected interval.",
+  "label_level": "art_only",
+  "printing_id": null,
+  "painting_id": "gengar-ex-njmd",
+  "name": "耿鬼ex / Gengar ex",
+  "physical_number": "The pointing hand and soft glare obscure the lower-left printed position in the selected interval. No full physically read fraction established.",
+  "catalog_reference_only": {
+    "printing_id": "zh-hans/30th-celebration/131",
+    "number": "131/103",
+    "set_code": "30thC",
+    "status": "reference by illustration, not recognition truth"
+  },
+  "foil": "Fine multicolour specular texture from foil, moving white reflection along binder plastic at lower edge. Finger covers lower-central art and intermittently the printed area.",
+  "alternative_sources": [
+    "Bilibili BV1Uv4y117oQ and BV1pmsUeaEkf: public CDN 403 on attempted playback; https://www.douyin.com/video/7688915724026400036: full multi-card layout without a reliable single main card in inspected moments."
+  ]
+}

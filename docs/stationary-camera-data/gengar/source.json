@@ -1,0 +1,23 @@
+{
+  "source": {
+    "language": "zh-Hans",
+    "url": "https://www.douyin.com/video/7688052467300833123",
+    "clip_sha256": "6c27bcf982c047cb9a55dfaedd9e841940e6337422809504641310928e08d268",
+    "original_interval_s": [
+      24.333333,
+      26.533333
+    ]
+  },
+  "presentations": [
+    {
+      "index": 1,
+      "name": "耿鬼ex / Gengar ex",
+      "printing_id": null,
+      "painting_id": "gengar-ex-njmd",
+      "original_interval_s": [
+        24.333333,
+        26.533333
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "source": {
+    "language": "en",
+    "url": "https://rutube.ru/video/45a32e64761141ec419ac178f4d05c27/",
+    "clip_sha256": "170d1ea0f80b51aac08ec71674fac4af5decef7d3263bf401daef4d3e015c700",
+    "original_interval_s": [
+      581.875,
+      584.375
+    ]
+  },
+  "presentations": [
+    {
+      "name": "Alolan Sandslash",
+      "printing_id": "english/sm-black-star-promos/sm18",
+      "painting_id": "alolan-sandslash-y44t",
+      "index": 1,
+      "original_interval_s": [
+        581.875,
+        584.375
+      ],
+      "witness_s": 583.125
+    }
+  ]
+}

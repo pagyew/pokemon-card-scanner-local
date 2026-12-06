@@ -1,0 +1,38 @@
+{
+  "public_page": "https://jingxuan.douyin.com/m/video/7689728435103202214",
+  "platform": "Douyin Jingxuan",
+  "author": "吱一声张大拆卡",
+  "context": "A seated presenter talks about nine cards returned from grading and brings this one already-graded card in front of the camera for an extended individual close-up.",
+  "original_interval_s": [
+    59.133333,
+    61.133333
+  ],
+  "duration_s": 2,
+  "frames": 60,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "source_style": "Real continuous camera video with an already-graded card inside a transparent slab; no pack opening in this segment, frame crop, edit, zoom, inserted still or card switching.",
+  "target": "The presenter holds one foreground card at center. Other slabs at lower left are cropped, blurred and in the background. The active card remains face up with small hand drift.",
+  "glare": "Faint diffuse reflections over the grading slab and small patches of holo sheen in the artwork. Presenter thumb overlaps part of the right-hand artwork/rules box, away from the lower-left printed number. Burnt-in caption runs below the number in this interval.",
+  "exact_id_evidence": {
+    "where": "On the original lower-left physical card footer, above the subtitle and below the artwork and rules, independently of the grading label.",
+    "read_at_original_s": [
+      59.8,
+      60.2,
+      61.0
+    ],
+    "read_literally": "132/103 SAR",
+    "language_evidence": "Card title 基拉祈ex and simplified rules text. PCG holder identifies the Chinese edition.",
+    "printing_id": "zh-hans/30th-celebration/132",
+    "painting_id": "jirachi-ex-j64x"
+  },
+  "audio": "Local excerpt is video only.",
+  "clip_sha256": "88e88aad85492d7f5b872f2c6a9b4091d8fb122432a2dab3fefa5e7bd913f59b",
+  "interval_basis": {
+    "start": "The presenter completes lowering/repositioning the slab after around 58.2–59.1 seconds.",
+    "end": "The presenter begins a deliberate push towards the camera after around 61.2 seconds. Apparent card scale increases by more than 20 percentage points from the held posture by about 61.6 seconds.",
+    "motion_during_selection": "Fixed camera without recentring or zoom. Sparse optical flow of the artwork at 5 Hz shows around 2.3 percentage points of scale variation and modest hand drift in the selected window."
+  }
+}

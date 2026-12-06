@@ -1,0 +1,61 @@
+{
+  "source": {
+    "language": "ja",
+    "url": "https://www.bilibili.com/video/BV1KS4y1b73J/",
+    "clip_sha256": "dcf5d6f6af88c5d9f836c8ec943dc25b84821eca3c5a3058bd51da92575b5bcd",
+    "original_interval_s": [
+      1358.4,
+      1360.8
+    ]
+  },
+  "presentations": [
+    {
+      "index": 1,
+      "name": "わるいハッサム (Dark Scizor No. 212)",
+      "printing_id": "japanese/darkness-and-to-light-neo-destiny/no-212",
+      "painting_id": "dark-scizor-emee",
+      "original_interval_s": [
+        1358.4,
+        1360.8
+      ],
+      "witness_s": 1359.0
+    }
+  ],
+  "provenance": {
+    "creator": "毛茸茸的马",
+    "title": "【PTCG】久违的日淘开箱！横跨旧卡背到新卡背的评级卡展示！！！",
+    "published_at_utc": "2022-05-10T12:00:00+00:00",
+    "identification": "PSA label reads 2001 PM Japanese Neo 4 #212 Dark Scizor – Holo. The Japanese name わるいハッサム, red Scizor on blue artwork, HP70 and lower-right No.212 distinguish it from the Neo Discovery printing that shares the number.",
+    "constraints": "Foreground PSA slab held by hands, backed by two other partly visible slabs. Chinese subtitles graze the lower edge. This is a foreground-card sample in a multi-card scene. Original 480p collector footage. Audio omitted. Frame order, timing and framing preserved.",
+    "catalog_record": "japanese/darkness-and-to-light-neo-destiny/no-212",
+    "same_video_as": "japanese/legend-promos/074"
+  },
+  "motion": {
+    "native_size_px": [
+      852,
+      480
+    ],
+    "native_fps": 30,
+    "frame_count": 72,
+    "start_source_s": 1358.4,
+    "end_source_s": 1360.8,
+    "distinct_frame_md5": 72,
+    "method": "Forward-backward Lucas–Kanade features in the printed artwork only, RANSAC partial affine to clip frame 18. Range denotes max-min across the entire interval.",
+    "reference_art_roi_px": [
+      366,
+      235,
+      472,
+      298
+    ],
+    "min_inliers": 36,
+    "horizontal_span_px": 6.5531,
+    "vertical_span_px": 5.765,
+    "span_diagonal_px": 8.728,
+    "frame_step_median_px": 0.4084,
+    "frame_step_p95_px": 1.2722,
+    "frame_step_max_px": 1.4978,
+    "rotation_range_deg": 2.9623,
+    "scale_range_pct": 1.65
+  },
+  "annotation_frozen_at_utc": "2026-12-06T08:18:54.525610+00:00"
+}

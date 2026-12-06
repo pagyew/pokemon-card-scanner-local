@@ -1,0 +1,24 @@
+{
+  "source": {
+    "language": "en",
+    "url": "https://www.youtube.com/watch?v=3LEUrKnjUzo",
+    "clip_sha256": "87d2f46f21a91e115189d23bd7d84bc166a328e16445b0d6804fe7ce7aae8faf",
+    "original_interval_s": [
+      167.9,
+      177.3333333333
+    ]
+  },
+  "presentations": [
+    {
+      "index": 1,
+      "name": "Mew ex",
+      "printing_id": "english/paldean-fates/232",
+      "painting_id": "mew-ex-6wmx",
+      "original_interval_s": [
+        167.9,
+        177.3333333333
+      ],
+      "witness_s": 172.2
+    }
+  ]
+}

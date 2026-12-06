@@ -64,4 +64,6 @@
 
 Публичные ролики сохраняют освещение, оптику, сжатие, фольгу и фон автора. Эти наблюдения относятся к указанным показам и размерам окна. Физические камеры, энергопотребление и вероятность распознавания в произвольной съёмке здесь не измерялись. Оснований для заявления о 99% точности нет.
 
+Манифесты для команды `npm run benchmark:camera`: [Pikachu](stationary-camera-0623-data/en-zzccbest/source.json), [Ho-Oh](stationary-camera-0623-data/ja-gzfort/source.json), [Umbreon ex](stationary-camera-0623-data/zh-single-sakura/source.json). В каждом указан SHA-256 исходного отрывка.
+
 [Численные данные и контрольные суммы](stationary-camera-0623-data/summary.json) · [Методика отбора](video-selection.md) · [Запуск видеозамера](camera-benchmark.md).

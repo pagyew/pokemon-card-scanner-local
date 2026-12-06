@@ -1,0 +1,25 @@
+{
+  "source": {
+    "language": "ja",
+    "url": "https://www.youtube.com/watch?v=b3bkd7CrAEk",
+    "author_url": "https://www.youtube.com/channel/UCykUXRxwvTsijzy92FtlJzQ",
+    "clip_sha256": "a317c8f9c68ca48bdd5721e1579af39fc037cc7f3afeab0410dce892058a6210",
+    "original_interval_s": [
+      58.5,
+      61.0
+    ]
+  },
+  "presentations": [
+    {
+      "name": "ピカチュウ",
+      "printing_id": "japanese/diamond-pearl-promos/102",
+      "painting_id": "print:japanese/diamond-pearl-promos/102",
+      "index": 1,
+      "original_interval_s": [
+        58.5,
+        61.0
+      ],
+      "witness_s": 59.7
+    }
+  ]
+}

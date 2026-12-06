@@ -1,0 +1,24 @@
+{
+  "source": {
+    "language": "zh-Hans",
+    "url": "https://www.bilibili.com/video/BV1dEK8zVE2R/",
+    "clip_sha256": "0f52521c867f2040f325580313b464453e10b6d53999cdbb3a80d80775abeea3",
+    "original_interval_s": [
+      203.16,
+      205.4
+    ]
+  },
+  "presentations": [
+    {
+      "index": 1,
+      "name": "梦幻ex / Mew ex",
+      "printing_id": "zh-hans/sv-chinese-promos/003",
+      "painting_id": null,
+      "original_interval_s": [
+        203.16,
+        205.4
+      ],
+      "witness_s": 204.28
+    }
+  ]
+}

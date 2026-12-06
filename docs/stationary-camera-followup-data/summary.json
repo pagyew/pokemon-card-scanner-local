@@ -1,0 +1,278 @@
+[
+  {
+    "case": "en-pokepulls-mew",
+    "source": {
+      "language": "en",
+      "url": "https://www.youtube.com/watch?v=3LEUrKnjUzo",
+      "clip_sha256": "87d2f46f21a91e115189d23bd7d84bc166a328e16445b0d6804fe7ce7aae8faf",
+      "original_interval_s": [
+        167.9,
+        177.3333333333
+      ]
+    },
+    "target": {
+      "index": 1,
+      "name": "Mew ex",
+      "printing_id": "english/paldean-fates/232",
+      "painting_id": "mew-ex-6wmx",
+      "original_interval_s": [
+        167.9,
+        177.3333333333
+      ],
+      "witness_s": 172.2
+    },
+    "runs": {
+      "0.6.23": {
+        "desktop": {
+          "outcome": "correct_exact",
+          "requests": 1,
+          "writes": 1,
+          "extra_writes": 0,
+          "first_candidate": "english/paldean-fates/232",
+          "feed_px": [
+            1280,
+            720
+          ],
+          "capture_to_save_ms": [
+            1037
+          ],
+          "capture_timestamp_s": [
+            168.433
+          ]
+        },
+        "phone": {
+          "outcome": "correct_exact",
+          "requests": 1,
+          "writes": 1,
+          "extra_writes": 0,
+          "first_candidate": "english/paldean-fates/232",
+          "feed_px": [
+            1280,
+            720
+          ],
+          "capture_to_save_ms": [
+            908
+          ],
+          "capture_timestamp_s": [
+            168.429
+          ]
+        }
+      },
+      "0.6.22": {
+        "desktop": {
+          "outcome": "correct_exact",
+          "requests": 1,
+          "writes": 1,
+          "extra_writes": 0,
+          "first_candidate": "english/paldean-fates/232",
+          "feed_px": [
+            1280,
+            720
+          ],
+          "capture_to_save_ms": [
+            989
+          ],
+          "capture_timestamp_s": [
+            168.433
+          ]
+        },
+        "phone": {
+          "outcome": "correct_exact",
+          "requests": 1,
+          "writes": 1,
+          "extra_writes": 0,
+          "first_candidate": "english/paldean-fates/232",
+          "feed_px": [
+            1280,
+            720
+          ],
+          "capture_to_save_ms": [
+            1051
+          ],
+          "capture_timestamp_s": [
+            168.435
+          ]
+        }
+      }
+    }
+  },
+  {
+    "case": "ja-isle-pikachu",
+    "source": {
+      "language": "ja",
+      "url": "https://www.youtube.com/watch?v=b3bkd7CrAEk",
+      "author_url": "https://www.youtube.com/channel/UCykUXRxwvTsijzy92FtlJzQ",
+      "clip_sha256": "a317c8f9c68ca48bdd5721e1579af39fc037cc7f3afeab0410dce892058a6210",
+      "original_interval_s": [
+        58.5,
+        61.0
+      ]
+    },
+    "target": {
+      "name": "ピカチュウ",
+      "printing_id": "japanese/diamond-pearl-promos/102",
+      "painting_id": "print:japanese/diamond-pearl-promos/102",
+      "index": 1,
+      "original_interval_s": [
+        58.5,
+        61.0
+      ],
+      "witness_s": 59.7
+    },
+    "runs": {
+      "0.6.23": {
+        "desktop": {
+          "outcome": "no_record",
+          "requests": 1,
+          "writes": 0,
+          "extra_writes": 0,
+          "first_candidate": "japanese/diamond-pearl-promos/102",
+          "feed_px": [
+            1280,
+            720
+          ],
+          "capture_to_save_ms": [],
+          "capture_timestamp_s": [
+            59.769
+          ]
+        },
+        "phone": {
+          "outcome": "no_record",
+          "requests": 1,
+          "writes": 0,
+          "extra_writes": 0,
+          "first_candidate": "japanese/diamond-pearl-promos/102",
+          "feed_px": [
+            1280,
+            720
+          ],
+          "capture_to_save_ms": [],
+          "capture_timestamp_s": [
+            59.765
+          ]
+        }
+      },
+      "0.6.22": {
+        "desktop": {
+          "outcome": "no_record",
+          "requests": 1,
+          "writes": 0,
+          "extra_writes": 0,
+          "first_candidate": "japanese/diamond-pearl-promos/102",
+          "feed_px": [
+            1280,
+            720
+          ],
+          "capture_to_save_ms": [],
+          "capture_timestamp_s": [
+            60.237
+          ]
+        },
+        "phone": {
+          "outcome": "no_record",
+          "requests": 1,
+          "writes": 0,
+          "extra_writes": 0,
+          "first_candidate": "japanese/diamond-pearl-promos/102",
+          "feed_px": [
+            1280,
+            720
+          ],
+          "capture_to_save_ms": [],
+          "capture_timestamp_s": [
+            60.235
+          ]
+        }
+      }
+    }
+  },
+  {
+    "case": "zh-onecard",
+    "source": {
+      "language": "zh-Hans",
+      "url": "https://www.bilibili.com/video/BV1dEK8zVE2R/",
+      "clip_sha256": "0f52521c867f2040f325580313b464453e10b6d53999cdbb3a80d80775abeea3",
+      "original_interval_s": [
+        203.16,
+        205.4
+      ]
+    },
+    "target": {
+      "index": 1,
+      "name": "梦幻ex / Mew ex",
+      "printing_id": "zh-hans/sv-chinese-promos/003",
+      "painting_id": null,
+      "original_interval_s": [
+        203.16,
+        205.4
+      ],
+      "witness_s": 204.28
+    },
+    "runs": {
+      "0.6.23": {
+        "desktop": {
+          "outcome": "no_record",
+          "requests": 1,
+          "writes": 0,
+          "extra_writes": 0,
+          "first_candidate": "zh-hans/sv-chinese-promos/003",
+          "feed_px": [
+            480,
+            852
+          ],
+          "capture_to_save_ms": [],
+          "capture_timestamp_s": [
+            203.294
+          ]
+        },
+        "phone": {
+          "outcome": "no_record",
+          "requests": 1,
+          "writes": 0,
+          "extra_writes": 0,
+          "first_candidate": "zh-hans/sv-chinese-promos/003",
+          "feed_px": [
+            480,
+            852
+          ],
+          "capture_to_save_ms": [],
+          "capture_timestamp_s": [
+            203.226
+          ]
+        }
+      },
+      "0.6.22": {
+        "desktop": {
+          "outcome": "no_record",
+          "requests": 1,
+          "writes": 0,
+          "extra_writes": 0,
+          "first_candidate": "zh-hans/sv-chinese-promos/003",
+          "feed_px": [
+            480,
+            852
+          ],
+          "capture_to_save_ms": [],
+          "capture_timestamp_s": [
+            203.285
+          ]
+        },
+        "phone": {
+          "outcome": "no_record",
+          "requests": 1,
+          "writes": 0,
+          "extra_writes": 0,
+          "first_candidate": "zh-hans/sv-chinese-promos/003",
+          "feed_px": [
+            480,
+            852
+          ],
+          "capture_to_save_ms": [],
+          "capture_timestamp_s": [
+            203.289
+          ]
+        }
+      }
+    }
+  }
+]

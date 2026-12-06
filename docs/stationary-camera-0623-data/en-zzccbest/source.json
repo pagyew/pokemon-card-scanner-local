@@ -1,0 +1,24 @@
+{
+  "source": {
+    "language": "en",
+    "url": "https://www.bilibili.com/video/BV1UT4y1G7Ut/",
+    "clip_sha256": "313437d7e8b70fb5004ae53e3dacd030033ca49d4c09a3e002ecb179ed23e4be",
+    "original_interval_s": [
+      144.36,
+      146.52
+    ]
+  },
+  "presentations": [
+    {
+      "name": "Pikachu",
+      "printing_id": "english/wizards-black-star-promos/4",
+      "painting_id": "pikachu-pkj9",
+      "index": 1,
+      "original_interval_s": [
+        144.36,
+        146.52
+      ],
+      "witness_s": 145.4
+    }
+  ]
+}

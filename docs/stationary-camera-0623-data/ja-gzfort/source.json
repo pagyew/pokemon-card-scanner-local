@@ -1,0 +1,24 @@
+{
+  "source": {
+    "language": "ja",
+    "url": "https://www.gz-fort.net/shop/p/2001-pokmon-japanese-ho-oh-corocoro-comic-promo-010p-tag-65",
+    "clip_sha256": "5bde94039fe100619a09171f713d1628dd5740b12cccfac8a330fbbc311fe29e",
+    "original_interval_s": [
+      84.9,
+      86.9333333333
+    ]
+  },
+  "presentations": [
+    {
+      "name": "ホウオウ",
+      "printing_id": "japanese/p-promos/010",
+      "painting_id": "print:japanese/p-promos/010",
+      "index": 1,
+      "original_interval_s": [
+        84.9,
+        86.9333333333
+      ],
+      "witness_s": 85.9
+    }
+  ]
+}

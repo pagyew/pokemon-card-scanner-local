@@ -1,0 +1,24 @@
+{
+  "source": {
+    "language": "zh-Hans",
+    "url": "https://www.bilibili.com/video/BV1jXjg6vEr2/",
+    "clip_sha256": "dbde40ae661924a398adbd002ff62b2367afef8064989c560f21c01a147bb1ad",
+    "original_interval_s": [
+      189.620536,
+      191.894588
+    ]
+  },
+  "presentations": [
+    {
+      "index": 1,
+      "name": "月亮伊布ex / Umbreon ex",
+      "printing_id": "zh-hans/terastal-gathering/239",
+      "painting_id": "umbreon-ex-itck",
+      "original_interval_s": [
+        189.620536,
+        191.894588
+      ],
+      "witness_s": 190.845026
+    }
+  ]
+}

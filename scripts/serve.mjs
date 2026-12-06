@@ -82,11 +82,18 @@ function handler(local) {
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("Permissions-Policy", "camera=(self), microphone=(), geolocation=()");
     res.setHeader("X-Frame-Options", "DENY");
-    if (!values.dev)
+    if (!values.dev) {
+      // The dedicated preview worker runs the local detector in WebAssembly.
+      // Keep compilation confined to the worker's own script policy.
+      const worker = /^\/_next\/static\/chunks\/card-preview-worker\.[a-f0-9]+\.js(?:\?|$)/u.test(
+        req.url,
+      );
+      const scripts = worker ? "'self' 'wasm-unsafe-eval'" : "'self' 'unsafe-inline'";
       res.setHeader(
         "Content-Security-Policy",
-        "default-src 'self'; base-uri 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'; form-action 'self'; object-src 'none'",
+        `default-src 'self'; base-uri 'self'; script-src ${scripts}; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'; form-action 'self'; object-src 'none'`,
       );
+    }
     handle(req, res);
   };
 }

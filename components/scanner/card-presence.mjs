@@ -353,12 +353,12 @@ function clearView({ luma, width, height }) {
 }
 
 export function createCardPresenceGate() {
-  let state, epoch, contour, seen, absent, lastFrame, previous;
+  let state, contour, seen, absent, lastFrame, previous;
+  let epoch = 0;
   let appearance, appearanceContour, replacement;
   let clearFrames, clearFrame, clearSinceEntry, entry;
   function reset() {
     state = "empty";
-    epoch = 0;
     contour = null;
     seen = absent = 0;
     lastFrame = undefined;
@@ -372,12 +372,25 @@ export function createCardPresenceGate() {
   reset();
   return {
     reset,
-    sample(frame, frameId) {
-      // A repeated video sample cannot stabilize the card or clear its epoch.
-      if (frameId != null && frameId === lastFrame)
+    sample(
+      frame,
+      frameId,
+      {
+        card = detectCardPresence(frame),
+        clear = !card && clearView(frame),
+        waiting,
+        learned,
+      } = {},
+    ) {
+      // The completed ML observation may replace a same-frame geometry miss.
+      // Reusing a detected frame cannot stabilize a card or clear its epoch.
+      if (frameId != null && frameId === lastFrame && !(learned && card && !previous.card))
         return previous.transition ? { ...previous, transition: null } : previous;
+      if (waiting && !card && !clear) {
+        clearFrames = 0;
+        return previous.transition ? { ...previous, transition: null } : previous;
+      }
       lastFrame = frameId;
-      const card = detectCardPresence(frame);
       let transition = null;
       if (card) {
         absent = 0;
@@ -426,7 +439,7 @@ export function createCardPresenceGate() {
         contour = null;
         replacement = null;
         absent++;
-        clearFrames = clearView(frame) ? clearFrames + 1 : 0;
+        clearFrames = clear ? clearFrames + 1 : 0;
         if (clearFrames === EMPTY_FRAMES) {
           clearFrame = frameId ?? null;
           clearSinceEntry = true;
@@ -443,19 +456,52 @@ export function createCardPresenceGate() {
   };
 }
 
+// A still tabletop needs only a few model observations. A small block of
+// changed pixels wakes the worker when the collector brings in another card.
+function changedScene(before, after, width, height) {
+  if (!before || before.length !== after.length) return true;
+  let changed = 0;
+  let compared = 0;
+  for (let y = 2; y < height - 2; y += 4) {
+    for (let x = 2; x < width - 2; x += 4) {
+      const i = y * width + x;
+      const delta =
+        after[i] -
+        before[i] +
+        after[i + 1] -
+        before[i + 1] +
+        after[i + width] -
+        before[i + width] +
+        after[i + width + 1] -
+        before[i + width + 1];
+      if (Math.abs(delta) > 4 * 18) changed++;
+      compared++;
+    }
+  }
+  return changed > compared * 0.045;
+}
+
 export function createCardPresenceProbe() {
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   const gate = createCardPresenceGate();
+  let revision = 0;
+  let learnedTrack = false;
+  let observedScene,
+    observations = 0;
   let luma;
   let lastFrame, previous;
   function reset() {
+    revision++;
+    learnedTrack = false;
+    observedScene = undefined;
+    observations = 0;
     gate.reset();
     lastFrame = previous = undefined;
   }
   return {
     reset,
-    sample(video, sourceRect, frameId) {
+    sample(video, sourceRect, frameId, { waiting } = {}) {
       if (!ctx || video.readyState < 2) return null;
       const [, , w, h] = sourceRect;
       if (!(w > 0 && h > 0)) return null;
@@ -475,9 +521,44 @@ export function createCardPresenceProbe() {
       const pixels = ctx.getImageData(0, 0, width, height).data;
       for (let i = 0, p = 0; i < luma.length; i++, p += 4)
         luma[i] = (54 * pixels[p] + 183 * pixels[p + 1] + 19 * pixels[p + 2]) >> 8;
-      previous = gate.sample({ luma, width, height }, frameId);
+      const frame = { luma, width, height };
+      const card = detectCardPresence(frame);
+      const clear = !card && clearView(frame);
+      if (card || clear) revision++;
+      previous = {
+        ...gate.sample(frame, frameId, { card, clear, waiting: waiting && learnedTrack }),
+        geometry: !!card,
+        clear,
+      };
+      if (clear && previous.state === "empty") {
+        learnedTrack = false;
+        observedScene = undefined;
+        observations = 0;
+      }
       lastFrame = frameId;
       return previous;
+    },
+    prepareLearned() {
+      if (changedScene(observedScene, luma, canvas.width, canvas.height)) {
+        observedScene = luma.slice();
+        observations = 0;
+      }
+      if (observations >= 3) return null;
+      const current = revision;
+      const frameId = lastFrame;
+      const frame = { luma: luma.slice(), width: canvas.width, height: canvas.height };
+      return (card) => {
+        if (current !== revision || changedScene(frame.luma, luma, canvas.width, canvas.height))
+          return false;
+        observations++;
+        previous = {
+          ...gate.sample(frame, frameId, { card, learned: true }),
+          geometry: false,
+          clear: false,
+        };
+        learnedTrack = previous.state !== "empty" && (learnedTrack || !!card);
+        return true;
+      };
     },
   };
 }

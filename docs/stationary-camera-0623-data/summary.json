@@ -1,0 +1,2798 @@
+{
+  "schema": 1,
+  "new_holdouts": {
+    "en-zzccbest": {
+      "label": "EN · Pikachu #4",
+      "author": "zzccbest",
+      "camera_context": "Карта в PSA-холдере. На лицевой стороне видны №4, промо-значок и штамп First Movie. Дальше на столе лежат две другие карты.",
+      "source": {
+        "language": "en",
+        "original_interval_s": [
+          144.36,
+          146.52
+        ],
+        "url": "https://www.bilibili.com/video/BV1UT4y1G7Ut/"
+      },
+      "source_title": "10分评级卡！皮卡丘,喷火龙,超梦,宝可梦卡牌开箱！口袋妖怪收藏",
+      "annotation_frozen_at_utc": "2026-12-06T09:13:18+00:00",
+      "evidence": "Pikachu, 50 HP, the Recharge and Thunderbolt attacks, and the First Movie stamp in the artwork area are visible on the actual English card face. The printed #4 and the black promo mark are in the lower right; the PSA label also reads #4 / 1999 POKEMON GAME / PIKACHU / MOVIE PROMO. PSA’s public catalog entry independently identifies the same combination as #4 of Wizards of the Coast Black Star Promos.",
+      "motion_evidence": {
+        "method": "Dense manual review plus ECC homography on x=285–425, y=92–285 across the decoded 54 frames. Card-region crops have 54 unique luminance rasters.",
+        "max_reference_corner_deviation_px": 5.2114,
+        "min_ecc": 0.98245,
+        "interpretation": "Near-stationary handheld interval. No deliberate tilt, zoom, flip or cut; slight residual grip movement."
+      },
+      "expected": {
+        "name": "Pikachu",
+        "printing_id": "english/wizards-black-star-promos/4",
+        "painting_id": "pikachu-pkj9",
+        "witness_s": 145.4
+      },
+      "sha256": {
+        "clip.mp4": "313437d7e8b70fb5004ae53e3dacd030033ca49d4c09a3e002ecb179ed23e4be",
+        "source.json": "c156efa510ff4088018efebf388185f5fecae74466d6fc6069d7b463f46ca323",
+        "annotation.json": "b94462a370013bbadf5cba7680ab1a1282b1936df38c88bdf0e3d6ddf4788ace"
+      },
+      "runs": {
+        "0.6.22": {
+          "desktop": {
+            "version": "0.6.22",
+            "device": "desktop",
+            "browser_version": "158.0.8127.108",
+            "next_build_id_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+            "next_browser_artifacts_sha256": "bd09d29a692298944b77d26786607f225280d0a81e3573ce23878ef14cb92a0e",
+            "clip_sha256": "313437d7e8b70fb5004ae53e3dacd030033ca49d4c09a3e002ecb179ed23e4be",
+            "manifest_sha256": "c156efa510ff4088018efebf388185f5fecae74466d6fc6069d7b463f46ca323",
+            "original_interval_s": [
+              144.36,
+              146.52
+            ],
+            "camera": {
+              "fps": 15,
+              "viewport": [
+                1360,
+                900
+              ],
+              "preview": {
+                "box_css_px": [
+                  633,
+                  538
+                ],
+                "object_fit": "contain",
+                "visible_source_xywh_px": [
+                  0,
+                  0,
+                  640,
+                  360
+                ]
+              },
+              "size": [
+                640,
+                360
+              ],
+              "advance": "none"
+            },
+            "episode": {
+              "outcome": "correct_art",
+              "printing_id": "english/wizards-black-star-promos/4",
+              "painting_id": "pikachu-pkj9",
+              "requests": 1,
+              "writes": 1
+            },
+            "capture_journal": [
+              {
+                "attempts": 1,
+                "manual": 0,
+                "discarded": 0,
+                "submitted": 1
+              }
+            ],
+            "duplicate_writes": 0,
+            "scans": [
+              {
+                "status": "art",
+                "reason": "printing_unconfirmed",
+                "http_status": 200,
+                "http_ms": 720,
+                "original_s": 144.629,
+                "window": 1,
+                "candidate_printing_id": "english/wizards-black-star-promos/4",
+                "candidate_painting_id": "pikachu-pkj9"
+              }
+            ],
+            "writes": [
+              {
+                "printing_id": null,
+                "painting_id": "pikachu-pkj9",
+                "window": 1,
+                "original_s": 144.629,
+                "verdict": "correct_art",
+                "duplicate_in_window": false,
+                "before_first_click": true,
+                "capture_to_save_response_ms": 896,
+                "estimated_show_start_to_save_ms": 1165
+              }
+            ]
+          },
+          "phone": {
+            "version": "0.6.22",
+            "device": "phone",
+            "browser_version": "158.0.8127.108",
+            "next_build_id_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+            "next_browser_artifacts_sha256": "bd09d29a692298944b77d26786607f225280d0a81e3573ce23878ef14cb92a0e",
+            "clip_sha256": "313437d7e8b70fb5004ae53e3dacd030033ca49d4c09a3e002ecb179ed23e4be",
+            "manifest_sha256": "c156efa510ff4088018efebf388185f5fecae74466d6fc6069d7b463f46ca323",
+            "original_interval_s": [
+              144.36,
+              146.52
+            ],
+            "camera": {
+              "fps": 15,
+              "viewport": [
+                390,
+                844
+              ],
+              "preview": {
+                "box_css_px": [
+                  390,
+                  844
+                ],
+                "object_fit": "contain",
+                "visible_source_xywh_px": [
+                  0,
+                  0,
+                  640,
+                  360
+                ]
+              },
+              "size": [
+                640,
+                360
+              ],
+              "advance": "none"
+            },
+            "episode": {
+              "outcome": "correct_art",
+              "printing_id": "english/wizards-black-star-promos/4",
+              "painting_id": "pikachu-pkj9",
+              "requests": 1,
+              "writes": 1
+            },
+            "capture_journal": [
+              {
+                "attempts": 1,
+                "manual": 0,
+                "discarded": 0,
+                "submitted": 1
+              }
+            ],
+            "duplicate_writes": 0,
+            "scans": [
+              {
+                "status": "art",
+                "reason": "printing_unconfirmed",
+                "http_status": 200,
+                "http_ms": 638,
+                "original_s": 144.625,
+                "window": 1,
+                "candidate_printing_id": "english/wizards-black-star-promos/4",
+                "candidate_painting_id": "pikachu-pkj9"
+              }
+            ],
+            "writes": [
+              {
+                "printing_id": null,
+                "painting_id": "pikachu-pkj9",
+                "window": 1,
+                "original_s": 144.625,
+                "verdict": "correct_art",
+                "duplicate_in_window": false,
+                "before_first_click": true,
+                "capture_to_save_response_ms": 813,
+                "estimated_show_start_to_save_ms": 1078
+              }
+            ]
+          }
+        },
+        "0.6.23": {
+          "desktop": {
+            "version": "0.6.23",
+            "device": "desktop",
+            "browser_version": "158.0.8127.108",
+            "next_build_id_sha256": "059270d5971cd6cd567f9fa43efb488da079d2fa58364ea0eb3361249ff9fd21",
+            "next_browser_artifacts_sha256": "6c7689352d93c41371f5f0454c0b876b87283f8929a5487e19494d80f0b83eb3",
+            "clip_sha256": "313437d7e8b70fb5004ae53e3dacd030033ca49d4c09a3e002ecb179ed23e4be",
+            "manifest_sha256": "c156efa510ff4088018efebf388185f5fecae74466d6fc6069d7b463f46ca323",
+            "original_interval_s": [
+              144.36,
+              146.52
+            ],
+            "camera": {
+              "fps": 15,
+              "viewport": [
+                1360,
+                900
+              ],
+              "preview": {
+                "box_css_px": [
+                  633,
+                  538
+                ],
+                "object_fit": "contain",
+                "visible_source_xywh_px": [
+                  0,
+                  0,
+                  640,
+                  360
+                ]
+              },
+              "size": [
+                640,
+                360
+              ],
+              "advance": "none"
+            },
+            "episode": {
+              "outcome": "correct_art",
+              "printing_id": "english/wizards-black-star-promos/4",
+              "painting_id": "pikachu-pkj9",
+              "requests": 1,
+              "writes": 1
+            },
+            "capture_journal": [
+              {
+                "attempts": 1,
+                "manual": 0,
+                "discarded": 0,
+                "submitted": 1
+              }
+            ],
+            "duplicate_writes": 0,
+            "scans": [
+              {
+                "status": "art",
+                "reason": "printing_unconfirmed",
+                "http_status": 200,
+                "http_ms": 896,
+                "original_s": 144.623,
+                "window": 1,
+                "candidate_printing_id": "english/wizards-black-star-promos/4",
+                "candidate_painting_id": "pikachu-pkj9",
+                "diagnostic": {
+                  "observed_language": "en",
+                  "language_confidence": 0.6595,
+                  "visual_similarity": 0.9202,
+                  "general_number": "2/123",
+                  "general_votes": 29
+                }
+              }
+            ],
+            "writes": [
+              {
+                "printing_id": null,
+                "painting_id": "pikachu-pkj9",
+                "window": 1,
+                "original_s": 144.623,
+                "verdict": "correct_art",
+                "duplicate_in_window": false,
+                "before_first_click": true,
+                "capture_to_save_response_ms": 1075,
+                "estimated_show_start_to_save_ms": 1338
+              }
+            ]
+          },
+          "phone": {
+            "version": "0.6.23",
+            "device": "phone",
+            "browser_version": "158.0.8127.108",
+            "next_build_id_sha256": "059270d5971cd6cd567f9fa43efb488da079d2fa58364ea0eb3361249ff9fd21",
+            "next_browser_artifacts_sha256": "6c7689352d93c41371f5f0454c0b876b87283f8929a5487e19494d80f0b83eb3",
+            "clip_sha256": "313437d7e8b70fb5004ae53e3dacd030033ca49d4c09a3e002ecb179ed23e4be",
+            "manifest_sha256": "c156efa510ff4088018efebf388185f5fecae74466d6fc6069d7b463f46ca323",
+            "original_interval_s": [
+              144.36,
+              146.52
+            ],
+            "camera": {
+              "fps": 15,
+              "viewport": [
+                390,
+                844
+              ],
+              "preview": {
+                "box_css_px": [
+                  390,
+                  844
+                ],
+                "object_fit": "contain",
+                "visible_source_xywh_px": [
+                  0,
+                  0,
+                  640,
+                  360
+                ]
+              },
+              "size": [
+                640,
+                360
+              ],
+              "advance": "none"
+            },
+            "episode": {
+              "outcome": "correct_art",
+              "printing_id": "english/wizards-black-star-promos/4",
+              "painting_id": "pikachu-pkj9",
+              "requests": 1,
+              "writes": 1
+            },
+            "capture_journal": [
+              {
+                "attempts": 1,
+                "manual": 0,
+                "discarded": 0,
+                "submitted": 1
+              }
+            ],
+            "duplicate_writes": 0,
+            "scans": [
+              {
+                "status": "art",
+                "reason": "printing_unconfirmed",
+                "http_status": 200,
+                "http_ms": 3129,
+                "original_s": 144.564,
+                "window": 1,
+                "candidate_printing_id": "english/wizards-black-star-promos/4",
+                "candidate_painting_id": "pikachu-pkj9",
+                "diagnostic": {
+                  "observed_language": "en",
+                  "language_confidence": 0.6595,
+                  "visual_similarity": 0.9202,
+                  "general_number": "2/123",
+                  "general_votes": 29
+                }
+              }
+            ],
+            "writes": [
+              {
+                "printing_id": null,
+                "painting_id": "pikachu-pkj9",
+                "window": 1,
+                "original_s": 144.564,
+                "verdict": "correct_art",
+                "duplicate_in_window": false,
+                "before_first_click": true,
+                "capture_to_save_response_ms": 3368,
+                "estimated_show_start_to_save_ms": 3572
+              }
+            ]
+          }
+        }
+      }
+    },
+    "ja-gzfort": {
+      "label": "JA · Ho-Oh 010/P",
+      "author": "G’z Fort",
+      "camera_context": "Карта в TAG-холдере. Японский текст и рисунок видны на карте. Номер 010/P на этикетке уточняет плохо различимый номер внизу карты.",
+      "source": {
+        "language": "ja",
+        "original_interval_s": [
+          84.9,
+          86.9333333333
+        ],
+        "url": "https://www.gz-fort.net/shop/p/2001-pokmon-japanese-ho-oh-corocoro-comic-promo-010p-tag-65"
+      },
+      "source_title": "2001 Japanese Ho-Oh CoroCoro Comic Promo TAG 6.5 #010/P",
+      "annotation_frozen_at_utc": "2026-12-06T09:18:41+00:00",
+      "evidence": "The actual card face shows ホウオウ, HP 80, せいなるつばさ 60, Mitsuhiro Arita art, and a black promo mark above the e-Reader pattern. The collector number embedded at the paper footer is faint, so the exact issue was confirmed from the matching transparent TAG capsule label COROCORO COMIC #010/P, the Japanese text and illustration, and the independent PSA master set.",
+      "motion_evidence": {
+        "method": "Dense manual review plus ECC affine registration on x=200–580, y=650–1140 across the decoded 61 frames. Compare the inferred positions of the measured region’s four corners to the first frame. Card-region crops have 61 unique luminance rasters.",
+        "max_reference_corner_deviation_px": 11.27,
+        "min_ecc": 0.97479
+      },
+      "expected": {
+        "name": "ホウオウ",
+        "printing_id": "japanese/p-promos/010",
+        "painting_id": "print:japanese/p-promos/010",
+        "witness_s": 85.9
+      },
+      "sha256": {
+        "clip.mp4": "5bde94039fe100619a09171f713d1628dd5740b12cccfac8a330fbbc311fe29e",
+        "source.json": "635e6acbde035afc2af82a92883fe197242c68d0953db1a64e426a07db82f521",
+        "annotation.json": "a834159267397843bce815035e5a41882ab6754112b30c4d01eb564b92417e85"
+      },
+      "runs": {
+        "0.6.22": {
+          "desktop": {
+            "version": "0.6.22",
+            "device": "desktop",
+            "browser_version": "158.0.8127.108",
+            "next_build_id_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+            "next_browser_artifacts_sha256": "bd09d29a692298944b77d26786607f225280d0a81e3573ce23878ef14cb92a0e",
+            "clip_sha256": "5bde94039fe100619a09171f713d1628dd5740b12cccfac8a330fbbc311fe29e",
+            "manifest_sha256": "635e6acbde035afc2af82a92883fe197242c68d0953db1a64e426a07db82f521",
+            "original_interval_s": [
+              84.9,
+              86.9333333333
+            ],
+            "camera": {
+              "fps": 15,
+              "viewport": [
+                1360,
+                900
+              ],
+              "preview": {
+                "box_css_px": [
+                  633,
+                  538
+                ],
+                "object_fit": "contain",
+                "visible_source_xywh_px": [
+                  0,
+                  0,
+                  720,
+                  1280
+                ]
+              },
+              "size": [
+                720,
+                1280
+              ],
+              "advance": "none"
+            },
+            "episode": {
+              "outcome": "no_record",
+              "printing_id": "japanese/p-promos/010",
+              "painting_id": "print:japanese/p-promos/010",
+              "requests": 1,
+              "writes": 0
+            },
+            "capture_journal": [
+              {
+                "attempts": 2,
+                "manual": 0,
+                "discarded": 1,
+                "submitted": 1
+              }
+            ],
+            "duplicate_writes": 0,
+            "scans": [
+              {
+                "status": "ambiguous",
+                "reason": "choose_printing",
+                "http_status": 200,
+                "http_ms": 815,
+                "original_s": 85.373,
+                "window": 1,
+                "candidate_printing_id": "japanese/p-promos/010",
+                "candidate_painting_id": null
+              }
+            ],
+            "writes": []
+          },
+          "phone": {
+            "version": "0.6.22",
+            "device": "phone",
+            "browser_version": "158.0.8127.108",
+            "next_build_id_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+            "next_browser_artifacts_sha256": "bd09d29a692298944b77d26786607f225280d0a81e3573ce23878ef14cb92a0e",
+            "clip_sha256": "5bde94039fe100619a09171f713d1628dd5740b12cccfac8a330fbbc311fe29e",
+            "manifest_sha256": "635e6acbde035afc2af82a92883fe197242c68d0953db1a64e426a07db82f521",
+            "original_interval_s": [
+              84.9,
+              86.9333333333
+            ],
+            "camera": {
+              "fps": 15,
+              "viewport": [
+                390,
+                844
+              ],
+              "preview": {
+                "box_css_px": [
+                  390,
+                  844
+                ],
+                "object_fit": "cover",
+                "visible_source_xywh_px": [
+                  64.3,
+                  0,
+                  591.5,
+                  1280
+                ]
+              },
+              "size": [
+                720,
+                1280
+              ],
+              "advance": "none"
+            },
+            "episode": {
+              "outcome": "no_record",
+              "printing_id": "japanese/p-promos/010",
+              "painting_id": "print:japanese/p-promos/010",
+              "requests": 1,
+              "writes": 0
+            },
+            "capture_journal": [
+              {
+                "attempts": 1,
+                "manual": 0,
+                "discarded": 0,
+                "submitted": 1
+              }
+            ],
+            "duplicate_writes": 0,
+            "scans": [
+              {
+                "status": "ambiguous",
+                "reason": "choose_printing",
+                "http_status": 200,
+                "http_ms": 754,
+                "original_s": 85.036,
+                "window": 1,
+                "candidate_printing_id": "japanese/p-promos/010",
+                "candidate_painting_id": null
+              }
+            ],
+            "writes": []
+          }
+        },
+        "0.6.23": {
+          "desktop": {
+            "version": "0.6.23",
+            "device": "desktop",
+            "browser_version": "158.0.8127.108",
+            "next_build_id_sha256": "059270d5971cd6cd567f9fa43efb488da079d2fa58364ea0eb3361249ff9fd21",
+            "next_browser_artifacts_sha256": "6c7689352d93c41371f5f0454c0b876b87283f8929a5487e19494d80f0b83eb3",
+            "clip_sha256": "5bde94039fe100619a09171f713d1628dd5740b12cccfac8a330fbbc311fe29e",
+            "manifest_sha256": "635e6acbde035afc2af82a92883fe197242c68d0953db1a64e426a07db82f521",
+            "original_interval_s": [
+              84.9,
+              86.9333333333
+            ],
+            "camera": {
+              "fps": 15,
+              "viewport": [
+                1360,
+                900
+              ],
+              "preview": {
+                "box_css_px": [
+                  633,
+                  538
+                ],
+                "object_fit": "contain",
+                "visible_source_xywh_px": [
+                  0,
+                  0,
+                  720,
+                  1280
+                ]
+              },
+              "size": [
+                720,
+                1280
+              ],
+              "advance": "none"
+            },
+            "episode": {
+              "outcome": "no_record",
+              "printing_id": "japanese/p-promos/010",
+              "painting_id": "print:japanese/p-promos/010",
+              "requests": 1,
+              "writes": 0
+            },
+            "capture_journal": [
+              {
+                "attempts": 2,
+                "manual": 0,
+                "discarded": 1,
+                "submitted": 1
+              }
+            ],
+            "duplicate_writes": 0,
+            "scans": [
+              {
+                "status": "ambiguous",
+                "reason": "choose_printing",
+                "http_status": 200,
+                "http_ms": 860,
+                "original_s": 85.367,
+                "window": 1,
+                "candidate_printing_id": "japanese/p-promos/010",
+                "candidate_painting_id": null,
+                "diagnostic": {
+                  "observed_language": "ja",
+                  "language_confidence": 0.9495,
+                  "visual_similarity": 0.9528,
+                  "corner_number": "10/100",
+                  "corner_votes": 12,
+                  "general_number": "10/100",
+                  "general_votes": 16
+                }
+              }
+            ],
+            "writes": []
+          },
+          "phone": {
+            "version": "0.6.23",
+            "device": "phone",
+            "browser_version": "158.0.8127.108",
+            "next_build_id_sha256": "059270d5971cd6cd567f9fa43efb488da079d2fa58364ea0eb3361249ff9fd21",
+            "next_browser_artifacts_sha256": "6c7689352d93c41371f5f0454c0b876b87283f8929a5487e19494d80f0b83eb3",
+            "clip_sha256": "5bde94039fe100619a09171f713d1628dd5740b12cccfac8a330fbbc311fe29e",
+            "manifest_sha256": "635e6acbde035afc2af82a92883fe197242c68d0953db1a64e426a07db82f521",
+            "original_interval_s": [
+              84.9,
+              86.9333333333
+            ],
+            "camera": {
+              "fps": 15,
+              "viewport": [
+                390,
+                844
+              ],
+              "preview": {
+                "box_css_px": [
+                  390,
+                  844
+                ],
+                "object_fit": "cover",
+                "visible_source_xywh_px": [
+                  64.3,
+                  0,
+                  591.5,
+                  1280
+                ]
+              },
+              "size": [
+                720,
+                1280
+              ],
+              "advance": "none"
+            },
+            "episode": {
+              "outcome": "no_record",
+              "printing_id": "japanese/p-promos/010",
+              "painting_id": "print:japanese/p-promos/010",
+              "requests": 1,
+              "writes": 0
+            },
+            "capture_journal": [
+              {
+                "attempts": 1,
+                "manual": 0,
+                "discarded": 0,
+                "submitted": 1
+              }
+            ],
+            "duplicate_writes": 0,
+            "scans": [
+              {
+                "status": "ambiguous",
+                "reason": "choose_printing",
+                "http_status": 200,
+                "http_ms": 818,
+                "original_s": 85.034,
+                "window": 1,
+                "candidate_printing_id": "japanese/p-promos/010",
+                "candidate_painting_id": null,
+                "diagnostic": {
+                  "observed_language": "ja",
+                  "language_confidence": 0.951,
+                  "visual_similarity": 0.9559
+                }
+              }
+            ],
+            "writes": []
+          }
+        }
+      }
+    },
+    "zh-single-sakura": {
+      "label": "zh-Hans · Umbreon ex 239/208",
+      "author": "樱舞澄空",
+      "camera_context": "Одна карта крупным планом. На карте видны упрощённые иероглифы, CSV9.5C и 239/208 SAR.",
+      "source": {
+        "language": "zh-Hans",
+        "original_interval_s": [
+          189.620536,
+          191.894588
+        ],
+        "url": "https://www.bilibili.com/video/BV1jXjg6vEr2/"
+      },
+      "source_title": "【简中PTCG】17.5太晶盛聚伊布SAR实卡卡图鉴赏",
+      "annotation_frozen_at_utc": "2026-12-06T09:15:13+00:00",
+      "evidence": {
+        "where": "Physical footer at lower left next to the printed set code.",
+        "read_at_original_s": [
+          189.655521,
+          190.530157,
+          190.845026,
+          191.64969,
+          191.684676
+        ],
+        "read_literally": "239/208 SAR",
+        "language_evidence": "Simplified characters printed on the physical card, including 月亮伊布ex and 黑玛瑙. The visible CSV9.5C set code and 239/208 SAR identify the local Simplified Chinese catalog printing."
+      },
+      "motion_evidence": {
+        "roi_px": [
+          230,
+          180,
+          437,
+          405
+        ],
+        "reference_frame": 34,
+        "horizontal_span_px": 6.583,
+        "vertical_span_px": 5.814,
+        "rotation_span_degrees": 1.639,
+        "scale_span_percentage_points": 5.803,
+        "maximum_consecutive_translation_px": 1.53,
+        "p95_consecutive_translation_px": 1.403
+      },
+      "expected": {
+        "name": "月亮伊布ex / Umbreon ex",
+        "printing_id": "zh-hans/terastal-gathering/239",
+        "painting_id": "umbreon-ex-itck",
+        "witness_s": 190.845026
+      },
+      "sha256": {
+        "clip.mp4": "dbde40ae661924a398adbd002ff62b2367afef8064989c560f21c01a147bb1ad",
+        "source.json": "95821d98a36dae1a151d66b78b516dafc5b705015b622328a68451b1d77b8e49",
+        "annotation.json": "b939bd96ff9ae2f69846c90ca41a22c1f04d021d076a2ef3610c8b8910244a74"
+      },
+      "runs": {
+        "0.6.22": {
+          "desktop": {
+            "version": "0.6.22",
+            "device": "desktop",
+            "browser_version": "158.0.8127.108",
+            "next_build_id_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+            "next_browser_artifacts_sha256": "bd09d29a692298944b77d26786607f225280d0a81e3573ce23878ef14cb92a0e",
+            "clip_sha256": "dbde40ae661924a398adbd002ff62b2367afef8064989c560f21c01a147bb1ad",
+            "manifest_sha256": "95821d98a36dae1a151d66b78b516dafc5b705015b622328a68451b1d77b8e49",
+            "original_interval_s": [
+              189.620536,
+              191.894588
+            ],
+            "camera": {
+              "fps": 15,
+              "viewport": [
+                1360,
+                900
+              ],
+              "preview": {
+                "box_css_px": [
+                  633,
+                  538
+                ],
+                "object_fit": "contain",
+                "visible_source_xywh_px": [
+                  0,
+                  0,
+                  852,
+                  480
+                ]
+              },
+              "size": [
+                852,
+                480
+              ],
+              "advance": "none"
+            },
+            "episode": {
+              "outcome": "no_submission",
+              "printing_id": "zh-hans/terastal-gathering/239",
+              "painting_id": "umbreon-ex-itck",
+              "requests": 0,
+              "writes": 0
+            },
+            "capture_journal": [
+              {
+                "attempts": 0,
+                "manual": 0,
+                "discarded": 0,
+                "submitted": 0
+              }
+            ],
+            "duplicate_writes": 0,
+            "scans": [],
+            "writes": []
+          },
+          "phone": {
+            "version": "0.6.22",
+            "device": "phone",
+            "browser_version": "158.0.8127.108",
+            "next_build_id_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+            "next_browser_artifacts_sha256": "bd09d29a692298944b77d26786607f225280d0a81e3573ce23878ef14cb92a0e",
+            "clip_sha256": "dbde40ae661924a398adbd002ff62b2367afef8064989c560f21c01a147bb1ad",
+            "manifest_sha256": "95821d98a36dae1a151d66b78b516dafc5b705015b622328a68451b1d77b8e49",
+            "original_interval_s": [
+              189.620536,
+              191.894588
+            ],
+            "camera": {
+              "fps": 15,
+              "viewport": [
+                390,
+                844
+              ],
+              "preview": {
+                "box_css_px": [
+                  390,
+                  844
+                ],
+                "object_fit": "contain",
+                "visible_source_xywh_px": [
+                  0,
+                  0,
+                  852,
+                  480
+                ]
+              },
+              "size": [
+                852,
+                480
+              ],
+              "advance": "none"
+            },
+            "episode": {
+              "outcome": "no_submission",
+              "printing_id": "zh-hans/terastal-gathering/239",
+              "painting_id": "umbreon-ex-itck",
+              "requests": 0,
+              "writes": 0
+            },
+            "capture_journal": [
+              {
+                "attempts": 0,
+                "manual": 0,
+                "discarded": 0,
+                "submitted": 0
+              }
+            ],
+            "duplicate_writes": 0,
+            "scans": [],
+            "writes": []
+          }
+        },
+        "0.6.23": {
+          "desktop": {
+            "version": "0.6.23",
+            "device": "desktop",
+            "browser_version": "158.0.8127.108",
+            "next_build_id_sha256": "059270d5971cd6cd567f9fa43efb488da079d2fa58364ea0eb3361249ff9fd21",
+            "next_browser_artifacts_sha256": "6c7689352d93c41371f5f0454c0b876b87283f8929a5487e19494d80f0b83eb3",
+            "clip_sha256": "dbde40ae661924a398adbd002ff62b2367afef8064989c560f21c01a147bb1ad",
+            "manifest_sha256": "95821d98a36dae1a151d66b78b516dafc5b705015b622328a68451b1d77b8e49",
+            "original_interval_s": [
+              189.620536,
+              191.894588
+            ],
+            "camera": {
+              "fps": 15,
+              "viewport": [
+                1360,
+                900
+              ],
+              "preview": {
+                "box_css_px": [
+                  633,
+                  538
+                ],
+                "object_fit": "contain",
+                "visible_source_xywh_px": [
+                  0,
+                  0,
+                  852,
+                  480
+                ]
+              },
+              "size": [
+                852,
+                480
+              ],
+              "advance": "none"
+            },
+            "episode": {
+              "outcome": "correct_exact",
+              "printing_id": "zh-hans/terastal-gathering/239",
+              "painting_id": "umbreon-ex-itck",
+              "requests": 1,
+              "writes": 1
+            },
+            "capture_journal": [
+              {
+                "attempts": 1,
+                "manual": 0,
+                "discarded": 0,
+                "submitted": 1
+              }
+            ],
+            "duplicate_writes": 0,
+            "scans": [
+              {
+                "status": "exact",
+                "reason": null,
+                "http_status": 200,
+                "http_ms": 815,
+                "original_s": 191.078,
+                "window": 1,
+                "candidate_printing_id": "zh-hans/terastal-gathering/239",
+                "candidate_painting_id": "umbreon-ex-itck"
+              }
+            ],
+            "writes": [
+              {
+                "printing_id": "zh-hans/terastal-gathering/239",
+                "painting_id": "umbreon-ex-itck",
+                "window": 1,
+                "original_s": 191.078,
+                "verdict": "correct_exact",
+                "duplicate_in_window": false,
+                "before_first_click": true,
+                "capture_to_save_response_ms": 1149,
+                "estimated_show_start_to_save_ms": 2606
+              }
+            ]
+          },
+          "phone": {
+            "version": "0.6.23",
+            "device": "phone",
+            "browser_version": "158.0.8127.108",
+            "next_build_id_sha256": "059270d5971cd6cd567f9fa43efb488da079d2fa58364ea0eb3361249ff9fd21",
+            "next_browser_artifacts_sha256": "6c7689352d93c41371f5f0454c0b876b87283f8929a5487e19494d80f0b83eb3",
+            "clip_sha256": "dbde40ae661924a398adbd002ff62b2367afef8064989c560f21c01a147bb1ad",
+            "manifest_sha256": "95821d98a36dae1a151d66b78b516dafc5b705015b622328a68451b1d77b8e49",
+            "original_interval_s": [
+              189.620536,
+              191.894588
+            ],
+            "camera": {
+              "fps": 15,
+              "viewport": [
+                390,
+                844
+              ],
+              "preview": {
+                "box_css_px": [
+                  390,
+                  844
+                ],
+                "object_fit": "contain",
+                "visible_source_xywh_px": [
+                  0,
+                  0,
+                  852,
+                  480
+                ]
+              },
+              "size": [
+                852,
+                480
+              ],
+              "advance": "none"
+            },
+            "episode": {
+              "outcome": "correct_exact",
+              "printing_id": "zh-hans/terastal-gathering/239",
+              "painting_id": "umbreon-ex-itck",
+              "requests": 1,
+              "writes": 1
+            },
+            "capture_journal": [
+              {
+                "attempts": 1,
+                "manual": 0,
+                "discarded": 0,
+                "submitted": 1
+              }
+            ],
+            "duplicate_writes": 0,
+            "scans": [
+              {
+                "status": "exact",
+                "reason": null,
+                "http_status": 200,
+                "http_ms": 898,
+                "original_s": 190.749,
+                "window": 1,
+                "candidate_printing_id": "zh-hans/terastal-gathering/239",
+                "candidate_painting_id": "umbreon-ex-itck"
+              }
+            ],
+            "writes": [
+              {
+                "printing_id": "zh-hans/terastal-gathering/239",
+                "painting_id": "umbreon-ex-itck",
+                "window": 1,
+                "original_s": 190.749,
+                "verdict": "correct_exact",
+                "duplicate_in_window": false,
+                "before_first_click": true,
+                "capture_to_save_response_ms": 960,
+                "estimated_show_start_to_save_ms": 2088
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "regression": {
+    "pikachu-028": {
+      "label": "zh-Hans · Pikachu 028/103",
+      "runs": {
+        "0.6.22": {
+          "desktop": {
+            "version": "0.6.22",
+            "device": "desktop",
+            "browser_version": "158.0.8127.108",
+            "next_build_id_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+            "next_browser_artifacts_sha256": "bd09d29a692298944b77d26786607f225280d0a81e3573ce23878ef14cb92a0e",
+            "clip_sha256": "4b4d7e195023a21844fd51a4dfe35c03f1b9af3d75c1cf58cb33a20fd8d6c0b7",
+            "manifest_sha256": "12c90aab9d7fa491e7abe9d0ef22040cd8f0089ff5ae5226474e40dfe6ad089c",
+            "original_interval_s": [
+              81.433333,
+              83.433333
+            ],
+            "camera": {
+              "fps": 15,
+              "viewport": [
+                1360,
+                900
+              ],
+              "preview": {
+                "box_css_px": [
+                  633,
+                  538
+                ],
+                "object_fit": "contain",
+                "visible_source_xywh_px": [
+                  0,
+                  0,
+                  1280,
+                  720
+                ]
+              },
+              "size": [
+                1280,
+                720
+              ],
+              "advance": "none"
+            },
+            "episode": {
+              "outcome": "correct_art",
+              "printing_id": "zh-hans/30th-celebration/028",
+              "painting_id": "pikachu-vj5g",
+              "requests": 1,
+              "writes": 1
+            },
+            "capture_journal": [
+              {
+                "attempts": 1,
+                "manual": 0,
+                "discarded": 0,
+                "submitted": 1
+              }
+            ],
+            "duplicate_writes": 0,
+            "scans": [
+              {
+                "status": "art",
+                "reason": "printing_unconfirmed",
+                "http_status": 200,
+                "http_ms": 1246,
+                "original_s": 81.895,
+                "window": 1,
+                "candidate_printing_id": "zh-hans/30th-celebration/028",
+                "candidate_painting_id": "pikachu-vj5g"
+              }
+            ],
+            "writes": [
+              {
+                "printing_id": null,
+                "painting_id": "pikachu-vj5g",
+                "window": 1,
+                "original_s": 81.895,
+                "verdict": "correct_art",
+                "duplicate_in_window": false,
+                "before_first_click": true,
+                "capture_to_save_response_ms": 1422,
+                "estimated_show_start_to_save_ms": 1884
+              }
+            ]
+          },
+          "phone": {
+            "version": "0.6.22",
+            "device": "phone",
+            "browser_version": "158.0.8127.108",
+            "next_build_id_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+            "next_browser_artifacts_sha256": "bd09d29a692298944b77d26786607f225280d0a81e3573ce23878ef14cb92a0e",
+            "clip_sha256": "4b4d7e195023a21844fd51a4dfe35c03f1b9af3d75c1cf58cb33a20fd8d6c0b7",
+            "manifest_sha256": "12c90aab9d7fa491e7abe9d0ef22040cd8f0089ff5ae5226474e40dfe6ad089c",
+            "original_interval_s": [
+              81.433333,
+              83.433333
+            ],
+            "camera": {
+              "fps": 15,
+              "viewport": [
+                390,
+                844
+              ],
+              "preview": {
+                "box_css_px": [
+                  390,
+                  844
+                ],
+                "object_fit": "contain",
+                "visible_source_xywh_px": [
+                  0,
+                  0,
+                  1280,
+                  720
+                ]
+              },
+              "size": [
+                1280,
+                720
+              ],
+              "advance": "none"
+            },
+            "episode": {
+              "outcome": "correct_art",
+              "printing_id": "zh-hans/30th-celebration/028",
+              "painting_id": "pikachu-vj5g",
+              "requests": 1,
+              "writes": 1
+            },
+            "capture_journal": [
+              {
+                "attempts": 1,
+                "manual": 0,
+                "discarded": 0,
+                "submitted": 1
+              }
+            ],
+            "duplicate_writes": 0,
+            "scans": [
+              {
+                "status": "art",
+                "reason": "printing_unconfirmed",
+                "http_status": 200,
+                "http_ms": 1682,
+                "original_s": 81.905,
+                "window": 1,
+                "candidate_printing_id": "zh-hans/30th-celebration/028",
+                "candidate_painting_id": "pikachu-vj5g"
+              }
+            ],
+            "writes": [
+              {
+                "printing_id": null,
+                "painting_id": "pikachu-vj5g",
+                "window": 1,
+                "original_s": 81.905,
+                "verdict": "correct_art",
+                "duplicate_in_window": false,
+                "before_first_click": true,
+                "capture_to_save_response_ms": 1789,
+                "estimated_show_start_to_save_ms": 2261
+              }
+            ]
+          }
+        },
+        "0.6.23": {
+          "desktop": {
+            "version": "0.6.23",
+            "device": "desktop",
+            "browser_version": "158.0.8127.108",
+            "next_build_id_sha256": "059270d5971cd6cd567f9fa43efb488da079d2fa58364ea0eb3361249ff9fd21",
+            "next_browser_artifacts_sha256": "6c7689352d93c41371f5f0454c0b876b87283f8929a5487e19494d80f0b83eb3",
+            "clip_sha256": "4b4d7e195023a21844fd51a4dfe35c03f1b9af3d75c1cf58cb33a20fd8d6c0b7",
+            "manifest_sha256": "12c90aab9d7fa491e7abe9d0ef22040cd8f0089ff5ae5226474e40dfe6ad089c",
+            "original_interval_s": [
+              81.433333,
+              83.433333
+            ],
+            "camera": {
+              "fps": 15,
+              "viewport": [
+                1360,
+                900
+              ],
+              "preview": {
+                "box_css_px": [
+                  633,
+                  538
+                ],
+                "object_fit": "contain",
+                "visible_source_xywh_px": [
+                  0,
+                  0,
+                  1280,
+                  720
+                ]
+              },
+              "size": [
+                1280,
+                720
+              ],
+              "advance": "none"
+            },
+            "episode": {
+              "outcome": "correct_art",
+              "printing_id": "zh-hans/30th-celebration/028",
+              "painting_id": "pikachu-vj5g",
+              "requests": 1,
+              "writes": 1
+            },
+            "capture_journal": [
+              {
+                "attempts": 1,
+                "manual": 0,
+                "discarded": 0,
+                "submitted": 1
+              }
+            ],
+            "duplicate_writes": 0,
+            "scans": [
+              {
+                "status": "art",
+                "reason": "printing_unconfirmed",
+                "http_status": 200,
+                "http_ms": 2051,
+                "original_s": 81.9,
+                "window": 1,
+                "candidate_printing_id": "zh-hans/30th-celebration/028",
+                "candidate_painting_id": "pikachu-vj5g",
+                "diagnostic": {
+                  "observed_language": "zh-Hans",
+                  "language_confidence": 0.8674,
+                  "visual_similarity": 0.9482,
+                  "general_number": "3/123",
+                  "general_votes": 9
+                }
+              }
+            ],
+            "writes": [
+              {
+                "printing_id": null,
+                "painting_id": "pikachu-vj5g",
+                "window": 1,
+                "original_s": 81.9,
+                "verdict": "correct_art",
+                "duplicate_in_window": false,
+                "before_first_click": true,
+                "capture_to_save_response_ms": 2176,
+                "estimated_show_start_to_save_ms": 2643
+              }
+            ]
+          },
+          "phone": {
+            "version": "0.6.23",
+            "device": "phone",
+            "browser_version": "158.0.8127.108",
+            "next_build_id_sha256": "059270d5971cd6cd567f9fa43efb488da079d2fa58364ea0eb3361249ff9fd21",
+            "next_browser_artifacts_sha256": "6c7689352d93c41371f5f0454c0b876b87283f8929a5487e19494d80f0b83eb3",
+            "clip_sha256": "4b4d7e195023a21844fd51a4dfe35c03f1b9af3d75c1cf58cb33a20fd8d6c0b7",
+            "manifest_sha256": "12c90aab9d7fa491e7abe9d0ef22040cd8f0089ff5ae5226474e40dfe6ad089c",
+            "original_interval_s": [
+              81.433333,
+              83.433333
+            ],
+            "camera": {
+              "fps": 15,
+              "viewport": [
+                390,
+                844
+              ],
+              "preview": {
+                "box_css_px": [
+                  390,
+                  844
+                ],
+                "object_fit": "contain",
+                "visible_source_xywh_px": [
+                  0,
+                  0,
+                  1280,
+                  720
+                ]
+              },
+              "size": [
+                1280,
+                720
+              ],
+              "advance": "none"
+            },
+            "episode": {
+              "outcome": "correct_art",
+              "printing_id": "zh-hans/30th-celebration/028",
+              "painting_id": "pikachu-vj5g",
+              "requests": 1,
+              "writes": 1
+            },
+            "capture_journal": [
+              {
+                "attempts": 1,
+                "manual": 0,
+                "discarded": 0,
+                "submitted": 1
+              }
+            ],
+            "duplicate_writes": 0,
+            "scans": [
+              {
+                "status": "art",
+                "reason": "printing_unconfirmed",
+                "http_status": 200,
+                "http_ms": 1798,
+                "original_s": 81.898,
+                "window": 1,
+                "candidate_printing_id": "zh-hans/30th-celebration/028",
+                "candidate_painting_id": "pikachu-vj5g",
+                "diagnostic": {
+                  "observed_language": "zh-Hans",
+                  "language_confidence": 0.8674,
+                  "visual_similarity": 0.9482,
+                  "general_number": "3/123",
+                  "general_votes": 9
+                }
+              }
+            ],
+            "writes": [
+              {
+                "printing_id": null,
+                "painting_id": "pikachu-vj5g",
+                "window": 1,
+                "original_s": 81.898,
+                "verdict": "correct_art",
+                "duplicate_in_window": false,
+                "before_first_click": true,
+                "capture_to_save_response_ms": 1917,
+                "estimated_show_start_to_save_ms": 2382
+              }
+            ]
+          }
+        }
+      }
+    },
+    "jirachi-ex": {
+      "label": "zh-Hans · Jirachi ex 132/103",
+      "runs": {
+        "0.6.22": {
+          "desktop": {
+            "version": "0.6.22",
+            "device": "desktop",
+            "browser_version": "158.0.8127.108",
+            "next_build_id_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+            "next_browser_artifacts_sha256": "bd09d29a692298944b77d26786607f225280d0a81e3573ce23878ef14cb92a0e",
+            "clip_sha256": "88e88aad85492d7f5b872f2c6a9b4091d8fb122432a2dab3fefa5e7bd913f59b",
+            "manifest_sha256": "7ffe40879c580e6bbba132e613bb286dc2c8442a8d96552a223cef4c38fa41ac",
+            "original_interval_s": [
+              59.133333,
+              61.133333
+            ],
+            "camera": {
+              "fps": 15,
+              "viewport": [
+                1360,
+                900
+              ],
+              "preview": {
+                "box_css_px": [
+                  633,
+                  538
+                ],
+                "object_fit": "contain",
+                "visible_source_xywh_px": [
+                  0,
+                  0,
+                  1280,
+                  720
+                ]
+              },
+              "size": [
+                1280,
+                720
+              ],
+              "advance": "none"
+            },
+            "episode": {
+              "outcome": "correct_exact",
+              "printing_id": "zh-hans/30th-celebration/132",
+              "painting_id": "jirachi-ex-j64x",
+              "requests": 1,
+              "writes": 1
+            },
+            "capture_journal": [
+              {
+                "attempts": 1,
+                "manual": 0,
+                "discarded": 0,
+                "submitted": 1
+              }
+            ],
+            "duplicate_writes": 0,
+            "scans": [
+              {
+                "status": "exact",
+                "reason": null,
+                "http_status": 200,
+                "http_ms": 948,
+                "original_s": 59.396,
+                "window": 1,
+                "candidate_printing_id": "zh-hans/30th-celebration/132",
+                "candidate_painting_id": "jirachi-ex-j64x"
+              }
+            ],
+            "writes": [
+              {
+                "printing_id": "zh-hans/30th-celebration/132",
+                "painting_id": "jirachi-ex-j64x",
+                "window": 1,
+                "original_s": 59.396,
+                "verdict": "correct_exact",
+                "duplicate_in_window": false,
+                "before_first_click": true,
+                "capture_to_save_response_ms": 1134,
+                "estimated_show_start_to_save_ms": 1397
+              }
+            ]
+          },
+          "phone": {
+            "version": "0.6.22",
+            "device": "phone",
+            "browser_version": "158.0.8127.108",
+            "next_build_id_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+            "next_browser_artifacts_sha256": "bd09d29a692298944b77d26786607f225280d0a81e3573ce23878ef14cb92a0e",
+            "clip_sha256": "88e88aad85492d7f5b872f2c6a9b4091d8fb122432a2dab3fefa5e7bd913f59b",
+            "manifest_sha256": "7ffe40879c580e6bbba132e613bb286dc2c8442a8d96552a223cef4c38fa41ac",
+            "original_interval_s": [
+              59.133333,
+              61.133333
+            ],
+            "camera": {
+              "fps": 15,
+              "viewport": [
+                390,
+                844
+              ],
+              "preview": {
+                "box_css_px": [
+                  390,
+                  844
+                ],
+                "object_fit": "contain",
+                "visible_source_xywh_px": [
+                  0,
+                  0,
+                  1280,
+                  720
+                ]
+              },
+              "size": [
+                1280,
+                720
+              ],
+              "advance": "none"
+            },
+            "episode": {
+              "outcome": "correct_exact",
+              "printing_id": "zh-hans/30th-celebration/132",
+              "painting_id": "jirachi-ex-j64x",
+              "requests": 1,
+              "writes": 1
+            },
+            "capture_journal": [
+              {
+                "attempts": 1,
+                "manual": 0,
+                "discarded": 0,
+                "submitted": 1
+              }
+            ],
+            "duplicate_writes": 0,
+            "scans": [
+              {
+                "status": "exact",
+                "reason": null,
+                "http_status": 200,
+                "http_ms": 794,
+                "original_s": 59.403,
+                "window": 1,
+                "candidate_printing_id": "zh-hans/30th-celebration/132",
+                "candidate_painting_id": "jirachi-ex-j64x"
+              }
+            ],
+            "writes": [
+              {
+                "printing_id": "zh-hans/30th-celebration/132",
+                "painting_id": "jirachi-ex-j64x",
+                "window": 1,
+                "original_s": 59.403,
+                "verdict": "correct_exact",
+                "duplicate_in_window": false,
+                "before_first_click": true,
+                "capture_to_save_response_ms": 1029,
+                "estimated_show_start_to_save_ms": 1299
+              }
+            ]
+          }
+        },
+        "0.6.23": {
+          "desktop": {
+            "version": "0.6.23",
+            "device": "desktop",
+            "browser_version": "158.0.8127.108",
+            "next_build_id_sha256": "059270d5971cd6cd567f9fa43efb488da079d2fa58364ea0eb3361249ff9fd21",
+            "next_browser_artifacts_sha256": "6c7689352d93c41371f5f0454c0b876b87283f8929a5487e19494d80f0b83eb3",
+            "clip_sha256": "88e88aad85492d7f5b872f2c6a9b4091d8fb122432a2dab3fefa5e7bd913f59b",
+            "manifest_sha256": "7ffe40879c580e6bbba132e613bb286dc2c8442a8d96552a223cef4c38fa41ac",
+            "original_interval_s": [
+              59.133333,
+              61.133333
+            ],
+            "camera": {
+              "fps": 15,
+              "viewport": [
+                1360,
+                900
+              ],
+              "preview": {
+                "box_css_px": [
+                  633,
+                  538
+                ],
+                "object_fit": "contain",
+                "visible_source_xywh_px": [
+                  0,
+                  0,
+                  1280,
+                  720
+                ]
+              },
+              "size": [
+                1280,
+                720
+              ],
+              "advance": "none"
+            },
+            "episode": {
+              "outcome": "correct_exact",
+              "printing_id": "zh-hans/30th-celebration/132",
+              "painting_id": "jirachi-ex-j64x",
+              "requests": 1,
+              "writes": 1
+            },
+            "capture_journal": [
+              {
+                "attempts": 1,
+                "manual": 0,
+                "discarded": 0,
+                "submitted": 1
+              }
+            ],
+            "duplicate_writes": 0,
+            "scans": [
+              {
+                "status": "exact",
+                "reason": null,
+                "http_status": 200,
+                "http_ms": 836,
+                "original_s": 59.397,
+                "window": 1,
+                "candidate_printing_id": "zh-hans/30th-celebration/132",
+                "candidate_painting_id": "jirachi-ex-j64x"
+              }
+            ],
+            "writes": [
+              {
+                "printing_id": "zh-hans/30th-celebration/132",
+                "painting_id": "jirachi-ex-j64x",
+                "window": 1,
+                "original_s": 59.397,
+                "verdict": "correct_exact",
+                "duplicate_in_window": false,
+                "before_first_click": true,
+                "capture_to_save_response_ms": 1028,
+                "estimated_show_start_to_save_ms": 1292
+              }
+            ]
+          },
+          "phone": {
+            "version": "0.6.23",
+            "device": "phone",
+            "browser_version": "158.0.8127.108",
+            "next_build_id_sha256": "059270d5971cd6cd567f9fa43efb488da079d2fa58364ea0eb3361249ff9fd21",
+            "next_browser_artifacts_sha256": "6c7689352d93c41371f5f0454c0b876b87283f8929a5487e19494d80f0b83eb3",
+            "clip_sha256": "88e88aad85492d7f5b872f2c6a9b4091d8fb122432a2dab3fefa5e7bd913f59b",
+            "manifest_sha256": "7ffe40879c580e6bbba132e613bb286dc2c8442a8d96552a223cef4c38fa41ac",
+            "original_interval_s": [
+              59.133333,
+              61.133333
+            ],
+            "camera": {
+              "fps": 15,
+              "viewport": [
+                390,
+                844
+              ],
+              "preview": {
+                "box_css_px": [
+                  390,
+                  844
+                ],
+                "object_fit": "contain",
+                "visible_source_xywh_px": [
+                  0,
+                  0,
+                  1280,
+                  720
+                ]
+              },
+              "size": [
+                1280,
+                720
+              ],
+              "advance": "none"
+            },
+            "episode": {
+              "outcome": "correct_exact",
+              "printing_id": "zh-hans/30th-celebration/132",
+              "painting_id": "jirachi-ex-j64x",
+              "requests": 1,
+              "writes": 1
+            },
+            "capture_journal": [
+              {
+                "attempts": 1,
+                "manual": 0,
+                "discarded": 0,
+                "submitted": 1
+              }
+            ],
+            "duplicate_writes": 0,
+            "scans": [
+              {
+                "status": "exact",
+                "reason": null,
+                "http_status": 200,
+                "http_ms": 907,
+                "original_s": 59.4,
+                "window": 1,
+                "candidate_printing_id": "zh-hans/30th-celebration/132",
+                "candidate_painting_id": "jirachi-ex-j64x"
+              }
+            ],
+            "writes": [
+              {
+                "printing_id": "zh-hans/30th-celebration/132",
+                "painting_id": "jirachi-ex-j64x",
+                "window": 1,
+                "original_s": 59.4,
+                "verdict": "correct_exact",
+                "duplicate_in_window": false,
+                "before_first_click": true,
+                "capture_to_save_response_ms": 1111,
+                "estimated_show_start_to_save_ms": 1378
+              }
+            ]
+          }
+        }
+      }
+    },
+    "ja-pokecolor": {
+      "label": "JA · Charizard 092/092, PokeColor",
+      "runs": {
+        "0.6.22": {
+          "desktop": {
+            "version": "0.6.22",
+            "device": "desktop",
+            "browser_version": "158.0.8127.108",
+            "next_build_id_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+            "next_browser_artifacts_sha256": "bd09d29a692298944b77d26786607f225280d0a81e3573ce23878ef14cb92a0e",
+            "clip_sha256": "ed7c826f44de653c1095fba7029f811c33110dcae11cea55ddb195a67d6f11ce",
+            "manifest_sha256": "b8c5b527341dbf1f63d4b8145fc2ae4302eb6044a709431c2147bd8d874df94e",
+            "original_interval_s": [
+              134.5,
+              143.5
+            ],
+            "camera": {
+              "fps": 15,
+              "viewport": [
+                1360,
+                900
+              ],
+              "preview": {
+                "box_css_px": [
+                  633,
+                  538
+                ],
+                "object_fit": "contain",
+                "visible_source_xywh_px": [
+                  0,
+                  0,
+                  1280,
+                  720
+                ]
+              },
+              "size": [
+                1280,
+                720
+              ],
+              "advance": "none"
+            },
+            "episode": {
+              "outcome": "correct_art",
+              "printing_id": "japanese/intense-fight-in-the-destroyed-sky/092",
+              "painting_id": "charizard-j3kl",
+              "requests": 1,
+              "writes": 1
+            },
+            "capture_journal": [
+              {
+                "attempts": 1,
+                "manual": 0,
+                "discarded": 0,
+                "submitted": 1
+              }
+            ],
+            "duplicate_writes": 0,
+            "scans": [
+              {
+                "status": "art",
+                "reason": "printing_unconfirmed",
+                "http_status": 200,
+                "http_ms": 1077,
+                "original_s": 134.633,
+                "window": 1,
+                "candidate_printing_id": "japanese/intense-fight-in-the-destroyed-sky/092",
+                "candidate_painting_id": "charizard-j3kl"
+              }
+            ],
+            "writes": [
+              {
+                "printing_id": null,
+                "painting_id": "charizard-j3kl",
+                "window": 1,
+                "original_s": 134.633,
+                "verdict": "correct_art",
+                "duplicate_in_window": false,
+                "before_first_click": true,
+                "capture_to_save_response_ms": 1344,
+                "estimated_show_start_to_save_ms": 1477
+              }
+            ]
+          },
+          "phone": {
+            "version": "0.6.22",
+            "device": "phone",
+            "browser_version": "158.0.8127.108",
+            "next_build_id_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+            "next_browser_artifacts_sha256": "bd09d29a692298944b77d26786607f225280d0a81e3573ce23878ef14cb92a0e",
+            "clip_sha256": "ed7c826f44de653c1095fba7029f811c33110dcae11cea55ddb195a67d6f11ce",
+            "manifest_sha256": "b8c5b527341dbf1f63d4b8145fc2ae4302eb6044a709431c2147bd8d874df94e",
+            "original_interval_s": [
+              134.5,
+              143.5
+            ],
+            "camera": {
+              "fps": 15,
+              "viewport": [
+                390,
+                844
+              ],
+              "preview": {
+                "box_css_px": [
+                  390,
+                  844
+                ],
+                "object_fit": "contain",
+                "visible_source_xywh_px": [
+                  0,
+                  0,
+                  1280,
+                  720
+                ]
+              },
+              "size": [
+                1280,
+                720
+              ],
+              "advance": "none"
+            },
+            "episode": {
+              "outcome": "correct_art",
+              "printing_id": "japanese/intense-fight-in-the-destroyed-sky/092",
+              "painting_id": "charizard-j3kl",
+              "requests": 1,
+              "writes": 1
+            },
+            "capture_journal": [
+              {
+                "attempts": 1,
+                "manual": 0,
+                "discarded": 0,
+                "submitted": 1
+              }
+            ],
+            "duplicate_writes": 0,
+            "scans": [
+              {
+                "status": "art",
+                "reason": "printing_unconfirmed",
+                "http_status": 200,
+                "http_ms": 1069,
+                "original_s": 134.642,
+                "window": 1,
+                "candidate_printing_id": "japanese/intense-fight-in-the-destroyed-sky/092",
+                "candidate_painting_id": "charizard-j3kl"
+              }
+            ],
+            "writes": [
+              {
+                "printing_id": null,
+                "painting_id": "charizard-j3kl",
+                "window": 1,
+                "original_s": 134.642,
+                "verdict": "correct_art",
+                "duplicate_in_window": false,
+                "before_first_click": true,
+                "capture_to_save_response_ms": 1335,
+                "estimated_show_start_to_save_ms": 1477
+              }
+            ]
+          }
+        },
+        "0.6.23": {
+          "desktop": {
+            "version": "0.6.23",
+            "device": "desktop",
+            "browser_version": "158.0.8127.108",
+            "next_build_id_sha256": "059270d5971cd6cd567f9fa43efb488da079d2fa58364ea0eb3361249ff9fd21",
+            "next_browser_artifacts_sha256": "6c7689352d93c41371f5f0454c0b876b87283f8929a5487e19494d80f0b83eb3",
+            "clip_sha256": "ed7c826f44de653c1095fba7029f811c33110dcae11cea55ddb195a67d6f11ce",
+            "manifest_sha256": "b8c5b527341dbf1f63d4b8145fc2ae4302eb6044a709431c2147bd8d874df94e",
+            "original_interval_s": [
+              134.5,
+              143.5
+            ],
+            "camera": {
+              "fps": 15,
+              "viewport": [
+                1360,
+                900
+              ],
+              "preview": {
+                "box_css_px": [
+                  633,
+                  538
+                ],
+                "object_fit": "contain",
+                "visible_source_xywh_px": [
+                  0,
+                  0,
+                  1280,
+                  720
+                ]
+              },
+              "size": [
+                1280,
+                720
+              ],
+              "advance": "none"
+            },
+            "episode": {
+              "outcome": "correct_art",
+              "printing_id": "japanese/intense-fight-in-the-destroyed-sky/092",
+              "painting_id": "charizard-j3kl",
+              "requests": 1,
+              "writes": 1
+            },
+            "capture_journal": [
+              {
+                "attempts": 1,
+                "manual": 0,
+                "discarded": 0,
+                "submitted": 1
+              }
+            ],
+            "duplicate_writes": 0,
+            "scans": [
+              {
+                "status": "art",
+                "reason": "printing_unconfirmed",
+                "http_status": 200,
+                "http_ms": 1095,
+                "original_s": 134.633,
+                "window": 1,
+                "candidate_printing_id": "japanese/intense-fight-in-the-destroyed-sky/092",
+                "candidate_painting_id": "charizard-j3kl",
+                "diagnostic": {
+                  "observed_language": "ja",
+                  "language_confidence": 0.9633,
+                  "visual_similarity": 0.9255,
+                  "general_number": "2/123",
+                  "general_votes": 7
+                }
+              }
+            ],
+            "writes": [
+              {
+                "printing_id": null,
+                "painting_id": "charizard-j3kl",
+                "window": 1,
+                "original_s": 134.633,
+                "verdict": "correct_art",
+                "duplicate_in_window": false,
+                "before_first_click": true,
+                "capture_to_save_response_ms": 1368,
+                "estimated_show_start_to_save_ms": 1501
+              }
+            ]
+          },
+          "phone": {
+            "version": "0.6.23",
+            "device": "phone",
+            "browser_version": "158.0.8127.108",
+            "next_build_id_sha256": "059270d5971cd6cd567f9fa43efb488da079d2fa58364ea0eb3361249ff9fd21",
+            "next_browser_artifacts_sha256": "6c7689352d93c41371f5f0454c0b876b87283f8929a5487e19494d80f0b83eb3",
+            "clip_sha256": "ed7c826f44de653c1095fba7029f811c33110dcae11cea55ddb195a67d6f11ce",
+            "manifest_sha256": "b8c5b527341dbf1f63d4b8145fc2ae4302eb6044a709431c2147bd8d874df94e",
+            "original_interval_s": [
+              134.5,
+              143.5
+            ],
+            "camera": {
+              "fps": 15,
+              "viewport": [
+                390,
+                844
+              ],
+              "preview": {
+                "box_css_px": [
+                  390,
+                  844
+                ],
+                "object_fit": "contain",
+                "visible_source_xywh_px": [
+                  0,
+                  0,
+                  1280,
+                  720
+                ]
+              },
+              "size": [
+                1280,
+                720
+              ],
+              "advance": "none"
+            },
+            "episode": {
+              "outcome": "correct_art",
+              "printing_id": "japanese/intense-fight-in-the-destroyed-sky/092",
+              "painting_id": "charizard-j3kl",
+              "requests": 1,
+              "writes": 1
+            },
+            "capture_journal": [
+              {
+                "attempts": 1,
+                "manual": 0,
+                "discarded": 0,
+                "submitted": 1
+              }
+            ],
+            "duplicate_writes": 0,
+            "scans": [
+              {
+                "status": "art",
+                "reason": "printing_unconfirmed",
+                "http_status": 200,
+                "http_ms": 1083,
+                "original_s": 134.63,
+                "window": 1,
+                "candidate_printing_id": "japanese/intense-fight-in-the-destroyed-sky/092",
+                "candidate_painting_id": "charizard-j3kl",
+                "diagnostic": {
+                  "observed_language": "ja",
+                  "language_confidence": 0.9633,
+                  "visual_similarity": 0.9255,
+                  "general_number": "2/123",
+                  "general_votes": 7
+                }
+              }
+            ],
+            "writes": [
+              {
+                "printing_id": null,
+                "painting_id": "charizard-j3kl",
+                "window": 1,
+                "original_s": 134.63,
+                "verdict": "correct_art",
+                "duplicate_in_window": false,
+                "before_first_click": true,
+                "capture_to_save_response_ms": 1362,
+                "estimated_show_start_to_save_ms": 1492
+              }
+            ]
+          }
+        }
+      }
+    },
+    "zh-sylveon-xupac": {
+      "label": "zh-Hans · Sylveon ex 233/208, XUPAC",
+      "runs": {
+        "0.6.22": {
+          "desktop": {
+            "version": "0.6.22",
+            "device": "desktop",
+            "browser_version": "158.0.8127.108",
+            "next_build_id_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+            "next_browser_artifacts_sha256": "bd09d29a692298944b77d26786607f225280d0a81e3573ce23878ef14cb92a0e",
+            "clip_sha256": "ae3078ed8a541b8e670511db0b64e891047ed4a7691f4e0c924f85a01710975d",
+            "manifest_sha256": "144d0ebc769221b6622391f990688844740a655943867fe90ff5318120b38b94",
+            "original_interval_s": [
+              9.5,
+              11.633333
+            ],
+            "camera": {
+              "fps": 15,
+              "viewport": [
+                1360,
+                900
+              ],
+              "preview": {
+                "box_css_px": [
+                  633,
+                  538
+                ],
+                "object_fit": "contain",
+                "visible_source_xywh_px": [
+                  0,
+                  0,
+                  720,
+                  1280
+                ]
+              },
+              "size": [
+                720,
+                1280
+              ],
+              "advance": "none"
+            },
+            "episode": {
+              "outcome": "correct_art",
+              "printing_id": "zh-hans/terastal-gathering/233",
+              "painting_id": "sylveon-ex-6nb9",
+              "requests": 1,
+              "writes": 1
+            },
+            "capture_journal": [
+              {
+                "attempts": 1,
+                "manual": 0,
+                "discarded": 0,
+                "submitted": 1
+              }
+            ],
+            "duplicate_writes": 0,
+            "scans": [
+              {
+                "status": "art",
+                "reason": "printing_unconfirmed",
+                "http_status": 200,
+                "http_ms": 993,
+                "original_s": 10.765,
+                "window": 1,
+                "candidate_printing_id": "zh-hans/terastal-gathering/233",
+                "candidate_painting_id": "sylveon-ex-6nb9"
+              }
+            ],
+            "writes": [
+              {
+                "printing_id": null,
+                "painting_id": "sylveon-ex-6nb9",
+                "window": 1,
+                "original_s": 10.765,
+                "verdict": "correct_art",
+                "duplicate_in_window": false,
+                "before_first_click": true,
+                "capture_to_save_response_ms": 1321,
+                "estimated_show_start_to_save_ms": 2586
+              }
+            ]
+          },
+          "phone": {
+            "version": "0.6.22",
+            "device": "phone",
+            "browser_version": "158.0.8127.108",
+            "next_build_id_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+            "next_browser_artifacts_sha256": "bd09d29a692298944b77d26786607f225280d0a81e3573ce23878ef14cb92a0e",
+            "clip_sha256": "ae3078ed8a541b8e670511db0b64e891047ed4a7691f4e0c924f85a01710975d",
+            "manifest_sha256": "144d0ebc769221b6622391f990688844740a655943867fe90ff5318120b38b94",
+            "original_interval_s": [
+              9.5,
+              11.633333
+            ],
+            "camera": {
+              "fps": 15,
+              "viewport": [
+                390,
+                844
+              ],
+              "preview": {
+                "box_css_px": [
+                  390,
+                  844
+                ],
+                "object_fit": "cover",
+                "visible_source_xywh_px": [
+                  64.3,
+                  0,
+                  591.5,
+                  1280
+                ]
+              },
+              "size": [
+                720,
+                1280
+              ],
+              "advance": "none"
+            },
+            "episode": {
+              "outcome": "correct_exact",
+              "printing_id": "zh-hans/terastal-gathering/233",
+              "painting_id": "sylveon-ex-6nb9",
+              "requests": 1,
+              "writes": 1
+            },
+            "capture_journal": [
+              {
+                "attempts": 1,
+                "manual": 0,
+                "discarded": 0,
+                "submitted": 1
+              }
+            ],
+            "duplicate_writes": 0,
+            "scans": [
+              {
+                "status": "exact",
+                "reason": null,
+                "http_status": 200,
+                "http_ms": 814,
+                "original_s": 10.164,
+                "window": 1,
+                "candidate_printing_id": "zh-hans/terastal-gathering/233",
+                "candidate_painting_id": "sylveon-ex-6nb9"
+              }
+            ],
+            "writes": [
+              {
+                "printing_id": "zh-hans/terastal-gathering/233",
+                "painting_id": "sylveon-ex-6nb9",
+                "window": 1,
+                "original_s": 10.164,
+                "verdict": "correct_exact",
+                "duplicate_in_window": false,
+                "before_first_click": true,
+                "capture_to_save_response_ms": 994,
+                "estimated_show_start_to_save_ms": 1658
+              }
+            ]
+          }
+        },
+        "0.6.23": {
+          "desktop": {
+            "version": "0.6.23",
+            "device": "desktop",
+            "browser_version": "158.0.8127.108",
+            "next_build_id_sha256": "059270d5971cd6cd567f9fa43efb488da079d2fa58364ea0eb3361249ff9fd21",
+            "next_browser_artifacts_sha256": "6c7689352d93c41371f5f0454c0b876b87283f8929a5487e19494d80f0b83eb3",
+            "clip_sha256": "ae3078ed8a541b8e670511db0b64e891047ed4a7691f4e0c924f85a01710975d",
+            "manifest_sha256": "144d0ebc769221b6622391f990688844740a655943867fe90ff5318120b38b94",
+            "original_interval_s": [
+              9.5,
+              11.633333
+            ],
+            "camera": {
+              "fps": 15,
+              "viewport": [
+                1360,
+                900
+              ],
+              "preview": {
+                "box_css_px": [
+                  633,
+                  538
+                ],
+                "object_fit": "contain",
+                "visible_source_xywh_px": [
+                  0,
+                  0,
+                  720,
+                  1280
+                ]
+              },
+              "size": [
+                720,
+                1280
+              ],
+              "advance": "none"
+            },
+            "episode": {
+              "outcome": "correct_exact",
+              "printing_id": "zh-hans/terastal-gathering/233",
+              "painting_id": "sylveon-ex-6nb9",
+              "requests": 1,
+              "writes": 1
+            },
+            "capture_journal": [
+              {
+                "attempts": 1,
+                "manual": 0,
+                "discarded": 0,
+                "submitted": 1
+              }
+            ],
+            "duplicate_writes": 0,
+            "scans": [
+              {
+                "status": "exact",
+                "reason": null,
+                "http_status": 200,
+                "http_ms": 1028,
+                "original_s": 10.569,
+                "window": 1,
+                "candidate_printing_id": "zh-hans/terastal-gathering/233",
+                "candidate_painting_id": "sylveon-ex-6nb9"
+              }
+            ],
+            "writes": [
+              {
+                "printing_id": "zh-hans/terastal-gathering/233",
+                "painting_id": "sylveon-ex-6nb9",
+                "window": 1,
+                "original_s": 10.569,
+                "verdict": "correct_exact",
+                "duplicate_in_window": false,
+                "before_first_click": true,
+                "capture_to_save_response_ms": 1067,
+                "estimated_show_start_to_save_ms": 2136
+              }
+            ]
+          },
+          "phone": {
+            "version": "0.6.23",
+            "device": "phone",
+            "browser_version": "158.0.8127.108",
+            "next_build_id_sha256": "059270d5971cd6cd567f9fa43efb488da079d2fa58364ea0eb3361249ff9fd21",
+            "next_browser_artifacts_sha256": "6c7689352d93c41371f5f0454c0b876b87283f8929a5487e19494d80f0b83eb3",
+            "clip_sha256": "ae3078ed8a541b8e670511db0b64e891047ed4a7691f4e0c924f85a01710975d",
+            "manifest_sha256": "144d0ebc769221b6622391f990688844740a655943867fe90ff5318120b38b94",
+            "original_interval_s": [
+              9.5,
+              11.633333
+            ],
+            "camera": {
+              "fps": 15,
+              "viewport": [
+                390,
+                844
+              ],
+              "preview": {
+                "box_css_px": [
+                  390,
+                  844
+                ],
+                "object_fit": "cover",
+                "visible_source_xywh_px": [
+                  64.3,
+                  0,
+                  591.5,
+                  1280
+                ]
+              },
+              "size": [
+                720,
+                1280
+              ],
+              "advance": "none"
+            },
+            "episode": {
+              "outcome": "correct_exact",
+              "printing_id": "zh-hans/terastal-gathering/233",
+              "painting_id": "sylveon-ex-6nb9",
+              "requests": 1,
+              "writes": 1
+            },
+            "capture_journal": [
+              {
+                "attempts": 1,
+                "manual": 0,
+                "discarded": 0,
+                "submitted": 1
+              }
+            ],
+            "duplicate_writes": 0,
+            "scans": [
+              {
+                "status": "exact",
+                "reason": null,
+                "http_status": 200,
+                "http_ms": 799,
+                "original_s": 10.17,
+                "window": 1,
+                "candidate_printing_id": "zh-hans/terastal-gathering/233",
+                "candidate_painting_id": "sylveon-ex-6nb9"
+              }
+            ],
+            "writes": [
+              {
+                "printing_id": "zh-hans/terastal-gathering/233",
+                "painting_id": "sylveon-ex-6nb9",
+                "window": 1,
+                "original_s": 10.17,
+                "verdict": "correct_exact",
+                "duplicate_in_window": false,
+                "before_first_click": true,
+                "capture_to_save_response_ms": 955,
+                "estimated_show_start_to_save_ms": 1625
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "development": {
+    "label": "EN · Charizard 4/130, пример разработки",
+    "author": "Omer歐米開卡",
+    "source": {
+      "language": "en",
+      "original_interval_s": [
+        718.1666666667,
+        720.3333333333
+      ],
+      "url": "https://www.bilibili.com/video/BV1RJWNz7EZW/"
+    },
+    "runs": {
+      "0.6.22": {
+        "desktop": {
+          "version": "0.6.22",
+          "device": "desktop",
+          "browser_version": "158.0.8127.108",
+          "next_build_id_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+          "next_browser_artifacts_sha256": "bd09d29a692298944b77d26786607f225280d0a81e3573ce23878ef14cb92a0e",
+          "clip_sha256": "9b86b27e516f12a8afde1146223de892accc697a36d41d2935bac0e4f1283657",
+          "manifest_sha256": "18d9d04bc1a965a2d84384d888ce1c3bfe731bd0f6a95b3312d57dbfd8e17c07",
+          "original_interval_s": [
+            718.1666666667,
+            720.3333333333
+          ],
+          "camera": {
+            "fps": 15,
+            "viewport": [
+              1360,
+              900
+            ],
+            "preview": {
+              "box_css_px": [
+                633,
+                538
+              ],
+              "object_fit": "contain",
+              "visible_source_xywh_px": [
+                0,
+                0,
+                1280,
+                718
+              ]
+            },
+            "size": [
+              1280,
+              718
+            ],
+            "advance": "none"
+          },
+          "episode": {
+            "outcome": "no_submission",
+            "printing_id": "english/base-set-2/4",
+            "painting_id": "charizard-2dke",
+            "requests": 0,
+            "writes": 0
+          },
+          "capture_journal": [
+            {
+              "attempts": 0,
+              "manual": 0,
+              "discarded": 0,
+              "submitted": 0
+            }
+          ],
+          "duplicate_writes": 0,
+          "scans": [],
+          "writes": []
+        },
+        "phone": {
+          "version": "0.6.22",
+          "device": "phone",
+          "browser_version": "158.0.8127.108",
+          "next_build_id_sha256": "6bfeb080ac64deead6f2510a7932d6f37be5f0b1070ffbaf69fee830f1a76ba4",
+          "next_browser_artifacts_sha256": "bd09d29a692298944b77d26786607f225280d0a81e3573ce23878ef14cb92a0e",
+          "clip_sha256": "9b86b27e516f12a8afde1146223de892accc697a36d41d2935bac0e4f1283657",
+          "manifest_sha256": "18d9d04bc1a965a2d84384d888ce1c3bfe731bd0f6a95b3312d57dbfd8e17c07",
+          "original_interval_s": [
+            718.1666666667,
+            720.3333333333
+          ],
+          "camera": {
+            "fps": 15,
+            "viewport": [
+              390,
+              844
+            ],
+            "preview": {
+              "box_css_px": [
+                390,
+                844
+              ],
+              "object_fit": "contain",
+              "visible_source_xywh_px": [
+                0,
+                0,
+                1280,
+                718
+              ]
+            },
+            "size": [
+              1280,
+              718
+            ],
+            "advance": "none"
+          },
+          "episode": {
+            "outcome": "no_submission",
+            "printing_id": "english/base-set-2/4",
+            "painting_id": "charizard-2dke",
+            "requests": 0,
+            "writes": 0
+          },
+          "capture_journal": [
+            {
+              "attempts": 0,
+              "manual": 0,
+              "discarded": 0,
+              "submitted": 0
+            }
+          ],
+          "duplicate_writes": 0,
+          "scans": [],
+          "writes": []
+        }
+      },
+      "0.6.23": {
+        "desktop": {
+          "version": "0.6.23",
+          "device": "desktop",
+          "browser_version": "158.0.8127.108",
+          "next_build_id_sha256": "059270d5971cd6cd567f9fa43efb488da079d2fa58364ea0eb3361249ff9fd21",
+          "next_browser_artifacts_sha256": "6c7689352d93c41371f5f0454c0b876b87283f8929a5487e19494d80f0b83eb3",
+          "clip_sha256": "9b86b27e516f12a8afde1146223de892accc697a36d41d2935bac0e4f1283657",
+          "manifest_sha256": "18d9d04bc1a965a2d84384d888ce1c3bfe731bd0f6a95b3312d57dbfd8e17c07",
+          "original_interval_s": [
+            718.1666666667,
+            720.3333333333
+          ],
+          "camera": {
+            "fps": 15,
+            "viewport": [
+              1360,
+              900
+            ],
+            "preview": {
+              "box_css_px": [
+                633,
+                538
+              ],
+              "object_fit": "contain",
+              "visible_source_xywh_px": [
+                0,
+                0,
+                1280,
+                718
+              ]
+            },
+            "size": [
+              1280,
+              718
+            ],
+            "advance": "none"
+          },
+          "episode": {
+            "outcome": "correct_art",
+            "printing_id": "english/base-set-2/4",
+            "painting_id": "charizard-2dke",
+            "requests": 1,
+            "writes": 1
+          },
+          "capture_journal": [
+            {
+              "attempts": 1,
+              "manual": 0,
+              "discarded": 0,
+              "submitted": 1
+            }
+          ],
+          "duplicate_writes": 0,
+          "scans": [
+            {
+              "status": "art",
+              "reason": "printing_unconfirmed",
+              "http_status": 200,
+              "http_ms": 1552,
+              "original_s": 719.04,
+              "window": 1,
+              "candidate_printing_id": "english/base-set/4",
+              "candidate_painting_id": "charizard-2dke",
+              "diagnostic": {
+                "observed_language": "en",
+                "language_confidence": 0.9582,
+                "visual_similarity": 0.9117,
+                "general_number": "10/100",
+                "general_votes": 6
+              }
+            }
+          ],
+          "writes": [
+            {
+              "printing_id": null,
+              "painting_id": "charizard-2dke",
+              "window": 1,
+              "original_s": 719.04,
+              "verdict": "correct_art",
+              "duplicate_in_window": false,
+              "before_first_click": true,
+              "capture_to_save_response_ms": 1678,
+              "estimated_show_start_to_save_ms": 2551
+            }
+          ]
+        },
+        "phone": {
+          "version": "0.6.23",
+          "device": "phone",
+          "browser_version": "158.0.8127.108",
+          "next_build_id_sha256": "059270d5971cd6cd567f9fa43efb488da079d2fa58364ea0eb3361249ff9fd21",
+          "next_browser_artifacts_sha256": "6c7689352d93c41371f5f0454c0b876b87283f8929a5487e19494d80f0b83eb3",
+          "clip_sha256": "9b86b27e516f12a8afde1146223de892accc697a36d41d2935bac0e4f1283657",
+          "manifest_sha256": "18d9d04bc1a965a2d84384d888ce1c3bfe731bd0f6a95b3312d57dbfd8e17c07",
+          "original_interval_s": [
+            718.1666666667,
+            720.3333333333
+          ],
+          "camera": {
+            "fps": 15,
+            "viewport": [
+              390,
+              844
+            ],
+            "preview": {
+              "box_css_px": [
+                390,
+                844
+              ],
+              "object_fit": "contain",
+              "visible_source_xywh_px": [
+                0,
+                0,
+                1280,
+                718
+              ]
+            },
+            "size": [
+              1280,
+              718
+            ],
+            "advance": "none"
+          },
+          "episode": {
+            "outcome": "correct_art",
+            "printing_id": "english/base-set-2/4",
+            "painting_id": "charizard-2dke",
+            "requests": 1,
+            "writes": 1
+          },
+          "capture_journal": [
+            {
+              "attempts": 1,
+              "manual": 0,
+              "discarded": 0,
+              "submitted": 1
+            }
+          ],
+          "duplicate_writes": 0,
+          "scans": [
+            {
+              "status": "art",
+              "reason": "printing_unconfirmed",
+              "http_status": 200,
+              "http_ms": 831,
+              "original_s": 719.228,
+              "window": 1,
+              "candidate_printing_id": "english/base-set/4",
+              "candidate_painting_id": "charizard-2dke",
+              "diagnostic": {
+                "observed_language": "en",
+                "language_confidence": 0.9526,
+                "visual_similarity": 0.9148,
+                "general_number": "10/100",
+                "general_votes": 7
+              }
+            }
+          ],
+          "writes": [
+            {
+              "printing_id": null,
+              "painting_id": "charizard-2dke",
+              "window": 1,
+              "original_s": 719.228,
+              "verdict": "correct_art",
+              "duplicate_in_window": false,
+              "before_first_click": true,
+              "capture_to_save_response_ms": 1157,
+              "estimated_show_start_to_save_ms": 2218
+            }
+          ]
+        }
+      }
+    }
+  },
+  "quiet_qa": [
+    {
+      "case": "empty-phone",
+      "duration_s": 12,
+      "version": "0.6.23",
+      "build_sha256": "059270d5971cd6cd567f9fa43efb488da079d2fa58364ea0eb3361249ff9fd21",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "worker": {},
+      "sample_times_s": [],
+      "server_scan_posts": 0,
+      "copy_mutation_requests": 0,
+      "copies": 0,
+      "server_scan_diagnostics": 0,
+      "capture": [
+        {
+          "attempts": 0,
+          "manual": 0,
+          "discarded": 0,
+          "submitted": 0
+        }
+      ],
+      "journal_closed": true,
+      "after_stop_worker_events": [],
+      "page_errors": 0
+    },
+    {
+      "case": "texture-desktop",
+      "duration_s": 13,
+      "version": "0.6.23",
+      "build_sha256": "059270d5971cd6cd567f9fa43efb488da079d2fa58364ea0eb3361249ff9fd21",
+      "viewport": {
+        "width": 1360,
+        "height": 900
+      },
+      "worker": {
+        "init": 1,
+        "ready": 1,
+        "sample": 3,
+        "no_card": 3
+      },
+      "sample_times_s": [
+        0.47,
+        0.924,
+        1.377
+      ],
+      "server_scan_posts": 0,
+      "copy_mutation_requests": 0,
+      "copies": 0,
+      "server_scan_diagnostics": 0,
+      "capture": [
+        {
+          "attempts": 0,
+          "manual": 0,
+          "discarded": 0,
+          "submitted": 0
+        }
+      ],
+      "journal_closed": true,
+      "after_stop_worker_events": [],
+      "page_errors": 0
+    },
+    {
+      "case": "texture-phone",
+      "duration_s": 13,
+      "version": "0.6.23",
+      "build_sha256": "059270d5971cd6cd567f9fa43efb488da079d2fa58364ea0eb3361249ff9fd21",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "worker": {
+        "init": 1,
+        "ready": 1,
+        "sample": 3,
+        "no_card": 3
+      },
+      "sample_times_s": [
+        0.467,
+        0.927,
+        1.38
+      ],
+      "server_scan_posts": 0,
+      "copy_mutation_requests": 0,
+      "copies": 0,
+      "server_scan_diagnostics": 0,
+      "capture": [
+        {
+          "attempts": 0,
+          "manual": 0,
+          "discarded": 0,
+          "submitted": 0
+        }
+      ],
+      "journal_closed": true,
+      "after_stop_worker_events": [],
+      "page_errors": 0
+    },
+    {
+      "case": "reel-desktop",
+      "duration_s": 14,
+      "version": "0.6.23",
+      "build_sha256": "059270d5971cd6cd567f9fa43efb488da079d2fa58364ea0eb3361249ff9fd21",
+      "viewport": {
+        "width": 1360,
+        "height": 900
+      },
+      "worker": {
+        "init": 1,
+        "ready": 1,
+        "sample": 9,
+        "no_card": 9
+      },
+      "sample_times_s": [
+        0.469,
+        0.931,
+        1.387,
+        5.028,
+        5.482,
+        5.938,
+        10.049,
+        10.506,
+        10.963
+      ],
+      "server_scan_posts": 0,
+      "copy_mutation_requests": 0,
+      "copies": 0,
+      "server_scan_diagnostics": 0,
+      "capture": [
+        {
+          "attempts": 0,
+          "manual": 0,
+          "discarded": 0,
+          "submitted": 0
+        }
+      ],
+      "journal_closed": true,
+      "after_stop_worker_events": [],
+      "page_errors": 0
+    }
+  ]
+}

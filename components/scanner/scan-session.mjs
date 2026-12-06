@@ -5,6 +5,7 @@ import { frameNumber } from "./camera-frame.mjs";
 import { createCaptureBurst } from "./capture-burst.mjs";
 import { getCameraFlip, setCameraFlip } from "./orientation.mjs";
 import { createCardPresenceProbe } from "./card-presence.mjs";
+import { createLearnedProbe } from "./learned-probe.mjs";
 import { startJournal } from "./scan-journal.mjs";
 import { createCopyWriter } from "./copy-write.mjs";
 
@@ -17,6 +18,16 @@ const SETTLING_INTERVAL_MS = 1000 / 16;
 const VIDEO_FRAME_JITTER_MS = 8;
 const readyPrompt = "Готов к следующей карте";
 const reviewPrompt = "Результат готов · жду твоего выбора";
+const LEARNED_INTERVAL_MS = 380;
+
+const sameRect = (a, b) => a.every((value, i) => value === b[i]);
+const validLearned = (card) =>
+  card === null ||
+  (Number.isFinite(card?.score) &&
+    card.quad?.length === 4 &&
+    card.quad.every(
+      (point) => point?.length === 2 && point.every((x) => Number.isFinite(x) && x >= 0 && x <= 1),
+    ));
 
 export const initialScan = {
   phase: "idle",
@@ -63,6 +74,7 @@ export function createScanSession(
     cameraFactory = createCamera,
     frameSampler = createCaptureBurst,
     presenceFactory = createCardPresenceProbe,
+    learnedFactory = createLearnedProbe,
     journalFactory = startJournal,
     retryWait,
   } = {},
@@ -88,18 +100,63 @@ export function createScanSession(
   let preview;
   let shutter = false;
   let sampledRect;
+  let learned,
+    learnedJob,
+    learnedFrame,
+    nextLearnedAt = 0;
   const receipts = new Map();
   let liveGeneration;
   function watch() {
     const rect = captureWindow(video, handheld.matches);
-    if (sampledRect && rect.some((value, i) => value !== sampledRect[i])) {
+    if (sampledRect && !sameRect(rect, sampledRect)) {
+      learnedJob?.abort();
       presence.reset?.();
       presentation = null;
       pending = null;
     }
     sampledRect = rect;
     lastObservedFrame = frameNumber(video);
-    return presence.sample(video, rect, lastObservedFrame);
+    const seen = presence.sample(video, rect, lastObservedFrame, { waiting: !!learned });
+    if (seen?.geometry || seen?.clear) learnedJob?.abort();
+    return seen;
+  }
+
+  function learn(generation, seen) {
+    if (seen.geometry || seen.clear || learnedJob || !presence.prepareLearned || learned === null)
+      return;
+    const time = performance.now();
+    const frame = lastObservedFrame;
+    if (time < nextLearnedAt || frame === learnedFrame) return;
+    const rect = sampledRect;
+    const apply = presence.prepareLearned();
+    if (!apply) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    const current = () =>
+      !signal.aborted &&
+      !request &&
+      !shutter &&
+      available(generation) &&
+      sameRect(rect, captureWindow(video, handheld.matches));
+    learnedJob = controller;
+    learnedFrame = frame;
+    nextLearnedAt = time + LEARNED_INTERVAL_MS;
+    void (async () => {
+      try {
+        learned ??= learnedFactory();
+        if (!learned) return;
+        const card = await learned.sample(video, rect, { signal });
+        if (!current() || !validLearned(card) || !apply(card)) return;
+        if (card) schedule(0);
+      } catch (error) {
+        if (!signal.aborted && error?.name !== "AbortError") {
+          learned?.dispose();
+          learned = null;
+        }
+      } finally {
+        if (learnedJob === controller) learnedJob = null;
+      }
+    })();
   }
   function feedback(kind, ref, card) {
     if (ref?.journal)
@@ -133,11 +190,8 @@ export function createScanSession(
 
   function update(patch = {}) {
     if (!alive) return;
-    view = {
-      ...view,
-      ...("message" in patch && { messageIsReceipt: false }),
-      ...patch,
-    };
+    view = { ...view, ...("message" in patch && { messageIsReceipt: false }), ...patch };
+    if (learnedJob && !available(liveGeneration)) learnedJob.abort();
     render(view);
     schedule();
   }
@@ -148,6 +202,10 @@ export function createScanSession(
     lastObservedFrame = undefined;
     request?.abort();
     request = null;
+    learnedJob?.abort();
+    learned?.dispose();
+    learned = learnedFrame = undefined;
+    nextLearnedAt = 0;
     shutter = false;
     presence = null;
     presentation = null;
@@ -158,6 +216,7 @@ export function createScanSession(
 
   function invalidateDecision() {
     decisionEpoch++;
+    learnedJob?.abort();
     if (view.recognizing) update({ recognizing: false, prompt: readyPrompt });
   }
 
@@ -386,6 +445,13 @@ export function createScanSession(
       const seen = watch();
       if (!seen) return;
       const manualFrame = shutter;
+      if (
+        !manualFrame &&
+        (!seen.card ||
+          seen.state !== "present" ||
+          (presentation?.epoch === seen.epoch && !presentation.remaining))
+      )
+        learn(generation, seen);
       // Losing the outline rearms capture, but only a visibly clear gap releases the last copy.
       if (seen.clearFrame != null && seen.clearFrame !== lastClearFrame) {
         lastClearFrame = seen.clearFrame;
@@ -415,6 +481,7 @@ export function createScanSession(
       if (!presentation.remaining && !manualFrame) return;
       controller = new AbortController();
       request = controller;
+      learnedJob?.abort();
       const decision = decisionEpoch;
       const current = () =>
         available(generation) && decision === decisionEpoch && !controller.signal.aborted;

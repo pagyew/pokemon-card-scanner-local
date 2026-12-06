@@ -116,6 +116,33 @@ test("two flat black or blown-out frames cannot confirm removal", () => {
   }
 });
 
+test("two learned observations enter once while intervening geometry misses leave the gate alone", () => {
+  const gate = createCardPresenceGate();
+  const textured = scene({ card: 3 });
+  const blank = scene();
+  const card = detectCardPresence(scene({ card: 1 }));
+  const observe = (id, value = card) => gate.sample(textured, id, { card: value, learned: true });
+
+  gate.sample(textured, 1);
+  assert.equal(observe(1).state, "settling");
+  assert.equal(observe(1).state, "settling");
+  assert.equal(gate.sample(textured, 2, { waiting: true }).state, "settling");
+  assert.equal(observe(3).epoch, 1);
+  assert.equal(gate.sample(textured, 4, { waiting: true }).epoch, 1);
+  assert.equal(observe(5, null).state, "present");
+  assert.equal(gate.sample(textured, 6, { waiting: true }).state, "present");
+  assert.equal(observe(7, null).state, "empty");
+  assert.equal(observe(8).state, "settling");
+  assert.equal(observe(9).epoch, 2);
+  assert.equal(gate.sample(blank, 10, { waiting: true }).clearFrame, null);
+  assert.equal(gate.sample(blank, 11, { waiting: true }).clearFrame, 11);
+  observe(12);
+  assert.equal(observe(13).entry, "visible_gap");
+  gate.reset();
+  observe(14);
+  assert.equal(observe(15).epoch, 4);
+});
+
 test("jitter, uniform exposure, a broad shadow and one different frame do not replace a card", () => {
   const gate = createCardPresenceGate();
   const a = scene({ card: 1 });

@@ -1,6 +1,6 @@
 {
   "name": "pokemon-card-scanner-local",
-  "version": "0.6.22",
+  "version": "0.6.23",
   "private": true,
   "description": "Локальный сканер Pokémon TCG, коллекция по иллюстрациям и планировщик физических альбомов.",
   "type": "module",
@@ -28,6 +28,7 @@
     "lucide-react": "1.88.0",
     "next": "16.5.0",
     "onnxruntime-node": "1.31.1",
+    "onnxruntime-web": "1.31.1",
     "qrcode": "1.5.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",

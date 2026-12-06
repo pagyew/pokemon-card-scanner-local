@@ -37,7 +37,7 @@ async function sha256(file) {
   return digest.digest("hex");
 }
 
-async function makeFixture(clip, fixture, originalDuration, signal) {
+async function makeFixture(clip, fixture, originalDuration, maxEdge, signal) {
   const { stdout } = await exec(
     "ffprobe",
     [
@@ -67,7 +67,7 @@ async function makeFixture(clip, fixture, originalDuration, signal) {
     throw Error(
       "The video must start at zero and match the labelled source interval (up to 120 s).",
     );
-  const scale = Math.min(1, 1280 / Math.max(stream.width, stream.height));
+  const scale = Math.min(1, maxEdge / Math.max(stream.width, stream.height));
   const size = [stream.width, stream.height].map((n) => Math.round((n * scale) / 2) * 2);
   if (Math.min(...size) < 160) throw Error("The source video is too small for this protocol.");
   await exec(
@@ -97,7 +97,7 @@ async function makeFixture(clip, fixture, originalDuration, signal) {
     ],
     { signal },
   );
-  return { duration: duration + 7.8, size };
+  return { duration: duration + 7.8, size, sourceSize: [stream.width, stream.height] };
 }
 
 async function freshData(from, to) {
@@ -224,16 +224,20 @@ async function main() {
       "data-dir": { type: "string" },
       device: { type: "string", default: "desktop" },
       orientation: { type: "string" },
+      "max-edge": { type: "string", default: "1280" },
       advance: { type: "string", default: "visible" },
       help: { type: "boolean" },
     },
   });
   if (values.help) {
     console.log(
-      "Usage: node scripts/benchmark-camera.mjs --manifest FILE --clip VIDEO --data-dir DIR [--device desktop|phone] [--orientation portrait|landscape] [--advance visible|none]",
+      "Usage: node scripts/benchmark-camera.mjs --manifest FILE --clip VIDEO --data-dir DIR [--device desktop|phone] [--orientation portrait|landscape] [--advance visible|none] [--max-edge 1280|1920]",
     );
     return;
   }
+  if (!["1280", "1920"].includes(values["max-edge"]))
+    throw Error("Use --max-edge 1280 or 1920 pixels.");
+  const maxEdge = Number(values["max-edge"]);
   if (
     !values.manifest ||
     !values.clip ||
@@ -291,7 +295,7 @@ async function main() {
     const camera = join(root, "camera.y4m");
     const { signal } = controller;
     const [start, end] = manifest.source.original_interval_s;
-    const fixture = await makeFixture(clip, camera, end - start, signal);
+    const fixture = await makeFixture(clip, camera, end - start, maxEdge, signal);
     await freshData(assets, data);
     const assetFiles = ["catalog.sqlite3", "printed-text.sqlite3", "models/SHA256SUMS"];
     for (const directory of ["onnx", "ocr"]) {
@@ -357,6 +361,8 @@ async function main() {
             viewport: result.viewport,
             preview: result.preview,
             fps,
+            source_size: fixture.sourceSize,
+            max_edge: maxEdge,
             fixture_size: fixture.size,
             size: result.camera_size,
             timestamp_granularity_s: 1 / fps,

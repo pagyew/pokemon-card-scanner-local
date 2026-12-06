@@ -1,6 +1,12 @@
 import { api as requestApi } from "../../lib/client.mjs";
 import { createCamera } from "./camera.mjs";
-import { captureWindow, getFraming, saveFraming, scannerViewport } from "./framing.mjs";
+import {
+  captureWindow,
+  getFraming,
+  saveFraming,
+  scannerViewport,
+} from "./framing.mjs";
+import { frameNumber } from "./camera-frame.mjs";
 import { createCaptureBurst } from "./capture-burst.mjs";
 import { getCameraFlip, setCameraFlip } from "./orientation.mjs";
 import { createCardPresenceProbe } from "./card-presence.mjs";
@@ -12,6 +18,8 @@ export const unknownReasons = {
   card_cut_off: "На снимке видна часть карты",
   multiple_cards: "На снимке несколько карт",
 };
+const SETTLING_INTERVAL_MS = 1000 / 16;
+const VIDEO_FRAME_JITTER_MS = 8;
 const readyPrompt = "Готов к следующей карте";
 const reviewPrompt = "Результат готов · жду твоего выбора";
 
@@ -50,7 +58,9 @@ const captureState = (card, artOnly) => ({
   printing: artOnly ? null : card.printing_id,
 });
 const sameCapture = (a, b) =>
-  a && a.artwork === b.artwork && (!a.printing || !b.printing || a.printing === b.printing);
+  a &&
+  a.artwork === b.artwork &&
+  (!a.printing || !b.printing || a.printing === b.printing);
 
 export function createScanSession(
   video,
@@ -65,9 +75,16 @@ export function createScanSession(
   } = {},
 ) {
   const handheld = matchMedia(scannerViewport);
-  let view = { ...initialScan, flipX: getCameraFlip(""), framing: getFraming() };
+  let view = {
+    ...initialScan,
+    flipX: getCameraFlip(""),
+    framing: getFraming(),
+  };
   let alive = true;
   let timer;
+  let videoFrameCallback;
+  let nextSettlingSample = 0;
+  let lastObservedFrame;
   let request;
   let reader;
   let presence;
@@ -88,11 +105,8 @@ export function createScanSession(
       pending = null;
     }
     sampledRect = rect;
-    return presence.sample(
-      video,
-      rect,
-      video.getVideoPlaybackQuality?.().totalVideoFrames || video.currentTime,
-    );
+    lastObservedFrame = frameNumber(video);
+    return presence.sample(video, rect, lastObservedFrame);
   }
   function feedback(kind, ref, card) {
     if (ref?.journal)
@@ -116,20 +130,29 @@ export function createScanSession(
     (path, body) => api(path, body),
     (retryCount) => {
       if (retryCount) invalidateDecision();
-      update({ retryCount, ...(retryCount && view.manual ? { manual: false } : {}) });
+      update({
+        retryCount,
+        ...(retryCount && view.manual ? { manual: false } : {}),
+      });
     },
     { active: () => alive, wait: retryWait },
   );
 
   function update(patch = {}) {
     if (!alive) return;
-    view = { ...view, ...("message" in patch && { messageIsReceipt: false }), ...patch };
+    view = {
+      ...view,
+      ...("message" in patch && { messageIsReceipt: false }),
+      ...patch,
+    };
     render(view);
     schedule();
   }
 
   function cancelFrames() {
-    clearTimeout(timer);
+    cancelSchedule();
+    nextSettlingSample = 0;
+    lastObservedFrame = undefined;
     request?.abort();
     request = null;
     shutter = false;
@@ -169,7 +192,9 @@ export function createScanSession(
             presentations: 0,
             capture: { attempts: 0, manual: 0, discarded: 0, submitted: 0 },
           };
-          journal = journalFactory(api, "stack", () => update({ journalError: true }));
+          journal = journalFactory(api, "stack", () =>
+            update({ journalError: true }),
+          );
         }
         if (
           !switching &&
@@ -188,7 +213,9 @@ export function createScanSession(
           recognizing: false,
           journalError: false,
           message: "",
-          ...(preferred && fallback ? { message: "Подключилась доступная камера." } : {}),
+          ...(preferred && fallback
+            ? { message: "Подключилась доступная камера." }
+            : {}),
         });
         schedule(0);
       },
@@ -199,7 +226,8 @@ export function createScanSession(
         const finished = journal?.end(preview);
         if (finished)
           void finished.then((result) => {
-            if (result?.session && camera.phase === "idle") void refreshHistory();
+            if (result?.session && camera.phase === "idle")
+              void refreshHistory();
           });
         journal = null;
         update({
@@ -227,7 +255,9 @@ export function createScanSession(
   function updateCopy(copy) {
     update({
       owned: view.owned.map((item) => (item.id === copy.id ? copy : item)),
-      ...(view.lastCopy?.id === copy.id ? { lastCopy: copy, editId: null } : {}),
+      ...(view.lastCopy?.id === copy.id
+        ? { lastCopy: copy, editId: null }
+        : {}),
     });
   }
 
@@ -245,7 +275,14 @@ export function createScanSession(
   async function add(
     card,
     artOnly,
-    { id = crypto.randomUUID(), duplicateOf, force = false, onAdded, onSettled, ref = null } = {},
+    {
+      id = crypto.randomUUID(),
+      duplicateOf,
+      force = false,
+      onAdded,
+      onSettled,
+      ref = null,
+    } = {},
   ) {
     if (view.duplicate && view.duplicate.id !== id) {
       update({ message: "Сначала реши, добавлять ли повтор." });
@@ -318,17 +355,53 @@ export function createScanSession(
     );
   }
 
-  function schedule(delay = 110) {
+  function cancelSchedule() {
     clearTimeout(timer);
+    if (videoFrameCallback != null) {
+      video.cancelVideoFrameCallback(videoFrameCallback);
+      videoFrameCallback = undefined;
+    }
+  }
+
+  function schedule(delay = 110, settling = false) {
+    cancelSchedule();
     const generation = liveGeneration;
-    if (generation !== undefined && !request && available(generation))
-      timer = setTimeout(() => loop(generation), delay);
+    if (generation === undefined || request || !available(generation)) return;
+    if (
+      settling &&
+      typeof video.requestVideoFrameCallback === "function" &&
+      typeof video.cancelVideoFrameCallback === "function"
+    ) {
+      const sample = (now) => {
+        videoFrameCallback = undefined;
+        if (request || !available(generation)) return;
+        if (
+          now + VIDEO_FRAME_JITTER_MS < nextSettlingSample ||
+          frameNumber(video) === lastObservedFrame
+        ) {
+          videoFrameCallback = video.requestVideoFrameCallback(sample);
+          return;
+        }
+        // Keep the average cadence bounded without losing 15 fps frames
+        // when their presentation times jitter by a few milliseconds.
+        nextSettlingSample = Math.max(
+          nextSettlingSample + SETTLING_INTERVAL_MS,
+          now + SETTLING_INTERVAL_MS - VIDEO_FRAME_JITTER_MS,
+        );
+        void loop(generation);
+      };
+      videoFrameCallback = video.requestVideoFrameCallback(sample);
+      return;
+    }
+    nextSettlingSample = 0;
+    timer = setTimeout(() => loop(generation), delay);
   }
 
   async function loop(generation) {
     if (!available(generation) || request) return;
     let controller;
     let retry = 110;
+    let settling = false;
     try {
       if (video.readyState < 2) return;
       const seen = watch();
@@ -350,6 +423,7 @@ export function createScanSession(
       }
       if ((!seen.card || seen.state !== "present") && !manualFrame) {
         preview.settling++;
+        settling = seen.state === "settling";
         return;
       }
       if (presentation?.epoch !== seen.epoch) {
@@ -364,7 +438,9 @@ export function createScanSession(
       request = controller;
       const decision = decisionEpoch;
       const current = () =>
-        available(generation) && decision === decisionEpoch && !controller.signal.aborted;
+        available(generation) &&
+        decision === decisionEpoch &&
+        !controller.signal.aborted;
       const source = () => captureWindow(video, handheld.matches);
       const capture = preview.capture;
       capture.attempts++;
@@ -393,8 +469,14 @@ export function createScanSession(
       if (entry) params.set("entry", entry);
       if (shot.quality?.samples) {
         params.set("samples", String(shot.quality.samples));
-        params.set("glare", String(Math.round(Math.min(1, shot.quality.glare) * 1000)));
-        params.set("peak_glare", String(Math.round(Math.min(1, shot.quality.peakGlare) * 1000)));
+        params.set(
+          "glare",
+          String(Math.round(Math.min(1, shot.quality.glare) * 1000)),
+        );
+        params.set(
+          "peak_glare",
+          String(Math.round(Math.min(1, shot.quality.peakGlare) * 1000)),
+        );
       }
       const url = await writePath("/api/scan?" + params, { journal: owner });
       if (!current()) return;
@@ -407,7 +489,11 @@ export function createScanSession(
         update({ status: { ...view.status, model_state: "ready" } });
       const card = data.candidates?.[0];
       if (!card || data.status === "unknown" || data.status === "ambiguous") {
-        update({ candidates: { ...data, language }, recognizing: false, prompt: reviewPrompt });
+        update({
+          candidates: { ...data, language },
+          recognizing: false,
+          prompt: reviewPrompt,
+        });
         return;
       }
       if (data.status !== "art" && data.status !== "exact")
@@ -460,14 +546,19 @@ export function createScanSession(
         },
       });
     } catch (error) {
-      if (!alive || !camera.current(generation) || controller?.signal.aborted) return;
+      if (!alive || !camera.current(generation) || controller?.signal.aborted)
+        return;
       if (error.status === 429 && presentation && ++presentation.busy <= 2) {
         presentation.remaining = 1;
         retry = 400 * presentation.busy;
       } else {
         observation = { journal, event: error.scan_event_id };
         update({
-          candidates: { status: "error", candidates: [], reason: "unavailable" },
+          candidates: {
+            status: "error",
+            candidates: [],
+            reason: "unavailable",
+          },
           prompt: reviewPrompt,
           message: "",
         });
@@ -478,10 +569,12 @@ export function createScanSession(
         if (view.recognizing && retry === 110)
           update({
             recognizing: false,
-            ...(view.prompt === "Распознаю карту…" ? { prompt: readyPrompt } : {}),
+            ...(view.prompt === "Распознаю карту…"
+              ? { prompt: readyPrompt }
+              : {}),
           });
       }
-      if (camera.current(generation)) schedule(retry);
+      if (camera.current(generation)) schedule(retry, settling);
     }
   }
 
@@ -490,7 +583,10 @@ export function createScanSession(
       const result = await api("/api/scanner-history", undefined, {
         signal: initialRequest.signal,
       });
-      update({ previousSession: result.session, completedSession: result.session?.id });
+      update({
+        previousSession: result.session,
+        completedSession: result.session?.id,
+      });
     } catch {
       if (!initialRequest.signal.aborted) update({ historyError: true });
     }
@@ -524,7 +620,9 @@ export function createScanSession(
 
   function removeCopy(copy, kind) {
     return withSave(async () => {
-      await api(await writePath("/api/copies/remove", receipts.get(copy.id)), { id: copy.id });
+      await api(await writePath("/api/copies/remove", receipts.get(copy.id)), {
+        id: copy.id,
+      });
       feedback(kind, receipts.get(copy.id), copy);
       receipts.delete(copy.id);
       const owned = view.owned.filter((item) => item.id !== copy.id);
@@ -573,7 +671,8 @@ export function createScanSession(
   void refreshHistory();
 
   return {
-    toggleCamera: () => (camera.phase === "idle" ? camera.open() : camera.stop()),
+    toggleCamera: () =>
+      camera.phase === "idle" ? camera.open() : camera.stop(),
     switchCamera: camera.switchTo,
     setFraming(value) {
       if (value === view.framing || !saveFraming(value)) return;
@@ -588,8 +687,10 @@ export function createScanSession(
       update({ flipX: value });
     },
     captureFrame() {
-      if (camera.phase !== "live" || request || reviewing() || view.saving) return;
+      if (camera.phase !== "live" || request || reviewing() || view.saving)
+        return;
       shutter = true;
+      if (videoFrameCallback != null) schedule();
     },
     settings() {
       if (handheld.matches && !view.settings) invalidateDecision();
@@ -659,7 +760,11 @@ export function createScanSession(
         presentation.busy = 0;
       }
       shutter = true;
-      update({ candidates: null, prompt: "Готов к повторному снимку", message: "" });
+      update({
+        candidates: null,
+        prompt: "Готов к повторному снимку",
+        message: "",
+      });
     },
     chooseCandidate: (data, card, artOnly) =>
       withSave(async () => {
@@ -669,7 +774,8 @@ export function createScanSession(
             !card.painting_id ||
             !data.candidates.some(
               (item) =>
-                item.printing_id === card.printing_id && item.painting_id === card.painting_id,
+                item.printing_id === card.printing_id &&
+                item.painting_id === card.painting_id,
             )
           )
             return;
@@ -681,7 +787,8 @@ export function createScanSession(
           ref,
           onAdded: (copy) => {
             identity.copyId = copy.id;
-            if (artOnly) feedback("choose_art", ref, { painting_id: card.painting_id });
+            if (artOnly)
+              feedback("choose_art", ref, { painting_id: card.painting_id });
             else feedback("choose_printing", ref, card);
           },
           onSettled: (result) => {
@@ -692,11 +799,21 @@ export function createScanSession(
         });
       }),
     confirm(copy) {
-      if (view.saving || view.lastCopy?.id !== copy.id || view.confirmedId === copy.id) return;
+      if (
+        view.saving ||
+        view.lastCopy?.id !== copy.id ||
+        view.confirmedId === copy.id
+      )
+        return;
       invalidateDecision();
       if (presentation) presentation.remaining = 0;
       feedback("confirm", receipts.get(copy.id), copy);
-      update({ receiptOpen: false, confirmedId: copy.id, prompt: readyPrompt, message: "" });
+      update({
+        receiptOpen: false,
+        confirmedId: copy.id,
+        prompt: readyPrompt,
+        message: "",
+      });
     },
     addOne: (copy) =>
       withSave(() => {
@@ -741,16 +858,24 @@ export function createScanSession(
     },
     editPrinting: (copy, card) =>
       withSave(async () => {
-        const updated = await api(await writePath("/api/copies/edit", receipts.get(copy.id)), {
-          id: copy.id,
-          printing_id: card.printing_id,
-        });
+        const updated = await api(
+          await writePath("/api/copies/edit", receipts.get(copy.id)),
+          {
+            id: copy.id,
+            printing_id: card.printing_id,
+          },
+        );
         feedback("choose_printing", receipts.get(copy.id), card);
         updateCopy(updated);
         if (holding?.copyId === copy.id)
           holding = { ...captureState(card, false), copyId: copy.id };
         if (presentation) presentation.remaining = 0;
-        update({ receiptOpen: false, confirmedId: copy.id, prompt: readyPrompt, message: "" });
+        update({
+          receiptOpen: false,
+          confirmedId: copy.id,
+          prompt: readyPrompt,
+          message: "",
+        });
       }),
     subtract: (copy) => removeCopy(copy, "minus"),
     undo: (copy) => removeCopy(copy, "undo"),

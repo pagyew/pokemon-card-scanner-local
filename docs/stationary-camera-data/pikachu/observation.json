@@ -1,0 +1,38 @@
+{
+  "public_page": "https://jingxuan.douyin.com/m/video/7688591671676960330",
+  "platform": "Douyin Jingxuan",
+  "author": "吱一声张大拆卡",
+  "context": "A different video by the same collector presents already-graded anniversary cards. This interval shows a single foreground card while the presenter talks about its gold-toned borders.",
+  "original_interval_s": [
+    81.433333,
+    83.433333
+  ],
+  "duration_s": 2,
+  "frames": 60,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "source_style": "Real continuous camera video with an already-graded card in a transparent slab. The original framing is retained with no crop, zoom, inserted still or card switching during the interval.",
+  "target": "The right hand presents one front-facing Pikachu. The remaining slabs are stacked behind it on the left, with labels and edge fragments visible in the background.",
+  "interval_basis": {
+    "start": "The Pikachu settles facing the camera after being moved forward from the stack.",
+    "end": "The presenter begins lowering it and showing the next card at about 83.5 seconds.",
+    "motion_during_selection": "Fixed camera and small handheld drift of the slab. The entire two-second presentation is continuous. No longer static window of this specimen is seen in this shot."
+  },
+  "glare": "The metallic finish sparkles in the card art and border. The transparent slab adds mild reflections. The added subtitle overlaps parts of the printed footer in early frames but leaves the number fully readable on later frames.",
+  "exact_id_evidence": {
+    "where": "On the original lower-left physical card footer, directly before the illustrated 30th anniversary fractional marker.",
+    "read_at_original_s": [
+      82.5,
+      83.167
+    ],
+    "read_literally": "028/103",
+    "other_visible_marker": "12/30 is an additional anniversary illustration marker printed to the right of the collector number.",
+    "language_evidence": "Card title 皮卡丘 and simplified printed text including the action 连锁. Physical 028/103 and the edition on the grading label agree.",
+    "printing_id": "zh-hans/30th-celebration/028",
+    "painting_id": "pikachu-vj5g"
+  },
+  "audio": "Local excerpt is video only.",
+  "clip_sha256": "4b4d7e195023a21844fd51a4dfe35c03f1b9af3d75c1cf58cb33a20fd8d6c0b7"
+}

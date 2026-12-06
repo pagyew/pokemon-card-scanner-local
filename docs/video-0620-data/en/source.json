@@ -1,0 +1,79 @@
+{
+  "source": {
+    "language": "en",
+    "url": "https://rutube.ru/shorts/a77eebe4d08ed569fe919eb585217f19/",
+    "clip_sha256": "444bff607052ef307584d59d50483e64761ade94677429c0b081d82fc83ff8c0",
+    "original_interval_s": [
+      8.8,
+      21.4
+    ]
+  },
+  "presentations": [
+    {
+      "index": 1,
+      "name": "Eiscue",
+      "printing_id": "english/paldea-evolved/048",
+      "painting_id": "eiscue-ngv8",
+      "original_interval_s": [
+        8.82,
+        10.1
+      ],
+      "witness_s": 9.5
+    },
+    {
+      "index": 2,
+      "name": "Iono",
+      "printing_id": "english/paldea-evolved/185",
+      "painting_id": "iono-n1is",
+      "original_interval_s": [
+        10.3,
+        11.68
+      ],
+      "witness_s": 10.96
+    },
+    {
+      "index": 3,
+      "name": "Naclstack",
+      "printing_id": "english/paldea-evolved/122",
+      "painting_id": "naclstack-umgc",
+      "original_interval_s": [
+        11.95,
+        13.7
+      ],
+      "witness_s": 12.52
+    },
+    {
+      "index": 4,
+      "name": "Rockruff",
+      "printing_id": "english/paldea-evolved/116",
+      "painting_id": "rockruff-m1t7",
+      "original_interval_s": [
+        13.92,
+        15.66
+      ],
+      "witness_s": 14.55
+    },
+    {
+      "index": 5,
+      "name": "Sableye",
+      "printing_id": "english/paldea-evolved/136",
+      "painting_id": "sableye-qt2h",
+      "original_interval_s": [
+        15.93,
+        17.68
+      ],
+      "witness_s": 16.65
+    },
+    {
+      "index": 6,
+      "name": "Hydreigon",
+      "printing_id": "english/paldea-evolved/140",
+      "painting_id": "hydreigon-4gp7",
+      "original_interval_s": [
+        17.98,
+        21.35
+      ],
+      "witness_s": 18.5
+    }
+  ]
+}

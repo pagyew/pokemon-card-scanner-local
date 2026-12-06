@@ -1,0 +1,23 @@
+{
+  "source": {
+    "language": "zh-Hans",
+    "url": "https://rutube.ru/video/87387e6fc1d9242b50b7e2b2b9165138/",
+    "clip_sha256": "2f5794a180d24555be1a68c96cefe2a39206e0459789748654b87efcb2e5675c",
+    "original_interval_s": [
+      1145.4,
+      1149.9
+    ]
+  },
+  "presentations": [
+    {
+      "index": 1,
+      "name": "太阳伊布V",
+      "printing_id": "zh-hans/nine-colours-gathering-friend/058",
+      "painting_id": "espeon-v-0m9o",
+      "original_interval_s": [
+        1145.4,
+        1149.9
+      ]
+    }
+  ]
+}

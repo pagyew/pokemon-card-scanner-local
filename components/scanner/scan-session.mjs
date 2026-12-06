@@ -1,5 +1,6 @@
 import { api as requestApi } from "../../lib/client.mjs";
-import { createCamera, visibleFrame } from "./camera.mjs";
+import { createCamera } from "./camera.mjs";
+import { captureWindow, getFraming, saveFraming, scannerViewport } from "./framing.mjs";
 import { createCaptureBurst } from "./capture-burst.mjs";
 import { getCameraFlip, setCameraFlip } from "./orientation.mjs";
 import { createCardPresenceProbe } from "./card-presence.mjs";
@@ -36,6 +37,7 @@ export const initialScan = {
   receiptOpen: false,
   recognizing: false,
   flipX: false,
+  framing: "auto",
   previousSession: null,
   confirmedId: null,
   journalError: false,
@@ -62,8 +64,8 @@ export function createScanSession(
     retryWait,
   } = {},
 ) {
-  const handheld = matchMedia("(max-width: 800px), (max-height: 560px) and (pointer: coarse)");
-  let view = { ...initialScan, flipX: getCameraFlip("") };
+  const handheld = matchMedia(scannerViewport);
+  let view = { ...initialScan, flipX: getCameraFlip(""), framing: getFraming() };
   let alive = true;
   let timer;
   let request;
@@ -75,12 +77,20 @@ export function createScanSession(
   let observation;
   let preview;
   let shutter = false;
+  let sampledRect;
   const receipts = new Map();
   let liveGeneration;
   function watch() {
+    const rect = captureWindow(video, handheld.matches);
+    if (sampledRect && rect.some((value, i) => value !== sampledRect[i])) {
+      presence.reset?.();
+      presentation = null;
+      pending = null;
+    }
+    sampledRect = rect;
     return presence.sample(
       video,
-      visibleFrame(video, handheld.matches),
+      rect,
       video.getVideoPlaybackQuality?.().totalVideoFrames || video.currentTime,
     );
   }
@@ -125,6 +135,7 @@ export function createScanSession(
     shutter = false;
     presence = null;
     presentation = null;
+    sampledRect = undefined;
     lastClearFrame = undefined;
     reader = null;
   }
@@ -354,7 +365,7 @@ export function createScanSession(
       const decision = decisionEpoch;
       const current = () =>
         available(generation) && decision === decisionEpoch && !controller.signal.aborted;
-      const source = () => visibleFrame(video, handheld.matches);
+      const source = () => captureWindow(video, handheld.matches);
       const capture = preview.capture;
       capture.attempts++;
       if (manualFrame) capture.manual++;
@@ -564,6 +575,13 @@ export function createScanSession(
   return {
     toggleCamera: () => (camera.phase === "idle" ? camera.open() : camera.stop()),
     switchCamera: camera.switchTo,
+    setFraming(value) {
+      if (value === view.framing || !saveFraming(value)) return;
+      invalidateDecision();
+      presentation = null;
+      presence?.reset?.();
+      update({ framing: value });
+    },
     setFlip(value) {
       invalidateDecision();
       setCameraFlip(view.device, value);

@@ -15,6 +15,16 @@ test("local scan journal keeps structured feedback and real copies separate from
   const catalogDB = new DatabaseSync(join(dir, "catalog.sqlite3"));
   const card = { printing_id: "zh-hans/deck/皮卡丘", painting_id: "test-art", language: "zh-Hans" };
   const singlePrint = { printing_id: "english/deck/005", painting_id: null, language: "en" };
+  const diagnostic = {
+    observed_language: "fr",
+    language_confidence: 0.944,
+    visual_similarity: 0.876,
+    corner_number: "11/151",
+    corner_votes: 12,
+    general_number: "41/151",
+    general_votes: 14,
+    set_code: "CSM1BC",
+  };
   const secret = randomUUID();
   const phoneCookie = randomUUID();
   catalogDB.exec("CREATE TABLE cards(printing_id TEXT PRIMARY KEY,painting_id TEXT,record TEXT);");
@@ -54,6 +64,7 @@ test("local scan journal keeps structured feedback and real copies separate from
             },
           ],
           capture_raw: bytes.toString(),
+          diagnostic: { ...diagnostic, ocr_raw: "private OCR payload" },
         };
       },
     },
@@ -108,7 +119,11 @@ test("local scan journal keeps structured feedback and real copies separate from
   );
   const scanId = frame.data.scan_event_id;
   assert.ok(Number.isSafeInteger(scanId));
+  assert.equal(frame.data.diagnostic, undefined);
   const capture = getScanSessions(dir).event(session.id, scanId);
+  assert.deepEqual(capture.diagnostic, diagnostic);
+  const active = (await call(detail)).data.events.find(({ id }) => id === scanId);
+  assert.deepEqual(active.diagnostic, diagnostic);
   assert.deepEqual(
     [capture.capture_samples, capture.glare_score, capture.peak_glare_score],
     [4, 13, 612],
@@ -233,6 +248,7 @@ test("local scan journal keeps structured feedback and real copies separate from
   );
   const { data, headers } = await call(detail + "/export", undefined, "phone");
   assert.equal(data.schema, "kartoteka-scan-session-v1");
+  assert.deepEqual(data.events.find(({ id }) => id === scanId).diagnostic, diagnostic);
   assert.match(headers.get("content-disposition"), /attachment/u);
   assert.deepEqual(data.summary.preview, preview);
   assert.equal(data.summary.scans.total, 2);
@@ -257,6 +273,7 @@ test("local scan journal keeps structured feedback and real copies separate from
       "private camera bytes",
       "private.example",
       "capture_raw",
+      "private OCR payload",
       confirm.request_id,
     ].every((value) => !JSON.stringify(data).includes(value)),
   );

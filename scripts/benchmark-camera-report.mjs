@@ -94,7 +94,15 @@ function counts(values) {
   return Object.fromEntries(totals);
 }
 
-export function scoreCamera({ presentations, scans, writes, copies, firstClick, journalLinks }) {
+export function scoreCamera({
+  presentations,
+  scans,
+  writes,
+  copies,
+  firstClick,
+  journalLinks,
+  phaseSamples = [],
+}) {
   const scansById = new Map(scans.filter((scan) => scan.id != null).map((scan) => [scan.id, scan]));
   const results = [];
   const seenEpisodes = new Set();
@@ -134,6 +142,14 @@ export function scoreCamera({ presentations, scans, writes, copies, firstClick, 
       requests: submissions.length,
       writes: saved.length,
       status_counts: counts(submissions.map((scan) => scan.status)),
+      phase_samples: counts(
+        phaseSamples
+          .filter(
+            ([time]) =>
+              time >= episode.original_interval_s[0] && time < episode.original_interval_s[1],
+          )
+          .map(([, phase]) => phase),
+      ),
     };
   });
   return {

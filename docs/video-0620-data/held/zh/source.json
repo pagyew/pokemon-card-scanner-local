@@ -1,0 +1,24 @@
+{
+  "source": {
+    "language": "zh-Hans",
+    "url": "https://rutube.ru/video/69b9352441454316cfe537edc8458a5a/",
+    "clip_sha256": "0fd35186034f96946213b4c26214c4f7a9b2f259bf77a3de29952dcbedf83ac3",
+    "original_interval_s": [
+      141.7,
+      148.7
+    ]
+  },
+  "presentations": [
+    {
+      "index": 1,
+      "name": "船长皮卡丘",
+      "printing_id": "zh-hans/gem-pack-volume-1/0704",
+      "painting_id": "captain-pikachu-4bhd",
+      "original_interval_s": [
+        141.7,
+        148.7
+      ],
+      "witness_s": 145.8
+    }
+  ]
+}

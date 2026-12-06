@@ -8,7 +8,12 @@ export function cameraViewport(device, orientation = "portrait") {
 }
 
 function observeFrames() {
-  const observation = (window.cameraBenchmark = { first: null, edges: [], requests: [] });
+  const observation = (window.cameraBenchmark = {
+    first: null,
+    edges: [],
+    requests: [],
+    phases: [],
+  });
   const canvasFrames = new WeakMap();
   const encodedFrames = new WeakMap();
   const videoFrames = new WeakMap();
@@ -76,6 +81,11 @@ function observeFrames() {
         epoch: performance.timeOrigin + metadata.presentationTime,
       };
       videoFrames.set(video, sample);
+      let phase = "preview";
+      if (document.querySelector("[data-scan-review], .scanner-latest.has-receipt"))
+        phase = "review";
+      else if (document.querySelector("[data-scan-status] .scanner-loading")) phase = "recognizing";
+      observation.phases.push([metadata.mediaTime, phase]);
       context.drawImage(video, 0, 0, probe.width, probe.height);
       const black = context
         .getImageData(0, 0, probe.width, probe.height)
@@ -264,7 +274,7 @@ export async function replayCamera({
     if (!closed.ok()) throw Error("The browser could not close the scan journal.");
     await closed.finished();
     await Promise.all(responses);
-    const { edges, requests } = await page.evaluate(() => window.cameraBenchmark);
+    const { edges, requests, phases } = await page.evaluate(() => window.cameraBenchmark);
     const grey = edges[1];
     if (
       !grey ||
@@ -292,6 +302,10 @@ export async function replayCamera({
     return {
       scans,
       writes,
+      phaseSamples: phases.map(([time, phase]) => [
+        sourceStart + time - grey.mediaTime - 1.6,
+        phase,
+      ]),
       firstClick: decisions[0]?.at,
       browser_version: browser.version(),
       camera_size: first.camera_size,

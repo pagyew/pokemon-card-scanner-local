@@ -446,6 +446,11 @@
     transform: translate(-50%, -50%);
   }
 
+  .scanner-page.camera-active .scan-frame[data-fit="contain"] .scanner-finder {
+    width: min(64vw, 22dvh + 45px, 17rem, var(--finder-picture-limit, 17rem));
+    top: 50%;
+  }
+
   .scanner-page.camera-active .scanner-toolbar {
     position: absolute;
     top: max(0.45rem, env(safe-area-inset-top));
@@ -456,6 +461,12 @@
   .scanner-page.camera-active .scanner-toolbar > .buttons {
     flex-wrap: wrap;
     align-items: center;
+  }
+
+  .scanner-page.camera-active .scanner-settings {
+    max-height: calc(100dvh - 6rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overflow: auto;
+    overscroll-behavior: contain;
   }
 
   .scanner-page.camera-active .scanner-toolbar > .buttons > .button {

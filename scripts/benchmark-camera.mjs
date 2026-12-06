@@ -1,6 +1,6 @@
 import { spawn, execFile } from "node:child_process";
 import { createHash } from "node:crypto";
-import { createReadStream } from "node:fs";
+import { createReadStream, existsSync } from "node:fs";
 import {
   copyFile,
   mkdir,
@@ -271,6 +271,8 @@ async function main() {
     "scripts/benchmark-camera-browser.mjs",
     "scripts/benchmark-camera-report.mjs",
   ];
+  if (existsSync(join(repo, "components/scanner/framing.mjs")))
+    relativePins.push("components/scanner/framing.mjs");
   const codePins = await hashFiles(repo, relativePins);
   const build = join(repo, ".next");
   const browserChunks = (await readdir(join(build, "static/chunks"), { recursive: true }))

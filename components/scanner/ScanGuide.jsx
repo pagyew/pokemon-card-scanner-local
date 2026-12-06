@@ -173,6 +173,7 @@ export function ScanGuide() {
         focusScenario();
       },
       setFlip: (value) => option("flipX", value),
+      setFraming: (value) => option("framing", value),
       switchCamera: (device) => option("device", device),
       setLanguage: (language) => option("language", language),
       setDuplicatePolicy: (policy) => option("duplicatePolicy", policy),

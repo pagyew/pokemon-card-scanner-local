@@ -1,0 +1,82 @@
+{
+  "url": "https://rutube.ru/video/69b9352441454316cfe537edc8458a5a/",
+  "source_page": "https://rutube.ru/video/69b9352441454316cfe537edc8458a5a/",
+  "source_title": "ВСЕ ТОТ ЖЕ КИТАЕЦ ИЛИ ОТКРЫТИЕ САМОГО ДЕШОВОГО БОКСА POKEMON!! OPENING CHINESE POKEMON CARDS",
+  "source_creator": "БАНОЧКА",
+  "source_creator_url": "https://rutube.ru/video/person/56631408/",
+  "language": "zh-Hans",
+  "source_offset": 136.5,
+  "official_catalog": "https://www.pokemon.cn/tcg/product/15582.html",
+  "method": "The uninterrupted display of the complete set of four newly shown physical cards from one pack, chosen before recognition because the cards are individually handled and held in front of the camera. The complete 1920×1080 frame and original 60 fps cadence are kept. Audio was removed. Standard public playback source, accurately decoded at original speed. Reviewed original-sized frames for simplified text (e.g. 新叶喵, 船长, 伏特攻击), artwork, collector numbering when legible and unique foil patterns among local Simplified Chinese set variants. Timestamps are local to the clip, half-open, and visually rounded around card transitions. The segment includes oblique, thumb-covered and glare frames, neighboring cards during handovers and earlier static faces on the table. No additional newly held unidentified card was observed.",
+  "video": "clip.mp4",
+  "source_end": 152.5,
+  "duration": 16.0,
+  "size": [
+    1920,
+    1080
+  ],
+  "crop_xywh": [
+    0,
+    0,
+    1920,
+    1080
+  ],
+  "fps": "60/1",
+  "sha256": "c5eaa5a765142b6ecc8243e2973bd7ce1cd19b1cfbcb41382849a3454de46d1a",
+  "annotation_frozen_at_utc": "2026-12-05T21:43:14+00:00",
+  "entries": [
+    {
+      "start": 0.65,
+      "end": 2.68,
+      "printing_id": "zh-hans/gem-pack-volume-1/0102",
+      "name": "新叶喵",
+      "note": "Original 2:17.50. Sprigatito 70 HP in the greenery and a large ordinary Poké Ball foil mark on the lower half, without the Master Ball M. The footer is too soft to read independently. The art plus this unique foil version in the same product identifies 0102/09. Card starts diagonal and is briefly covered by the thumb, then is put down.",
+      "witness": 1.0,
+      "printed_number": "0102/09",
+      "painting_id": "sprigatito-l3y8"
+    },
+    {
+      "start": 2.68,
+      "end": 5.2,
+      "printing_id": "zh-hans/gem-pack-volume-1/1401",
+      "name": "偶叫獒",
+      "note": "Original 2:20.00. Maschiff art and simplified heading visible at 2:19.25. The foil presents a single large Darkness-energy crescent in the same zone as the attack text. The footer is too soft to read independently. The art plus the unique Energy-symbol version in the same product identifies 1401/05. It is held left of the earlier green card and briefly catches strong glare.",
+      "witness": 3.5,
+      "printed_number": "1401/05",
+      "painting_id": "maschiff-0f7d"
+    },
+    {
+      "start": 5.2,
+      "end": 12.2,
+      "printing_id": "zh-hans/gem-pack-volume-1/0704",
+      "name": "船长皮卡丘",
+      "note": "Original 2:25.80. Printed simplified 船长 and 伏特攻击, HP 70, CBB1C and 0704/09 are legible, with a bright geometric rotary foil. Includes a handover and the thumb obscuring part of the text near the end.",
+      "witness": 9.3,
+      "printed_number": "0704/09",
+      "painting_id": "captain-pikachu-4bhd"
+    },
+    {
+      "start": 12.2,
+      "end": 14.85,
+      "printing_id": "zh-hans/gem-pack-volume-1/0205",
+      "name": "蒂蕾喵",
+      "note": "Original 2:30.50. Floragato HP 90, art against buildings and a large Master Ball foil mark with an M. The small number is less clear than the foil mark. The art plus this unique Master Ball version in the same product identifies 0205/08. The frame includes reflections and motion when the card is put down.",
+      "witness": 14.0,
+      "printed_number": "0205/08",
+      "painting_id": "floragato-y6fo"
+    }
+  ],
+  "unscored_intervals": [
+    {
+      "start": 0.0,
+      "end": 0.65,
+      "note": "Card backs, movement, overlap or earlier cards in background; no stable new face."
+    },
+    {
+      "start": 14.85,
+      "end": 16.0,
+      "note": "Last card being put away, idle table or hands."
+    }
+  ],
+  "unreadable_presentations": []
+}

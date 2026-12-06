@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import {
   Camera,
   Check,
@@ -19,6 +19,7 @@ import { ScanPrintingChoices, CardDescription, CardPicker, CardThumb } from "../
 import { ScanSettings } from "./ScanSettings.jsx";
 import { unknownReasons } from "./scan-session.mjs";
 import { cameraUnavailable } from "./camera.mjs";
+import { previewFit, scannerViewport } from "./framing.mjs";
 
 const sameLanguage = (card, language) => !language || language === card.language;
 
@@ -384,6 +385,7 @@ export function ScannerControls({
         idPrefix={idPrefix}
         view={view}
         changeFlip={(value) => session.current?.setFlip(value)}
+        changeFraming={(value) => session.current?.setFraming(value)}
         changeDevice={(id) => session.current?.switchCamera(id)}
         changeLanguage={(value) => session.current?.setLanguage(value)}
         changeDuplicates={(value) => session.current?.setDuplicatePolicy(value)}
@@ -420,6 +422,37 @@ export function ScannerControls({
 export function ScannerFrame({ view, video }) {
   const running = view.phase !== "idle";
   const displayedLive = view.phase === "live";
+  useLayoutEffect(() => {
+    const element = video?.current;
+    if (!element || !displayedLive) return;
+    const viewport = matchMedia(scannerViewport);
+    const frame = element.parentElement;
+    function resize() {
+      const fit = previewFit(element, viewport.matches, view.framing);
+      element.style.objectFit = fit;
+      frame.dataset.fit = fit;
+      if (fit === "contain" && element.videoWidth && element.videoHeight) {
+        const height = Math.min(
+          element.clientHeight,
+          (element.clientWidth * element.videoHeight) / element.videoWidth,
+        );
+        frame.style.setProperty("--finder-picture-limit", (height * 0.75 * 63) / 88 + "px");
+      }
+    }
+    resize();
+    const observer = new ResizeObserver(resize);
+    observer.observe(element);
+    viewport.addEventListener("change", resize);
+    element.addEventListener("resize", resize);
+    return () => {
+      observer.disconnect();
+      viewport.removeEventListener("change", resize);
+      element.removeEventListener("resize", resize);
+      element.style.removeProperty("object-fit");
+      frame.style.removeProperty("--finder-picture-limit");
+      delete frame.dataset.fit;
+    };
+  }, [video, displayedLive, view.framing]);
   return (
     <div className={`scan-frame${displayedLive ? " scanner-video-live" : ""}`}>
       {video && (

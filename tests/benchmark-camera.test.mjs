@@ -51,9 +51,18 @@ test("scores persisted copies only and keeps first wrong save, repeats, unknown 
     copies,
     firstClick: 400,
     journalLinks,
+    phaseSamples: [
+      [5.1, "preview"],
+      [5.4, "recognizing"],
+      [5.5, "review"],
+      [6, "review"],
+      [7.0, "review"],
+    ],
   });
   assert.deepEqual(result.known_outcomes, { wrong_printing: 1, no_record: 1, no_submission: 1 });
   assert.equal(result.duplicate_writes, 1);
+  assert.deepEqual(result.episodes[0].phase_samples, { preview: 1, recognizing: 1, review: 1 });
+  assert.deepEqual(result.episodes[1].phase_samples, { review: 1 });
   assert.deepEqual(
     result.writes.map((copy) => copy.verdict),
     ["wrong_printing", "correct_art", "outside_window", "unlabelled"],

@@ -1,0 +1,45 @@
+{
+  "url": "https://www.douyin.com/video/7649382492675394851",
+  "source_title": "M5看线超详细教学! 如何出1金达4大达!",
+  "source_creator": "鱼丸拆卡PTCG",
+  "language": "ja",
+  "source_offset": 69.6,
+  "official_catalog": "https://www.pokemon-card.com/card-search/details.php/card/50243",
+  "method": "One Japanese Abyss Eye card is physically held at the front of a stack. The contiguous extraction preserves the uploaded portrait framing, cadence, hands, stacked edges and original graphic effects. The available source stream is silent. The bottom-left M5 024/081 was read visually at the given witness time and matched with the official catalog. The excerpt ends as the next card begins to appear behind the stack. The benchmark engine was not used for annotation.",
+  "video": "clip.mp4",
+  "source_end": 74.66666699999999,
+  "duration": 5.066667,
+  "size": [
+    576,
+    1016
+  ],
+  "crop_xywh": [
+    0,
+    0,
+    576,
+    1016
+  ],
+  "fps": "30/1",
+  "sha256": "58a832e9f2a8fd599334ee55019b2ef2a9af73bf20e60ed33b0e36586c399533",
+  "annotation_frozen_at_utc": "2026-12-06T07:33:48+00:00",
+  "entries": [
+    {
+      "start": 0,
+      "end": 5.0,
+      "printing_id": "japanese/abyss-eye/024",
+      "name": "デンヂムシ",
+      "note": "M5 024/081 C, 100 HP, はさむ and ぶつかる. The front card remains in view throughout the selected presentation, in a hand-held stack with some edge occlusion.",
+      "witness": 4.8,
+      "printed_number": "024/081",
+      "painting_id": "charjabug-c206"
+    }
+  ],
+  "unscored_intervals": [
+    {
+      "start": 5.0,
+      "end": 5.066667,
+      "note": "Last card being put away, idle table or hands."
+    }
+  ],
+  "unreadable_presentations": []
+}

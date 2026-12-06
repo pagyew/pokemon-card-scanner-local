@@ -174,6 +174,32 @@ export function ScanJournalSummary({ summary }) {
   );
 }
 
+export function ScanDiagnostic({ diagnostic }) {
+  if (!diagnostic) return null;
+  const { observed_language, language_confidence, visual_similarity, set_code } = diagnostic;
+  const identity = [
+    observed_language &&
+      `Язык по кадру — ${langName(observed_language)} (${percent.format(language_confidence)})`,
+    visual_similarity != null &&
+      `Сходство с первым рисунком — ${percent.format(visual_similarity)}`,
+  ].filter(Boolean);
+  const readNumber = (label, value, votes) =>
+    value &&
+    `${label} — ${value}${votes == null ? "" : ` (${votes} ${plural(votes, ["голос", "голоса", "голосов"])})`}`;
+  const observed = [
+    readNumber("Номер в углу", diagnostic.corner_number, diagnostic.corner_votes),
+    readNumber("Номер по всем областям", diagnostic.general_number, diagnostic.general_votes),
+    set_code && `Код набора — ${set_code}`,
+  ].filter(Boolean);
+  return (
+    <details className="scan-journal-diagnostic scan-journal-muted">
+      <summary>Признаки распознавания</summary>
+      {identity.length > 0 && <p>{identity.join(". ")}.</p>}
+      {observed.length > 0 && <p>{observed.join(". ")}.</p>}
+    </details>
+  );
+}
+
 function Timeline({ events, filter, setFilter, older, loadOlder, loading, error }) {
   const shown = events.filter(getFilter(filter));
   return (
@@ -225,6 +251,7 @@ function Timeline({ events, filter, setFilter, older, loadOlder, loading, error 
                 {event.kind === "scan" && event.selected_language && (
                   <p>Язык поиска: {langName(event.selected_language)}</p>
                 )}
+                <ScanDiagnostic diagnostic={event.diagnostic} />
               </div>
               {event.elapsed_ms != null && (
                 <span className="scan-journal-event-time">{asTime(event.elapsed_ms)}</span>

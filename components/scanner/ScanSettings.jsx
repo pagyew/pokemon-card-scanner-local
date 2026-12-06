@@ -7,6 +7,7 @@ export function ScanSettings({
   changeLanguage,
   changeDuplicates,
   changeFlip,
+  changeFraming,
   idPrefix = "scanner",
 }) {
   return (
@@ -33,6 +34,23 @@ export function ScanSettings({
           </span>
         </div>
       )}
+      <div className="field">
+        <label className="label" htmlFor={`${idPrefix}-framing`}>
+          Кадр камеры
+        </label>
+        <span className="select is-fullwidth">
+          <select
+            id={`${idPrefix}-framing`}
+            value={view.framing || "auto"}
+            disabled={view.recognizing}
+            onChange={(event) => changeFraming(event.target.value)}
+          >
+            <option value="auto">Автоматически</option>
+            <option value="contain">Весь кадр</option>
+            <option value="cover">Заполнить экран</option>
+          </select>
+        </span>
+      </div>
       {view.phase === "live" && (
         <label className="checkbox">
           <input

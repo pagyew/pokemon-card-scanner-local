@@ -1,0 +1,79 @@
+{
+  "source": {
+    "language": "ja",
+    "url": "https://www.douyin.com/video/7535433428649495862",
+    "clip_sha256": "83a003b6f210082ce6a975903f478a97c9d1f6b379357c4ff007b5948a12c6fd",
+    "original_interval_s": [
+      26.0,
+      32.6
+    ]
+  },
+  "presentations": [
+    {
+      "index": 1,
+      "name": "ソルロック",
+      "printing_id": "japanese/mega-brave/027",
+      "painting_id": "solrock-9fkh",
+      "original_interval_s": [
+        26.03,
+        28.19
+      ],
+      "witness_s": 27.1
+    },
+    {
+      "index": 2,
+      "name": "パワープロテイン",
+      "printing_id": "japanese/mega-brave/058",
+      "painting_id": "premium-power-pro-6klm",
+      "original_interval_s": [
+        28.33,
+        28.78
+      ],
+      "witness_s": 28.47
+    },
+    {
+      "index": 3,
+      "name": "イワーク",
+      "printing_id": "japanese/mega-brave/022",
+      "painting_id": "onix-91ey",
+      "original_interval_s": [
+        28.9,
+        29.38
+      ],
+      "witness_s": 28.95
+    },
+    {
+      "index": 4,
+      "name": "フォクスライ",
+      "printing_id": "japanese/mega-brave/042",
+      "painting_id": "thievul-95y9",
+      "original_interval_s": [
+        29.44,
+        29.91
+      ],
+      "witness_s": 29.68
+    },
+    {
+      "index": 5,
+      "name": "ドンメル",
+      "printing_id": "japanese/mega-brave/012",
+      "painting_id": "numel-1zui",
+      "original_interval_s": [
+        30.01,
+        31.5
+      ],
+      "witness_s": 30.72
+    },
+    {
+      "index": 6,
+      "name": "むしよけスプレー",
+      "printing_id": "japanese/mega-brave/060",
+      "painting_id": "repel-amnh",
+      "original_interval_s": [
+        31.63,
+        32.56
+      ],
+      "witness_s": 32.1
+    }
+  ]
+}

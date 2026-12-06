@@ -110,6 +110,16 @@
   padding-block: var(--k-space-3);
 }
 
+.scan-journal-diagnostic {
+  overflow-wrap: anywhere;
+}
+
+.scan-journal-diagnostic summary {
+  cursor: pointer;
+  min-block-size: var(--k-action-height);
+  padding-block: var(--k-space-2);
+}
+
 .scan-journal-counts {
   margin-block: 0 var(--k-space-2);
 }

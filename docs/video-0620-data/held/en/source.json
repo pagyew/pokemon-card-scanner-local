@@ -1,0 +1,24 @@
+{
+  "source": {
+    "language": "en",
+    "url": "https://rutube.ru/shorts/a77eebe4d08ed569fe919eb585217f19/",
+    "clip_sha256": "0b05a6d8a8ee73cdf3d45c92bd3cc713f16e272b4a0dda321c4cddc78350ccca",
+    "original_interval_s": [
+      17.98,
+      21.35
+    ]
+  },
+  "presentations": [
+    {
+      "index": 1,
+      "name": "Hydreigon",
+      "printing_id": "english/paldea-evolved/140",
+      "painting_id": "hydreigon-4gp7",
+      "original_interval_s": [
+        17.98,
+        21.35
+      ],
+      "witness_s": 18.5
+    }
+  ]
+}

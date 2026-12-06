@@ -1,0 +1,24 @@
+{
+  "source": {
+    "language": "ja",
+    "url": "https://www.douyin.com/video/7649382492675394851",
+    "clip_sha256": "f7741005a18d7c508eb0a5bcb3fd25105de7edd103f439ec3d8c0ba86696118e",
+    "original_interval_s": [
+      69.6,
+      74.6
+    ]
+  },
+  "presentations": [
+    {
+      "index": 1,
+      "name": "デンヂムシ",
+      "printing_id": "japanese/abyss-eye/024",
+      "painting_id": "charjabug-c206",
+      "original_interval_s": [
+        69.6,
+        74.6
+      ],
+      "witness_s": 74.4
+    }
+  ]
+}

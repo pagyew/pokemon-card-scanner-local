@@ -20,7 +20,7 @@ import { comparisonPrintings } from "./examples.mjs";
 import { ScanGuide } from "@/components/scanner/ScanGuide";
 import { ScanSettings } from "@/components/scanner/ScanSettings";
 import { MeasureResults } from "@/components/scanner/MeasureResults";
-import { ScanJournalSummary } from "../scan-journal/ScanJournal.jsx";
+import { ScanDiagnostic, ScanJournalSummary } from "../scan-journal/ScanJournal.jsx";
 import "../scan-journal/scan-journal.css";
 import { ConnectedPhone } from "../connect/ConnectedPhone.jsx";
 import { CardPicker, ComparePrintings } from "@/components/CardPicker";
@@ -202,6 +202,7 @@ function Fields() {
         <ScanSettings
           view={camera}
           changeDevice={(v) => option("device", v)}
+          changeFraming={(v) => option("framing", v)}
           changeLanguage={(v) => option("language", v)}
           changeDuplicates={(v) => option("duplicatePolicy", v)}
         />
@@ -564,6 +565,17 @@ export default function Guide({ cards, loadError, section }) {
                     <p className="example-note">Пример завершённого сеанса с ручным выбором.</p>
                     <div className="scan-journal">
                       <ScanJournalSummary summary={sampleScanSummary} />
+                      <ScanDiagnostic
+                        diagnostic={{
+                          observed_language: "zh-Hans",
+                          language_confidence: 0.94,
+                          visual_similarity: 0.86,
+                          corner_number: "11/151",
+                          corner_votes: 14,
+                          general_number: "41/151",
+                          general_votes: 9,
+                        }}
+                      />
                     </div>
                   </Part>
                 </>

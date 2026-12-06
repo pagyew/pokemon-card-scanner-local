@@ -1,0 +1,125 @@
+{
+  "url": "https://www.douyin.com/video/7535433428649495862",
+  "source_title": "沉浸式拆日版M1对盒，谁不爱黄昏白帽莉莉艾啊！",
+  "source_creator": "壹卡ONE CARD",
+  "language": "ja",
+  "source_offset": 26.0,
+  "official_catalog": "https://www.pokemon-card.com/ex/m1/",
+  "method": "Six consecutive ordinary Japanese Mega Brave cards held over a dark playmat. The card handler, wearing black gloves, moves the front card away to show the next card. This is a continuous full-frame, native-speed selection with no graphics or inserts, retaining the natural brief overlaps and changes in distance. The available source stream is silent. The lower-left set code and numbers were read from witness frames and matched with the local catalog. The same upload supplied a disjoint single-card Lillie excerpt at 83.1–90.9 s in field084. None of those Lillie frames appear here. Benchmark output was not used for annotation.",
+  "video": "clip.mp4",
+  "source_end": 32.6,
+  "duration": 6.6,
+  "size": [
+    576,
+    1024
+  ],
+  "crop_xywh": [
+    0,
+    0,
+    576,
+    1024
+  ],
+  "fps": "30/1",
+  "sha256": "83a003b6f210082ce6a975903f478a97c9d1f6b379357c4ff007b5948a12c6fd",
+  "annotation_frozen_at_utc": "2026-12-06T07:38:08+00:00",
+  "entries": [
+    {
+      "start": 0.03,
+      "end": 2.19,
+      "printing_id": "japanese/mega-brave/027",
+      "name": "ソルロック",
+      "note": "M1L 027/063 U, Solrock, 110 HP and コスモビーム 70.",
+      "witness": 1.1,
+      "printed_number": "027/063",
+      "painting_id": "solrock-9fkh"
+    },
+    {
+      "start": 2.33,
+      "end": 2.78,
+      "printing_id": "japanese/mega-brave/058",
+      "name": "パワープロテイン",
+      "note": "M1L 058/063 U, regular Premium Power Pro with white border and red illustration.",
+      "witness": 2.47,
+      "printed_number": "058/063",
+      "painting_id": "premium-power-pro-6klm"
+    },
+    {
+      "start": 2.9,
+      "end": 3.38,
+      "printing_id": "japanese/mega-brave/022",
+      "name": "イワーク",
+      "note": "M1L 022/063 C, Onix, 120 HP. The previous card leaves towards the upper left.",
+      "witness": 2.95,
+      "printed_number": "022/063",
+      "painting_id": "onix-91ey"
+    },
+    {
+      "start": 3.44,
+      "end": 3.91,
+      "printing_id": "japanese/mega-brave/042",
+      "name": "フォクスライ",
+      "note": "M1L 042/063 C, Thievul, 120 HP and Japanese attack text. The glove briefly covers part of the art.",
+      "witness": 3.68,
+      "printed_number": "042/063",
+      "painting_id": "thievul-95y9"
+    },
+    {
+      "start": 4.01,
+      "end": 5.5,
+      "printing_id": "japanese/mega-brave/012",
+      "name": "ドンメル",
+      "note": "M1L 012/063 C, Numel, 80 HP and ほのお 30.",
+      "witness": 4.72,
+      "printed_number": "012/063",
+      "painting_id": "numel-1zui"
+    },
+    {
+      "start": 5.63,
+      "end": 6.56,
+      "printing_id": "japanese/mega-brave/060",
+      "name": "むしよけスプレー",
+      "note": "M1L 060/063 U, Repel shown square to the camera before it tilts into the following reveal.",
+      "witness": 6.1,
+      "printed_number": "060/063",
+      "painting_id": "repel-amnh"
+    }
+  ],
+  "unscored_intervals": [
+    {
+      "start": 0.0,
+      "end": 0.03,
+      "note": "Card backs, movement, overlap or earlier cards in background; no stable new face."
+    },
+    {
+      "start": 2.19,
+      "end": 2.33,
+      "note": "Card backs, movement, overlap or earlier cards in background; no stable new face."
+    },
+    {
+      "start": 2.78,
+      "end": 2.9,
+      "note": "Card backs, movement, overlap or earlier cards in background; no stable new face."
+    },
+    {
+      "start": 3.38,
+      "end": 3.44,
+      "note": "Card backs, movement, overlap or earlier cards in background; no stable new face."
+    },
+    {
+      "start": 3.91,
+      "end": 4.01,
+      "note": "Card backs, movement, overlap or earlier cards in background; no stable new face."
+    },
+    {
+      "start": 5.5,
+      "end": 5.63,
+      "note": "Card backs, movement, overlap or earlier cards in background; no stable new face."
+    },
+    {
+      "start": 6.56,
+      "end": 6.6,
+      "note": "Last card being put away, idle table or hands."
+    }
+  ],
+  "unreadable_presentations": []
+}

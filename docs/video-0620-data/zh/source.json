@@ -1,0 +1,57 @@
+{
+  "source": {
+    "language": "zh-Hans",
+    "url": "https://rutube.ru/video/69b9352441454316cfe537edc8458a5a/",
+    "clip_sha256": "c5eaa5a765142b6ecc8243e2973bd7ce1cd19b1cfbcb41382849a3454de46d1a",
+    "original_interval_s": [
+      136.5,
+      152.5
+    ]
+  },
+  "presentations": [
+    {
+      "index": 1,
+      "name": "新叶喵",
+      "printing_id": "zh-hans/gem-pack-volume-1/0102",
+      "painting_id": "sprigatito-l3y8",
+      "original_interval_s": [
+        137.15,
+        139.18
+      ],
+      "witness_s": 137.5
+    },
+    {
+      "index": 2,
+      "name": "偶叫獒",
+      "printing_id": "zh-hans/gem-pack-volume-1/1401",
+      "painting_id": "maschiff-0f7d",
+      "original_interval_s": [
+        139.18,
+        141.7
+      ],
+      "witness_s": 140.0
+    },
+    {
+      "index": 3,
+      "name": "船长皮卡丘",
+      "printing_id": "zh-hans/gem-pack-volume-1/0704",
+      "painting_id": "captain-pikachu-4bhd",
+      "original_interval_s": [
+        141.7,
+        148.7
+      ],
+      "witness_s": 145.8
+    },
+    {
+      "index": 4,
+      "name": "蒂蕾喵",
+      "printing_id": "zh-hans/gem-pack-volume-1/0205",
+      "painting_id": "floragato-y6fo",
+      "original_interval_s": [
+        148.7,
+        151.35
+      ],
+      "witness_s": 150.5
+    }
+  ]
+}

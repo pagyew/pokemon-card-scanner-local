@@ -40,7 +40,14 @@ test("review separates actual linked corrections, manual choices, and raw gaps",
   function scan(status, reason = null, card = portrait, httpStatus = 200, id = session) {
     return journal.raw(id, id === session ? "desktop" : "phone", {
       kind: "scan",
-      result: { status, reason, candidates: card ? [card] : [] },
+      result: {
+        status,
+        reason,
+        candidates: card ? [card] : [],
+        ...(status === "ambiguous" && reason === "choose_printing"
+          ? { diagnostic: { general_number: "11/151", general_votes: 12, raw_read: "private OCR" } }
+          : {}),
+      },
       http_status: httpStatus,
       selected_language: "en",
       elapsed_ms: 50,
@@ -97,6 +104,13 @@ test("review separates actual linked corrections, manual choices, and raw gaps",
   assert.equal(groups.busy.count, 5);
   assert.equal(groups.busy.examples.length, 3);
   assert.equal(groups.unknown.reason, "no_card");
+  const ambiguous = report.groups.find(
+    ({ category, reason }) => category === "ambiguous" && reason === "choose_printing",
+  );
+  assert.deepEqual(ambiguous.examples[0].diagnostic, {
+    general_number: "11/151",
+    general_votes: 12,
+  });
   assert.equal(groups.manual_skip.count, 1);
   assert.equal(groups.error.http_status, 503);
   assert.equal(groups.cancelled.count, 1);

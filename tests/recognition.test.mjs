@@ -6,6 +6,7 @@ import {
   normalizeNumber,
   numpyMatrix,
 } from "../lib/recognition/assets.mjs";
+import { parseDiagnostic, withScanDiagnostic } from "../lib/recognition/diagnostic.mjs";
 import { coverage, cutOff, orderQuad } from "../lib/recognition/geometry.mjs";
 import { InvalidFrame, ScannerUnavailable, hint, scan, warmup } from "../lib/recognition/index.mjs";
 import { warp } from "../lib/recognition/pixels.mjs";
@@ -21,6 +22,40 @@ function matrix() {
     Buffer.from([0x00, 0x3c, 0x00, 0xbc, 0x00, 0x38, 0x00, 0x40]),
   ]);
 }
+
+test("scan diagnostics retain only bounded model attributes and leave exact results intact", () => {
+  const result = { status: "art", candidates: [], print_evidence: "zh-hans/deck/181" };
+  const observations = {
+    language: { language: "zh-Hans", confidence: 0.899847 },
+    anchor: { similarity: 0.84804 },
+    read: { corner: "11/151", corner_votes: 14, general: { value: "41/151", votes: 9 } },
+    setCode: "CSM1BC",
+  };
+  assert.deepEqual(withScanDiagnostic(result, observations), {
+    ...result,
+    diagnostic: {
+      observed_language: "zh-Hans",
+      language_confidence: 0.8998,
+      visual_similarity: 0.848,
+      corner_number: "11/151",
+      corner_votes: 14,
+      general_number: "41/151",
+      general_votes: 9,
+      set_code: "CSM1BC",
+    },
+  });
+  const exact = { ...result, status: "exact" };
+  assert.equal(withScanDiagnostic(exact, observations), exact);
+  assert.equal(
+    parseDiagnostic(
+      '{"observed_language":"outside","language_confidence":2,"visual_similarity":19,"corner_number":"1234","general_number":"other text","set_code":"https://example.test/","picture":"private"}',
+    ),
+    null,
+  );
+  assert.deepEqual(parseDiagnostic('{"general_number":"58/132","general_votes":181}'), {
+    general_number: "58/132",
+  });
+});
 
 test("loads the prepared half-precision matrix without any conversion service", () => {
   const bytes = matrix();

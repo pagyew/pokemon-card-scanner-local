@@ -157,6 +157,7 @@ function trackRequests(page, origin) {
             entry.reason = body.reason ?? null;
             entry.printingId = body.candidates?.[0]?.printing_id ?? null;
             entry.paintingId = body.candidates?.[0]?.painting_id ?? null;
+            entry.diagnostic = body.diagnostic;
           } else {
             entry.copyId = body?.id;
             entry.status = body?.disposition ?? (response.ok() ? "ok" : "http_error");

@@ -1,3 +1,5 @@
+import { sanitizeDiagnostic } from "../lib/recognition/diagnostic.mjs";
+
 const sha256 = /^[\da-f]{64}$/u;
 const slug = "[\\p{L}\\p{N}._+~-]+";
 const printing = new RegExp(`^${slug}/${slug}/${slug}$`, "u");
@@ -167,7 +169,7 @@ export function scoreCamera({
     },
     episodes,
     scans: scans.map(
-      ({ status, reason, httpStatus, httpMs, original_s, printingId, paintingId }) => ({
+      ({ status, reason, httpStatus, httpMs, original_s, printingId, paintingId, diagnostic }) => ({
         status,
         reason,
         http_status: httpStatus,
@@ -176,6 +178,7 @@ export function scoreCamera({
         window: windowAt(presentations, original_s)?.index ?? null,
         candidate_printing_id: printingId,
         candidate_painting_id: paintingId,
+        diagnostic: sanitizeDiagnostic(diagnostic),
       }),
     ),
     writes: results,

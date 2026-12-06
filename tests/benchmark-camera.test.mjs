@@ -24,7 +24,12 @@ test("scores persisted copies only and keeps first wrong save, repeats, unknown 
   ];
   const scans = [
     { id: 1, original_s: 5.2, status: "exact", frameEpoch: 100 },
-    { id: 2, original_s: 5.6, status: "art" },
+    {
+      id: 2,
+      original_s: 5.6,
+      status: "art",
+      diagnostic: { corner_number: "092/092", corner_votes: 2, raw_text: "unpublished text" },
+    },
     { id: 3, original_s: 6, status: "exact" },
     { id: 4, original_s: 7.3, status: "exact" },
     { id: 5, original_s: 8.6, status: "art" },
@@ -71,6 +76,8 @@ test("scores persisted copies only and keeps first wrong save, repeats, unknown 
   assert.equal(result.writes[1].before_first_click, false);
   assert.equal(result.writes[0].capture_to_save_response_ms, 250);
   assert.equal(result.scans[2].window, null);
+  assert.deepEqual(result.scans[1].diagnostic, { corner_number: "092/092", corner_votes: 2 });
+  assert.equal(result.scans[0].diagnostic, null);
   assert.equal(result.episodes[2].outcome, "unlabelled");
   assert.doesNotMatch(JSON.stringify(result), /ghost|"copyId"|"first"/u);
 });

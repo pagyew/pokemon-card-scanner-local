@@ -1,0 +1,133 @@
+.dex-illustration {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--k-space-6);
+  min-inline-size: 0;
+}
+
+.dex-illustration-preview,
+.dex-illustration-gallery {
+  display: grid;
+  gap: var(--k-space-3);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.dex-illustration-preview h3 {
+  font-size: var(--k-h3);
+  font-weight: var(--k-weight-heading);
+}
+
+.dex-illustration-preview h3:focus {
+  outline: 2px solid var(--k-focus);
+  outline-offset: 3px;
+  border-radius: var(--k-radius);
+}
+
+.dex-illustration-art {
+  display: grid;
+  place-items: center;
+  min-block-size: min(14rem, 32dvh);
+  border-radius: var(--k-radius);
+  background: var(--k-soft);
+  padding: var(--k-space-3);
+}
+
+.dex-illustration-art > img,
+.dex-illustration-art .card-enlargement img {
+  display: block;
+  max-inline-size: 100%;
+  max-block-size: min(21rem, 36dvh);
+  object-fit: contain;
+}
+
+.dex-illustration-art .card-enlargement {
+  padding: 0;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.dex-illustration-art .species-sprite {
+  inline-size: min(100%, 12rem);
+}
+
+.dex-illustration-actions,
+.dex-illustration-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--k-space-2);
+}
+
+.dex-illustration-actions .button,
+.dex-illustration-sources .button {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.dex-illustration-actions > .is-primary {
+  inline-size: 100%;
+}
+
+.dex-illustration-actions > .is-ghost {
+  padding-inline: var(--k-space-2);
+}
+
+.dex-illustration-actions svg {
+  flex: none;
+}
+
+.dex-illustration-sources .button[aria-pressed="true"] {
+  border-color: var(--k-primary);
+  background: var(--k-selection);
+  color: var(--k-primary);
+  font-weight: var(--k-weight-strong);
+}
+
+.k-dialog .dex-illustration-gallery .card-picker-results {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.7rem), 1fr));
+  gap: var(--k-space-2);
+}
+
+.k-dialog .dex-illustration-gallery .card-picker-refinement .card-picker-option.button {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  justify-items: stretch;
+  gap: var(--k-space-2);
+  padding: var(--k-space-2);
+}
+
+.k-dialog .dex-illustration-gallery .card-picker-refinement .card-picker-thumb {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+}
+
+.k-dialog .dex-illustration-gallery .card-picker-refinement .card-picker-missing > span {
+  position: static;
+  clip-path: none;
+  inline-size: auto;
+  block-size: auto;
+}
+
+.k-dialog .dex-illustration-gallery .card-picker-refinement .card-picker-description {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.k-dialog .dex-illustration-gallery .card-picker-option.button[aria-current="true"] {
+  border-color: var(--k-primary);
+  background: var(--k-selection);
+}
+
+@media (min-width: 721px) {
+  .dex-illustration {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  }
+  .dex-illustration-preview {
+    position: sticky;
+    inset-block-start: 2px;
+  }
+}

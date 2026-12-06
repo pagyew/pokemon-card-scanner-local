@@ -49,39 +49,12 @@
   padding: 0 var(--k-space-4) var(--k-space-4);
 }
 
-.binder-order-help {
-  color: var(--k-muted);
-  font-size: var(--k-small);
-}
-
-.binder-rules {
-  display: grid;
-  gap: var(--k-space-3);
-  min-inline-size: 0;
-  scroll-margin-block-start: var(--k-space-4);
-}
-
-.binder-rules-link {
-  display: inline-flex;
-  min-block-size: var(--k-action-height);
-  align-items: center;
-  margin-block-start: var(--k-space-1);
-}
-
-:is(.binder-rules-link, .binder-order-help a) {
-  color: var(--k-focus);
-  text-decoration: underline;
-}
-
 .binder-layout-help {
   color: var(--k-muted);
   font-size: var(--k-small);
   max-inline-size: 72ch;
 }
 
-.binder-layout-example {
-  padding: 0 var(--k-space-4) var(--k-space-4);
-}
 .binder-configs {
   display: grid;
   gap: var(--k-space-6);
@@ -338,8 +311,7 @@
   display: var(--binder-caption-display, inline);
 }
 
-.binder-workspace .album-pocket-index,
-.binder-workspace .binder-compact-reserve {
+.binder-workspace .album-pocket-index {
   display: var(--binder-compact-display, none);
 }
 
@@ -363,13 +335,6 @@
   min-inline-size: 0;
   min-block-size: 44px;
   text-align: start;
-}
-
-.binder-workspace .album-pocket-reserved button {
-  background: var(--k-soft);
-  border-style: solid;
-  text-align: center;
-  overflow-wrap: anywhere;
 }
 
 .binder-workspace .album-pockets {

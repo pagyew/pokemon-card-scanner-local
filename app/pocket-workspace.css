@@ -91,7 +91,6 @@
   min-height: 2.75rem;
 }
 .card-desk-theme,
-.card-desk-profile,
 .card-desk-dialog > .card-desk-panel-body {
   display: grid;
   gap: 0.85rem;
@@ -102,31 +101,6 @@
 }
 .card-desk-theme > .buttons {
   margin: 0;
-}
-.card-desk-progress {
-  display: grid;
-  grid-template-columns: minmax(12rem, 1fr) minmax(0, 1.65fr);
-  align-items: center;
-  gap: var(--k-space-6);
-  padding: var(--k-space-6);
-  border-radius: 12px;
-  background: var(--k-soft);
-  font-variant-numeric: tabular-nums;
-}
-.card-desk-progress-total {
-  display: grid;
-  gap: var(--k-space-1);
-}
-.card-desk-progress-total > span,
-.card-desk-progress-total small,
-.card-desk-progress-stats dt {
-  color: var(--k-muted);
-  font-size: var(--k-small);
-  font-weight: 500;
-}
-.card-desk-progress-total > strong {
-  font-size: var(--k-h1);
-  line-height: 1.12;
 }
 .card-desk-progress-bar {
   display: block;
@@ -147,28 +121,9 @@
 .card-desk-progress-bar::-moz-progress-bar {
   background: var(--k-ink);
 }
-.card-desk-progress-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--k-space-4);
-}
-.card-desk-progress-stats > div {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
-  gap: var(--k-space-1);
-}
-.card-desk-progress-stats dt {
-  overflow-wrap: anywhere;
-  hyphens: auto;
-}
-.card-desk-progress-stats dd {
-  font-size: var(--k-h2);
-  font-weight: var(--k-weight-strong);
-}
 .card-desk-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.6rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.1rem), 1fr));
   gap: 0.6rem;
 }
 .card-desk-grid > .card-desk-tile {
@@ -181,25 +136,57 @@
   overflow-wrap: anywhere;
   position: relative;
   display: grid;
-  gap: 0.18rem;
-  text-align: left;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--k-space-2);
+  text-align: start;
   align-content: start;
   min-width: 0;
   padding: 0.65rem;
-  background: #fff;
+  background: var(--k-paper);
   color: inherit;
-  border: 1px solid var(--k-line);
-  border-radius: 0.45rem;
+  border: 1px solid var(--k-control-line);
+  border-radius: calc(var(--k-radius) + 4px);
   cursor: pointer;
   font: inherit;
 }
-.card-desk-tile:hover,
 .album-pocket button:hover {
   border-color: var(--k-muted);
+}
+@media (hover: hover) {
+  .card-desk-tile:hover {
+    background: var(--k-soft);
+    border-color: var(--k-primary);
+  }
+}
+.card-desk-tile:active {
+  background: var(--k-selection);
 }
 .card-desk-tile small {
   color: var(--k-muted);
   font-size: var(--k-caption);
+  line-height: 1.25;
+}
+.card-desk-tile-label {
+  display: grid;
+  align-content: start;
+  gap: var(--k-space-1);
+  line-height: 1.2;
+}
+.card-desk-tile-number {
+  font-variant-numeric: tabular-nums;
+}
+.card-desk-tile-form {
+  display: block;
+}
+.card-desk-tile-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--k-space-1);
+}
+.card-desk-tile-status svg {
+  flex: none;
+  color: var(--k-primary);
 }
 .card-desk-tile-art {
   position: relative;
@@ -208,7 +195,7 @@
   aspect-ratio: 1;
   background: var(--k-soft);
   color: var(--k-muted);
-  border-radius: 0.25rem;
+  border-radius: var(--k-radius);
   overflow: hidden;
 }
 .card-desk-tile-art img {
@@ -224,54 +211,6 @@
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-}
-.card-desk-target {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  gap: 0.75rem;
-  padding: 0.7rem;
-  border: 1px solid var(--k-line);
-  border-radius: 0.4rem;
-}
-.card-desk-target > div {
-  grid-column: -2 / -1;
-  display: grid;
-  gap: 0.4rem;
-}
-.card-desk-target img {
-  width: clamp(2.75rem, 18vw, 5rem);
-  height: auto;
-  object-fit: contain;
-  align-self: start;
-}
-.card-desk-target .button {
-  justify-self: start;
-}
-.card-desk-list {
-  display: grid;
-  gap: 0.7rem;
-}
-.card-desk-list > li {
-  border-top: 1px solid var(--k-line);
-  padding-top: 0.6rem;
-  display: grid;
-  gap: 0.5rem;
-}
-.card-desk-form-title {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 0.8rem;
-}
-.card-desk-print-list {
-  display: grid;
-  gap: 0.35rem;
-}
-.card-desk-print-list .button {
-  min-height: 2rem;
-  height: auto;
-  white-space: normal;
-  text-align: left;
-  justify-content: start;
 }
 .album-config-row {
   display: grid;
@@ -515,8 +454,7 @@
   .card-desk-rules,
   .card-desk-search,
   .album-toolbar,
-  .album-welcome,
-  .card-desk-progress {
+  .album-welcome {
     grid-template-columns: minmax(0, 1fr);
   }
   .album-toolbar .button {
@@ -525,16 +463,9 @@
   .album-welcome {
     gap: var(--k-space-6);
   }
-  .card-desk-progress {
-    padding: var(--k-space-4);
-    gap: var(--k-space-4);
-  }
   .card-desk-search .select,
   .card-desk-search select {
     width: 100%;
-  }
-  .card-desk-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .album-pocket button {
     padding: 0.13rem;
@@ -555,8 +486,7 @@
 
 .album-print-name,
 .card-desk-dialog-heading .title,
-.card-desk-tile strong,
-.card-desk-print-list .button {
+.card-desk-tile strong {
   overflow-wrap: anywhere;
 }
 .album-print-name {

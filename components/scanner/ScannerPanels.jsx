@@ -399,7 +399,6 @@ export function ScannerControls({
         <Link href="/collection">Коллекция</Link>
         <Link href="/pokedex">Покедекс</Link>
         <Link href="/binder">Альбомы</Link>
-        <Link href="/scan-journal">Журнал сканирований</Link>
       </nav>
       {view.cameraError && (
         <div className="mt-3">
@@ -480,79 +479,11 @@ export function ScannerFrame({ view, video }) {
   );
 }
 
-function LastSession({ session, owned, error }) {
-  const [expanded, setExpanded] = useState(false);
-  const available = new Map(owned.map((copy) => [copy.id, copy]));
-  const copies = (session?.copy_ids || []).map((id) => available.get(id)).filter(Boolean);
-  return (
-    <section className="panel scanner-panel scanner-last-session">
-      <h2>Последний сеанс</h2>
-      {!session ? (
-        <p>
-          {error
-            ? "Не удалось прочитать историю сеансов."
-            : "Здесь появятся карты после первого завершённого сканирования стопки."}
-        </p>
-      ) : (
-        <>
-          <p className="scanner-small">
-            {new Intl.DateTimeFormat("ru", { dateStyle: "short", timeStyle: "short" }).format(
-              session.ended_at_ms,
-            )}{" "}
-            · {session.device === "phone" ? "Телефон" : "Компьютер"} · {copies.length} экз.
-          </p>
-          {copies.length > 0 ? (
-            <ul className="scanner-session-cards">
-              {(expanded ? copies : copies.slice(0, 4)).map((copy) => (
-                <li key={copy.id}>
-                  <CardThumb card={copy.card} reference={!copy.printing_id} />
-                  <span>
-                    {copy.card?.name}{" "}
-                    <small>{copy.printing_id ? copy.card?.number : "Только иллюстрация"}</small>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p>В этом сеансе нет добавленных карт.</p>
-          )}
-          {copies.length > 4 && (
-            <Button variant="quiet" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
-              {expanded ? "Свернуть список" : `Показать все · ${copies.length}`}
-            </Button>
-          )}
-          <Link href={"/scan-journal?session=" + encodeURIComponent(session.id)}>
-            Открыть сеанс
-          </Link>
-        </>
-      )}
-    </section>
-  );
-}
-
-export function ScannerHistory({ owned, completedSession }) {
-  const count = new Set(owned.map((copy) => copy.painting_id).filter(Boolean)).size;
-  return (
-    <section className="panel scanner-panel scanner-history">
-      <h2>В коллекции</h2>
-      <p>
-        {owned.length} экз. · {count} иллюстр.
-      </p>
-      <Link
-        href={
-          completedSession
-            ? "/scan-journal?session=" + encodeURIComponent(completedSession)
-            : "/scan-journal"
-        }
-      >
-        {completedSession ? "Разбор последнего сеанса" : "Журнал сканирований"}
-      </Link>
-    </section>
-  );
-}
-
 export function ScannerAside({ view, session }) {
   const reviewing = Boolean(view.retryCount || view.duplicate || view.candidates);
+  const showReceipt = view.receiptOpen || (view.phase !== "idle" && view.lastCopy);
+  const showMessage = view.phase === "idle" && view.message && !view.messageIsReceipt;
+  if (!reviewing && !showReceipt && !showMessage) return null;
   const retryMessage = "Ответ о сохранении не получен.";
   const message = view.message && (
     <div aria-hidden="true">
@@ -564,7 +495,7 @@ export function ScannerAside({ view, session }) {
       <div role={view.phase === "idle" ? "status" : undefined} className="is-sr-only">
         {[view.retryCount ? retryMessage : "", view.message].filter(Boolean).join(" ")}
       </div>
-      {view.phase === "idle" && !reviewing && !view.messageIsReceipt && message}
+      {!reviewing && showMessage && message}
       {view.retryCount > 0 && (
         <section className="panel scanner-panel" aria-label="Восстановление сохранения">
           <div aria-hidden="true">
@@ -588,17 +519,8 @@ export function ScannerAside({ view, session }) {
           saving={view.saving}
         />
       )}
-      {!reviewing && (view.receiptOpen || (view.phase !== "idle" && view.lastCopy)) && (
-        <LatestCard view={view} session={session} />
-      )}
-      {!reviewing && !view.receiptOpen && view.phase === "idle" && (
-        <LastSession session={view.previousSession} owned={view.owned} error={view.historyError} />
-      )}
+      {!reviewing && showReceipt && <LatestCard view={view} session={session} />}
       {reviewing && view.phase === "idle" && message}
-      {view.journalError && view.phase === "idle" && (
-        <Notice>Часть данных сеанса не попала в журнал.</Notice>
-      )}
-      <ScannerHistory owned={view.owned} completedSession={view.completedSession} />
     </aside>
   );
 }

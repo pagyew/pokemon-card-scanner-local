@@ -43,7 +43,6 @@ function setup(t, { frameCallback = true, state = () => "settling" } = {}) {
       api: async (path) => {
         if (path === "/api/status") return { duplicate_policy: "all" };
         if (path === "/api/copies") return [];
-        if (path === "/api/scanner-history") return { session: null };
         scans.push(path);
         return { status: "unknown", candidates: [], reason: "no_card" };
       },

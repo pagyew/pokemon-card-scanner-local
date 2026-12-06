@@ -60,12 +60,6 @@ export default function Scanner() {
           />
           <ScannerFrame view={view} video={video} />
 
-          {!running && (
-            <div className="scanner-onboarding">
-              <h2>Как сканировать</h2>
-              <p>Включи камеру и покажи карту. Сканер сам выберет кадр из короткой серии.</p>
-            </div>
-          )}
           {view.status?.scanner === false && !running && (
             <p className="scanner-small">
               Для распознавания подготовь данные на компьютере командой <code>npm run setup</code>.

@@ -280,6 +280,7 @@ export function CardPicker({
   initial = "",
   label = painting ? "Номер или название выпуска" : "Название или номер карты",
   onPick,
+  onPreview,
   disabled,
   autoFocus = false,
   compactArt = false,
@@ -361,6 +362,10 @@ export function CardPicker({
   }, [viewing]);
 
   function openPreview(trigger, card) {
+    if (onPreview) {
+      onPreview(card, trigger);
+      return;
+    }
     const scroller = trigger.closest(".modal-card-body") || document.scrollingElement;
     returnToGallery.current = { trigger, scroller, position: scroller.scrollTop };
     setPreview(card);
@@ -507,7 +512,7 @@ export function CardPicker({
                 reference={reference}
                 artworkOnly={artworkOnly}
               />
-              {pickButton(card)}
+              {onPick && pickButton(card)}
             </li>
           ))}
         </ul>
@@ -575,7 +580,7 @@ export function CardPicker({
                 <p>Добавлено: {addedCounts.get(preview.printing_id)}</p>
               )}
             </div>
-            {pickButton(preview, true)}
+            {onPick && pickButton(preview, true)}
           </div>
           <CardThumb card={preview} large reference={reference} />
           {reference && <p className="is-size-7">Эталон рисунка. Возможно другое издание.</p>}

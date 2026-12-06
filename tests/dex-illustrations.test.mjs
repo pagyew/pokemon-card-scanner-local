@@ -4,6 +4,7 @@ import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { isSinglePokemonCard } from "../lib/dex/card-eligibility.mjs";
+import { dexCardEvidence } from "../lib/dex/form-evidence.mjs";
 import { handleDex } from "../lib/dex/index.mjs";
 
 test("only one-species artwork can illustrate a dex pocket, regardless of language or ownership", async (t) => {
@@ -40,11 +41,12 @@ test("only one-species artwork can illustrate a dex pocket, regardless of langua
   );
   const options = new Map();
   const copies = [{ id: "copy", printing_id: ordinary.printing_id, card: ordinary }];
+  const printings = new Map([ordinary, wish].map((c) => [c.printing_id, dexCardEvidence(c)]));
   const ctx = {
     dataDir,
     copies: () => copies,
     card: (id) => [ordinary, wish, pair].find((c) => c.printing_id === id),
-    catalog: { excludedDexPrintings: () => new Set([pair.printing_id]) },
+    catalog: { dexPrintings: () => printings },
     store: {
       option: (k, otherwise) => options.get(k) ?? otherwise,
       put: (k, value) => options.set(k, value),

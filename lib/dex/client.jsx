@@ -11,7 +11,7 @@ export const dexNumber = (value) => String(value.dex_number ?? value.species_id)
 export const statusLabels = {
   collected: "В коллекции",
   wanted: "Ищу",
-  uncollected: "Можно собрать",
+  uncollected: "Нет в коллекции",
   unconfirmed: "Карта не подтверждена",
   catalog_unavailable: "Каталог карт недоступен",
 };
@@ -21,10 +21,13 @@ export const printingLabel = (card) =>
     .join(" · ");
 export const targetPrinting = (target) => target?.preferred_print_id || null;
 
-function SpeciesSprite({ target, className }) {
+function SpeciesSprite({ target, className, exactForm }) {
   const species = Number(target?.species_id ?? target?.dex_number);
   if (!Number.isInteger(species) || species < 1 || species > 1025) return null;
-  const index = formIcons[species + ":" + target.form_id] ?? species;
+  const formIcon = formIcons[species + ":" + target.form_id];
+  const missingForm =
+    exactForm && target.form_id && target.form_category !== "base" && formIcon == null;
+  const index = missingForm ? 0 : (formIcon ?? species);
   return (
     <span
       aria-hidden="true"
@@ -39,15 +42,16 @@ function SpeciesSprite({ target, className }) {
 
 export const dexApi = (path, body, signal) => api(path, body, { signal });
 
-export function CardArt({ target, className }) {
+export function CardArt({ target, className, eager = false, exactForm = false }) {
   const id = targetPrinting(target);
   const [unavailable, setUnavailable] = useState(null);
-  if (!id || id === unavailable) return <SpeciesSprite target={target} className={className} />;
+  if (!id || id === unavailable)
+    return <SpeciesSprite target={target} className={className} exactForm={exactForm} />;
   return (
     <img
       className={className}
       alt=""
-      loading="lazy"
+      loading={eager ? "eager" : "lazy"}
       decoding="async"
       src={"/api/catalog/image?printing_id=" + encodeURIComponent(id)}
       onError={() => setUnavailable(id)}

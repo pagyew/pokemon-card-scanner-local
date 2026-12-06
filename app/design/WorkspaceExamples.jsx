@@ -19,15 +19,31 @@ const sampleSpecies = [
   [1009, "Walking Wake"],
 ];
 const speciesById = new Map(
-  sampleSpecies.map(([id, name]) => [id, { species_id: id, dex_number: id, name, forms: [] }]),
+  sampleSpecies.map(([id, name]) => [
+    id,
+    {
+      species_id: id,
+      dex_number: id,
+      name,
+      known_card: true,
+      forms:
+        id === 50 || id === 51
+          ? [
+              { id: "base", name: "Standard", category: "base", known_card: true },
+              { id: "alola", name: "Alolan Form", category: "regional", known_card: true },
+            ]
+          : [],
+    },
+  ]),
 );
 export function RulesExample() {
   const [settings, setSettings] = useState({
     form_mode: "species",
     form_categories: profiles[0].form_categories,
-    known_cards_only: true,
     display_order: "family",
     thematic_enabled: true,
+    excluded_species: [],
+    form_overrides: {},
     thematic_groups: [
       { id: "diglett", name: "Diglett и Wiglett", species_ids: [50, 51, 960, 961] },
     ],

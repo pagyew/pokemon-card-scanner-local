@@ -25,6 +25,7 @@ import "../scan-journal/scan-journal.css";
 import { ConnectedPhone } from "../connect/ConnectedPhone.jsx";
 import { CardPicker } from "@/components/CardPicker";
 import { CollectionTile, CollectionFilters } from "@/components/collection/CollectionVisuals";
+import { DexIllustration } from "@/components/pokedex/DexIllustration";
 import { DexFilters, DexTile } from "@/components/pokedex/DexVisuals";
 import { BinderAlbumPage, BinderNumberField } from "@/components/binder/Binder";
 import { SelectField, CheckField } from "@/lib/dex/client";
@@ -220,6 +221,9 @@ function GuideCards({ cards, loadError, onInspect }) {
   const [selected, setSelected] = useState("");
   const sameArt = comparisonPrintings.map(([id]) => cards.find((card) => card.printing_id === id));
   const first = cards[0];
+  const [dexOpen, setDexOpen] = useState(false);
+  const [demoSelection, setDemoSelection] = useState(undefined);
+  const chosen = demoSelection === undefined ? first : demoSelection;
   const [removing, setRemoving] = useState(false);
   const sampleCopy = first && { id: "sample", printing_id: first.printing_id, card: first };
   const target = first
@@ -227,7 +231,10 @@ function GuideCards({ cards, loadError, onInspect }) {
         ...first,
         name: first.speciesName,
         species_id: first.dex_number,
-        preferred_print_id: first.printing_id,
+        id: String(first.dex_number),
+        preferred_print_id: chosen?.printing_id,
+        preferred_print: chosen,
+        owned_prints: [first],
         known_card: true,
         collected: true,
       }
@@ -260,13 +267,24 @@ function GuideCards({ cards, loadError, onInspect }) {
         <Part title="Коллекция и покедекс">
           <div className="guide-tiles">
             <CollectionTile card={first} count={2} printing onOpen={() => onInspect(first.name)} />
-            <DexTile
-              species={{ name: first.speciesName, species_id: first.dex_number }}
-              targets={[target]}
-              onOpen={() => onInspect(first.speciesName)}
-            />
+            <DexTile target={target} onOpen={() => setDexOpen(true)} />
           </div>
         </Part>
+      )}
+      {dexOpen && target && (
+        <DexIllustration
+          target={target}
+          catalogChoices={cards.filter((card) => card.dex_number === first.dex_number)}
+          onSave={(card) => {
+            setDemoSelection(card);
+            setDexOpen(false);
+          }}
+          onReset={() => {
+            setDemoSelection(null);
+            setDexOpen(false);
+          }}
+          onClose={() => setDexOpen(false)}
+        />
       )}
       {sampleCopy && (
         <Part title="Экземпляр в коллекции">

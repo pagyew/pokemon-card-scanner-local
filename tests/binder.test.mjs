@@ -34,6 +34,18 @@ const placedIds = (layout) =>
   targets(layout)
     .filter(Boolean)
     .map((item) => item.id);
+function assertDense(layout) {
+  const all = [...slots(layout)].map(({ slot }) => slot);
+  const placed = Math.min(layout.counts.targets, layout.counts.capacity);
+  assert.equal(layout.counts.placed, placed);
+  assert.equal(layout.reserved, 0);
+  assert.ok(all.slice(0, placed).every((slot) => slot.target && !slot.reserved));
+  assert.ok(all.slice(placed).every((slot) => slot.target === null && !slot.reserved));
+  assert.equal(
+    new Set([...placedIds(layout), ...layout.overflow.map(({ id }) => id)]).size,
+    layout.counts.targets,
+  );
+}
 const eeveelutions = [134, 135, 136, 196, 197, 470, 471, 700];
 const eeveeFamily = [
   target(133, { name: "Eevee" }),
@@ -84,9 +96,11 @@ test("straight evolution fits vertically at the edge and fills holes with future
     target(4, { family: 2, stage: 2, parent: 3 }),
     target(5),
     target(6),
+    target(7),
+    target(8),
   ];
   const layout = generateLayout(sources, [album()]);
-  assert.deepEqual(numbers(targets(layout).slice(0, 9)), [1, 2, 5, 6, 3, null, null, 4, null]);
+  assert.deepEqual(numbers(targets(layout).slice(0, 9)), [1, 2, 5, 6, 3, 7, 8, 4, null]);
 });
 
 const rowAcross = (layout, pages = [2, 3], row = 1) =>
@@ -122,6 +136,7 @@ test("a short chain stays in a column at the gutter instead of sharing somebody 
     target(12),
     target(13, { family: 12, stage: 1, parent: 12 }),
     target(14, { family: 12, stage: 2, parent: 13 }),
+    ...sequence(15, 18).map((number) => target(number)),
   ];
   const layout = generateLayout(sources, [album()]);
   const placement = [...slots(layout)].filter(({ slot }) =>
@@ -136,6 +151,7 @@ test("a short chain stays in a column at the gutter instead of sharing somebody 
     ],
   );
   assert.equal(layout.reserved, 0);
+  assertDense(layout);
 });
 
 function coordinates(layout, speciesIds) {
@@ -158,27 +174,21 @@ test("Vulpix and Ninetales stay in two parallel rows on the same page", () => {
   assert.deepEqual(layout.overflow, []);
 });
 
-test("regional lines overflow together when the block cannot fit or its only square is occupied", () => {
+test("a narrow format keeps the two regional lines intact even when they cannot stay parallel", () => {
   const narrow = [album("narrow", { sides: 1, rows: 1, cols: 2 })];
-  const sources = [...regionalFoxes(), target(39)];
-  const tooShort = generateLayout(sources, narrow);
-  assert.deepEqual(placedIds(tooShort), ["39:base"]);
+  const layout = generateLayout([...regionalFoxes(), target(39)], narrow);
+  assert.deepEqual(coordinates(layout, [37, 38]), [
+    ["37:base", 1, 1, 1],
+    ["38:base", 1, 1, 2],
+    ["37:alola", 2, 1, 1],
+    ["38:alola", 2, 1, 2],
+  ]);
+  assert.equal(layout.compromises.split_groups, 1);
   assert.deepEqual(
-    tooShort.overflow.map((item) => item.id),
-    ["37:base", "38:base", "37:alola", "38:alola"],
+    layout.overflow.map(({ id, overflow_reason }) => [id, overflow_reason]),
+    [["39:base", "capacity"]],
   );
-  assert.ok(
-    tooShort.overflow.every(
-      (item) => item.overflow_reason === "line_geometry" && item.overflow_group_size === 4,
-    ),
-  );
-
-  const occupied = generateLayout(
-    [target(1), ...sources],
-    [album("square", { sides: 1, sheet_count: 1, rows: 2, cols: 2 })],
-  );
-  assert.deepEqual(placedIds(occupied), ["1:base", "39:base"]);
-  assert.ok(occupied.overflow.every((item) => item.overflow_reason === "line_space"));
+  assertDense(layout);
 });
 
 test("two regional paths use adjacent columns when the grid is narrow", () => {
@@ -195,7 +205,10 @@ test("two regional paths use adjacent columns when the grid is narrow", () => {
     }),
     target(862, { family: 263, stage: 2, parent: 264, evolutions: [{ parent_form_id: "galar" }] }),
   ];
-  const layout = generateLayout(family, [album("tall", { rows: 3, cols: 1 })]);
+  const layout = generateLayout(
+    [...sequence(1, 3).map((number) => target(number)), ...family, target(900)],
+    [album("tall", { rows: 3, cols: 1 })],
+  );
   assert.deepEqual(coordinates(layout, [263, 264, 862]), [
     ["263:base", 2, 1, 1],
     ["264:base", 2, 2, 1],
@@ -203,7 +216,8 @@ test("two regional paths use adjacent columns when the grid is narrow", () => {
     ["264:galar", 3, 2, 1],
     ["862:base", 3, 3, 1],
   ]);
-  assert.equal(layout.albums[0].pages[1].slots[2].reserved, true);
+  assert.equal(layout.albums[0].pages[1].slots[2].target.species_id, 900);
+  assertDense(layout);
   assert.deepEqual(layout.overflow, []);
 });
 
@@ -232,25 +246,27 @@ test("Perrserker follows Galarian Meowth and Gigantamax stays after the three li
   const layout = generateLayout(sources, [album()]);
   assert.deepEqual(coordinates(layout, [52, 53, 863]), [
     ["52:base", 1, 1, 1],
-    ["53:base", 1, 1, 2],
-    ["52:alola", 1, 2, 1],
+    ["52:alola", 1, 1, 2],
+    ["52:galar", 1, 1, 3],
+    ["53:base", 1, 2, 1],
     ["53:alola", 1, 2, 2],
-    ["52:galar", 1, 3, 1],
-    ["863:base", 1, 3, 2],
-    ["52:gmax", 1, 3, 3],
+    ["863:base", 1, 2, 3],
+    ["52:gmax", 1, 3, 1],
   ]);
+  assert.equal(layout.compromises.split_groups, 0);
+  assertDense(layout);
   assert.deepEqual(layout.overflow, []);
 });
 
-test("a filtered evolution species does not fill earlier holes as a singleton", () => {
+test("a filtered evolution species can fill a pocket once compactness requires it", () => {
   const chain = sequence(37, 40).map((n) =>
     target(n, { family: 37, stage: n - 37, parent: n === 37 ? null : n - 1 }),
   );
   const sources = [...chain, target(41, { family_species_count: 2 }), target(42)];
   const layout = generateLayout(sources, [album()]);
-  assert.equal(layout.albums[0].pages[0].slots[0].target.id, "42:base");
-  const filtered = [...slots(layout)].find(({ slot }) => slot.target?.species_id === 41);
-  assert.equal(filtered.page.number, 2);
+  assert.deepEqual(numbers(targets(layout).slice(0, 6)), [42, 41, 37, 38, 39, 40]);
+  assert.equal(layout.compromises.split_groups, 1);
+  assertDense(layout);
 });
 
 test("a chain that fits no spread overflows whole and leaves room for centered Eevee", () => {
@@ -288,7 +304,7 @@ test("thematic families remain distinct and deterministic", () => {
     target(960, { group_id: "garden-eels" }),
     target(961, { family: 960, stage: 1, parent: 960 }),
   ];
-  const books = [album()];
+  const books = [album("wide", { cols: 5 })];
   assert.deepEqual(placedIds(generateLayout(sources, books, "family")), [
     "50:base",
     "51:base",
@@ -297,15 +313,9 @@ test("thematic families remain distinct and deterministic", () => {
     "961:base",
   ]);
   const layout = generateLayout(sources, books, "thematic");
-  assert.deepEqual(numbers(rowAcross(layout).map((slot) => slot.target)), [
-    50,
-    51,
-    960,
-    961,
-    null,
-    null,
-  ]);
-  assert.equal(layout.reserved, 2);
+  assert.deepEqual(numbers(targets(layout).slice(0, 5)), [50, 51, 960, 961, 52]);
+  assert.deepEqual(layout.theme_warnings, []);
+  assertDense(layout);
   assert.deepEqual(generateLayout(sources.reverse(), books, "thematic"), layout);
 });
 
@@ -318,26 +328,15 @@ test("a thematic neighbor can share a page with a complete parallel family", () 
   ];
   for (const mode of ["dex", "family"]) {
     const layout = generateLayout(sources, [album()], mode, true);
-    assert.deepEqual(
-      coordinates(layout, [37, 38, 960, 961]),
-      mode === "family"
-        ? [
-            ["37:base", 1, 1, 1],
-            ["38:base", 1, 1, 2],
-            ["37:alola", 1, 2, 1],
-            ["38:alola", 1, 2, 2],
-            ["960:base", 1, 3, 1],
-            ["961:base", 1, 3, 2],
-          ]
-        : [
-            ["37:base", 1, 1, 1],
-            ["37:alola", 1, 1, 2],
-            ["960:base", 1, 1, 3],
-            ["38:base", 1, 2, 1],
-            ["38:alola", 1, 2, 2],
-            ["961:base", 1, 2, 3],
-          ],
-    );
+    assert.deepEqual(coordinates(layout, [37, 38, 960, 961]), [
+      ["37:base", 1, 1, 1],
+      ["37:alola", 1, 1, 2],
+      ["960:base", 1, 1, 3],
+      ["38:base", 1, 2, 1],
+      ["38:alola", 1, 2, 2],
+      ["961:base", 1, 2, 3],
+    ]);
+    assertDense(layout);
     assert.deepEqual(layout.theme_warnings, []);
   }
 });
@@ -354,20 +353,14 @@ test("overlapping user themes keep all linked families together", () => {
   const expected = [[50, 51], [151], [960, 961], [52]];
   assert.deepEqual(evolutionFamilies(sources, "thematic").map(numbers), expected);
   assert.deepEqual(evolutionFamilies([...sources].reverse(), "thematic").map(numbers), expected);
-  const albumLayout = generateLayout(sources, [album()], "thematic");
-  assert.deepEqual(numbers(rowAcross(albumLayout).map((slot) => slot.target)), [
-    50,
-    51,
-    151,
-    960,
-    961,
-    null,
-  ]);
-  assert.equal(albumLayout.reserved, 1);
+  const albumLayout = generateLayout(sources, [album("wide", { cols: 5 })], "thematic");
+  assert.deepEqual(numbers(targets(albumLayout).slice(0, 6)), [50, 51, 151, 960, 961, 52]);
+  assert.deepEqual(albumLayout.theme_warnings, []);
+  assertDense(albumLayout);
   assert.deepEqual(albumLayout.overflow, []);
 });
 
-test("an overlong virtual line goes to explicit overflow without using a bent assignment", () => {
+test("an overlong virtual line separates the families and reports the compromise", () => {
   const sources = [
     target(50, { group_id: "eels" }),
     target(51, { family: 50, stage: 1, parent: 50 }),
@@ -377,20 +370,15 @@ test("an overlong virtual line goes to explicit overflow without using a bent as
   ];
   const books = [album("small", { sides: 1, sheet_count: 3, rows: 1, cols: 2 })];
   const layout = generateLayout(sources, books, "thematic");
-  assert.deepEqual(placedIds(layout), ["52:base"]);
-  assert.deepEqual(numbers(layout.overflow), [50, 51, 960, 961]);
-  assert.ok(
-    layout.overflow.every(
-      (item) => item.overflow_reason === "line_geometry" && item.overflow_group_size === 4,
-    ),
-  );
-  assert.deepEqual(placedIds(generateLayout(sources, books, "family")), [
-    "50:base",
-    "51:base",
-    "52:base",
-    "960:base",
-    "961:base",
+  assert.deepEqual(placedIds(layout), ["50:base", "51:base", "960:base", "961:base", "52:base"]);
+  assert.deepEqual(layout.theme_warnings, [
+    { group_ids: ["eels"], target_count: 4, reason: "line_geometry" },
   ]);
+  assert.deepEqual(layout.overflow, []);
+  assertDense(layout);
+  const family = generateLayout(sources, books, "family");
+  assert.deepEqual(placedIds(family), placedIds(layout));
+  assert.deepEqual(family.theme_warnings, []);
 });
 
 test("three 360-pocket albums leave 180 contiguous free pockets after 900 targets", () => {
@@ -457,18 +445,21 @@ test("a saved address stays fixed after settings change and fills only for the p
       language: "en",
       painting_id: "pikachu-preferred",
       name: "Pikachu",
+      species_ids: [25],
     },
     {
       printing_id: "japanese/fixture/025",
       language: "ja",
       painting_id: "pikachu-preferred",
       name: "Pikachu",
+      species_ids: [25],
     },
     {
       printing_id: "english/fixture/026",
       language: "en",
       painting_id: "pikachu-alternative",
       name: "Pikachu",
+      species_ids: [25],
     },
   ];
   const [preferred, translation, otherArt] = prints;
@@ -496,7 +487,7 @@ test("a saved address stays fixed after settings change and fills only for the p
           family: 1,
           parent: null,
           stage: 0,
-          card_ids: [],
+          card_ids: ["english/fixture/001"],
         },
         pikachu,
       ],
@@ -544,6 +535,8 @@ test("a saved address stays fixed after settings change and fills only for the p
   const copies = addressCopies(ctx, store.all());
   assert.equal(copies.find((copy) => copy.id === translated.id).address, address);
   assert.equal(copies.find((copy) => copy.id === other.id).address, undefined);
+  const offline = { ...ctx, catalog: { dexPrintings: () => null } };
+  assert.deepEqual(addressCopies(offline, store.all()), copies);
 });
 
 test("Pokédex and binder share default themes and keep the full family anchor after filtering", async (t) => {
@@ -560,7 +553,12 @@ test("Pokédex and binder share default themes and keep the full family anchor a
     target(172),
     target(960),
     target(961, { family: 960, stage: 1, parent: 960 }),
-  ].map((row) => ({ ...row, forms: [], form_cards: {}, card_ids: [] }));
+  ].map((row) => ({
+    ...row,
+    forms: [],
+    form_cards: {},
+    card_ids: [`test/species/${row.species_id}`],
+  }));
   writeFileSync(join(dataDir, "dex.json"), JSON.stringify({ catalog_mapped: true, species }));
   const saved = new Map();
   const ctx = {
@@ -597,19 +595,23 @@ test("Pokédex and binder share default themes and keep the full family anchor a
     ctx,
   );
   assert.deepEqual(thematicDex.settings.favorite_ids, ["species:25"]);
-  assert.equal(thematicDex.settings.known_cards_only, false);
   assert.deepEqual(order(thematicDex), [24, 25, 26, 27, 50, 51, 960, 961, 52, 172]);
   const strict = await preview();
   assert.equal(strict.layout.mode, "dex");
+  assert.equal(strict.layout.compromises.dex_order, true);
   assert.deepEqual(placedIds(strict.layout), [
     "species:24",
+    "species:172",
+    "species:25",
+    "species:26",
     "species:27",
+    "species:52",
     "species:50",
     "species:51",
     "species:960",
     "species:961",
-    "species:52",
   ]);
+  assertDense(strict.layout);
 
   const legacyRules = await setRules({ ...rules, display_order: "thematic" });
   assert.equal(legacyRules.settings.display_order, "family");
@@ -628,10 +630,10 @@ test("Pokédex and binder share default themes and keep the full family anchor a
   assert.equal(committed.thematic_enabled, true);
   assert.deepEqual(placedIds(committed.layout), placedIds(before.layout));
   assert.equal(saved.get("binder").mode, "thematic");
-  assert.notDeepEqual(placedIds((await preview()).layout), placedIds(committed.layout));
+  assert.equal((await preview()).layout.thematic_enabled, false);
 });
 
-test("regional addresses and geometry reasons persist when the Pokédex profile is edited", async (t) => {
+test("regional addresses and planning compromises persist when the Pokédex profile is edited", async (t) => {
   const dataDir = mkdtempSync(join(tmpdir(), "kartoteka-binder-geometry-"));
   const store = new Store(dataDir);
   t.after(() => {
@@ -644,12 +646,15 @@ test("regional addresses and geometry reasons persist when the Pokédex profile 
   ].map((species) => ({
     ...species,
     dex_number: species.species_id,
-    card_ids: [],
+    card_ids: [`test/${species.species_id}/base`, `test/${species.species_id}/alola`],
     forms: [
       { id: "base", name: species.name, order: 1, category: "base" },
       { id: "alola", name: `${species.name} (Alola)`, order: 2, category: "regional" },
     ],
-    form_cards: {},
+    form_cards: {
+      base: [`test/${species.species_id}/base`],
+      alola: [`test/${species.species_id}/alola`],
+    },
   }));
   const starter = [
     { species_id: 1, name: "Bulbasaur", stage: 0, parent: null },
@@ -659,22 +664,27 @@ test("regional addresses and geometry reasons persist when the Pokédex profile 
     ...species,
     dex_number: species.species_id,
     family: 1,
-    card_ids: [],
+    card_ids: [`test/species/${species.species_id}`],
     forms: [],
     form_cards: {},
   }));
-  writeFileSync(join(dataDir, "dex.json"), JSON.stringify({ species: [...starter, ...foxes] }));
+  writeFileSync(
+    join(dataDir, "dex.json"),
+    JSON.stringify({ catalog_mapped: true, species: [...starter, ...foxes] }),
+  );
   const ctx = { dataDir, store, copies: () => store.all(), card: () => null };
   const settings = { known_cards_only: false, form_mode: "forms", excluded_species: [2] };
   await handleDex("/api/pokedex", { settings }, ctx);
 
   const first = { albums: [album("narrow", { sides: 1, rows: 1, cols: 2 })] };
   const preview = await handleDex("/api/binder/preview", first, ctx);
-  assert.deepEqual(placedIds(preview.layout), ["species:1", "species:3"]);
-  assert.ok(preview.layout.overflow.every((target) => target.overflow_reason === "line_geometry"));
+  assert.equal(preview.layout.compromises.split_groups, 1);
+  assertDense(preview.layout);
+  assert.ok(preview.layout.overflow.every((target) => target.overflow_reason === "capacity"));
   await handleDex("/api/binder/save", { ...first, preview_key: preview.preview_key }, ctx);
   const savedNarrow = await handleDex("/api/binder", null, ctx);
   assert.deepEqual(savedNarrow.layout.overflow, preview.layout.overflow);
+  assert.deepEqual(savedNarrow.layout.compromises, preview.layout.compromises);
 
   const wide = { albums: [album()] };
   const second = await handleDex("/api/binder/preview", wide, ctx);
@@ -689,7 +699,7 @@ test("regional addresses and geometry reasons persist when the Pokédex profile 
   assert.equal(saved.layout.reserved, second.layout.reserved);
 });
 
-test("National order moves the entire line to the next row and keeps numbers increasing", () => {
+test("National order puts a singleton into the gap before an intact line", () => {
   const rows = [
     target(1),
     target(2),
@@ -699,9 +709,11 @@ test("National order moves the entire line to the next row and keeps numbers inc
     target(6),
   ];
   const layout = generateLayout(rows, [album()], "dex");
-  assert.deepEqual(numbers(targets(layout).slice(0, 7)), [1, 2, null, 3, 4, 5, 6]);
+  assert.deepEqual(numbers(targets(layout).slice(0, 7)), [1, 2, 6, 3, 4, 5, null]);
+  assert.deepEqual(layout.compromises, { dex_order: true, split_groups: 0 });
+  assertDense(layout);
 });
-test("National order explains incompatible interleaved relatives and still places unrelated species", () => {
+test("National order keeps an interleaved direct line and reports the local reordering", () => {
   const rows = [
     target(41),
     target(42, { family: 41, stage: 1, parent: 41 }),
@@ -709,9 +721,10 @@ test("National order explains incompatible interleaved relatives and still place
     target(169, { family: 41, stage: 2, parent: 42 }),
   ];
   const layout = generateLayout(rows, [album()], "dex");
-  assert.deepEqual(placedIds(layout), ["43:base"]);
-  assert.deepEqual(numbers(layout.overflow), [41, 42, 169]);
-  assert.ok(layout.overflow.every((row) => row.overflow_reason === "dex_order_conflict"));
+  assert.deepEqual(placedIds(layout), ["41:base", "42:base", "169:base", "43:base"]);
+  assert.deepEqual(layout.overflow, []);
+  assert.deepEqual(layout.compromises, { dex_order: true, split_groups: 0 });
+  assertDense(layout);
 });
 
 test("National order keeps the contiguous Tyrogue branch when earlier Pokédex branches interleave", () => {
@@ -754,21 +767,16 @@ test("Ralts and Kirlia stay on the same straight row as the primary branch", () 
     target(475, { family: 280, stage: 2, parent: 281, form_id: "mega", form_category: "mega" }),
   ];
   const layout = generateLayout(branch, [album()]);
-  assert.deepEqual(
-    rowAcross(layout).map((slot) => slot.target?.id),
-    ["280:base", "281:base", "282:base", "282:mega", undefined, undefined],
-  );
-  assert.ok(
-    rowAcross(layout)
-      .slice(4)
-      .every((slot) => slot.reserved),
-  );
-  assert.deepEqual(
-    rowAcross(layout, [2, 3], 2)
-      .slice(0, 2)
-      .map((slot) => slot.target?.id),
-    ["475:base", "475:mega"],
-  );
+  assert.deepEqual(placedIds(layout), [
+    "280:base",
+    "281:base",
+    "282:base",
+    "282:mega",
+    "475:base",
+    "475:mega",
+  ]);
+  assert.deepEqual(numbers(targets(layout).slice(0, 3)), [280, 281, 282]);
+  assertDense(layout);
   assert.deepEqual(layout.overflow, []);
 });
 
@@ -781,28 +789,10 @@ test("a virtual line connects the main path of a branch without bending its side
     target(20, { group_id: "linked" }),
     target(21, { family: 20, stage: 1, parent: 20 }),
   ];
-  const layout = generateLayout(sources, [album()], "thematic");
-  assert.deepEqual(numbers(rowAcross(layout).map((slot) => slot.target)), [
-    10,
-    11,
-    20,
-    21,
-    null,
-    null,
-  ]);
-  assert.ok(
-    rowAcross(layout)
-      .slice(4)
-      .every((slot) => slot.reserved),
-  );
-  assert.deepEqual(
-    numbers(
-      rowAcross(layout, [2, 3], 2)
-        .slice(0, 2)
-        .map((slot) => slot.target),
-    ),
-    [12, 13],
-  );
+  const layout = generateLayout(sources, [album("wide", { cols: 4 })], "thematic");
+  assert.deepEqual(numbers(targets(layout).slice(0, 6)), [10, 11, 20, 21, 12, 13]);
+  assert.deepEqual(layout.theme_warnings, []);
+  assertDense(layout);
 });
 
 test("Rattata and Raticate form parallel rows with Alolan Totem after both lines", () => {
@@ -842,10 +832,10 @@ test("Rattata and Raticate form parallel rows with Alolan Totem after both lines
 });
 
 test("centered Eevee block remains one physical 3×3 page area in a larger mixed album", () => {
-  const layout = generateLayout(eeveeFamily, [
-    album("narrow", { sides: 1, rows: 2, cols: 2 }),
-    album("large", { rows: 4, cols: 4 }),
-  ]);
+  const layout = generateLayout(
+    [...sequence(1, 8).map((number) => target(number)), ...eeveeFamily, target(701), target(702)],
+    [album("narrow", { sides: 1, rows: 2, cols: 2 }), album("large", { rows: 4, cols: 4 })],
+  );
   const large = layout.albums[1];
   const pockets = large.pages[0].slots.filter(({ row, col }) => row <= 3 && col <= 3);
   assert.equal(pockets[4].target.species_id, 133);
@@ -854,12 +844,15 @@ test("centered Eevee block remains one physical 3×3 page area in a larger mixed
     [133, ...eeveelutions],
   );
   assert.deepEqual(layout.overflow, []);
+  assertDense(layout);
 });
 
-test("the complete Eevee family stays in overflow without a 3×3 area on one page", () => {
+test("Eevee fills the available prefix when no page has a 3×3 area", () => {
   const layout = generateLayout(eeveeFamily, [album("narrow", { rows: 4, cols: 2 })]);
-  assert.deepEqual(numbers(layout.overflow), [133, ...eeveelutions]);
-  assert.ok(layout.overflow.every((target) => target.overflow_reason === "line_geometry"));
+  assert.deepEqual(numbers(targets(layout).slice(0, 9)), [133, ...eeveelutions]);
+  assert.deepEqual(layout.overflow, []);
+  assert.equal(layout.compromises.split_groups, 1);
+  assertDense(layout);
 });
 
 test("Bulbasaur opens the album even when Eevee could use the only square", () => {
@@ -893,16 +886,19 @@ test("Bulbasaur opens the album even when Eevee could use the only square", () =
       thematicEnabled,
     );
     assert.deepEqual(placedIds(layout).slice(0, 4), ["1:base", "2:base", "3:base", "3:mega"]);
-    assert.deepEqual(numbers(layout.overflow), [133, ...eeveelutions]);
+    assert.deepEqual(numbers(layout.overflow), [700]);
+    assert.equal(layout.compromises.split_groups, 1);
+    assertDense(layout);
   }
 
   const withRoom = generateLayout(
-    [...evolutions, ...eeveeFamily],
+    [...evolutions, ...eeveeFamily, ...sequence(701, 708).map((number) => target(number))],
     [square, strip, { ...square, id: "another-square" }],
   );
   assert.deepEqual(numbers(targets(withRoom).slice(0, 3)), [1, 2, 3]);
   assert.equal(withRoom.albums[2].pages[0].slots[4].target.species_id, 133);
   assert.deepEqual(withRoom.overflow, []);
+  assertDense(withRoom);
 });
 
 test("a thematic link cannot move the opening evolution off the first page", () => {
@@ -956,10 +952,12 @@ test("a branch keeps its shared stem when its first full path cannot fit this gr
     target(12, { family: 10, stage: 1, parent: 10 }),
     target(13, { family: 10, stage: 2, parent: 11 }),
     target(14, { family: 10, stage: 3, parent: 13 }),
+    target(15),
   ];
   const layout = generateLayout(sources, [album("single lines", { rows: 1, cols: 3, sides: 1 })]);
-  assert.deepEqual(numbers(targets(layout)), [10, 12, null, 11, 13, 14]);
+  assert.deepEqual(numbers(targets(layout)), [10, 12, 15, 11, 13, 14]);
   assert.deepEqual(layout.overflow, []);
+  assertDense(layout);
 });
 
 test("a selected virtual link reunites different straight paths from the same natural family", () => {
@@ -969,30 +967,24 @@ test("a selected virtual link reunites different straight paths from the same na
     target(282, { family: 280, stage: 2, parent: 281, group_id: "ralts-pair" }),
     target(475, { family: 280, stage: 2, parent: 281, group_id: "ralts-pair" }),
   ];
-  const books = [album()];
+  const books = [album("wide", { cols: 4 })];
   const family = generateLayout(sources, books, "family");
   assert.deepEqual(numbers(targets(family).slice(0, 4)), [280, 281, 282, 475]);
   const thematic = generateLayout(sources, books, "thematic");
-  assert.deepEqual(numbers(rowAcross(thematic).map((slot) => slot.target)), [
-    280,
-    281,
-    282,
-    475,
-    null,
-    null,
-  ]);
-  assert.ok(
-    rowAcross(thematic)
-      .slice(4)
-      .every((slot) => slot.reserved),
-  );
+  assert.deepEqual(numbers(targets(thematic).slice(0, 4)), [280, 281, 282, 475]);
+  assert.deepEqual(thematic.theme_warnings, []);
+  assertDense(thematic);
   const tooNarrow = generateLayout(
     sources,
     [album("single lines", { rows: 1, cols: 3, sides: 1 })],
     "thematic",
   );
-  assert.deepEqual(numbers(tooNarrow.overflow), [280, 281, 282, 475]);
-  assert.ok(tooNarrow.overflow.every((target) => target.overflow_reason === "line_geometry"));
+  assert.deepEqual(numbers(targets(tooNarrow).slice(0, 4)), [280, 281, 282, 475]);
+  assert.deepEqual(
+    tooNarrow.theme_warnings.map(({ group_ids }) => group_ids),
+    [["ralts-pair"]],
+  );
+  assertDense(tooNarrow);
 });
 
 test("inactive virtual links do not change filler order in a different mode or after exclusion", () => {
@@ -1002,7 +994,13 @@ test("inactive virtual links do not change filler order in a different mode or a
   const linkedAt = (mode, list) =>
     numbers(targets(generateLayout([...regionalFoxes(), ...list], books, mode)));
   assert.deepEqual(linkedAt("family", linked), linkedAt("family", standalone));
-  assert.notDeepEqual(linkedAt("thematic", linked), linkedAt("thematic", standalone));
+  const layout = generateLayout([...regionalFoxes(), ...linked], books, "thematic");
+  assert.deepEqual(coordinates(layout, [243, 384]), [
+    ["243:base", 1, 1, 3],
+    ["384:base", 1, 2, 3],
+  ]);
+  assert.deepEqual(layout.theme_warnings, []);
+  assertDense(layout);
   assert.deepEqual(
     linkedAt("thematic", linked.slice(0, 1)),
     linkedAt("thematic", standalone.slice(0, 1)),
@@ -1020,23 +1018,9 @@ test("disjoint themes on different physical branches do not force one oversized 
     target(475, { family: 280, stage: 2, parent: 281, group_id: "side" }),
     target(384, { group_id: "side" }),
   ];
-  const layout = generateLayout(sources, [album()], "thematic");
-  assert.deepEqual(numbers(rowAcross(layout).map((slot) => slot.target)), [
-    50,
-    51,
-    280,
-    281,
-    282,
-    null,
-  ]);
-  assert.equal(rowAcross(layout)[5].reserved, true);
-  assert.deepEqual(
-    numbers(
-      rowAcross(layout, [2, 3], 2)
-        .slice(0, 2)
-        .map((slot) => slot.target),
-    ),
-    [475, 384],
-  );
+  const layout = generateLayout(sources, [album("wide", { cols: 5 })], "thematic");
+  assert.deepEqual(numbers(targets(layout).slice(0, 7)), [50, 51, 280, 281, 282, 475, 384]);
+  assert.deepEqual(layout.theme_warnings, []);
+  assertDense(layout);
   assert.deepEqual(layout.overflow, []);
 });

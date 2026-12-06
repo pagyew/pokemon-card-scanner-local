@@ -45,7 +45,6 @@ async function harness(t, { policy = "all", seed = [], observeSample, journal = 
     gate,
     view;
   const api = async (path, body) => {
-    if (path === "/api/scanner-history") return { session: null };
     if (path === "/api/status") return { duplicate_policy: policy };
     if (path === "/api/scan?language=") return body;
     if (path === "/api/copies" && !body) return store.all();

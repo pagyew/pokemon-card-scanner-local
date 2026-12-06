@@ -1,26 +1,77 @@
-.dex-printing-picker {
+.dex-notice:empty {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+}
+
+.dex-overview {
   display: grid;
-  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: center;
+  gap: var(--k-space-4);
 }
 
-.dex-printing-picker > .buttons {
-  margin-bottom: 0;
+.dex-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.43fr);
+  align-items: start;
+  gap: var(--k-space-4);
 }
 
-.dex-printing-picker > .buttons .button[aria-pressed="true"] {
-  font-weight: 600;
+.dex-rules-jump {
+  display: none;
+}
+
+#dex-rules,
+#dex-grid {
+  scroll-margin-block-start: var(--k-space-4);
+}
+
+.dex-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--k-space-1) var(--k-space-2);
+  min-inline-size: 0;
+  color: var(--k-muted);
+  font-size: var(--k-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.dex-progress > strong {
   color: var(--k-ink);
-  border-color: currentColor;
+  font-size: var(--k-h3);
 }
 
-.dex-printing-actions {
-  gap: 0.4rem;
-  margin-top: 0.55rem;
+.dex-progress > progress {
+  margin: 0;
 }
 
 .dex-preferred-print {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  margin-top: 0.55rem;
+  flex-wrap: wrap;
+  gap: var(--k-space-3);
+  margin-block-start: var(--k-space-2);
+}
+
+@media (max-width: 740px) {
+  .dex-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 960px) {
+  .dex-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dex-rules-jump {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    min-block-size: var(--k-action-height);
+    color: var(--k-focus);
+    text-decoration: underline;
+  }
 }

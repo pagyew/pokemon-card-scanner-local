@@ -1,385 +1,115 @@
 "use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AssignOwnedCard } from "@/components/pokedex/AssignOwnedCard";
+import { DexIllustration } from "@/components/pokedex/DexIllustration";
+import { DexRules } from "@/components/pokedex/DexRules";
+import { DexFilters, DexTile, dexFormName, dexTargetName } from "@/components/pokedex/DexVisuals";
 import { Button } from "@/components/ui";
-
-import { useEffect, useState } from "react";
-import { CardPicker, CardThumb, CardDescription } from "@/components/CardPicker.jsx";
-import "./printing.css";
-import {
-  CardArt,
-  CheckField,
-  DeskDialog,
-  SelectField,
-  dexApi,
-  dexNumber,
-  numberFormat,
-  statusLabels,
-} from "../../lib/dex/client.jsx";
-import { categories, DexRules } from "@/components/pokedex/DexRules";
+import { dexApi, numberFormat } from "@/lib/dex/client.jsx";
+import { orderDexTargets } from "@/lib/dex/layout.mjs";
 import { matchesQuery } from "@/lib/dex/search.mjs";
-import { formPlacement } from "@/lib/dex/form-placement.mjs";
-import { DexFilters, DexTile } from "@/components/pokedex/DexVisuals.jsx";
-
-const types = {
-  normal: "Обычный",
-  fire: "Огонь",
-  water: "Вода",
-  electric: "Электричество",
-  grass: "Трава",
-  ice: "Лёд",
-  fighting: "Боевой",
-  poison: "Яд",
-  ground: "Земля",
-  flying: "Полёт",
-  psychic: "Психический",
-  bug: "Насекомое",
-  rock: "Камень",
-  ghost: "Призрак",
-  dragon: "Дракон",
-  dark: "Тёмный",
-  steel: "Сталь",
-  fairy: "Фея",
-};
-const times = { day: "днём", night: "ночью", dusk: "в сумерках" };
-const placementLabels = {
-  included: "Включена",
-  species: "Общая цель вида",
-  reserved: "Место без подтверждённой карты",
-  waiting_for_card: "Вне раскладки",
-  excluded: "Вне раскладки",
-};
-function PrintingSearch({ target, onPick, onBack, busy }) {
-  const [inventory, setInventory] = useState(() => !!target.owned_prints?.length);
-  const owned = target.owned_prints || [];
-  const ownedIds = new Set(owned.map((card) => card.printing_id));
-  const options = {
-    selected: target.preferred_print_id,
-    actionLabel: "Показывать в покедексе",
-    disabled: busy,
-    onPick: (card) => onPick(card.printing_id),
-  };
-  return (
-    <div className="card-desk-panel-body dex-printing-picker">
-      {!!owned.length && (
-        <div className="buttons" role="group" aria-label="Источник карты">
-          <Button aria-pressed={!inventory} onClick={() => setInventory(false)}>
-            Весь каталог
-          </Button>
-          <Button aria-pressed={inventory} onClick={() => setInventory(true)}>
-            Из коллекции
-          </Button>
-        </div>
-      )}
-      {inventory ? (
-        <CardPicker choices={owned} {...options} />
-      ) : (
-        <CardPicker
-          target={target.id}
-          label="Имя, номер или выпуск"
-          autoFocus
-          detailFor={(card) => (ownedIds.has(card.printing_id) ? "В коллекции" : null)}
-          {...options}
-        />
-      )}
-      <div className="buttons">
-        <Button onClick={onBack}>Назад к виду</Button>
-      </div>
-    </div>
-  );
-}
-
-function PreferredPrinting({ printingId, owned }) {
-  const [lookup, setLookup] = useState(null);
-  useEffect(() => {
-    if (!printingId || owned) return;
-    const controller = new AbortController();
-    const params = new URLSearchParams({ q: printingId, limit: "1" });
-    dexApi("/api/catalog?" + params, undefined, controller.signal)
-      .then(([card]) => {
-        if (!controller.signal.aborted && card?.printing_id === printingId) setLookup(card);
-      })
-      .catch(() => {});
-    return () => controller.abort();
-  }, [printingId, owned]);
-  const card = owned || (lookup?.printing_id === printingId ? lookup : null);
-  if (!printingId) return null;
-  return (
-    <div className="dex-preferred-print">
-      <CardThumb card={card || { printing_id: printingId }} />
-      {card ? (
-        <CardDescription card={card} detail="Выбрана для покедекса и альбома" />
-      ) : (
-        <small>Выбрана для покедекса и альбома</small>
-      )}
-    </div>
-  );
-}
-
-function TargetChoices({ target, save, busy, showPrintings }) {
-  const picked = target.preferred_print_id;
-  const preferred = target.preferred_print;
-  const targetName = [target.name, target.form].filter(Boolean).join(" · ");
-  return (
-    <div className="card-desk-target">
-      <CardArt target={target} />
-      <div>
-        <strong>{statusLabels[target.status]}</strong>
-        <p className="card-desk-muted">
-          Вариантов в каталоге · {numberFormat.format(target.card_count)}
-        </p>
-        {target.known_card && (
-          <CheckField
-            title="Добавить в избранное"
-            checked={target.favorite}
-            disabled={busy}
-            onChange={(value) =>
-              save((draft) => {
-                const ids = new Set(draft.favorite_ids);
-                if (value) ids.add(target.id);
-                else ids.delete(target.id);
-                draft.favorite_ids = [...ids];
-              })
-            }
-          />
-        )}
-        {picked && <PreferredPrinting printingId={picked} owned={preferred} />}
-        {target.known_card && (
-          <div className="buttons dex-printing-actions">
-            <Button
-              disabled={busy}
-              aria-label={`Выбрать иллюстрацию: ${targetName}`}
-              onClick={() => showPrintings(target.id)}
-            >
-              Выбрать иллюстрацию
-            </Button>
-            {picked && (
-              <Button
-                disabled={busy}
-                onClick={() =>
-                  save((draft) => {
-                    delete draft.preferred_prints[target.id];
-                  })
-                }
-              >
-                Вернуть игровой образ
-              </Button>
-            )}
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-function SpeciesProfile({ dex, species, targets, byId, save, busy, showPrintings }) {
-  const settings = dex.settings;
-  const id = species.species_id;
-  const parent = byId.get(species.parent);
-  const children = dex.species.filter((item) => item.parent === id);
-  const groups = dex.thematic_groups.filter((group) => group.species_ids.includes(id));
-  const byTarget = new Map(targets.map((target) => [target.id, target]));
-  const base = byTarget.get(species.target_id);
-  const included = !settings.excluded_species.includes(id);
-  const targetProps = { save, busy, showPrintings };
-  return (
-    <div className="card-desk-profile">
-      <p className="card-desk-muted">
-        № {dexNumber(species)}
-        {species.generation ? ` · Поколение ${species.generation}` : ""}
-        {species.types?.length
-          ? " · " + species.types.map((type) => types[type] || type).join(" · ")
-          : ""}
-      </p>
-      <CheckField
-        title="Включать этот вид в покедекс"
-        disabled={busy}
-        checked={included}
-        onChange={(value) =>
-          save((draft) => {
-            const ids = new Set(draft.excluded_species);
-            if (value) ids.delete(id);
-            else ids.add(id);
-            draft.excluded_species = [...ids];
-          })
-        }
-      />
-      {(parent || children.length > 0) && (
-        <p>
-          {[
-            parent && `Из ${parent.name}`,
-            children.length > 0 && `Эволюции · ${children.map((item) => item.name).join(", ")}`,
-          ]
-            .filter(Boolean)
-            .join(" · ")}
-        </p>
-      )}
-      {groups.length > 0 && <p>Темы · {groups.map((group) => group.name).join(", ")}</p>}
-      {base && <TargetChoices target={base} {...targetProps} />}
-      {species.forms.length > 0 && (
-        <>
-          <h3 className="title is-6">Формы</h3>
-          <ul className="card-desk-list">
-            {species.forms.map((form) => {
-              const target = byTarget.get(form.target_id);
-              const override = settings.form_overrides[id]?.[form.id];
-              const reserved = settings.reserved_form_ids.includes(form.target_id);
-              const mayReserve =
-                included &&
-                settings.known_cards_only &&
-                !form.known_card &&
-                (override === true || reserved);
-              const placement = formPlacement(form, {
-                target,
-                generalTarget: base,
-                knownOnly: settings.known_cards_only,
-                included,
-                override,
-              });
-              const evo = (species.evolutions || [])
-                .filter((edge) => edge.form_id === form.id)
-                .map((edge) => {
-                  const ancestor = byId.get(edge.parent);
-                  const shape = ancestor?.forms.find((item) => item.id === edge.parent_form_id);
-                  return [
-                    ancestor?.name,
-                    shape?.category === "base" ? null : shape?.name,
-                    edge.minimum_level && `уровень ${edge.minimum_level}`,
-                    times[edge.time_of_day],
-                  ]
-                    .filter(Boolean)
-                    .join(" · ");
-                })
-                .filter(Boolean);
-              return (
-                <li key={form.id}>
-                  <div className="card-desk-form-title">
-                    <strong>{form.name}</strong>
-                    <span className="card-desk-muted">
-                      {categories[form.category] || form.category} · {placementLabels[placement]}
-                    </span>
-                  </div>
-                  {evo.map((label, index) => (
-                    <p className="card-desk-muted" key={index}>
-                      {label}
-                    </p>
-                  ))}
-                  {species.forms.length > 1 && (
-                    <SelectField
-                      title={`Цель для формы ${form.name}`}
-                      value={override == null ? "auto" : override ? "yes" : "no"}
-                      disabled={busy}
-                      onChange={(value) =>
-                        save((draft) => {
-                          const overrides = (draft.form_overrides[id] ||= {});
-                          if (value === "auto") delete overrides[form.id];
-                          else overrides[form.id] = value === "yes";
-                          if (!Object.keys(overrides).length) delete draft.form_overrides[id];
-                          if (value !== "yes")
-                            draft.reserved_form_ids = draft.reserved_form_ids.filter(
-                              (targetId) => targetId !== form.target_id,
-                            );
-                        })
-                      }
-                    >
-                      <option value="auto">По правилам коллекции</option>
-                      <option value="yes">Включить</option>
-                      <option value="no">Выключить</option>
-                    </SelectField>
-                  )}
-                  {mayReserve && (
-                    <CheckField
-                      title={`Оставить место для ${form.name} без подтверждённой карты`}
-                      checked={reserved}
-                      disabled={busy}
-                      onChange={(value) =>
-                        save((draft) => {
-                          const ids = new Set(draft.reserved_form_ids);
-                          if (value) ids.add(form.target_id);
-                          else ids.delete(form.target_id);
-                          draft.reserved_form_ids = [...ids];
-                        })
-                      }
-                    />
-                  )}
-                  {target ? (
-                    <TargetChoices target={target} {...targetProps} />
-                  ) : (
-                    <p className="card-desk-muted">
-                      {form.known_card
-                        ? `Подтверждённых вариантов · ${numberFormat.format(form.card_count)}`
-                        : placement === "waiting_for_card"
-                          ? "Правило подтверждённых карт скрывает эту цель. Можно оставить для неё отдельное место."
-                          : "Карта формы не подтверждена"}
-                    </p>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </>
-      )}
-    </div>
-  );
-}
+import "./printing.css";
 
 export default function PokedexPage() {
   const [dex, setDex] = useState(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const saving = useRef(false);
   const [reload, retry] = useState(0);
   const [query, setQuery] = useState("");
   const [notice, setNotice] = useState("");
   const [status, setStatus] = useState("");
-  const [speciesId, setSpeciesId] = useState(null);
-  const [printingTarget, setPrintingTarget] = useState(null);
+  const [targetId, setTargetId] = useState(null);
+  const search = useRef(null);
+  const searchTerm = query.trim().toLocaleLowerCase();
+
   useEffect(() => {
     const controller = new AbortController();
     dexApi("/api/pokedex", undefined, controller.signal)
       .then(setDex)
-      .catch((error) => {
-        if (!controller.signal.aborted) setError(error.message);
+      .catch((cause) => {
+        if (!controller.signal.aborted) setError(cause.message);
       });
     return () => controller.abort();
   }, [reload]);
-  async function save(change, keys) {
-    if (busy) return false;
-    const draft = structuredClone(dex.settings);
-    change(draft);
+
+  async function commit(request) {
+    if (saving.current) return false;
+    saving.current = true;
     setBusy(true);
     setError("");
     try {
-      const request = keys
-        ? { settings_patch: Object.fromEntries(keys.map((key) => [key, draft[key]])) }
-        : { settings: draft };
-      setDex(await dexApi("/api/pokedex", request));
+      setDex(await request());
       return true;
-    } catch (error) {
-      setError(error.message);
+    } catch (cause) {
+      setError(cause.message);
       return false;
     } finally {
+      saving.current = false;
       setBusy(false);
     }
   }
-  const byId = new Map(dex?.species.map((species) => [species.species_id, species]));
-  const targets = new Map();
-  for (const target of dex?.targets || []) {
-    if (!targets.has(target.species_id)) targets.set(target.species_id, []);
-    targets.get(target.species_id).push(target);
+
+  function save(change, keys) {
+    const draft = structuredClone(dex.settings);
+    change(draft);
+    const request = keys
+      ? { settings_patch: Object.fromEntries(keys.map((key) => [key, draft[key]])) }
+      : { settings: draft };
+    return commit(() => dexApi("/api/pokedex", request));
   }
-  const collected = dex?.targets.filter((target) => target.collected).length ?? 0;
-  const wanted = dex?.targets.filter((target) => target.status === "wanted").length ?? 0;
-  const unconfirmed =
-    dex?.targets.filter((target) => ["unconfirmed", "catalog_unavailable"].includes(target.status))
-      .length ?? 0;
-  const eligible =
-    dex?.species.filter(
-      (species) =>
-        matchesQuery(species, query.trim().toLocaleLowerCase()) &&
-        (!status || targets.get(species.species_id)?.some((target) => target.status === status)),
-    ) ?? [];
-  const species = byId.get(speciesId);
-  const active = targets.get(speciesId) || [];
-  const searchTarget = active.find((target) => target.id === printingTarget);
+
+  const byId = useMemo(
+    () => new Map(dex?.species.map((species) => [species.species_id, species])),
+    [dex],
+  );
+  const targets = useMemo(
+    () =>
+      dex
+        ? orderDexTargets(
+            dex.targets
+              .filter((target) => target.known_card)
+              .map((target) => ({
+                ...target,
+                evolutions: byId.get(target.species_id)?.evolutions,
+              })),
+            dex.settings.display_order,
+            dex.settings.thematic_enabled,
+          )
+        : [],
+    [dex, byId],
+  );
+  const visible = targets.filter((target) => {
+    if (status && target.status !== status) return false;
+    const species = byId.get(target.species_id);
+    const searchable = {
+      ...target,
+      name: dexTargetName(target),
+      names: species?.names,
+      forms: [{ name: dexFormName(target) }, { name: target.form_name || target.form }],
+    };
+    return (
+      matchesQuery(searchable, searchTerm) ||
+      searchTerm.split(/[\s·]+/).every((part) => matchesQuery(searchable, part))
+    );
+  });
+  const collected = targets.filter((target) => target.collected).length;
+  const target = targets.find((item) => item.id === targetId);
+
+  function openTarget(id) {
+    setError("");
+    setNotice("");
+    setTargetId(id);
+  }
+
+  function closeTarget() {
+    setTargetId(null);
+    requestAnimationFrame(() => {
+      if (document.activeElement === document.body) search.current?.focus();
+    });
+  }
+
   return (
     <section className="card-desk">
       <AssignOwnedCard
@@ -390,10 +120,11 @@ export default function PokedexPage() {
       />
       <header className="card-desk-heading">
         <h1 className="page-title">Покедекс</h1>
-        <p>Отмечай собранные виды и формы по картам из коллекции.</p>
       </header>
-      {notice && <p role="status">{notice}</p>}
-      {!species && error && (
+      <p className="dex-notice" role="status">
+        {notice}
+      </p>
+      {!target && error && (
         <p role="alert" className="issue">
           {error}
         </p>
@@ -411,110 +142,93 @@ export default function PokedexPage() {
         ) : (
           <p role="status">Открываем покедекс…</p>
         )
-      ) : !dex.ready ? (
-        <p>Покедекс ещё не подготовлен. Подготовь данные на компьютере.</p>
+      ) : !dex.ready || !dex.catalog_mapped ? (
+        <p>Подготовь каталог карт на компьютере, чтобы открыть покедекс.</p>
       ) : (
         <>
-          {!dex.catalog_mapped && (
-            <p className="card-desk-muted">
-              Каталог карт пока недоступен. Статусы форм появятся после подготовки данных.
-            </p>
-          )}
-          <section className="card-desk-progress" aria-label="Прогресс Покедекса">
-            <div className="card-desk-progress-total">
-              <span>Собрано целей</span>
+          <div className="dex-overview" id="dex-grid" tabIndex={-1}>
+            <div className="dex-progress">
               <strong>
-                {numberFormat.format(collected)}{" "}
-                <small>из {numberFormat.format(dex.targets.length)}</small>
+                {numberFormat.format(collected)} из {numberFormat.format(targets.length)}
               </strong>
+              <span>в коллекции</span>
               <progress
                 className="card-desk-progress-bar"
                 value={collected}
-                max={Math.max(1, dex.targets.length)}
-                aria-label="Собрано целей"
+                max={Math.max(1, targets.length)}
+                aria-label="В коллекции"
               />
             </div>
-            <dl className="card-desk-progress-stats">
-              <div>
-                <dt>Видов</dt>
-                <dd>{numberFormat.format(dex.species.length)}</dd>
-              </div>
-              <div>
-                <dt>В поиске</dt>
-                <dd>{numberFormat.format(wanted)}</dd>
-              </div>
-              <div>
-                <dt>Без подтверждённой карты</dt>
-                <dd>{numberFormat.format(unconfirmed)}</dd>
-              </div>
-            </dl>
-          </section>
-          <DexRules dex={dex} byId={byId} save={save} busy={busy} />
-          <DexFilters query={query} setQuery={setQuery} status={status} setStatus={setStatus} />
-          {eligible.length ? (
-            <div className="card-desk-grid">
-              {eligible.map((species) => (
-                <DexTile
-                  key={species.species_id}
-                  species={species}
-                  targets={targets.get(species.species_id)}
-                  onOpen={() => setSpeciesId(species.species_id)}
-                />
-              ))}
-            </div>
-          ) : (
-            <p role="status">Виды не найдены.</p>
-          )}
-        </>
-      )}
-      {species && (
-        <DeskDialog
-          title={searchTarget ? "Иллюстрация для покедекса" : species.name}
-          onClose={() => {
-            setSpeciesId(null);
-            setPrintingTarget(null);
-          }}
-        >
-          {error && (
-            <p role="alert" className="issue">
-              {error}
-            </p>
-          )}
-          {searchTarget ? (
-            <PrintingSearch
-              key={searchTarget.id}
-              target={searchTarget}
-              onBack={() => setPrintingTarget(null)}
-              busy={busy}
-              onPick={async (id) => {
-                setBusy(true);
-                setError("");
-                try {
-                  await dexApi("/api/pokedex/illustration", {
-                    target: searchTarget.id,
-                    printing_id: id,
-                  });
-                  setDex(await dexApi("/api/pokedex"));
-                  setPrintingTarget(null);
-                } catch (error) {
-                  setError(error.message);
-                } finally {
-                  setBusy(false);
-                }
-              }}
+            <DexFilters
+              query={query}
+              setQuery={setQuery}
+              status={status}
+              setStatus={setStatus}
+              inputRef={search}
             />
-          ) : (
-            <SpeciesProfile
+            <a className="dex-rules-jump" href="#dex-rules">
+              Правила коллекции
+            </a>
+          </div>
+          <div className="dex-content">
+            {visible.length ? (
+              <div className="card-desk-grid">
+                {visible.map((target) => (
+                  <DexTile key={target.id} target={target} onOpen={() => openTarget(target.id)} />
+                ))}
+              </div>
+            ) : (
+              <p role="status">Нет подходящих видов и форм.</p>
+            )}
+            <DexRules
               dex={dex}
-              species={species}
-              targets={active}
               byId={byId}
               save={save}
               busy={busy}
-              showPrintings={setPrintingTarget}
+              id="dex-rules"
+              returnTo="#dex-grid"
             />
-          )}
-        </DeskDialog>
+          </div>
+        </>
+      )}
+      {target && (
+        <DexIllustration
+          key={target.id}
+          target={target}
+          busy={busy}
+          error={error}
+          onClose={closeTarget}
+          onReset={async () => {
+            const saved = await save((draft) => {
+              delete draft.preferred_prints[target.id];
+            });
+            if (saved) {
+              closeTarget();
+              setNotice("Игровой образ восстановлен.");
+            }
+          }}
+          onFavorite={(favorite) =>
+            save((draft) => {
+              const ids = new Set(draft.favorite_ids);
+              if (favorite) ids.add(target.id);
+              else ids.delete(target.id);
+              draft.favorite_ids = [...ids];
+            })
+          }
+          onSave={async (card) => {
+            const saved = await commit(async () => {
+              await dexApi("/api/pokedex/illustration", {
+                target: target.id,
+                printing_id: card.printing_id,
+              });
+              return dexApi("/api/pokedex");
+            });
+            if (saved) {
+              setNotice("В покедексе выбрана карта «" + card.name + "».");
+              closeTarget();
+            }
+          }}
+        />
       )}
     </section>
   );

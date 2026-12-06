@@ -88,12 +88,18 @@ test("collector form evidence separates a named form from the game default", () 
     printing("en/sample/2", 745),
     printing("english/sm-black-star-promos/sm14", 745),
     printing("en/sample/4", 774, ["774:blue", "774:unlisted"]),
+    { ...printing("en/sample/5", 745, ["745:midnight"]), name: "Lycanroc & Rockruff" },
+    { ...printing("en/sample/6", 745, ["745:midnight"]), card_type: "trainer" },
   ]);
   assert.deepEqual(species[0].form_cards, { "mega-male": ["en/sample/1"] });
-  assert.equal(species[0].forms[1].category, "mega");
+  assert.equal(species[0].forms[0].category, "mega");
   assert.deepEqual(species[1].form_cards, { midday: ["english/sm-black-star-promos/sm14"] });
-  assert.ok(species[1].card_ids.includes("en/sample/2"));
-  assert.equal(species[2].forms[1].category, "cosmetic");
+  assert.deepEqual(species[1].card_ids, ["en/sample/2", "english/sm-black-star-promos/sm14"]);
+  assert.deepEqual(
+    species[1].forms.map(({ id }) => id),
+    ["midday"],
+  );
+  assert.equal(species[2].forms[0].category, "cosmetic");
   assert.deepEqual(result, { unmapped_cards: 1, unmapped_form_ids: ["774:unlisted"] });
 });
 

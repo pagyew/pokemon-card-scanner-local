@@ -142,11 +142,11 @@ async function checkThematicLines(page) {
   const spread = page.locator(".album-spread");
   const expected = [
     "Ряд 1, карман 1. № 0050. Diglett. В коллекции",
-    "Ряд 1, карман 2. № 0051. Dugtrio. В коллекции",
-    "Ряд 2, карман 1. № 0050. Diglett · Алола. В коллекции",
+    "Ряд 1, карман 2. № 0050. Diglett · Алола. В коллекции",
+    "Ряд 1, карман 3. № 0960. Wiglett. В коллекции",
+    "Ряд 2, карман 1. № 0051. Dugtrio. В коллекции",
     "Ряд 2, карман 2. № 0051. Dugtrio · Алола. В коллекции",
-    "Ряд 3, карман 1. № 0960. Wiglett. В коллекции",
-    "Ряд 3, карман 2. № 0961. Wugtrio. В коллекции",
+    "Ряд 2, карман 3. № 0961. Wugtrio. В коллекции",
   ];
   await spread.getByRole("button", { name: expected.at(-1), exact: true }).waitFor();
   assert.equal(await spread.locator(".album-page").count(), 1);
@@ -792,6 +792,122 @@ async function checkCollectionRefinement(page) {
   }
 }
 
+async function checkDexProfile(page) {
+  const species = [
+    { species_id: 19, name: "Rattata", family: 19, stage: 0 },
+    { species_id: 20, name: "Raticate", family: 19, stage: 1, parent: 19 },
+  ];
+  const card = { ...pickerCards[0], name: "Alolan Rattata" };
+  const targets = species.flatMap((item) =>
+    ["base", "alola"].map((form_id) => ({
+      ...item,
+      id: `form:${item.species_id}:${form_id}`,
+      form_id,
+      form_name: form_id === "base" ? "Standard" : "Alolan Form",
+      form_category: form_id === "base" ? "base" : "regional",
+      status: "uncollected",
+      known_card: true,
+    })),
+  );
+  const settings = { form_mode: "forms", form_categories: ["regional"], display_order: "family" };
+  const expected = { target: "form:19:alola", printing_id: card.printing_id };
+  let saved;
+  const routes = [
+    [
+      /\/api\/pokedex$/,
+      (route) =>
+        route.fulfill({
+          json: {
+            ready: true,
+            catalog_mapped: true,
+            species,
+            targets: targets.map((target) =>
+              target.id === saved?.target
+                ? { ...target, preferred_print_id: saved.printing_id, preferred_print: card }
+                : target,
+            ),
+            settings,
+            form_categories: ["regional"],
+            form_profiles: [{ id: "visual", ...settings }],
+            thematic_groups: [],
+          },
+        }),
+    ],
+    [/\/api\/pokedex\/printings\?/, (route) => route.fulfill({ json: [card] })],
+    [
+      /\/api\/pokedex\/illustration$/,
+      (route) => {
+        saved = route.request().postDataJSON();
+        return route.fulfill({ json: { saved: true } });
+      },
+    ],
+    [
+      /\/api\/catalog\/image\?.*fixture/,
+      (route) =>
+        route.fulfill({
+          contentType: "image/svg+xml",
+          body: '<svg xmlns="http://www.w3.org/2000/svg" width="63" height="88"/>',
+        }),
+    ],
+  ];
+  for (const [pattern, handler] of routes) await page.route(pattern, handler);
+  try {
+    await page.reload();
+    const tiles = page.locator(".card-desk-grid button");
+    const alola = tiles.getByText("Алола", { exact: true }).first();
+    await alola.waitFor();
+    assert.deepEqual(await tiles.locator("strong").allTextContents(), [
+      "Rattata",
+      "Raticate",
+      "Rattata",
+      "Raticate",
+    ]);
+    const search = page.getByRole("searchbox", { name: "Найти покемона" });
+    for (const query of ["Rattata Алола", "Rattata Alolan"]) {
+      await search.fill(query);
+      assert.equal(await tiles.count(), 1);
+    }
+    const tile = tiles.first();
+    await tile.press("Enter");
+    const dialog = page.getByRole("dialog", { name: "Rattata · Алола", exact: true });
+    await dialog.locator(".dex-illustration-art .species-sprite").waitFor();
+    const choice = dialog.locator("[data-card-choice]");
+    await choice.press("Enter");
+    await dialog
+      .getByRole("heading", { name: "Предпросмотр" })
+      .and(page.locator(":focus"))
+      .waitFor();
+    await page.keyboard.press("Escape");
+    await tile.and(page.locator(":focus")).waitFor();
+    assert.equal(saved, undefined);
+    await tile.press("Enter");
+    await choice.press("Enter");
+    const zoomStyle = await page.addStyleTag({ content: "html{font-size:200%!important}" });
+    try {
+      assert.ok(
+        await dialog
+          .locator(".modal-card-body")
+          .evaluate((body) => body.scrollWidth <= body.clientWidth + 1),
+        "Pokédex dialog fits at 320px with 200% text",
+      );
+      await dialog.getByRole("button", { name: "Показывать в покедексе" }).press("Enter");
+      await dialog.waitFor({ state: "hidden" });
+      assert.deepEqual(saved, expected);
+      assert.ok(
+        await tile.locator("img").evaluate(async (img) => {
+          await img.decode();
+          return img.naturalWidth > 0;
+        }),
+      );
+    } finally {
+      await zoomStyle.evaluate((node) => node.remove());
+    }
+  } finally {
+    for (const [pattern, handler] of routes) await page.unroute(pattern, handler);
+    await page.reload();
+  }
+}
+
 try {
   for (const [screen, width, height] of [
     ["desktop", 1360, 900],
@@ -806,6 +922,11 @@ try {
     page.setDefaultTimeout(8000);
     page.setDefaultNavigationTimeout(20000);
     let pageTitleSize;
+    const historyReads = [];
+    page.on("request", (request) => {
+      if (new URL(request.url()).pathname === "/api/scanner-history")
+        historyReads.push(request.url());
+    });
     for (const name of [
       "collection",
       "scan",
@@ -840,6 +961,7 @@ try {
           () => !document.querySelector(".collection-count")?.textContent.includes("Загрузка"),
         );
       if (name === "pokedex") {
+        if (width === 320) await checkDexProfile(page);
         await page.locator("main button").first().waitFor({ state: "attached" });
         assert.equal(await page.getByRole("navigation", { name: "Страницы списка" }).count(), 0);
         const tiles = page.locator(".card-desk-grid button");
@@ -924,6 +1046,7 @@ try {
       if (dir && name !== "connect")
         await page.screenshot({ path: path.join(dir, screen + "-" + name + ".png") });
       if (name === "binder") {
+        assert.equal(await page.getByRole("region", { name: "Правила коллекции" }).count(), 0);
         await checkFirstAlbum(page);
         await page.unroute("**/api/album");
       }
@@ -932,6 +1055,12 @@ try {
         await checkCollectionCatalog(page);
       }
       if (name === "scan") {
+        assert.equal(
+          await page.getByRole("heading", { name: /Последний сеанс|В коллекции/ }).count(),
+          0,
+        );
+        assert.equal(await page.locator('a[href^="/scan-journal"]').count(), 0);
+        assert.deepEqual(historyReads, []);
         await page.evaluate(() => {
           navigator.mediaDevices.getUserMedia = async () => {
             throw new DOMException("Permission denied", "NotAllowedError");

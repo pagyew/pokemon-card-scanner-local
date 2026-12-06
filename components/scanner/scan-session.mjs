@@ -52,9 +52,7 @@ export const initialScan = {
   recognizing: false,
   flipX: false,
   framing: "auto",
-  previousSession: null,
   confirmedId: null,
-  journalError: false,
   cameraError: "",
   message: "",
 };
@@ -244,7 +242,7 @@ export function createScanSession(
             presentations: 0,
             capture: { attempts: 0, manual: 0, discarded: 0, submitted: 0 },
           };
-          journal = journalFactory(api, "stack", () => update({ journalError: true }));
+          journal = journalFactory(api, "stack");
         }
         if (
           !switching &&
@@ -261,7 +259,6 @@ export function createScanSession(
         update({
           prompt: reviewing() ? reviewPrompt : "Готов к сканированию",
           recognizing: false,
-          journalError: false,
           message: "",
           ...(preferred && fallback ? { message: "Подключилась доступная камера." } : {}),
         });
@@ -271,11 +268,7 @@ export function createScanSession(
         liveGeneration = undefined;
         interruptedWrite ||= copyWriter.busy || copyWriter.waiting;
         cancelFrames();
-        const finished = journal?.end(preview);
-        if (finished)
-          void finished.then((result) => {
-            if (result?.session && camera.phase === "idle") void refreshHistory();
-          });
+        void journal?.end(preview);
         journal = null;
         update({
           settings: false,
@@ -613,20 +606,6 @@ export function createScanSession(
     }
   }
 
-  async function refreshHistory() {
-    try {
-      const result = await api("/api/scanner-history", undefined, {
-        signal: initialRequest.signal,
-      });
-      update({
-        previousSession: result.session,
-        completedSession: result.session?.id,
-      });
-    } catch {
-      if (!initialRequest.signal.aborted) update({ historyError: true });
-    }
-  }
-
   function acceptCopy(copy) {
     update({
       candidates: null,
@@ -702,8 +681,6 @@ export function createScanSession(
     .catch((error) => {
       if (!initialRequest.signal.aborted) update({ message: error.message });
     });
-
-  void refreshHistory();
 
   return {
     toggleCamera: () => (camera.phase === "idle" ? camera.open() : camera.stop()),

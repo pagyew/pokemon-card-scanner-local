@@ -126,14 +126,14 @@ test("failed dex eligibility lookup never publishes a partially filled cache", a
   const writer = new DatabaseSync(catalog.file);
   try {
     writer.prepare("UPDATE cards SET record=? WHERE printing_id=?").run("{", english.printing_id);
-    assert.throws(() => catalog.excludedDexPrintings());
-    assert.throws(() => catalog.excludedDexPrintings());
+    assert.throws(() => catalog.dexPrintings());
+    assert.throws(() => catalog.dexPrintings());
     writer
       .prepare("UPDATE cards SET record=? WHERE printing_id=?")
       .run(JSON.stringify({ ...english, species_ids: [25] }), english.printing_id);
-    const excluded = catalog.excludedDexPrintings();
-    assert.equal(excluded.has(english.printing_id), false);
-    assert.ok(excluded.has(japanese.printing_id));
+    const printings = catalog.dexPrintings();
+    assert.equal(printings.get(english.printing_id).speciesId, 25);
+    assert.equal(printings.has(japanese.printing_id), false);
   } finally {
     writer.close();
   }

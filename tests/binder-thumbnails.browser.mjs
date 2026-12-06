@@ -52,12 +52,38 @@ function example(cols) {
   };
 }
 
+async function checkFirstAlbumEditor(browser) {
+  const page = await browser.newPage({ viewport: { width: 320, height: 740 }, hasTouch: true });
+  try {
+    await page.route("**/api/album", (route) =>
+      route.fulfill({ json: { albums: [], mode: "family", layout: null } }),
+    );
+    await page.goto(new URL("/binder", base).href);
+    await page.addStyleTag({ content: "html {font-size:200% !important}" });
+    await page.getByRole("button", { name: "Задать размеры", exact: true }).click();
+    await page.locator("[data-album-name]:focus").waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    const clipped = await page
+      .locator(".binder-config-body, .binder-editor-actions, .binder-editor-actions button")
+      .evaluateAll((controls) =>
+        controls
+          .filter((node) => node.scrollWidth > node.clientWidth + 1)
+          .map((node) => node.className),
+      );
+    assert.deepEqual(clipped, [], "Editor controls and actions fit at 320px with 200% text");
+  } finally {
+    await page.close();
+  }
+}
+
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 try {
+  await checkFirstAlbumEditor(browser);
   for (const [width, cols, zoom, scroll] of [
     [320, 3, 100, false],
     [390, 4, 100, false],
     [320, 4, 200, true],
+    [390, 4, 200, true],
     [390, 6, 100, true],
     [1360, 4, 100, false],
   ]) {
@@ -96,9 +122,12 @@ try {
           contains: row.every((cell) => {
             const art = cell.querySelector(".album-pocket-art");
             const picture = rect(art.querySelector("img"));
+            const button = rect(art.closest("button"));
             const index = cell.querySelector(".album-pocket-index");
             return (
               picture.width >= 28 &&
+              picture.left >= button.left - 1 &&
+              picture.right <= button.right + 1 &&
               Math.abs(picture.bottom - rect(art).bottom) < 1 &&
               (!index.offsetHeight ||
                 (rect(index).top >= picture.bottom && index.scrollWidth <= index.clientWidth + 1))

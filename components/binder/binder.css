@@ -61,6 +61,7 @@
   gap: var(--k-space-6);
 }
 .binder-config {
+  min-inline-size: 0;
   border: 1px solid var(--k-line);
   border-radius: var(--k-radius);
   margin: 0;
@@ -226,14 +227,16 @@
   outline-offset: 2px;
 }
 
-.binder-dimensions,
 .binder-paired-fields {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
   gap: var(--k-space-4);
 }
 
 .binder-dimensions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-inline-size: 0;
   gap: var(--k-space-4);
 }
 
@@ -279,7 +282,8 @@
 .binder-workspace .album-toolbar .button {
   gap: var(--k-space-2);
   height: auto;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
   text-align: center;
 }
 
@@ -289,6 +293,7 @@
 
 .binder-workspace .album-pocket-art {
   position: relative;
+  inline-size: 100%;
   place-items: center;
 }
 
@@ -333,6 +338,7 @@
 
 .binder-workspace .album-pocket button {
   position: relative;
+  grid-template-columns: minmax(0, 1fr);
   min-inline-size: 0;
   min-block-size: 44px;
   text-align: start;
@@ -426,7 +432,7 @@
   min-inline-size: calc(var(--spread-columns) * 2.6rem + 1.5rem);
 }
 .binder-spread-scroll .album-spread:not(.album-facing) {
-  min-inline-size: calc(var(--spread-columns) * 44px + 24px);
+  min-inline-size: calc(var(--spread-columns) * max(44px, 2.6rem) + max(24px, 1.5rem));
 }
 .binder-workspace .album-book {
   grid-template-columns: minmax(0, 1fr);
@@ -583,17 +589,6 @@
     min-block-size: var(--k-action-height);
   }
 }
-@container binder (max-width: 16rem) {
-  .binder-editor .button,
-  .album-toolbar-heading .button {
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
-  .binder-paired-fields {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 /* Match the physical pocket rows across the spine even if one caption wraps. */
 @supports (grid-template-rows: subgrid) {
   .album-facing {

@@ -19,7 +19,7 @@ test("local scan journal keeps structured feedback and real copies separate from
     observed_language: "fr",
     language_confidence: 0.944,
     visual_similarity: 0.876,
-    corner_number: "11/151",
+    corner_number: "0704/09",
     corner_votes: 12,
     general_number: "41/151",
     general_votes: 14,

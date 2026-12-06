@@ -9,6 +9,7 @@ import {
 import { parseDiagnostic, withScanDiagnostic } from "../lib/recognition/diagnostic.mjs";
 import { coverage, cutOff, orderQuad } from "../lib/recognition/geometry.mjs";
 import { InvalidFrame, ScannerUnavailable, hint, scan, warmup } from "../lib/recognition/index.mjs";
+import { PrintedText } from "../lib/recognition/text.mjs";
 import { warp } from "../lib/recognition/pixels.mjs";
 
 function matrix() {
@@ -177,4 +178,21 @@ test("validates input and does not infer a supported scan language from a foreig
   assert.equal(normalizeNumber("００２ / ０６７"), "2/67");
   await assert.rejects(scan(Buffer.from("not an image")), InvalidFrame);
   await assert.rejects(warmup("/this-scanner-fixture-does-not-exist"), ScannerUnavailable);
+});
+
+test("free OCR retains a four-digit printed fraction without accepting embedded numbers", async () => {
+  const read = async (...lines) => {
+    const text = new PrintedText();
+    text.lines = async () => lines.map((text) => ({ text, confidence: 0.99, minConfidence: 0.88 }));
+    return text.freeNumber(null);
+  };
+  assert.equal(await read("０７０４ ／ ０９ ★", "0704/09"), "0704/09");
+  assert.equal(await read("002/067", "2 / 67"), "2/67");
+  assert.equal(await read("0704/09", "0705/09"), null);
+  for (const raw of ["00704/09", "0704/0009", "0704/09 / 1", "1 / 0704/09", "A0704/09"]) {
+    assert.equal(await read(raw, raw), null);
+  }
+  assert.deepEqual(parseDiagnostic('{"corner_number":"0704/09","general_number":"00704/09"}'), {
+    corner_number: "0704/09",
+  });
 });

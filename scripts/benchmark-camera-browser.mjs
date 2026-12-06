@@ -55,12 +55,31 @@ function observeFrames() {
   };
 
   const fetch = window.fetch;
+  // FormData wraps a Blob in a new File. Keep the two original timestamps
+  // without reading or retaining the camera images.
+  const formFrames = new WeakMap();
+  for (const method of ["append", "set"]) {
+    const original = FormData.prototype[method];
+    FormData.prototype[method] = function (name, value, ...rest) {
+      const result = original.call(this, name, value, ...rest);
+      if (name === "frame" || name === "alternate") {
+        const frames = formFrames.get(this) ?? {};
+        frames[name] = encodedFrames.get(value) ?? null;
+        formFrames.set(this, frames);
+      }
+      return result;
+    };
+  }
   window.fetch = function (input, init) {
     const url = new URL(input instanceof Request ? input.url : input, location.href);
     if (url.pathname === "/api/scan") {
+      const body = init?.body;
+      const frames = formFrames.get(body);
       observation.requests.push({
         epoch: performance.timeOrigin + performance.now(),
-        frame: encodedFrames.get(init?.body) ?? null,
+        frame: frames?.frame ?? encodedFrames.get(body) ?? null,
+        alternate: frames?.alternate ?? null,
+        paired: body instanceof FormData,
       });
     }
     return fetch.call(this, input, init);
@@ -155,6 +174,7 @@ function trackRequests(page, origin) {
             entry.id = body.scan_event_id;
             entry.status = body.status ?? (response.ok() ? "missing_status" : "http_error");
             entry.reason = body.reason ?? null;
+            entry.framesUsed = body.frames_used ?? (response.ok() ? 1 : null);
             entry.printingId = body.candidates?.[0]?.printing_id ?? null;
             entry.paintingId = body.candidates?.[0]?.painting_id ?? null;
           } else {
@@ -293,11 +313,16 @@ export async function replayCamera({
     for (const [index, scan] of scans.entries()) {
       if (Math.abs(requests[index].epoch - scan.epoch) > 300)
         throw Error("The browser and network disagreed on a scan request timestamp.");
-      const { frame } = requests[index];
+      const { frame, alternate, paired } = requests[index];
+      if (paired && (!frame || !alternate))
+        throw Error("Could not trace both images in a paired camera request.");
+      const originalTime = (sample) =>
+        sample
+          ? Math.round((sourceStart + sample.mediaTime - grey.mediaTime - 1.6) * 1000) / 1000
+          : null;
       scan.frameEpoch = frame?.epoch ?? null;
-      scan.original_s = frame
-        ? Math.round((sourceStart + frame.mediaTime - grey.mediaTime - 1.6) * 1000) / 1000
-        : null;
+      scan.original_s = originalTime(frame);
+      scan.alternate_s = originalTime(alternate);
     }
     return {
       scans,

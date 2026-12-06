@@ -242,6 +242,9 @@ function Timeline({ events, filter, setFilter, older, loadOlder, loading, error 
                 {reason && reason !== label && <p>{reason}</p>}
                 {record && <p className="scan-journal-event-id">{record}</p>}
                 {event.capture_entry && <p>{captureEntryLabels[event.capture_entry]}</p>}
+                {event.frames_received === 2 && (
+                  <p>Кадров обработано — {event.frames_used} из 2.</p>
+                )}
                 {event.capture_samples != null && (
                   <small className="scan-journal-muted">
                     Ракурсов в серии · {event.capture_samples}. Индекс засветки ·{" "}

@@ -1,4 +1,4 @@
-import { frameQuality } from "./camera-frame.mjs";
+import { frameNumber, frameQuality } from "./camera-frame.mjs";
 
 const PROBE_WIDTH = 72;
 const PROBE_HEIGHT = 96;
@@ -102,12 +102,25 @@ function score({ sharpness, glare, motion }) {
   return sharpness - 0.55 * Math.min(motion ?? 0, 16) - 185 * glare;
 }
 
-function frameNumber(video) {
-  return (
-    video.getVideoPlaybackQuality?.().totalVideoFrames ||
-    video.webkitDecodedFrameCount ||
-    video.currentTime
-  );
+function samePose(a, b) {
+  return a.every(([x, y], i) => Math.hypot(x - b[i][0], y - b[i][1]) <= 0.02);
+}
+
+function cardDifference(a, b) {
+  let total = 0;
+  // A changed name, number or corner must not disappear into the global mean.
+  for (let y = 0; y < CARD_HEIGHT; y += 8) {
+    for (let x = 0; x < CARD_WIDTH; x += 8) {
+      let patch = 0;
+      for (let row = y; row < y + 8; row++) {
+        const offset = row * CARD_WIDTH + x;
+        for (let col = 0; col < 8; col++) patch += Math.abs(a[offset + col] - b[offset + col]);
+      }
+      if (patch > 8 * 64) return Infinity;
+      total += patch;
+    }
+  }
+  return total / a.length;
 }
 
 export function createCaptureBurst({
@@ -148,6 +161,7 @@ export function createCaptureBurst({
       return {
         changed: epoch != null && (observation?.epoch !== epoch || observation.state === "empty"),
         card: observation?.card,
+        present: observation?.state === "present",
       };
     };
 
@@ -159,7 +173,8 @@ export function createCaptureBurst({
         motionCapture.width = size[0];
         motionCapture.height = size[1];
       }
-      function retain(context) {
+      function retain(context, frame) {
+        const sameFrame = frameNumber(video) === frame;
         if (flipX) {
           context.save();
           context.translate(size[0], 0);
@@ -167,10 +182,17 @@ export function createCaptureBurst({
         }
         context.drawImage(video, ...rect, 0, 0, ...size);
         if (flipX) context.restore();
+        return sameFrame && frameNumber(video) === frame;
       }
       const started = clock();
       let samples = 0,
         peakGlare = 0;
+      let continuous = epoch != null;
+      let firstSample;
+      const slots = [
+        { canvas: capture, context: captureContext, sample: null },
+        { canvas: motionCapture, context: motionContext, sample: null },
+      ];
       let previous,
         previousPixels,
         previousFrame,
@@ -189,42 +211,57 @@ export function createCaptureBurst({
         previousFrame = frame;
         const observation = freshObservation();
         if (observation.changed) return null;
+        const quad = observation.card?.quad;
+        if (!observation.present || !validQuad(quad)) continuous = false;
         if (observe && !observation.card && !validQuad(aim)) continue;
         probeContext.drawImage(video, ...rect, 0, 0, PROBE_WIDTH, PROBE_HEIGHT);
         const rgba = probeContext.getImageData(0, 0, PROBE_WIDTH, PROBE_HEIGHT).data;
-        const read = inspectCapture(
-          rgba,
-          PROBE_WIDTH,
-          PROBE_HEIGHT,
-          observation.card?.quad ?? aim,
-          previous,
-        );
+        const read = inspectCapture(rgba, PROBE_WIDTH, PROBE_HEIGHT, quad ?? aim, previous);
         previous = read.luma;
         const motionSample =
           !motionSettled && i <= MOTION_SAMPLE_LIMIT && previousPixels
             ? frameQuality(read.pixels, previousPixels)
             : null;
         previousPixels = read.pixels;
+        const candidate = {
+          frame,
+          pixels: read.pixels,
+          quality: read.quality,
+          quad,
+          luma: read.luma,
+        };
+        if (continuous) {
+          firstSample ??= candidate;
+          continuous =
+            frameNumber(video) === frame &&
+            samePose(firstSample.quad, quad) &&
+            cardDifference(firstSample.luma, read.luma) <= 4;
+        }
         if (frame === lastFrame) continue;
         samples++;
         peakGlare = Math.max(peakGlare, read.quality.glare);
-        const candidate = { frame, pixels: read.pixels, quality: read.quality };
         // Keep the original ranking as an alternative. The first frame supplies
         // its motion baseline, and does not get a zero-motion bonus.
-        if (motionSample) {
-          const merit = motionSample.sharpness - 1.5 * motionSample.motion;
-          if (merit >= motionScore) {
-            retain(motionContext);
-            leastMotion = candidate;
-            motionScore = merit;
-          }
-          motionSettled = motionSample.motion < 5;
-        }
+        const motionMerit = motionSample && motionSample.sharpness - 1.5 * motionSample.motion;
+        const winsMotion = motionSample != null && motionMerit >= motionScore;
+        if (motionSample) motionSettled = motionSample.motion < 5;
         const merit = score(read.quality);
-        if (!glareSettled && merit >= bestScore) {
-          retain(captureContext);
-          best = candidate;
-          bestScore = merit;
+        const winsGlare = !glareSettled && merit >= bestScore;
+        if (winsMotion || winsGlare) {
+          // Both rankings can select the same video frame. Draw it once,
+          // keeping the other original frame available in the second slot.
+          const keep = winsGlare && winsMotion ? best : winsGlare ? leastMotion : best;
+          const slot = slots.find((item) => item !== keep);
+          if (!retain(slot.context, frame)) continuous = false;
+          slot.sample = candidate;
+          if (winsGlare) {
+            best = slot;
+            bestScore = merit;
+          }
+          if (winsMotion) {
+            leastMotion = slot;
+            motionScore = motionMerit;
+          }
         }
         if (
           read.quality.glare <= 0.015 &&
@@ -235,17 +272,50 @@ export function createCaptureBurst({
           glareSettled = true;
         if (glareSettled && (motionSettled || i >= MOTION_SAMPLE_LIMIT)) break;
       }
-      if (!best || !aligned() || freshObservation().changed || clock() - started > MAX_AGE_MS)
-        return null;
-      // Only trade the motion-ranked image for a strictly lower measured glare.
-      const useMotion = leastMotion && leastMotion.quality.glare <= best.quality.glare;
-      if (useMotion) best = leastMotion;
-      const chosen = useMotion ? motionCapture : capture;
-      const blob = await new Promise((resolve) => chosen.toBlob(resolve, "image/jpeg", 0.92));
+      if (!best || !aligned() || clock() - started > MAX_AGE_MS) return null;
+      const finalObservation = freshObservation();
+      if (finalObservation.changed) return null;
+      // Preserve the original primary JPEG choice. Only pair distinct frames
+      // already retained inside this burst, under the same crop and pose.
+      const chosen =
+        leastMotion && leastMotion.sample.quality.glare <= best.sample.quality.glare
+          ? leastMotion
+          : best;
+      const other = slots.find((slot) => slot !== chosen);
+      const primary = chosen.sample;
+      const alternate = other.sample;
+      const stillPresent = (observation) =>
+        observation.present &&
+        validQuad(observation.card?.quad) &&
+        samePose(firstSample.quad, observation.card.quad);
+      const difference =
+        continuous && alternate && primary.frame !== alternate.frame
+          ? cardDifference(primary.luma, alternate.luma)
+          : Infinity;
+      const pair =
+        difference > 0 &&
+        difference <= 4 &&
+        alternate.quality.sharpness >= 9 &&
+        alternate.quality.glare <= 0.08 &&
+        samePose(primary.quad, alternate.quad) &&
+        stillPresent(finalObservation);
+      const encode = (canvas) =>
+        new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.92));
+      const [blob, alternateBlob] = await Promise.all([
+        encode(chosen.canvas),
+        pair ? encode(other.canvas).catch(() => null) : null,
+      ]);
+      if (!aligned()) return null;
+      const currentObservation = freshObservation();
+      if (currentObservation.changed) return null;
       if (!blob) throw new Error("Камера не передала кадр.");
-      if (!aligned() || freshObservation().changed) return null;
-      lastFrame = best.frame;
-      return { blob, pixels: best.pixels, quality: { ...best.quality, samples, peakGlare } };
+      lastFrame = primary.frame;
+      return {
+        blob,
+        ...(alternateBlob && stillPresent(currentObservation) ? { alternateBlob } : {}),
+        pixels: primary.pixels,
+        quality: { ...primary.quality, samples, peakGlare },
+      };
     } finally {
       captureContext.clearRect(0, 0, ...size);
       motionContext.clearRect(0, 0, ...size);

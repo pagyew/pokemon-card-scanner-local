@@ -33,21 +33,29 @@ async function until(test, why) {
   assert.fail(`Timed out: ${why}`);
 }
 
-async function harness(t, { policy = "all", seed = [], observeSample, journal = null } = {}) {
+async function harness(
+  t,
+  { policy = "all", seed = [], observeSample, journal = null, capturedShot } = {},
+) {
   const dir = await mkdtemp(join(tmpdir(), "pokelocal-idempotence-"));
   const store = new Store(dir);
   store.put("duplicate_policy", policy);
   for (const c of seed) store.add(c, { request_id: randomUUID() });
   const frames = [],
-    writes = [];
+    writes = [],
+    scans = [];
   let lost = 0,
     dropWhen = () => true,
     gate,
-    view;
-  const api = async (path, body) => {
+    view,
+    capturedResponse;
+  const api = async (path, body, options) => {
     if (path === "/api/scanner-history") return { session: null };
     if (path === "/api/status") return { duplicate_policy: policy };
-    if (path === "/api/scan?language=") return body;
+    if (path.startsWith("/api/scan?")) {
+      scans.push({ path, body, options });
+      return capturedShot ? capturedResponse : body;
+    }
     if (path === "/api/copies" && !body) return store.all();
     if (path === "/api/copies" || path === "/api/copies/resolve-scan") {
       const card = catalog.get(body.printing_id);
@@ -109,9 +117,10 @@ async function harness(t, { policy = "all", seed = [], observeSample, journal = 
     const sample = async (_video, _source, _current, stableView) => {
       if (!frames.length) return null;
       const frame = frames.shift();
+      capturedResponse = frame;
       savedPresence = localProbe.snapshot();
       observeSample?.(stableView);
-      return { blob: frame, pixels: {} };
+      return capturedShot ?? { blob: frame, pixels: {} };
     };
     sample.prefetch = () => ({ stop() {}, finish() {} });
     return sample;
@@ -177,6 +186,7 @@ async function harness(t, { policy = "all", seed = [], observeSample, journal = 
     store,
     frames,
     writes,
+    scans,
     get view() {
       return view;
     },
@@ -547,4 +557,65 @@ test("blank preview and a held card do not request the model; a hand-triggered r
   assert.equal(h.writes.length, 1);
   h.session.toggleCamera();
   assert.deepEqual(captured.capture, { attempts: 2, manual: 1, discarded: 0, submitted: 2 });
+});
+
+test("automatic capture submits two distinct JPEGs in one multipart request", async (t) => {
+  const blob = new Blob([new Uint8Array([0xff, 0xd8, 1, 0xff, 0xd9])], { type: "image/jpeg" });
+  const alternateBlob = new Blob([new Uint8Array([0xff, 0xd8, 2, 0xff, 0xd9])], {
+    type: "image/jpeg",
+  });
+  const h = await harness(t, { capturedShot: { blob, alternateBlob } });
+  h.frames.push(scan(first));
+  h.session.toggleCamera();
+  await until(() => h.view.receiptOpen, "first multipart result");
+  assert.equal(h.scans.length, 1);
+  const { path, body, options } = h.scans[0];
+  assert.equal(body, undefined);
+  assert.equal(options.headers, undefined);
+  assert.ok(options.signal instanceof AbortSignal);
+  const req = new Request("http://localhost" + path, options);
+  assert.equal(req.method, "POST");
+  assert.match(req.headers.get("content-type"), /^multipart\/form-data; boundary=/);
+  const parts = await req.formData();
+  assert.deepEqual([...parts.keys()], ["frame", "alternate"]);
+  for (const [part, source] of [
+    [parts.get("frame"), blob],
+    [parts.get("alternate"), alternateBlob],
+  ]) {
+    assert.equal(part.type, "image/jpeg");
+    assert.deepEqual(await part.arrayBuffer(), await source.arrayBuffer());
+  }
+});
+
+test("manual capture and automatic capture without a pair keep the legacy single JPEG", async (t) => {
+  const blob = new Blob(["frame"], { type: "image/jpeg" });
+  for (const manual of [false, true])
+    await t.test(manual ? "manual" : "automatic", async (sub) => {
+      const capturedShot = {
+        blob,
+        alternateBlob: manual ? new Blob(["unused"], { type: "image/jpeg" }) : null,
+      };
+      const h = await harness(sub, { capturedShot });
+      h.frames.push(scan(first));
+      h.session.toggleCamera();
+      if (manual) h.session.captureFrame();
+      await until(() => h.view.receiptOpen, "single result");
+      assert.equal(h.scans.length, 1);
+      assert.equal(h.scans[0].body, blob);
+      assert.equal(h.scans[0].options.body, undefined);
+      assert.equal(h.scans[0].path.includes("entry=manual"), manual);
+    });
+});
+
+test("cancelling during capture never submits the queued JPEGs", async (t) => {
+  const blob = new Blob(["frame"], { type: "image/jpeg" });
+  const alternateBlob = new Blob(["alternate"], { type: "image/jpeg" });
+  const h = await harness(t, {
+    capturedShot: { blob, alternateBlob },
+    observeSample: () => h.session.toggleCamera(),
+  });
+  h.frames.push(scan(first));
+  h.session.toggleCamera();
+  await until(() => h.view.phase === "idle", "capture cancelled");
+  assert.equal(h.scans.length, 0);
 });

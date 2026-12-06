@@ -110,7 +110,9 @@ export function scoreCamera({
     const linked = writes.find((item) => item.copyId === copy.id && item.httpStatus === 200);
     const scan = scansById.get(journalLinks.get(copy.id) ?? linked?.scanId);
     const time = scan?.original_s ?? null;
-    const episode = windowAt(presentations, time);
+    const primary = windowAt(presentations, time);
+    const crossed = scan?.framesUsed === 2 && primary !== windowAt(presentations, scan.alternate_s);
+    const episode = crossed ? null : primary;
     const duplicate = episode != null && seenEpisodes.has(episode.index);
     if (episode) seenEpisodes.add(episode.index);
     results.push({
@@ -118,7 +120,11 @@ export function scoreCamera({
       painting_id: copy.painting_id,
       window: episode?.index ?? null,
       original_s: time,
-      verdict: time != null ? classify(copy, episode) : "unattributed",
+      verdict: crossed
+        ? "crossed_presentations"
+        : time != null
+          ? classify(copy, episode)
+          : "unattributed",
       duplicate_in_window: duplicate,
       before_first_click: firstClick == null || copy.created < firstClick,
       capture_to_save_response_ms:
@@ -167,12 +173,24 @@ export function scoreCamera({
     },
     episodes,
     scans: scans.map(
-      ({ status, reason, httpStatus, httpMs, original_s, printingId, paintingId }) => ({
+      ({
+        status,
+        reason,
+        httpStatus,
+        httpMs,
+        original_s,
+        alternate_s,
+        framesUsed,
+        printingId,
+        paintingId,
+      }) => ({
         status,
         reason,
         http_status: httpStatus,
         http_ms: httpMs,
         original_s,
+        alternate_s: alternate_s ?? null,
+        frames_used: framesUsed ?? null,
         window: windowAt(presentations, original_s)?.index ?? null,
         candidate_printing_id: printingId,
         candidate_painting_id: paintingId,

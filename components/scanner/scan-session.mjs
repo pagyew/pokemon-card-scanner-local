@@ -1,6 +1,7 @@
 import { api as requestApi } from "../../lib/client.mjs";
 import { createCamera } from "./camera.mjs";
 import { captureWindow, getFraming, saveFraming, scannerViewport } from "./framing.mjs";
+import { frameNumber } from "./camera-frame.mjs";
 import { createCaptureBurst } from "./capture-burst.mjs";
 import { getCameraFlip, setCameraFlip } from "./orientation.mjs";
 import { createCardPresenceProbe } from "./card-presence.mjs";
@@ -12,6 +13,8 @@ export const unknownReasons = {
   card_cut_off: "На снимке видна часть карты",
   multiple_cards: "На снимке несколько карт",
 };
+const SETTLING_INTERVAL_MS = 1000 / 16;
+const VIDEO_FRAME_JITTER_MS = 8;
 const readyPrompt = "Готов к следующей карте";
 const reviewPrompt = "Результат готов · жду твоего выбора";
 
@@ -68,6 +71,9 @@ export function createScanSession(
   let view = { ...initialScan, flipX: getCameraFlip(""), framing: getFraming() };
   let alive = true;
   let timer;
+  let videoFrameCallback;
+  let nextSettlingSample = 0;
+  let lastObservedFrame;
   let request;
   let reader;
   let presence;
@@ -88,11 +94,8 @@ export function createScanSession(
       pending = null;
     }
     sampledRect = rect;
-    return presence.sample(
-      video,
-      rect,
-      video.getVideoPlaybackQuality?.().totalVideoFrames || video.currentTime,
-    );
+    lastObservedFrame = frameNumber(video);
+    return presence.sample(video, rect, lastObservedFrame);
   }
   function feedback(kind, ref, card) {
     if (ref?.journal)
@@ -129,7 +132,9 @@ export function createScanSession(
   }
 
   function cancelFrames() {
-    clearTimeout(timer);
+    cancelSchedule();
+    nextSettlingSample = 0;
+    lastObservedFrame = undefined;
     request?.abort();
     request = null;
     shutter = false;
@@ -318,17 +323,53 @@ export function createScanSession(
     );
   }
 
-  function schedule(delay = 110) {
+  function cancelSchedule() {
     clearTimeout(timer);
+    if (videoFrameCallback != null) {
+      video.cancelVideoFrameCallback(videoFrameCallback);
+      videoFrameCallback = undefined;
+    }
+  }
+
+  function schedule(delay = 110, settling = false) {
+    cancelSchedule();
     const generation = liveGeneration;
-    if (generation !== undefined && !request && available(generation))
-      timer = setTimeout(() => loop(generation), delay);
+    if (generation === undefined || request || !available(generation)) return;
+    if (
+      settling &&
+      typeof video.requestVideoFrameCallback === "function" &&
+      typeof video.cancelVideoFrameCallback === "function"
+    ) {
+      const sample = (now) => {
+        videoFrameCallback = undefined;
+        if (request || !available(generation)) return;
+        if (
+          now + VIDEO_FRAME_JITTER_MS < nextSettlingSample ||
+          frameNumber(video) === lastObservedFrame
+        ) {
+          videoFrameCallback = video.requestVideoFrameCallback(sample);
+          return;
+        }
+        // Keep the average cadence bounded without losing 15 fps frames
+        // when their presentation times jitter by a few milliseconds.
+        nextSettlingSample = Math.max(
+          nextSettlingSample + SETTLING_INTERVAL_MS,
+          now + SETTLING_INTERVAL_MS - VIDEO_FRAME_JITTER_MS,
+        );
+        void loop(generation);
+      };
+      videoFrameCallback = video.requestVideoFrameCallback(sample);
+      return;
+    }
+    nextSettlingSample = 0;
+    timer = setTimeout(() => loop(generation), delay);
   }
 
   async function loop(generation) {
     if (!available(generation) || request) return;
     let controller;
     let retry = 110;
+    let settling = false;
     try {
       if (video.readyState < 2) return;
       const seen = watch();
@@ -350,6 +391,7 @@ export function createScanSession(
       }
       if ((!seen.card || seen.state !== "present") && !manualFrame) {
         preview.settling++;
+        settling = seen.state === "settling";
         return;
       }
       if (presentation?.epoch !== seen.epoch) {
@@ -399,7 +441,16 @@ export function createScanSession(
       const url = await writePath("/api/scan?" + params, { journal: owner });
       if (!current()) return;
       capture.submitted++;
-      const data = await api(url, shot.blob, { signal: controller.signal });
+      const signal = controller.signal;
+      let data;
+      if (!manualFrame && shot.alternateBlob) {
+        const form = new FormData();
+        form.append("frame", shot.blob, "frame.jpg");
+        form.append("alternate", shot.alternateBlob, "alternate.jpg");
+        data = await api(url, undefined, { method: "POST", body: form, signal });
+      } else {
+        data = await api(url, shot.blob, { signal });
+      }
       if (!current()) return;
       const ref = { journal: owner, event: data.scan_event_id };
       observation = ref;
@@ -481,7 +532,7 @@ export function createScanSession(
             ...(view.prompt === "Распознаю карту…" ? { prompt: readyPrompt } : {}),
           });
       }
-      if (camera.current(generation)) schedule(retry);
+      if (camera.current(generation)) schedule(retry, settling);
     }
   }
 
@@ -590,6 +641,7 @@ export function createScanSession(
     captureFrame() {
       if (camera.phase !== "live" || request || reviewing() || view.saving) return;
       shutter = true;
+      if (videoFrameCallback != null) schedule();
     },
     settings() {
       if (handheld.matches && !view.settings) invalidateDecision();

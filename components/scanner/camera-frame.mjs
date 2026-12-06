@@ -53,7 +53,7 @@ function sameView(now, previous) {
   return total <= now.length * 2;
 }
 
-function frameNumber(video) {
+export function frameNumber(video) {
   return (
     video.getVideoPlaybackQuality?.().totalVideoFrames ||
     video.webkitDecodedFrameCount ||

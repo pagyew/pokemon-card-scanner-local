@@ -105,3 +105,20 @@ test("orientation preserves the existing desktop and mobile viewport defaults", 
   assert.deepEqual(cameraViewport("phone", "portrait"), { width: 390, height: 844 });
   assert.deepEqual(cameraViewport("phone", "landscape"), { width: 844, height: 390 });
 });
+
+test("a second image from a different presentation cannot score a correct hands-free printing", () => {
+  const presentations = [
+    { index: 1, original_interval_s: [1, 3], printing_id: "en/a", painting_id: "a" },
+    { index: 2, original_interval_s: [3, 5], printing_id: "en/b", painting_id: "b" },
+  ];
+  const score = (framesUsed) =>
+    scoreCamera({
+      presentations,
+      scans: [{ id: 1, original_s: 2.98, alternate_s: 3.04, status: "exact", framesUsed }],
+      writes: [{ copyId: "copy", scanId: 1, httpStatus: 200 }],
+      copies: [{ id: "copy", printing_id: "en/a", painting_id: "a" }],
+      journalLinks: new Map(),
+    }).writes[0];
+  assert.equal(score(2).verdict, "crossed_presentations");
+  assert.equal(score(1).verdict, "correct_exact");
+});

@@ -51,7 +51,12 @@ test("local scan journal keeps structured feedback and real copies separate from
     card: (id) => catalog.get(id),
     cacheReference() {},
     scanner: {
-      async run(bytes) {
+      async run(bytes, _language, { alternate }) {
+        if (alternate) {
+          assert.equal(bytes.toString(), "primary test frame");
+          assert.equal(alternate.toString(), "alternate test frame");
+          return { status: "exact", candidates: [singlePrint], frames_used: 2 };
+        }
         if (bytes[0] === 0xff) throw Object.assign(Error("busy"), { status: 429 });
         if (bytes[0] === 1) return { status: "exact", candidates: [singlePrint] };
         return {
@@ -86,12 +91,14 @@ test("local scan journal keeps structured feedback and real copies separate from
     if (device === "desktop") headers["x-pokelocal-device"] = "desktop";
     if (device === "phone") headers.cookie = "device=" + phoneCookie;
     const jpeg = Buffer.isBuffer(body);
-    if (body !== undefined) headers["content-type"] = jpeg ? "image/jpeg" : "application/json";
+    const form = body instanceof FormData;
+    if (body !== undefined && !form)
+      headers["content-type"] = jpeg ? "image/jpeg" : "application/json";
     const response = await dispatch(
       new Request("http://local.invalid/api" + path, {
         method: body === undefined ? "GET" : "POST",
         headers,
-        body: body === undefined || jpeg ? body : JSON.stringify(body),
+        body: body === undefined || jpeg || form ? body : JSON.stringify(body),
       }),
     );
     return { status: response.status, data: await response.json(), headers: response.headers };
@@ -314,6 +321,27 @@ test("local scan journal keeps structured feedback and real copies separate from
     ).status,
     400,
   );
+  const pair = new FormData();
+  pair.append("frame", new Blob(["primary test frame"], { type: "image/jpeg" }));
+  pair.append("alternate", new Blob(["alternate test frame"], { type: "image/jpeg" }));
+  const pairedPath = "/scan?scan_session=" + another.id;
+  assert.equal((await call(pairedPath, pair, "unpaired")).status, 401);
+  const paired = await call(pairedPath, pair, "phone");
+  assert.equal(paired.status, 200);
+  const event = getScanSessions(dir).event(another.id, paired.data.scan_event_id);
+  assert.equal(event.frames_received, 2);
+  assert.equal(event.frames_used, 2);
+  assert.ok(!JSON.stringify(event).includes("test frame"));
+  pair.append("alternate", new Blob(["duplicate"], { type: "image/jpeg" }));
+  assert.equal((await call("/scan", pair)).status, 400);
+  pair.set("alternate", "text");
+  assert.equal((await call("/scan", pair)).status, 400);
+  pair.set("alternate", new Blob(["wrong type"], { type: "image/png" }));
+  assert.equal((await call("/scan", pair)).status, 415);
+  pair.set("alternate", new Blob([new Uint8Array(8 * 1024 * 1024 + 1)], { type: "image/jpeg" }));
+  assert.equal((await call("/scan", pair)).status, 413);
+  pair.delete("alternate");
+  assert.equal((await call("/scan", pair)).status, 400);
   getScanSessions(dir).close();
   delete globalThis[journal];
   const reopened = new ScanSessions(dir);

@@ -62,6 +62,7 @@
 }
 
 .scanner-toolbar {
+  container: scan-tools / inline-size;
   position: relative;
   z-index: 3;
 }
@@ -572,12 +573,30 @@
   }
 }
 
-@media (max-width: 380px) {
+@container scan-tools (max-width: 41rem) {
+  .scanner-page.camera-active .scanner-settings-toggle > span {
+    display: none;
+  }
+}
+@container scan-tools (max-width: 35rem) {
+  .scanner-page.camera-active .scanner-search-toggle > span {
+    display: none;
+  }
+}
+@container scan-tools (max-width: 27rem) {
+  .scanner-page.camera-active .scanner-shutter > span {
+    display: none;
+  }
+}
+@media (max-width: 385px) {
+  .scanner-page.camera-active .scanner-toolbar > .buttons > .button:first-child svg {
+    display: none;
+  }
   .scanner-page.camera-active .scanner-toolbar > .buttons {
-    gap: 0.3rem;
+    gap: var(--k-space-1);
   }
   .scanner-page.camera-active .scanner-toolbar > .buttons > .button {
-    padding-inline: 0.55rem;
+    padding-inline: var(--k-space-1);
   }
 }
 

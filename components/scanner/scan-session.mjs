@@ -37,6 +37,8 @@ export const initialScan = {
   duplicatePolicy: "all",
   status: null,
   owned: [],
+  batchCopies: [],
+  batchOpen: false,
   lastCopy: null,
   candidates: null,
   duplicate: null,
@@ -95,7 +97,8 @@ export function createScanSession(
   let presence;
   let presentation;
   let lastClearFrame;
-  let journal;
+  // A local identity survives a failed journal request and camera switches.
+  let batch;
   let observation;
   let preview;
   let shutter = false;
@@ -233,15 +236,14 @@ export function createScanSession(
         liveGeneration = generation;
         reader = frameSampler();
         presence = presenceFactory();
-        if (!switching || !journal) {
-          void journal?.end(preview);
+        if (!switching || !batch) {
           preview = {
             empty: 0,
             settling: 0,
             presentations: 0,
             capture: { attempts: 0, manual: 0, discarded: 0, submitted: 0 },
           };
-          journal = journalFactory(api, "stack");
+          batch = { journal: journalFactory(api, "stack"), token: Symbol() };
         }
         if (
           !switching &&
@@ -267,8 +269,7 @@ export function createScanSession(
         liveGeneration = undefined;
         interruptedWrite ||= copyWriter.busy || copyWriter.waiting;
         cancelFrames();
-        void journal?.end(preview);
-        journal = null;
+        void batch?.journal?.end(preview);
         update({
           settings: false,
           sections: false,
@@ -282,8 +283,11 @@ export function createScanSession(
 
   function recordCopy(copy, ref, reviewed = false) {
     if (ref) receipts.set(copy.id, ref);
+    const belongsToBatch =
+      batch && ref?.token === batch.token && !view.batchCopies.some((item) => item.id === copy.id);
     update({
       owned: [copy, ...view.owned.filter((item) => item.id !== copy.id)],
+      batchCopies: belongsToBatch ? [...view.batchCopies, copy] : view.batchCopies,
       lastCopy: copy,
       receiptOpen: !reviewed,
       confirmedId: reviewed ? copy.id : null,
@@ -294,6 +298,7 @@ export function createScanSession(
   function updateCopy(copy) {
     update({
       owned: view.owned.map((item) => (item.id === copy.id ? copy : item)),
+      batchCopies: view.batchCopies.map((item) => (item.id === copy.id ? copy : item)),
       ...(view.lastCopy?.id === copy.id ? { lastCopy: copy, editId: null } : {}),
     });
   }
@@ -500,7 +505,7 @@ export function createScanSession(
       shutter = false;
       presentation.remaining = 0;
       const language = view.language;
-      const owner = journal;
+      const owner = batch;
       const params = new URLSearchParams({ language });
       const entry = manualFrame
         ? "manual"
@@ -513,12 +518,12 @@ export function createScanSession(
         params.set("glare", String(Math.round(Math.min(1, shot.quality.glare) * 1000)));
         params.set("peak_glare", String(Math.round(Math.min(1, shot.quality.peakGlare) * 1000)));
       }
-      const url = await writePath("/api/scan?" + params, { journal: owner });
+      const url = await writePath("/api/scan?" + params, owner);
       if (!current()) return;
       capture.submitted++;
       const data = await api(url, shot.blob, { signal: controller.signal });
       if (!current()) return;
-      const ref = { journal: owner, event: data.scan_event_id };
+      const ref = { ...owner, event: data.scan_event_id };
       observation = ref;
       if (view.status?.model_state === "loading")
         update({ status: { ...view.status, model_state: "ready" } });
@@ -586,7 +591,7 @@ export function createScanSession(
         presentation.remaining = 1;
         retry = 400 * presentation.busy;
       } else {
-        observation = { journal, event: error.scan_event_id };
+        observation = { ...batch, event: error.scan_event_id };
         update({
           candidates: {
             status: "error",
@@ -708,6 +713,7 @@ export function createScanSession(
           );
         update({
           owned,
+          batchCopies: view.batchCopies.filter((item) => item.id !== copy.id),
           lastCopy: sibling || null,
           editId: null,
           receiptOpen: Boolean(sibling),
@@ -745,8 +751,19 @@ export function createScanSession(
       if (!initialRequest.signal.aborted) update({ message: error.message });
     });
 
+  function finish() {
+    camera.stop();
+    update({ batchOpen: Boolean(batch) });
+  }
+
   return {
-    toggleCamera: () => (camera.phase === "idle" ? camera.open() : camera.stop()),
+    toggleCamera() {
+      if (camera.phase !== "idle") return finish();
+      batch = null;
+      update({ batchCopies: [], batchOpen: false });
+      return camera.open();
+    },
+    closeBatch: () => update({ batchOpen: false }),
     switchCamera: camera.switchTo,
     setFraming(value) {
       if (value === view.framing || !saveFraming(value)) return;
@@ -781,7 +798,7 @@ export function createScanSession(
         return closed;
       }
       if (camera.phase === "idle") return null;
-      camera.stop();
+      finish();
       return "camera";
     },
     setLanguage(value) {
@@ -812,7 +829,7 @@ export function createScanSession(
           return addManual({
             id: crypto.randomUUID(),
             card,
-            ref: view.candidates ? observation : journal ? { journal } : null,
+            ref: view.candidates ? observation : liveGeneration != null ? batch : null,
           });
         },
         false,
@@ -908,7 +925,8 @@ export function createScanSession(
     },
     addOne: (copy) =>
       withSave(() => {
-        const ref = receipts.get(copy.id);
+        const source = receipts.get(copy.id);
+        const ref = liveGeneration != null && source?.token !== batch?.token ? batch : source;
         return add(copy.card, !copy.printing_id, {
           force: true,
           duplicateOf: copy.id,
@@ -971,7 +989,7 @@ export function createScanSession(
     dispose() {
       globalThis.removeEventListener?.("pagehide", pageExit);
       alive = false;
-      void journal?.end(preview);
+      if (camera.phase !== "idle") void batch?.journal?.end(preview);
       initialRequest.abort();
       cancelFrames();
       camera.dispose();

@@ -321,16 +321,20 @@ export function ScannerControls({
   stopLabel = "Остановить",
 }) {
   const running = view.phase !== "idle";
+  const finish = running && view.batchCopies?.length > 0;
+  const finishLabel = finish ? "Завершить и отсортировать по номеру в покедексе" : undefined;
   return (
     <div className="scanner-toolbar">
       <div className="buttons">
         <Button
           ref={mainAction}
+          title={finishLabel}
+          aria-label={finishLabel}
           variant={running ? "secondary" : "primary"}
           onClick={() => session.current?.toggleCamera()}
         >
           {running ? <CircleStop size={18} aria-hidden /> : <ScanLine size={18} aria-hidden />}
-          <span>{running ? stopLabel : startLabel}</span>
+          <span>{finish ? "Завершить" : running ? stopLabel : startLabel}</span>
         </Button>
         {running && (
           <Button

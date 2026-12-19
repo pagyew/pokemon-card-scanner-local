@@ -1,10 +1,18 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowDownToLine, ArrowUpFromLine, Plus, ScanLine, FolderOpen } from "lucide-react";
+import {
+  ArrowDownToLine,
+  ArrowUpFromLine,
+  Plus,
+  ScanLine,
+  FolderOpen,
+  ListOrdered,
+} from "lucide-react";
 import { api, copyWriteOptions, plural } from "@/lib/client.mjs";
 import { isSinglePokemonCard } from "@/lib/dex/card-eligibility.mjs";
 import { Button, Dialog, ArtImage, Notice } from "@/components/ui";
+import { SessionCardsDialog } from "@/components/scanner/SessionCards.jsx";
 import { CardPicker } from "@/components/CardPicker.jsx";
 import {
   CollectionCopy,
@@ -187,7 +195,12 @@ export default function Collection() {
     <article className="collection-page" ref={collection}>
       <div className="collection-banner">
         <div>
-          <h1 className="page-title">Коллекция</h1>
+          <div className="collection-heading">
+            <h1 className="page-title">Коллекция</h1>
+            <Button variant="quiet" disabled={busy} onClick={() => setModal("sessions")}>
+              <ListOrdered size={17} aria-hidden /> Сеансы
+            </Button>
+          </div>
           <p className="collection-count">
             {copies === null
               ? "Загрузка коллекции…"
@@ -265,7 +278,8 @@ export default function Collection() {
         </Button>
         <input ref={picker} type="file" accept=".json,application/json" hidden onChange={file} />
       </div>
-      {modal && (
+      {modal === "sessions" && <SessionCardsDialog onClose={close} />}
+      {modal && modal !== "sessions" && (
         <Dialog
           wide={modal === "add" || modal === "illustration"}
           title={

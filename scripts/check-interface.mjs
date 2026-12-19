@@ -4,6 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import { checkScanCatalog } from "./check-scan-catalog.mjs";
+import { checkScanBatch } from "./check-scan-batch.mjs";
 const base = new URL(process.env.POKELOCAL_TEST_URL || "http://127.0.0.1:8786");
 if (!["localhost", "127.0.0.1"].includes(base.hostname)) throw Error("Use a local test server.");
 const dir = process.env.POKELOCAL_SCREENSHOTS;
@@ -1104,6 +1105,7 @@ try {
         assert.ok(await start.isVisible(), "Camera permission errors leave retry available");
         assert.ok(await page.getByRole("button", { name: "Найти вручную" }).isVisible());
         if (screen !== "narrow") await checkScanCatalog(page);
+        await checkScanBatch(page);
       }
     }
     await context.close();

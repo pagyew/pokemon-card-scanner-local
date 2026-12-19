@@ -1,0 +1,108 @@
+.session-choice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--k-space-2);
+  margin-bottom: var(--k-space-4);
+  font-size: var(--k-small);
+  font-weight: var(--k-weight-label);
+}
+.session-current {
+  display: none;
+}
+.session-cards {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.session-order {
+  color: var(--k-muted);
+  font-size: var(--k-small);
+  padding-block-end: var(--k-space-3);
+}
+.session-cards ol {
+  margin: 0;
+  list-style: none;
+}
+.session-cards li {
+  border-top: 1px solid var(--k-line);
+}
+.session-cards h3 {
+  font-size: var(--k-body);
+  font-weight: var(--k-weight-strong);
+  margin-top: var(--k-space-4);
+}
+.session-entry {
+  display: grid;
+  grid-template-columns: min(24%, 4.75rem) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--k-space-3);
+  padding-block: var(--k-space-3);
+}
+.session-entry .card-picker-thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 63 / 88;
+}
+.session-numbers {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--k-space-1) var(--k-space-3);
+  margin-bottom: var(--k-space-1);
+  color: var(--k-muted);
+  font-size: var(--k-caption);
+}
+.session-numbers strong {
+  color: var(--k-primary);
+  font-size: var(--k-h3);
+  font-weight: var(--k-weight-strong);
+}
+
+.k-dialog .modal-card:has(.session-result) {
+  container: session / inline-size;
+}
+@container session (max-width: 17rem) {
+  .k-dialog .modal-card-head,
+  .k-dialog .modal-card-body,
+  .k-dialog .modal-card-foot {
+    padding: var(--k-space-3);
+    gap: var(--k-space-2);
+  }
+  .k-dialog .modal-card-head h2 {
+    font-size: var(--k-h3);
+  }
+  .k-dialog .modal-card-head .icon-button {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+  .session-entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--k-space-2);
+  }
+  .session-entry .card-picker-thumb {
+    width: 76px;
+  }
+  /* Native selects cannot wrap the chosen date at large text sizes. */
+  .session-choice .select {
+    height: auto;
+  }
+  .session-current {
+    display: block;
+    padding: var(--k-space-2) 2.5rem var(--k-space-2) var(--k-space-2);
+    border: 1px solid var(--k-control-line);
+    border-radius: var(--k-radius);
+    font-size: var(--k-caption);
+    overflow-wrap: anywhere;
+  }
+  .session-choice .select:focus-within .session-current {
+    outline: 2px solid var(--k-focus);
+    outline-offset: 2px;
+  }
+  .session-choice .select select {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    opacity: 0;
+  }
+}

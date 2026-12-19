@@ -97,6 +97,7 @@ test("local scan journal keeps structured feedback and real copies separate from
     return { status: response.status, data: await response.json(), headers: response.headers };
   }
   assert.equal((await call("/scan-sessions", undefined, "unpaired")).status, 401);
+  assert.equal((await call("/scan-batches", undefined, "unpaired")).status, 401);
   assert.equal((await call("/scan", Buffer.from("untracked photo"))).data.scan_event_id, undefined);
   assert.equal(existsSync(join(dir, "scan-sessions.sqlite3")), false);
   assert.equal((await call("/scan-sessions", { mode: "single", extra: "arbitrary" })).status, 400);
@@ -314,11 +315,69 @@ test("local scan journal keeps structured feedback and real copies separate from
     ).status,
     400,
   );
+  const phoneWrite = "?scan_session=" + another.id + "&scan_event_id=" + loneScan;
+  const duplicateRequest = {
+    request_id: randomUUID(),
+    printing_id: singlePrint.printing_id,
+    duplicate_of: loneCopy.id,
+    allow_duplicate: true,
+  };
+  const { data: duplicate } = await call("/copies" + phoneWrite, duplicateRequest, "phone");
+  assert.notEqual(duplicate.id, loneCopy.id);
+  assert.equal(
+    (await call("/copies" + phoneWrite, duplicateRequest, "phone")).data.id,
+    duplicate.id,
+  );
+  const { data: canceled } = await call(
+    "/copies" + phoneWrite,
+    { ...duplicateRequest, request_id: randomUUID() },
+    "phone",
+  );
+  assert.equal(
+    (await call("/copies/remove" + phoneWrite, { id: canceled.id }, "phone")).data.removed,
+    true,
+  );
+  const {
+    data: { session: desktopStack },
+  } = await call("/scan-sessions", { mode: "stack" });
+  const {
+    data: { id: desktopCopy },
+  } = await call("/copies?scan_session=" + desktopStack.id, {
+    request_id: randomUUID(),
+    printing_id: card.printing_id,
+  });
+  assert.equal((await call("/scan-sessions/" + desktopStack.id + "/end", {})).status, 200);
+  await call("/scan-sessions", { mode: "stack" });
+
+  const scanJournal = getScanSessions(dir);
+  const desktopStarted = another.started_at_ms + 1;
+  scanJournal.db
+    .prepare("UPDATE sessions SET started_at_ms=? WHERE id=?")
+    .run(desktopStarted, desktopStack.id);
+  const batches = {
+    sessions: [
+      {
+        id: desktopStack.id,
+        started_at_ms: desktopStarted,
+        device: "desktop",
+        copy_ids: [desktopCopy],
+      },
+      {
+        id: another.id,
+        started_at_ms: another.started_at_ms,
+        device: "phone",
+        copy_ids: [loneCopy.id, duplicate.id],
+      },
+    ],
+  };
+  assert.deepEqual((await call("/scan-batches", undefined, "phone")).data, batches);
+  assert.deepEqual((await call("/scan-batches")).data, batches);
   getScanSessions(dir).close();
   delete globalThis[journal];
   const reopened = new ScanSessions(dir);
   try {
     assert.equal(reopened.details(session.id, { full: true }).events.length, data.events.length);
+    assert.deepEqual(reopened.stackBatches(), batches.sessions);
   } finally {
     reopened.close();
   }

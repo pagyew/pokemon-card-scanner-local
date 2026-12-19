@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ScannerAside, ScannerControls, ScannerFrame } from "./ScannerPanels.jsx";
 import { ScannerManualDialog } from "./ScannerManualDialog.jsx";
 import { createScanSession, initialScan } from "./scan-session.mjs";
+import { SessionCardsDialog } from "./SessionCards.jsx";
 import "./scanner.css";
 
 export default function Scanner() {
@@ -41,6 +42,18 @@ export default function Scanner() {
   }, []);
 
   const running = view.phase !== "idle";
+  const showBatch =
+    view.batchOpen &&
+    view.batchCopies.length > 0 &&
+    !running &&
+    !view.saving &&
+    !view.manual &&
+    !view.receiptOpen &&
+    !view.candidates &&
+    !view.duplicate &&
+    !view.editId &&
+    !view.retryCount;
+
   function closeManual() {
     session.current?.openManual(false);
     requestAnimationFrame(() => {
@@ -53,10 +66,7 @@ export default function Scanner() {
     <section className={`scanner-page${running ? " camera-active" : ""}`}>
       <header className="scanner-heading">
         <h1>Сканер карт</h1>
-        <p>
-          Покажи карту и сверь результат с иллюстрацией. После твоего ответа можно сканировать
-          следующую.
-        </p>
+        <p>Сканируй карты по одной. Нажми «Завершить», чтобы увидеть их по номеру в покедексе.</p>
       </header>
       <div className="scanner-workspace">
         <section className="scanner-view" aria-label="Камера сканера">
@@ -87,6 +97,12 @@ export default function Scanner() {
         onRetry={() => session.current?.retryCopy()}
         onResolveDuplicate={(accept) => session.current?.resolveManualDuplicate(accept)}
       />
+      {showBatch && (
+        <SessionCardsDialog
+          copies={view.batchCopies}
+          onClose={() => session.current?.closeBatch()}
+        />
+      )}
     </section>
   );
 }

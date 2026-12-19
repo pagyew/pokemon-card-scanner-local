@@ -5,9 +5,11 @@ import { Button } from "@/components/ui";
 import { ScannerManualDialog } from "./ScannerManualDialog.jsx";
 import { ScannerAside, ScannerControls, ScannerFrame } from "./ScannerPanels.jsx";
 import { cameraDenied } from "./camera.mjs";
+import { SessionCardsDialog } from "./SessionCards.jsx";
 import "./scan-guide.css";
 
 const leafeon = {
+  species_ids: [470],
   name: "Leafeon",
   printing_id: "english/prismatic-evolutions/005",
   painting_id: "leafeon-d63s",
@@ -16,6 +18,7 @@ const leafeon = {
   set_name: "Prismatic Evolutions",
 };
 const diglett = {
+  species_ids: [50],
   name: "ディグダ",
   printing_id: "japanese/double-blaze/043",
   painting_id: "diglett-gevv",
@@ -24,6 +27,7 @@ const diglett = {
   set_name: "ダブルブレイズ",
 };
 const articuno = {
+  species_ids: [144],
   name: "急冻鸟",
   printing_id: "zh-hans/30th-celebration/012",
   painting_id: "articuno-79vz",
@@ -96,6 +100,7 @@ export function ScanGuide() {
   const idPrefix = `${useId()}-scan-guide`;
   const toggles = useRef(null);
   const serial = useRef(1);
+  const [batchOpen, setBatchOpen] = useState(false);
   const [overlay, setOverlay] = useState(false);
   const [scenario, setScenario] = useState("saved");
   const [owned, setOwned] = useState([exampleCopy]);
@@ -283,7 +288,18 @@ export function ScanGuide() {
             {label}
           </Button>
         ))}
+        <Button onClick={() => setBatchOpen(true)}>Карты сеанса</Button>
       </div>
+      {batchOpen && (
+        <SessionCardsDialog
+          copies={[
+            exampleCopy,
+            sampleCopy("guide-1", diglett, false),
+            sampleCopy("guide-2", articuno, true),
+          ]}
+          onClose={() => setBatchOpen(false)}
+        />
+      )}
       <div className="scanner-workspace">
         <section className="scanner-view" aria-label="Образец камеры сканера">
           <ScannerControls

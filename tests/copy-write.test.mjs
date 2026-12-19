@@ -65,6 +65,7 @@ async function harness(t, { policy = "all", seed = [], observeSample, journal = 
       }
       return result;
     }
+    if (path === "/api/copies/edit") return store.edit(body.id, catalog.get(body.printing_id));
     if (path === "/api/copies/remove") return { removed: store.remove(body.id) };
     throw Error(`Unexpected ${path}`);
   };
@@ -556,6 +557,10 @@ test("restarting the camera while the committed response is pending cannot count
     [first.printing_id, next.printing_id],
   );
   assert.equal(h.writes.length, 2);
+  assert.deepEqual(
+    h.view.batchCopies.map((c) => c.printing_id),
+    [next.printing_id],
+  );
 });
 
 test("unknown decision survives a camera switch or stop until skipped or retaken", async (t) => {
@@ -621,4 +626,49 @@ test("blank preview and a held card do not request the model; a hand-triggered r
   assert.equal(h.writes.length, 1);
   h.session.toggleCamera();
   assert.deepEqual(captured.capture, { attempts: 2, manual: 1, discarded: 0, submitted: 2 });
+});
+
+test("a camera batch follows saved IDs through edition changes, +1, undo and restart", async (t) => {
+  const h = await harness(t, { seed: [first] });
+  const unrelated = h.view.owned[0];
+  h.session.openManual(true);
+  await h.session.manualPick(next);
+  h.session.openManual(false);
+  assert.deepEqual(h.view.batchCopies, []);
+  h.frames.push(scan(first, "art"));
+  h.session.toggleCamera();
+  await until(() => h.view.receiptOpen, "artwork added");
+  const original = h.view.lastCopy;
+  await h.session.editPrinting(original, reprint);
+  const corrected = h.view.lastCopy;
+  assert.equal(corrected.printing_id, reprint.printing_id);
+  await h.session.addOne(corrected);
+  const duplicate = h.view.lastCopy;
+  assert.deepEqual(h.view.batchCopies, [corrected, duplicate]);
+  await h.session.undo(duplicate);
+  h.session.toggleCamera();
+  assert.equal(h.view.batchOpen, true);
+  assert.deepEqual(h.view.batchCopies, [corrected]);
+  h.session.closeBatch();
+  assert.equal(h.view.batchOpen, false);
+  h.session.toggleCamera();
+  assert.deepEqual(h.view.batchCopies, []);
+  await h.session.addOne(unrelated);
+  assert.deepEqual(h.view.batchCopies, [h.view.lastCopy]);
+  assert.notEqual(h.view.lastCopy.id, unrelated.id);
+});
+
+test("stopping while an addition is pending retains the receipt before the batch", async (t) => {
+  const h = await harness(t);
+  const release = h.pauseResponse((path) => path === "/api/copies");
+  h.frames.push(scan(first));
+  h.session.toggleCamera();
+  await until(() => h.writes.length === 1, "commit");
+  h.session.toggleCamera();
+  release();
+  await until(() => h.view.receiptOpen, "receipt after stop");
+  assert.equal(h.view.phase, "idle");
+  h.session.confirm(h.view.lastCopy);
+  assert.equal(h.view.batchOpen, true);
+  assert.deepEqual(h.view.batchCopies, [h.view.lastCopy]);
 });

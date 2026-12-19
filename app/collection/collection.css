@@ -5,6 +5,20 @@
   column-gap: 24px;
   padding-bottom: 32px;
 }
+.collection-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--k-space-2);
+}
+.collection-heading .button {
+  padding-inline: var(--k-space-2);
+}
+@media (max-width: 360px) {
+  .collection-heading .button svg {
+    display: none;
+  }
+}
 .collection-actions {
   grid-column: 1;
 }
